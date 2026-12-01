@@ -127,6 +127,8 @@ Enable the relevant post type in HappyFiles and give your user folder access. Op
 
 Assigning existing items requires full folder access in HappyFiles, permission to edit that post type, and permission to edit each selected item. Folder management also requires full folder access. If a post type has no folders in the Browser, check that it is enabled in HappyFiles and that your user has access.
 
+For a third-party folder plugin, see [Support posts, pages, and custom post types](https://academy.bricksbuilder.io/developer/guides/media-folder-providers/#support-posts-pages-and-custom-post-types).
+
 ## Media
 
 The Media view is a media-management workspace for attachments in the WordPress Media Library.

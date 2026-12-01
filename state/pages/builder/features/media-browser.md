@@ -201,6 +201,8 @@ It does not detect every possible reference. URL-only references, Custom CSS, Co
 
 Media folders require a compatible integration. Bricks 2.4 includes support for <a href="https://happyfiles.io/" target="_blank" rel="noopener noreferrer">HappyFiles</a>.
 
+To connect your own folder plugin, see [Register a media folder provider](https://academy.bricksbuilder.io/developer/guides/media-folder-providers/#register-a-provider).
+
 When the integration and your permissions allow it, you can:
 
 - Browse all media, uncategorized media, and nested folders.

@@ -1,833 +1,250 @@
-# Offcanvas
+# Mini cart
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/offcanvas/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/mini-cart/
 
-*The Offcanvas element is a nestable panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding.*
+*Displays a mini cart icon with cart count and dropdown cart details.*
 
-The **Offcanvas** element is a **nestable** panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding a [Toggle](https://academy.bricksbuilder.io/builder/elements/general/toggle/) elsewhere on the page that targets this Offcanvas (see the in-element info link to the menu builder article).
-
-The default structure includes an inner **Block** (`.brx-offcanvas-inner`) for your content—often with starter **Text** and a **Toggle** labeled for closing—and a second **Block** acting as the **Backdrop** (`.brx-offcanvas-backdrop`), which you can remove if you do not want a backdrop.
-
-https://youtu.be/Lhyh52twZoE
+Displays a mini cart icon with cart count and dropdown cart details.
 
 ## Settings
 
-- **Direction** (select) — `top`, `right`, `bottom`, or `left`. Default: left.
+- **Icon** (icon) - Cart icon. Default: ti-shopping-cart.
+- **Icon typography** (typography) - Typography for cart icon. Only available when Icon is set.
+- **Open on add to cart (AJAX)** (checkbox) - Open mini cart when products are added via AJAX.
 
-- **Effect** (select) — `slide` or `offset`.
+### Hide an empty cart (since 2.5)
 
-- **Close on** (select) — `backdrop` (click), `esc`, `none`, or default: backdrop and ESC.
+Enable **Hide if empty** to hide the entire Mini cart element on the frontend when the cart has no products. It remains visible in the Builder so you can edit it. This is separate from **Cart count > Visibility**, which only controls the count badge. The element updates after AJAX cart changes.
 
-- **Width**, **Height** (number with units) — Size of the inner panel (`.brx-offcanvas-inner`).
+### Cart count
 
-- **Transition: Duration** (number with units) — Open/close animation; set to `0s` to disable.
+- **Visibility** (select) - Show/hide cart count. Options: Hide (Always), Show (Always). Default: Hide if empty.
+- **Background color** (color) - Cart count background color. Only available when Visibility is not Hide (Always).
+- **Border** (border) - Cart count border settings. Only available when Visibility is not Hide (Always).
+- **Typography** (typography) - Cart count typography. Only available when Visibility is not Hide (Always).
+- **Transform** (transform) - Cart count transform. Only available when Visibility is not Hide (Always) and Off-Canvas is not Top or Bottom.
+- **Height** (number with units) - Cart count height. Only available when Visibility is not Hide (Always).
+- **Width** (number with units) - Cart count width. Only available when Visibility is not Hide (Always).
+- **Top** (number with units) - Cart count top position. Only available when Visibility is not Hide (Always).
+- **Right** (number with units) - Cart count right position. Only available when Visibility is not Hide (Always).
+- **Bottom** (number with units) - Cart count bottom position. Only available when Visibility is not Hide (Always).
+- **Left** (number with units) - Cart count left position. Only available when Visibility is not Hide (Always).
 
-- **Transition: Timing function** (text) — Easing, e.g. `cubic-bezier(0.25, 0, 0.25, 1)`.
+### Cart subtotal
 
-- **aria-label** (text) — Root dialog label; defaults to “Offcanvas”.
+- **Position** (select) - Subtotal position. Options: Right, Left.
+- **Gap** (number with units) - Gap between icon and subtotal. Only available when Position is set.
+- **Typography** (typography) - Subtotal typography. Only available when Position is set.
 
-- **Keep open while styling** (checkbox) — Builder helper class `brx-open` to keep the panel open while designing.
+### Custom empty cart template (since 2.5)
 
-- **No scroll (body)** (checkbox) — Prevents body scrolling while open.
+To show a custom empty state in the cart details instead:
 
-- **Scroll to top** (checkbox) — Scrolls to top when the Offcanvas opens.
+1. Create and publish a **Section** template containing the empty-cart message or layout.
+2. Select the Mini cart and open **Content > Cart details**.
+3. Leave **Hide** off and select the Section under **Empty cart template**.
+4. Enable **Preview empty state** to inspect the template in the Builder. This preview setting does not change the visitor's cart.
+5. Save and test the frontend with an empty cart, then add and remove a product.
 
-- **Disable auto focus** (checkbox) — Skips auto-focusing the first focusable element when opening.
-
-- **Open on page load** (checkbox) — Opens on the front end when the page loads (not applied in the builder).
-
-## Build a mobile menu
-
-This example replaces the menu element's built-in mobile menu with an Offcanvas, so the phone menu can have its own design and extra content such as contact details.
-
-1. Open the header template, select the header section, and add an **Offcanvas**. It is hidden on the canvas until you select it.
-2. Turn on **Keep open while styling**. Without it, the panel closes as soon as you select an element inside it.
-3. Set **Direction**, **Width**, and **No scroll (body)** to suit the design, for example `Right` and `86%`.
-4. Replace the starter Basic Text with your menu, for example a [Nav Menu](https://academy.bricksbuilder.io/builder/elements/wordpress/nav-menu/) element that uses the same WordPress menu as the desktop header. Set its **Show at breakpoint** to `Never`, so it always shows the links instead of its own menu button.
-5. Add a **Toggle** to the header. Select the Offcanvas, hover the **b** icon at the top of the panel, and click **#** (Copy: CSS ID). Paste the ID into the Toggle's **CSS selector**.
-6. On the Toggle's **Style** tab, set **Display** (Layout group) to `none` on desktop. Switch to the breakpoint where the menu should change, for example Tablet portrait, set the Toggle's Display to `flex`, and set the desktop menu's Display to `none`. Smaller breakpoints inherit both settings.
-7. Save. Keep open while styling is a Builder helper: it is not saved and does not affect the frontend.
-
-![Builder with the header template open: the Offcanvas is selected with Direction Right, Width 86%, and No scroll (body) on. The Structure panel shows the Offcanvas with Content (Toggle (Close), Nav Menu, Contact) and Backdrop.](https://academy.bricksbuilder.io/assets/offcanvas-builder-mobile-menu.webp)
+Leave **Hide if empty** off if visitors should be able to open this empty state. An unpublished, empty, or non-Section template cannot be used. Avoid placing the Mini cart inside the same Section template selected as its empty state.
 
 <div className="screenshot screenshot--control-panel">
 
-![Toggle settings with the Offcanvas CSS ID pasted into CSS selector. Attribute and Value keep their defaults, class and brx-open.](https://academy.bricksbuilder.io/assets/offcanvas-toggle-css-selector.webp)
+![Mini cart controls with Hide if empty off, an Empty cart template selected, and Preview empty state enabled.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mini-cart-empty-panel.webp)
 
 </div>
 
-> **Note**
->
-> Without a CSS selector, a Toggle opens the first Offcanvas on the page. This includes the Toggles inside a [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/) when the page also has an Offcanvas, for example one in the header template. Give each Toggle a CSS selector when a page has more than one element to toggle.
+The selected Section replaces the default empty-cart message:
 
-## Opening, closing, and keyboard focus
+![An empty Mini cart displays a custom message and an Explore the collection button.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mini-cart-empty-result.webp)
 
-A Toggle opens the Offcanvas by adding the class `brx-open` to it. While the Offcanvas is open:
+### Cart details
 
-- Focus moves to the first focusable element inside it. Turn on **Disable auto focus** to skip this. If the close Toggle is the first element in Content, focus lands on it.
-- **Tab** and **Shift+Tab** stay inside the panel: from the last focusable element, Tab wraps back to the first.
-- With **No scroll (body)** on, the page behind the panel does not scroll.
-- The Toggle that opened it has `aria-expanded="true"`.
+- **Hide** (checkbox) - Hide cart details dropdown.
+- **Don't close on click outside mini cart** (checkbox) - Prevent auto-close on outside clicks. Only available when Hide is not checked.
+- **Off-Canvas** (select) - Off-canvas position. Options: Top, Right, Bottom, Left. Only available when Hide is not checked.
+- **Height** (number with units) - Cart details height. Only available when Hide is not checked and Off-Canvas is not Top or Bottom.
+- **Width** (number with units) - Cart details width. Default: 400px. Only available when Hide is not checked and Off-Canvas is not Top or Bottom.
+- **Image width** (number with units) - Product image width. Default: 60px. Only available when Hide is not checked.
+- **Padding** (spacing) - Cart details padding. Only available when Hide is not checked.
+- **Position** (dimensions) - Cart details position. Only available when Hide is not checked and Off-Canvas is Disabled.
+- **Transform** (transform) - Cart details transform. Only available when Hide is not checked and Off-Canvas is not Top or Bottom.
+- **Background** (color) - Cart details background color. Only available when Hide is not checked.
+- **Border** (border) - Cart details border settings. Only available when Hide is not checked.
+- **Box shadow** (box-shadow) - Cart details box shadow. Only available when Hide is not checked.
+- **Typography (Title)** (typography) - Title typography. Only available when Hide is not checked.
+- **Typography (Quantity)** (typography) - Quantity typography. Only available when Hide is not checked.
 
-The Offcanvas closes on a click on the backdrop, on **Esc**, or with a Toggle inside it. **Close on** limits this to the backdrop or Esc, or turns both off. When it closes, focus returns to the Toggle that opened it. While closed, the panel is hidden, so its links cannot be reached with Tab.
+#### Buttons
 
-> **Developer reference**
->
-> See the [Offcanvas Schema](https://academy.bricksbuilder.io/developer/schema/elements/offcanvas/) for the full JSON schema of this element's settings and controls.
+- **Background color** (color) - Button background color. Only available when Hide is not checked.
+- **Border** (border) - Button border settings. Only available when Hide is not checked.
+- **Typography** (typography) - Button typography. Only available when Hide is not checked.
 
----
+#### Close
 
-# Pie chart
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/pie-chart/
-
-*The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.*
-
-The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.
-
-## Settings
-
-- **Percentage** (number) - The percentage value to display (0-100). Default: 60.
-
-- **Chart size in px** (number) - Diameter of the chart in pixels. Default: 160.
-
-- **Line width in px** (number) - Thickness of the progress line. Default: 8.
-
-- **Line cap** (select) - Style of the line ends. Options: `butt`, `round`, `square`. Default: `square`.
-
-- **Content** (select) - What to display in the center. Options: `percent`, `icon`, `text`. Default: `percent`.
-
-- **Icon** (icon) - Icon to display in the center. Only shown when Content is set to "icon".
-
-- **Text** (text) - Custom text to display in the center. Only shown when Content is set to "text".
-
-- **Bar color** (color) - Color of the progress bar. Default: Primary theme color.
-
-- **Track color** (color) - Color of the background track. Default: Light background color.
-
-- **Scale length in px** (number) - Length of the scale marks.
-
-- **Scale color** (color) - Color of the scale marks. Only shown when Scale length is set.
-
-> **Developer reference**
->
-> See the [Pie Chart Schema](https://academy.bricksbuilder.io/developer/schema/elements/pie-chart/) for the full JSON schema of this element's settings and controls.
+- **Icon** (icon) - Close icon. Only available when Hide is not checked.
+- **Typography** (typography) - Close typography. Only available when Hide is not checked and Icon is set. Excludes: font-family, font-weight, font-style, text-align, text-decoration, text-transform, line-height, letter-spacing.
+- **Position** (dimensions) - Close position. Only available when Hide is not checked and Icon is set.
+- **Padding** (spacing) - Close padding. Only available when Hide is not checked and Icon is set.
+- **Background color** (color) - Close background color. Only available when Hide is not checked and Icon is set.
+- **Border** (border) - Close border settings. Only available when Hide is not checked and Icon is set.
 
 ---
 
-# Progress bar
+# Notice
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/progress-bar/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/notice/
 
-*The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.*
+*Displays WooCommerce system notices (success, info, and error messages).*
 
-The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.
+Displays WooCommerce system notices (success, info, and error messages).
 
-## Settings
+## Where this element works
 
-- **Bars** (repeater) - Add multiple progress bars. Each bar has:
-  - **Label** (text) - Text label for the progress bar.
-  - **Percentage** (number) - Progress percentage (0-100). Supports dynamic data.
-  - **Bar color** (color) - Color of the progress fill.
+Shop/archive templates and WooCommerce pages where the related data exists.
 
-- **Height** (number with units) - Height of the progress bars. Default: 8px.
+## Key settings
 
-- **Spacing** (number with units) - Gap between progress bars. Default: 20px.
+- **Preview notice type** (select)
 
-- **Show percentage** (checkbox) - Display percentage values next to labels. Default: checked.
+## Usage tips
 
-- **Bar color** (color) - Default color for all progress bars.
+- Keep notice styles highly readable so customers can quickly understand errors and confirmation messages.
+- Check all notice types (success, info, error) in real cart and checkout scenarios.
 
-- **Bar background color** (color) - Background color of the progress bar tracks.
-
-- **Bar border** (border) - Border styling for the progress bars.
-
-- **Label typography** (typography) - Font settings for the labels.
-
-- **Percentage typography** (typography) - Font settings for the percentage values. Only shown when "Show percentage" is enabled.
-
-> **Developer reference**
->
-> See the [Progress Bar Schema](https://academy.bricksbuilder.io/developer/schema/elements/progress-bar/) for the full JSON schema of this element's settings and controls.
+Since Bricks 2.5, use a Notice element in a non-AJAX popup with the [Coupon error interaction](https://academy.bricksbuilder.io/builder/features/interactions/#coupon-error) to show the returned coupon error. Follow the [WooCommerce Notice setup](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-notices/#woocommerce-notice-element) before placing the element.
 
 ---
 
-# Pricing tables
+# Products filter
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/pricing-tables/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-filter/
 
-*The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.*
+*Displays product filters for WooCommerce product listings.*
 
-The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.
+Displays product filters for WooCommerce product listings.
 
 ## Settings
 
-- **Pricing tables** (repeater) - Configure multiple pricing tables. Each table includes:
-
-  - **Show under** (select) - Which tab to display the table under. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
-
-  - **Table background** (background) - Background styling for the table.
-
-  - **Table border** (border) - Border styling for the table.
-
-  - **Table box shadow** (box-shadow) - Shadow effect for the table.
-
-  ### Header
-
-  - **Title** (text) - Table title. Placeholder: `Title`.
-
-  - **Subtitle** (text) - Table subtitle. Placeholder: `Subtitle`.
-
-  - **Padding** (spacing) - Header padding.
-
-  - **Background color** (color) - Header background color.
-
-  - **Border** (border) - Header border styling.
-
-  - **Title typography** (typography) - Title font settings.
-
-  - **Subtitle typography** (typography) - Subtitle font settings.
-
-  ### Pricing
-
-  - **Padding** (spacing) - Pricing section padding.
-
-  - **Price prefix** (text) - Text before price (e.g., currency symbol).
-
-  - **Price** (text) - Main price amount.
-
-  - **Price suffix** (text) - Text after price.
-
-  - **Price meta** (text) - Additional pricing info (e.g., "per month").
-
-  - **Meta typography** (typography) - Price meta font settings.
-
-  - **Price typography** (typography) - Price font settings.
-
-  - **Background color** (color) - Pricing section background.
-
-  - **Border** (border) - Pricing section border.
-
-  - **Original price** (text) - Strikethrough original price.
-
-  - **Original price typography** (typography) - Original price font settings.
-
-  ### Features
-
-  - **Padding** (spacing) - Features section padding. Default: 10px top, 30px right, 10px bottom, 30px left.
-
-  - **Features** (textarea) - Feature list, one per line.
-
-  - **Alignment** (justify-content) - Feature text alignment. Default: `Center`.
-
-  - **Icon** (icon) - Icon for features.
-
-  - **Icon color** (color) - Feature icon color.
-
-  - **Icon size** (number with units) - Feature icon size.
-
-  - **Icon position** (select) - Icon placement. Options: `Right`, `Left`. Default: `Left`.
-
-  - **Background color** (color) - Features section background.
-
-  - **Border** (border) - Features section border.
-
-  - **Typography** (typography) - Features text font settings.
-
-  ### Footer
-
-  - **Padding** (spacing) - Footer padding.
-
-  - **Background color** (color) - Footer background color.
-
-  - **Border** (border) - Footer border styling.
-
-  ### Button
-
-  - **Button text** (text) - Call-to-action button text. Placeholder: `Button text`.
-
-  - **Link** (link) - Button destination. Placeholder: `https://yoursite.com`.
-
-  - **Width** (number with units) - Button width.
-
-  - **Size** (select) - Button size options.
-
-  - **Style** (select) - Button style. Default: `None`.
-
-  - **Background color** (color) - Button background color.
-
-  - **Border** (border) - Button border styling.
-
-  - **Typography** (typography) - Button text font settings.
-
-  ### Additional info
-
-  - **Additional info** (textarea) - Extra information below button.
-
-  - **Typography** (typography) - Additional info font settings.
-
-  ### Ribbon
-
-  - **Text** (text) - Ribbon label text.
-
-  - **Position** (select) - Ribbon placement. Options: `Left`, `Right`. Default: `Right`.
-
-  - **Background color** (color) - Ribbon background color.
-
-  - **Typography** (typography) - Ribbon text font settings.
-
-- **Columns** (number) - Number of columns for table layout. Minimum: 1.
-
-- **Spacing** (number with units) - Gap between tables. Default: 30px.
-
-- **Align tables** (align-items) - Vertical alignment of tables. Default: `Stretch`.
-
-## Tabs
-
-- **Show tabs** (checkbox) - Enable tabbed pricing layout.
-
-- **Tab 1 label** (text) - First tab label. Placeholder: `Monthly`.
-
-- **Tab 2 label** (text) - Second tab label. Placeholder: `Yearly`.
-
-- **Default tab** (select) - Initially active tab. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
-
-- **Alignment** (justify-content) - Tab alignment. Default: `Center`.
-
-- **Margin** (spacing) - Tabs container margin.
-
-- **Background** (color) - Tabs container background.
-
-- **Border** (border) - Tabs container border.
-
-- **Box shadow** (box-shadow) - Tabs container shadow.
-
-### Tab
-
-- **Width** (number with units) - Individual tab width.
-
-- **Margin** (spacing) - Individual tab margin.
-
-- **Padding** (spacing) - Individual tab padding.
-
-- **Background** (color) - Tab background color.
-
-- **Border** (border) - Tab border styling.
-
-- **Box shadow** (box-shadow) - Tab shadow.
-
-- **Typography** (typography) - Tab text font settings.
-
-- **Active background** (color) - Active tab background color.
-
-- **Active border** (border) - Active tab border styling.
-
-- **Active box shadow** (box-shadow) - Active tab shadow.
-
-- **Active typography** (typography) - Active tab text font settings.
-
-> **Developer reference**
->
-> See the [Pricing Tables Schema](https://academy.bricksbuilder.io/developer/schema/elements/pricing-tables/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Rating
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/rating/
-
-*The Rating element displays a numeric score as a row of icons (default: stars). It supports fractional values (e.g. 3.5 on a 5-point scale) by filling whole.*
-
-The **Rating** element displays a numeric score as a row of icons (default: stars). It supports **fractional** values (e.g. `3.5` on a 5-point scale) by filling whole icons, one partial icon with a width mask, and empty icons for the remainder.
-
-This is separate from [Product rating](https://academy.bricksbuilder.io/builder/elements/product/product-rating/) (WooCommerce). Use **Rating** for static or dynamic review scores anywhere on the site.
-
-## Settings
-
-- **Rating** (number) — Current score. Min `0`, step `0.1`. Supports dynamic data. Default: `3.5`.
-
-- **Max. rating** (number) — Scale maximum (e.g. `5`). Min `1`. Supports dynamic data.
-
-- **Gap** (number with units) — Space between icons (`gap` on the root).
-
-### Icon
-
-- **Icon** (icon) — Optional custom icon; default is the built-in star SVG.
-
-- **Icon color: Full** (color) — Filled / active portion.
-
-- **Icon color: Empty** (color) — Empty / inactive portion.
-
-- **Icon size** (number with units).
-
-### Schema
-
-Optional **schema.org** **Review** + **Rating** JSON-LD.
-
-- **Generate review schema** (checkbox).
-
-When enabled, the following are required:
-
-- **Required: Reviewed item type** (text) — e.g. `Product`, `Service`.
-
-- **Required: Reviewed item name** (text).
-
-Optional:
-
-- **Optional: Review author** (text).
-
-- **Additional item reviewed properties** (repeater) — `Property name`, `Property value`, `Value type` (`Text`, `Number`, `Nested object`).
-
-- **Additional review properties** (repeater) — Same shape; adds fields on the **Review** object (e.g. `reviewBody`, `datePublished`).
-
-The structured data maps your **Rating** and **Max. rating** into a `Rating` node with `bestRating` `5` (normalized from your scale).
-
-> **Developer reference**
->
-> See the [Rating Schema](https://academy.bricksbuilder.io/developer/schema/elements/rating/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Tabs (nestable)
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/tabs-nested/
-
-*Build tabbed content with nested elements and switch to an accordion layout at a chosen breakpoint.*
-
-The Tabs (nestable) element groups content into tabs. Each title and content pane contains editable Bricks elements. Since Bricks 2.5, the same content can switch to an accordion layout on smaller screens.
-
-## Settings
-
-- **Direction** (direction) - Layout direction of the tabs. Controls the `flex-direction` CSS property. Set "ID" on tab menu "Div" to open a tab via anchor link (no spaces, no pound sign).
-
-- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
-
-- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0. A matching custom ID set on a tab title opens that tab when used in the URL hash.
-
-- **Accordion layout at breakpoint** (select) - Switch to an accordion below the selected breakpoint width. Default: **None**. Choose from the site's configured [breakpoints](https://academy.bricksbuilder.io/builder/interface/responsive-editing/).
-
-## Accordion layout {#accordion-layout}
-
-Select the Tabs (nestable) element and choose **Accordion layout at breakpoint**. For example, choose **Mobile landscape** to keep a horizontal menu on wider screens and place each title directly above its content on narrower screens.
-
-![Tabs settings with Accordion layout at breakpoint set to Mobile landscape.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-accordion-settings.webp)
-
-![Strategy, Design, and Development shown as tabs on a wide screen.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-desktop.webp)
-
-The accordion applies strictly below the selected width. At that width and above, Bricks restores the tabs layout. For a breakpoint width of `767px`, the accordion appears below `767px`, and tabs appear at `767px` and above.
-
-![The same services arranged as an accordion on a narrow screen, with Design open.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-mobile.webp)
-
-Both layouts use the same titles and content. Selecting another title opens its pane and closes the previous one. The **Open tab index** sets the initial pane; you do not need to create separate mobile content.
-
-In accordion layout, use `TAB` to move between titles and `ENTER` or `SPACE` to open a pane. Titles configured to open on hover remain operable by click and keyboard. Links and form controls nested inside a title keep their own behavior.
-
-Keep the native **Tab menu** and **Tab content** structure, with matching title and pane counts. Panes must be direct children of Tab content for the accordion layout to work. Wrapping the panes in an extra element keeps the ordinary tabs layout.
-
-## Styling
-
-Title styles apply in both layouts. In accordion layout, **Content → Padding** applies inside each pane so it does not indent the titles.
+- **Filters** (repeater) - Product filter configurations.
+  - **Filter type** (select) - Type of filter. Options: Taxonomy, Product attribute, Other.
+  - **Filter by** (select) - Specific filter to apply (depends on type).
+  - **Filter input** (select) - Input type. Options: Dropdown, Checkbox, Radio list, Text list, Box list.
+  - **Any option text** (text) - Text for "any" option. Default: "Any".
+  - **Only parent terms** (checkbox) - Show only parent terms.
+  - **Show empty terms** (checkbox) - Include terms with no products.
+  - **Filter title** (text) - Title for the filter.
+  - **Hide title** (checkbox) - Hide filter title.
+  - **Collapse** (checkbox) - Make filter collapsible.
+- **Spacing** (number) - Gap between filters. Default: 30px.
 
 ### Title
-
-- **Width** (number with units) - Width of tab titles. Default: `auto`.
-
-- **Margin** (spacing) - Margin around tab titles.
-
-- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
-
-- **Background** (color) - Background color of tab titles.
-
-- **Border** (border) - Border styling for tab titles.
-
-- **Typography** (typography) - Font styling for tab titles.
-
-#### Active
-
-- **Background color** (color) - Background color of active tab titles. Default: `#dddedf`.
-
-- **Border** (border) - Border styling for active tab titles.
-
-- **Typography** (typography) - Font styling for active tab titles.
-
-### Content
-
-- **Margin** (spacing) - Margin around tab content.
-
-- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
-
-- **Text color** (color) - Text color of tab content.
-
-- **Background color** (color) - Background color of tab content.
-
-- **Border** (border) - Border styling for tab content. Default: `1px solid` (all sides).
-
-> **Developer reference**
->
-> See the [Tabs (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs-nested/) for the full JSON schema of this element's settings and controls.
+- **Margin** (spacing) - Title margin. Default: 0 0 15px 0.
+- **Padding** (spacing) - Title padding.
+- **Typography** (typography) - Title typography.
+- **Background color** (color) - Title background color.
 
 ---
 
-# Tabs
+# Products archive description
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/tabs/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-archive-description/
 
-*The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.*
+*Displays the description for WooCommerce product archives (shop page, categories, tags).*
 
-The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.
+Displays the description for WooCommerce product archives (shop page, categories, tags).
+
+---
+
+# Products orderby
+
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-orderby/
+
+*Displays a dropdown to sort WooCommerce products.*
+
+Displays a dropdown to sort WooCommerce products.
 
 ## Settings
 
-- **Tabs** (repeater) - Add tab items. Each tab has:
-  - **Icon** (icon) - Optional icon for the tab.
-  - **Icon position** (select) - Position of the icon relative to text. Options from iconPosition control options. Default: `Left`. Requires icon to be set.
-  - **Title** (text) - The tab title.
-  - **ID** (text) - Anchor ID for linking to the tab.
-  - **Content** (editor) - The content shown when the tab is active.
-
-- **Layout** (select) - Tab orientation. Options: `horizontal`, `vertical`. Default: `horizontal`.
-
-- **Accordion layout at breakpoint** (select) - Switch to accordion layout below this breakpoint. Options from available breakpoints.
-
-- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
-
-- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0.
-
-### Title
-
-- **Stretch** (checkbox) - Make tab titles stretch to fill available space (horizontal layout only). Sets `flex-grow: 1` on `.tab-title`.
-
-- **Align** (justify-content) - Horizontal alignment of tab titles (horizontal layout only). Controls `justify-content` on `.tab-menu`.
-
-- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
-
-- **Background** (color) - Background color of tab titles.
-
-- **Border** (border) - Border styling for tab titles. Default: `1px solid #dedede` (top, right, left only, no bottom).
-
-- **Typography** (typography) - Font styling for tab titles.
-
-- **Active background** (color) - Background color of active tab titles.
-
-- **Active border** (border) - Border styling for active tab titles.
-
-- **Active typography** (typography) - Font styling for active tab titles.
-
-### Content
-
-- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
-
-- **Text align** (text-align) - Text alignment for tab content.
-
-- **Text color** (color) - Text color of tab content.
-
-- **Background color** (color) - Background color of tab content.
-
-- **Border** (border) - Border styling for tab content. Default: `1px solid #dedede` (all sides).
-
-> **Developer reference**
->
-> See the [Tabs Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs/) for the full JSON schema of this element's settings and controls.
+- **Order by** (select) - Available sorting options. Multiple selection. Leave empty to use WooCommerce default list.
 
 ---
 
-# Slot
+# Products pagination
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/slot/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-pagination/
 
-*The Slot element is used inside Bricks components as a placeholder: when you place a component instance on the canvas, the content you add into that instance is.*
+*Displays pagination for WooCommerce product listings.*
 
-The **Slot** element is used **inside Bricks components** as a **placeholder**: when you place a component instance on the canvas, the content you add into that instance is rendered in place of each Slot.
-
-On the front end, the Slot outputs **nothing by itself**—it only renders the child elements assigned to that slot on the **component instance** (`slotChildren` for that Slot id). If there is no matching instance or no children, the Slot outputs nothing.
-
-The element shows a single **info** control explaining that it acts as a placeholder for instance content.
-
-> **Nestable**
->
-> Slot uses the nestable builder UI (`bricks-nestable`) but does not ship with default nested children; structure is defined in your **component** template.
-
-> **Developer reference**
->
-> See the [Slot Schema](https://academy.bricksbuilder.io/developer/schema/elements/slot/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Team members
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/team-members/
-
-*The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.*
-
-The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.
+Displays pagination for WooCommerce product listings.
 
 ## Settings
 
-### Team members
-
-- **Team members** (repeater) - Add team member profiles. Each member has:
-  - **Image** (image) - Profile photo.
-  - **Title** (text) - Name of the team member.
-  - **Subtitle** (text) - Job title or role.
-  - **Content** (textarea) - Description or bio.
-
-### Layout
-
-- **Columns** (number) - Number of columns in the grid (1-6). Controls `grid-template-columns` with `repeat(%s, 1fr)`.
-
-- **Gap** (number with units) - Spacing between team member cards. Controls `gap` property. Default placeholder: `20`.
-
-- **Background** (color) - Background color of member cards. Applied to `.member` selector.
-
-- **Border** (border) - Border styling for member cards. Applied to `.member` selector.
-
-- **Box shadow** (box-shadow) - Shadow effect for member cards. Applied to `.member` selector.
-
-### Image
-
-- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `left`, `bottom`. Default: `top`.
-
-- **Image ratio** (select) - Aspect ratio for images. Options from swiper image ratio controls.
-
-- **Width** (number with units) - Width of the images. Applied to `.image` selector.
-
-- **Margin** (spacing) - Margin around the images. Applied to `.image` selector.
-
-- **Border** (border) - Border styling for images. Applied to `.image` selector.
-
-### Content
-
-- **Padding** (spacing) - Padding inside the content area. Applied to `.content` selector. Default placeholder: `15px` (top), `0px` (right, bottom, left).
-
-- **Text align** (text-align) - Text alignment for content. Applied to `.content` selector.
-
-- **Title tag** (select) - HTML tag for member titles. Options: `h2`, `h3`, `h4`, `h5`, `h6`, `p`, `div`. Default: `h4`.
-
-- **Title typography** (typography) - Font styling for member titles. Applied to `.title` selector.
-
-- **Subtitle typography** (typography) - Font styling for member subtitles. Applied to `.subtitle` selector.
-
-- **Description typography** (typography) - Font styling for member descriptions. Applied to `.description` selector.
-
-> **Developer reference**
->
-> See the [Team Members Schema](https://academy.bricksbuilder.io/developer/schema/elements/team-members/) for the full JSON schema of this element's settings and controls.
+- **Alignment** (align-items) - Pagination alignment.
+- **Previous Icon** (icon) - Icon for previous page link.
+- **Next Icon** (icon) - Icon for next page link.
+- **End Size** (number) - How many numbers on either the start and the end list edges. Minimum: 1.
+- **Mid Size** (number) - How many numbers to either side of the current page. Minimum: 1.
 
 ---
 
-# Testimonials
+# Products
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/testimonials/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products/
 
-*The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.*
+*Displays WooCommerce products in a grid layout with customizable fields and widgets.*
 
-The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.
+Displays WooCommerce products in a grid layout with customizable fields and widgets.
 
 ## Settings
 
-### Testimonials
+- **Columns** (number) - Number of columns. Range: 1-6. Default: 4. Supports breakpoints.
+- **Gap** (number) - Spacing between products. Default: 30px.
 
-- **Testimonials** (repeater) - Add testimonial entries. Each testimonial has:
-  - **Content** (textarea) - The testimonial text.
-  - **Name** (text) - Name of the person giving the testimonial.
-  - **Title** (text) - Job title or role of the person.
-  - **Image** (image) - Profile image of the person.
+### Query
+- Product query controls (via Woocommerce_Helpers::get_product_query_controls).
 
-### Settings
+### Fields
+- **Content** (repeater) - Dynamic data fields to display. Default includes WooCommerce hooks and product fields like title, image, price, add to cart.
+- **Link entire product** (checkbox) - Make entire product clickable if no field links exist.
 
-- **Initial slide** (number) - Starting slide index. From swiper controls.
-
-- **Slides to show** (number) - Number of testimonials visible at once. From swiper controls.
-
-- **Slides to scroll** (number) - Number of slides to advance per swipe. From swiper controls.
-
-- **Gutter** (number with units) - Spacing between slides. From swiper controls.
-
-- **Align items** (justify-content) - Vertical alignment of testimonial items. Applied to `.repeater-item` selector. Excludes space options.
-
-- **Text align** (text-align) - Text alignment for testimonials.
-
-- **Effect** (select) - Transition effect. From swiper controls.
-
-- **Infinite** (checkbox) - Enable infinite loop. From swiper controls.
-
-- **Random order** (checkbox) - Display testimonials in random order.
-
-- **Center mode** (checkbox) - Center the active slide. From swiper controls.
-
-- **Disable lazy load** (checkbox) - Disable lazy loading of images. From swiper controls.
-
-- **Autoplay** (checkbox) - Enable autoplay. From swiper controls.
-
-- **Pause on hover** (checkbox) - Pause autoplay on hover. From swiper controls.
-
-- **Autoplay speed** (number) - Autoplay delay in milliseconds. From swiper controls.
-
-- **Speed** (number) - Transition speed in milliseconds. From swiper controls.
-
-### Image
-
-- **Image align** (align-items) - Vertical alignment of images. Applied to `.repeater-item` selector. Excludes stretch option.
-
-- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `bottom`, `left`. Default: `left`.
-
-- **Image size** (number with units) - Size of the images. Controls both `width` and `height` of `.image` selector. Default placeholder: `60`.
-
-- **Image border** (border) - Border styling for images. Applied to `.image` selector.
-
-- **Image box shadow** (box-shadow) - Shadow effect for images. Applied to `.image` selector.
-
-### Arrows
-
-- **Arrows** (checkbox) - Show navigation arrows. From swiper controls.
-
-- **Arrow height** (number with units) - Height of navigation arrows. From swiper controls.
-
-- **Arrow width** (number with units) - Width of navigation arrows. From swiper controls.
-
-- **Arrow background** (color) - Background color of navigation arrows. From swiper controls.
-
-- **Arrow border** (border) - Border styling for navigation arrows. From swiper controls.
-
-- **Arrow typography** (typography) - Font styling for navigation arrows. From swiper controls. Default color: body color.
-
-- **Previous arrow** (text) - Custom previous arrow icon. From swiper controls.
-
-- **Previous arrow position** - Top, right, bottom, left positioning for previous arrow. From swiper controls.
-
-- **Next arrow** (text) - Custom next arrow icon. From swiper controls.
-
-- **Next arrow position** - Top, right, bottom, left positioning for next arrow. From swiper controls.
-
-### Dots
-
-- **Dots** (checkbox) - Show pagination dots. From swiper controls.
-
-- **Dynamic dots** (checkbox) - Enable dynamic pagination bullets. From swiper controls.
-
-- **Vertical dots** (checkbox) - Display dots vertically. From swiper controls.
-
-- **Dots height** (number with units) - Height of pagination dots. From swiper controls.
-
-- **Dots width** (number with units) - Width of pagination dots. From swiper controls.
-
-- **Dots position** - Top, right, bottom, left positioning for dots. From swiper controls.
-
-- **Dots border** (border) - Border styling for pagination dots. From swiper controls.
-
-- **Dots color** (color) - Color of inactive pagination dots. From swiper controls.
-
-- **Active dots color** (color) - Color of active pagination dot. From swiper controls.
-
-- **Dots spacing** (number with units) - Spacing between pagination dots. From swiper controls.
-
-## Style
-
-- **Testimonial** (typography) - Font styling for testimonial content. Applied to `.testimonial-content-wrapper` selector.
-
-- **Name** (typography) - Font styling for testimonial names. Applied to `.testimonial-name` selector.
-
-- **Title** (typography) - Font styling for testimonial titles. Applied to `.testimonial-title` selector.
-
-> **Developer reference**
->
-> See the [Testimonials Schema](https://academy.bricksbuilder.io/developer/schema/elements/testimonials/) for the full JSON schema of this element's settings and controls.
+### Widgets
+- **Show Before Grid** (select) - Widgets to show before products grid. Options: Pagination, Result Count, Order by. Multiple selection.
+- **Show After Grid** (select) - Widgets to show after products grid. Options: Pagination, Result Count, Order by. Multiple selection.
+- **Sort by options** (select) - Available sorting options. Default: Default sorting. Multiple selection.
 
 ---
 
-# Toggle - Mode
+# Products total results
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/toggle-mode/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-total-results/
 
-*The Toggle - Mode element (toggle-mode) lets visitors switch between light and dark color modes on the front end. It relies on dark variants defined in the.*
+*Displays the total number of products found and current result range.*
 
-The **Toggle - Mode** element (`toggle-mode`) lets visitors switch between **light** and **dark** color modes on the front end. It relies on **dark variants** defined in the Bricks **color manager**; if no dark colors exist, the builder toolbar sun/moon control does not appear, and the same idea applies to how the front end behaves.
-
-The element renders a **button** containing two icon areas (`.toggle.light` and `.toggle.dark`); CSS shows the correct icon for the active mode.
-
-## Settings
-
-An **info** control explains that in the **builder**, you switch light/dark using the toolbar icon when dark colors are configured.
-
-### Mode: Light
-
-- **Icon** (icon) — Optional; default is the built-in light-mode graphic.
-- **Color** (color) — Icon color/fill for the light icon.
-- **Size** (number with units) — Icon size for the light icon.
-
-### Mode: Dark
-
-- **Icon Dark** (icon) — Optional; default is the built-in dark-mode graphic.
-- **Color** (color) — Icon color/fill for the dark icon.
-- **Size** (number with units) — Icon size for the dark icon.
-
-### Accessibility
-
-- **aria-label** (text) — Defaults to “Toggle mode” if empty.
-
-> **Developer reference**
->
-> See the [Toggle Mode Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle-mode/) for the full JSON schema of this element's settings and controls.
+Displays the total number of products found and current result range.
 
 ---
 
-# Template
+# WooCommerce Template Hook
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/template/
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/template-hook/
 
-*The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.*
+*Renders output from a selected WooCommerce template hook so you can place WooCommerce hook content in your layout.*
 
-The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.
+Renders output from a selected WooCommerce template hook so you can place WooCommerce hook content in your layout.
 
-## Settings
+## Where this element works
 
-- **Template** (select) - Select a published Bricks template to include. Options include section, content, and popup templates.
+Any WooCommerce template where the selected hook is executed.
 
-- **Render without wrapper** (checkbox) - Render the template content directly without the outer div wrapper. Note: Style settings won't apply when this is enabled.
+## Key settings
 
-> **Developer reference**
->
-> See the [Template Schema](https://academy.bricksbuilder.io/developer/schema/elements/template/) for the full JSON schema of this element's settings and controls.
+- **Template** (select)
+- **Hook** (select)
+- **Show tips** (checkbox)
 
----
+## Usage tips
 
-# Toggle
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/toggle/
-
-*The Toggle element outputs a button used to open and close other UI—most often an Offcanvas menu. You can use a custom icon or the built-in animated “hamburger”.*
-
-The **Toggle** element outputs a **button** used to open and close other UI—most often an [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/) menu. You can use a **custom icon** or the built-in animated “hamburger” bars (with optional **Animation** presets).
-
-Bricks shows an inline hint: copy the **element ID** (or a valid CSS selector) of the target into **CSS selector**—for example `.brxe-offcanvas` for an Offcanvas.
-
-## Settings
-
-### Icon (optional)
-
-If you add an **Icon**, the bar animation is hidden and the icon is used instead.
-
-- **Icon** (icon)
-- **Color** (color) — Icon color/fill.
-- **Size** (number with units) — Icon size.
-
-### Toggle
-
-- **CSS selector** (text) — Target node to toggle (e.g. `.brxe-offcanvas`). Placeholder: `.brxe-offcanvas`.
-- **Attribute** (text) — HTML attribute to change (default behavior uses `class`). Placeholder: `class`.
-- **Value** (text) — Value applied when toggling (e.g. open-state class). Placeholder: `brx-open`.
-
-### Bar (when no custom icon)
-
-- **Animation** (select) — Preset hamburger animation: `close (x)`, `arrow`, `arrow-r`, `arrowalt`, `arrowalt-r`, `arrowturn`, `arrowturn-r`, `minus`, `spin`, `spring`, `squeeze`, `vortex`, or none.
-- **Scale** (number) — Bar scale via `--brxe-toggle-scale`.
-- **Height**, **Radius** (number with units) — Bar dimensions.
-- **Color** (color) — Bar color.
-
-### Accessibility
-
-- **aria-label** (text) — Defaults to “Open” (or “Close” when used as the nested close control inside certain structures such as Nav).
-
-> **Developer reference**
->
-> See the [Toggle Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle/) for the full JSON schema of this element's settings and controls.
+- Pick hooks intentionally and avoid duplicating WooCommerce default output in the same area.
+- If expected content does not appear, confirm the selected hook runs in the current template context.
