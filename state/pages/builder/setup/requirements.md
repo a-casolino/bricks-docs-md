@@ -11,6 +11,8 @@ Below are the baseline server limits and compatibility recommendations for runni
 - Max file upload size: min. 64 MB
 - Modern browser: Use a current version of Chrome, Firefox, Safari, or Microsoft Edge when editing your website with Bricks. Older browsers (e.g. Internet Explorer) lack support for some of the more advanced builder features.
 
+In Bricks 2.5, saving custom fonts requires InnoDB for the tables involved in the save. See [Font Manager troubleshooting](https://academy.bricksbuilder.io/builder/styling/font-manager/#custom-fonts-could-not-be-saved-safely) for the table names and what to ask your host to check.
+
 > **Note**
 >
 > *Bricks is a self-hosted solution that you download & install on your own WordPress website!*

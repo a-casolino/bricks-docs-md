@@ -207,6 +207,14 @@ This setting is separate from custom font preloading.
 
 ## Troubleshooting
 
+### Custom fonts could not be saved safely
+
+In Bricks 2.5, saving a custom font can update the font family, its variations, and shared settings together. Bricks requires InnoDB for the tables involved so it can undo those changes if any part of the save fails. Other tables on your site can still use MyISAM.
+
+If you see this error, ask your host to check the storage engine for `wp_posts`, `wp_postmeta`, and `wp_options`. Your site may use a different prefix than `wp_`. If any of these tables use MyISAM, ask your host to back up the database and convert the affected tables to InnoDB. Then try saving the font again.
+
+If all three already use InnoDB, ask your host to confirm that your site's WordPress database account can read the storage engine for each table. On multisite, if the save also updates shared settings on another site, have your host check that site's options table as well.
+
 ### The Font Manager icon is missing
 
 Check the user's builder permissions. The user needs **Access font manager**.

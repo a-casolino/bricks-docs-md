@@ -1,6 +1,8 @@
 *Runs after Bricks parses a dynamic data tag value.*
 
-Runs after Bricks parses a dynamic data tag value. This action is for observing or reacting to the parsed value; it does not change the returned value.
+Runs after Bricks resolves a dynamic data tag through its provider rendering path. This action is for observing or reacting to the parsed value; it does not change the returned value.
+
+Since Bricks 2.5, a matching [tag-specific render hook](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-dynamic_data-render_tag-tag/) bypasses that provider path. This action does not run for its result unless the callback explicitly delegates back to provider rendering.
 
 ## Parameters
 

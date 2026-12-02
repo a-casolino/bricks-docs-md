@@ -85,7 +85,7 @@ The breakpoint navigation above the editor lets you add CSS for each responsive 
 
 ![](https://academy.bricksbuilder.io/assets/global-class-manager-custom-css.webp)
 
-Click the Class Manager save button to save the CSS with the class. When global class synchronization is enabled, custom CSS changes use the same conflict checks as other class changes.
+Click the Class Manager save button to save the CSS with the class. Since Bricks 2.5, conflict checks for custom CSS and other class changes are always active.
 
 Renaming or duplicating the class preserves its custom CSS. If the stored CSS contains the previous class root selector, Bricks updates that selector for the renamed or duplicated class. CSS written outside Bricks-managed class settings is not changed.
 
@@ -248,14 +248,11 @@ This has a few practical effects:
 
 ## Conflict detection while saving
 
-If global class synchronization/conflict checking is enabled, Bricks can detect when another user changed global classes after your builder session loaded.
+Since Bricks 2.5, conflict-safe saving is always active. Changes to different classes merge when you save. If two Builder sessions change the same class differently, Bricks asks which version to keep before completing the save. This includes changes to the class's custom CSS and cases where one session deletes or trashes a class while another edits it.
 
-The save flow can report:
+Choose **Use saved version**, **Use my version**, or open **Overview changes** to compare the versions. See [Save & Publish](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) for the full conflict workflow and the different behavior of Force Save.
 
-- Classes added by another user.
-- Classes modified by another user.
-- Classes deleted or trashed by another user.
-- True conflicts where both your session and another session changed the same class.
+These save conflicts are separate from conflicts encountered when importing classes.
 
 Resolve the notification before continuing. This protects shared class systems on teams.
 

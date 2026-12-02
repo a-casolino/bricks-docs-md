@@ -21,6 +21,8 @@ If the element is inserted when editing a post or page, it will automatically sh
 
 This is useful when creating a **Single Post template** in which you want to show the WordPress content (e.g. a single blog post).
 
+For Gutenberg posts containing [Bricks component blocks](https://academy.bricksbuilder.io/integrations/gutenberg/components-as-blocks/#frontend-styling), use the **WordPress** data source. This renders the blocks inside the template, including their required element styles when external CSS files are enabled.
+
 ## Lightbox for Gutenberg images
 
 Since Bricks 2.5, the **Lightbox** setting opens media-linked Gutenberg images in the Bricks lightbox. It is off by default and available when the Post Content element uses WordPress as its data source.

@@ -46,6 +46,8 @@ The "active" pseudo keyword will now show highlighted in the right corner. The *
 
 ![](https://academy.bricksbuilder.io/assets/edit-states-styles.png)
 
+In Bricks 2.5, use `%selector%` in an element’s **Style > CSS > Custom CSS** field to include the active pseudo-class. With `:hover` selected, for example, `%selector% { opacity: 0.8; }` changes the opacity on hover. See [Element-Specific Custom CSS](https://academy.bricksbuilder.io/builder/features/custom-code/#custom-css) for an example that also targets a child selector.
+
 At this point, changing the styles controls will only affect the active pseudo-class or pseudo-element. To leave the state, open the Selectors menu and click it again. Avoid using X if you want to keep editing the active global class: X also deselects the class, so further changes apply to the element ID.
 
 After that, you'll notice the input will show a little indicator of how many pseudo-classes or pseudo-elements are configured to this element or theme style:

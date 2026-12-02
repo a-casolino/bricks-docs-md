@@ -76,6 +76,265 @@ You can view available variable Adobe fonts by selecting "Variable Fonts" under 
 
 ---
 
+# Cascade layer
+
+Source: https://academy.bricksbuilder.io/builder/styling/cascade-layer/
+
+*Use CSS cascade layers in Bricks to control style order more predictably across theme styles, classes, and custom code.*
+
+The specificity of default Bricks styles has always been a balancing act. While we aim to keep these styles as non-intrusive as possible, providing a blank canvas for users to build upon, achieving this solely through selector specificity has its limitations. In some cases, it’s been challenging for users to override specific selectors, even when desired.
+
+Bricks 1.12 introduces a promising solution to this longstanding issue through [CSS cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), which as of December 2024 reach an impressive 96% browser support and "Widely available" Baseline.
+
+Since Bricks 2.0, this feature has been **enabled by default**. You can disable it from **Bricks Settings > Performance > Cascade layer**, though it is not recommended.
+
+This feature leverages cascade layers to define how Bricks' default styles interact with other styles on the page.
+
+## How it works
+
+This feature introduces a Bricks layer stack:
+
+- **`bricks.reset`** (a lower-priority layer): This sublayer is empty, providing a safety net for advanced users. Bricks itself does not apply any styles in this layer.
+- **`bricks`**: This layer contains Bricks' default styles and element CSS, making them easier to override using un-layered styles or styles in higher-priority user-defined layers.
+- **Additional Bricks layers**: Some frontend assets use more specific layers such as `bricks.gutenberg`, `bricks.icons`, or `bricks.libs` so related reset, editor, icon, or library styles can keep their intended order.
+
+Here’s an example to illustrate the problem and the solution:
+
+### The problem: Selector specificity
+
+In the default Bricks styles, a common pattern might look like this:
+
+```php
+[class*="brxe-"] {
+    max-width: 100%;
+}
+```
+
+If you tried to override this with a general element selector, such as:
+
+```php
+div {
+    max-width: 400px;
+}
+```
+
+…the override wouldn't work because the attribute selector `[class*="brxe-"]` has a higher specificity then the `div`.
+
+One potential workaround could be wrapping Bricks' attribute selectors in `:where()` to reduce specificity:
+
+```php
+:where([class*="brxe-"]) {
+    max-width: 100%;
+}
+```
+
+However, this approach would require wrapping every selector, which is not only complex but also impractical at scale.
+
+### The solution: Cascade layers
+
+With cascade layers, we can simply define the default styles within a layer named `bricks`.
+
+Styles outside this layer (un-layered) or in a higher-priority layer automatically precede the default Bricks styles.
+
+Here's how the layers are structured:
+
+```php
+@layer bricks.reset;
+
+@layer bricks {
+    [class*="brxe-"] {
+        max-width: 100%;
+    }
+    /* Other default Bricks styles */
+}
+```
+
+Now, when you add your own styles outside the `bricks` layer, like this:
+
+```php
+div {
+    max-width: 400px;
+}
+```
+
+…they will precede the default Bricks styles because un-layered styles and higher-priority layers take precedence, regardless of the selector.
+
+### The role of `bricks.reset` {#bricks-reset}
+
+The `bricks.reset` sublayer ensures flexibility when overriding default Bricks styles.
+
+Normally, styles in the `bricks` layer are easy to override, but if a default style uses `!important`, the cascade order flips, making it harder to override with un-layered styles or higher-priority layers. You can learn more about this behaviour [here](https://css-tricks.com/css-cascade-layers/#aa-establishing-a-layer-order).
+
+The `bricks.reset` layer, being lower priority, provides a fallback for safely defining custom styles in these rare cases. While we aim to avoid using `!important` in our default styles unless absolutely required, this sublayer is there as a safeguard.
+
+## Why this matters
+
+By moving default Bricks styles into a dedicated cascade layer, we ensure:
+
+1. **Easier overrides**: Un-layered or higher-priority layered styles can override the default Bricks styles without battling selector specificity.
+2. **Simplified maintenance**: Instead of manually tweaking every selector's specificity, cascade layers offer a clean, scalable solution.
+
+## Resources
+
+- **Kevin Powell's YouTube video on cascade layers**: [A look at CSS Cascade Layers](https://www.youtube.com/watch?v=NDNRGW-_1EE)
+- **In-depth guide on CSS cascade layers**: [CSS-Tricks: Cascade Layers Guide](https://css-tricks.com/css-cascade-layers/)
+
+---
+
+# CSS Grid Layout
+
+Source: https://academy.bricksbuilder.io/builder/styling/css-grid-layout/
+
+*Build CSS Grid layouts in Bricks and control columns, rows, placement, and alignment directly from the builder.*
+
+Available since Bricks 1.6.1 CSS grid allows you to create two-dimensional layouts (columns & rows). Whereas CSS flexbox, which Bricks uses as the default layout model, is designed for one-dimensional layouts (either column or row).
+
+## Creating a grid layout
+
+You can turn any layout element (section, container, block, div) into a CSS grid layout by setting the **Display** value to `grid`. This element is your **Grid Container**.
+
+Every direct child element of your Grid container is a **Grid Item**, with additional settings for **Grid column** & **Grid row** to place an item it within the grid.
+
+When editing a grid container in the builder a grid overlay becomes visible indicating the [grid cells](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Cell). Clicking the little four-square element action icon lets to show/hide this overlay.
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid.jpg)
+
+<figcaption>
+
+Grid container (display: grid) with 6 grid items (direct children) and 20px gap
+
+</figcaption>
+
+As you can see in the screenshot above grid items are laid out in rows by default, covering the full width of the grid container. Which in itself doesn't unlock the true power of CSS grid, until you start ...
+
+## Visual Grid Builder {#visual-grid-builder}
+
+When a layout element's **Display** value is set to `grid`, Bricks adds a Visual Grid Builder action to the grid control. Open it to create and adjust columns, rows, and gaps visually instead of writing every `grid-template-columns` or `grid-template-rows` value by hand.
+
+The Visual Grid Builder shows the grid panel, row and column controls, breakpoint controls, undo/redo history, and actions such as filling or resetting the grid. Column, row, and gap values are saved back to the grid controls. Grid item placement is saved to child grid controls where possible; for query loop items, active class styling, non-nestable elements, or component roots, Bricks writes generated placement CSS into the selected grid's custom CSS between Visual Grid Builder markers.
+
+Since Bricks 2.5, a notice explains when placed items prevent reducing the column or row count. Identifiable blocking items are highlighted in the grid panel. Move, resize, or reset those items before trying the reduction again. See [when columns or rows cannot be reduced](https://academy.bricksbuilder.io/builder/features/visual-grid-builder/#grid-reduction).
+
+## Setting up column & row tracks (explicit grid)
+
+Once we've created our grid container it is time to define our grid column & row [tracks](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Tracks).
+
+We can do this explicitly via the **Grid template columns** ([`grid-template-columns`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns)) & **Grid template rows** ([`grid-template-rows`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows)) settings of our grid container.
+
+Let's explore a few examples together ...
+
+`***grid-template-columns: 200px 1fr 2fr***`
+
+Each value of the `grid-template-columns` property creates a column track.
+
+The example above creates a three-column grid layout.
+
+Column 1 has a fixed width of 200px. Column 2 is `1fr` a column 3 is `2fr` wide.
+
+`**fr**` is a new flexible unit, called the fractional unit, which takes up x parts of the available space.
+
+How is `fr` calculated?
+
+Let's say our grid container has a width of 1100px (the container's default width).
+
+We first need to subtract all non-fr values and gaps: So minus the fixed 200px width of column 1 the remaining available width is 900px.
+
+We have 3 fractional units in total (1fr from column 2 plus 2fr from column 3) to allocate the remaining space towards.
+
+Meaning 1fr equals 300px (= 900px / 3). So column 2 is 300px wide (= 1fr x 300px), and column 3 is 600px (= 2fr x 300px) wide.
+
+`***grid-template-rows: 100px 300px***`
+
+Each value of the `grid-template-row`s property creates a row track.
+
+The example above explicitly defines the first two rows. Row 1 is 100px high, and row 2 is 300px high.
+
+As we only explicitly defined the height for the first two rows, the height of any row after row 2 is determined by the height of its content by default. We can change this behaviour by creating an implicit grid ...
+
+### Implicit grid
+
+The grid container automatically generates additional (column & row) tracks for grid items that fall outside of your explicitly defined grid. This is called the implicit grid.
+
+You can define the column & row sizes of this implicit grid via the **Grid auto columns** (`grid-auto-columns`) and **Grid auto rows** (`grid-auto-rows`) settings of your grid container.
+
+### Min & max grid track sizes
+
+The [`minmax`](https://developer.mozilla.org/en-US/docs/Web/CSS/minmax) CSS function lets you set a minimum and maximum track size.
+
+It accepts two arguments. The first one is the minimum value, and the second one is the maximum value of your grid track.
+
+`grid-template-columns: repeat(3, minmax(200px, 1fr))`
+
+Creates an explicit 3-column grid where each grid item has a min. width of 200px, and a max. width of 1fr.
+
+The problem is this sort of explicit grid is that is it not responsive. It overflows when the viewport is less than 600px wide (3 columns of min. 200px), and the number of columns doesn't adjust to different breakpoints out of the box.
+
+### auto-fill & auto-fit keywords
+
+We can use the `auto-fill` or `auto-fit` keywords to address those responsive issues. Allowing us to create responsive grid layouts without media queries.
+
+So instead of setting an explicit 3 column grid, we use the `auto-fill` or `auto-fit` keyword like this:
+
+`grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`
+
+Which keyword to use depends on the desired behavior. `auto-fit` expands grid items to fill the available space. While `auto-fill` does not (it keeps the available space).
+
+### Repeat track sizes
+
+The [repeat](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) CSS function lets you define a repeating track size pattern in a compact format.
+
+It accepts two arguments. The first one is the number of times the track should repeat and the second one is the definition of the tracks.
+
+`grid-template-columns: repeat(3, 1fr)`
+Creates an explicit 3-column grid.
+
+`grid-template-rows: 100px repeat(2, 1fr) 200px`
+Creates an explicit 4-row grid. Where row 1 is 100px high, row 2 & 3 are 1fr each, and row 4 is 200px high.
+
+## Placing grid items (by line number) {#placing-grid-items-by-line-number}
+
+[Grid lines](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Lines) mark the start or end of a column or row track. The count starts at 1.
+
+We can use those line numbers to place a grid item onto the grid.
+
+The example below shows an explicit three column grid layout, whose grid items cover three rows.
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines.jpg)
+
+That means this grid has 4 column lines and 4 row lines.
+
+When inspecting the grid layout of any website by clicking the little blue `grid` button next to the element node in the browser, in this case Chrome, shows you the grid lines as well:
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines-browser-scaled.jpg)
+
+In our example above we positioned **Grid Item 2** via the Grid column ([`grid-column`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column)) and Grid row ([`grid-row`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row)) settings like this, so it takes up two columns and two rows:
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-column-grid-row.jpg)
+
+The **Grid column** & **Grid row** settings are available for all grid items (direct children of the grid container).
+
+Syntax: The first value specifies the starting line number. Followed by a forward slash (`/`). Followed by the second value, which specifies the end line number.
+
+In our example above we've set the Grid column to "2 / 4". Telling the grid we want Grid Item 2 to start at column line 2 and end at column line 4. The Grid row is set to "1 / 3", meaning Grid Item 2 starts at row line 1 and ends at row line 3.
+
+We could have achieved the same layout by setting the grid column & Grid row setting to "`span 2`". `span` is a keyword that tells the grid layout how many columns or rows the item should span.
+
+## Notes
+
+Named grid areas ([`grid-template-areas`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas)) have to be defined via custom CSS.
+
+Placing grid items inside a query loop are best done via `nth-child` custom CSS.
+
+This article is meant to provide an overview of CSS grid, and not a complete reference. We recommend following the resources linked below to learn more about CSS grid.
+
+### Additional resources
+
+- [A Complete Guide to CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) (by CSS tricks)
+- [learncssgrid.com](https://learncssgrid.com/) (comprehensive CSS grid overview)
+- [cssgrid.io](https://cssgrid.io/) (free CSS grid course by Wes Bos)
+
+---
+
 # Build a Design System in Bricks
 
 Source: https://academy.bricksbuilder.io/builder/styling/build-a-design-system/
@@ -243,108 +502,79 @@ Open the Color Manager and change `brand` to a new color. Bricks regenerates the
 
 ---
 
-# Cascade layer
+# Fluid Spacing
 
-Source: https://academy.bricksbuilder.io/builder/styling/cascade-layer/
+Source: https://academy.bricksbuilder.io/builder/styling/fluid-spacing/
 
-*Use CSS cascade layers in Bricks to control style order more predictably across theme styles, classes, and custom code.*
+*Create a fluid spacing scale in Bricks and use its variables for padding, margins and gaps that grow smoothly from small to large screens.*
 
-The specificity of default Bricks styles has always been a balancing act. While we aim to keep these styles as non-intrusive as possible, providing a blank canvas for users to build upon, achieving this solely through selector specificity has its limitations. In some cases, it’s been challenging for users to override specific selectors, even when desired.
+A fluid spacing scale replaces fixed padding, margin and gap values with CSS variables that grow with the screen. Each variable uses a `clamp()` value: its minimum on small screens, its maximum on large screens, and a smooth transition in between. One spacing variable can replace a padding value and the separate values you would otherwise set on each breakpoint.
 
-Bricks 1.12 introduces a promising solution to this longstanding issue through [CSS cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer), which as of December 2024 reach an impressive 96% browser support and "Widely available" Baseline.
+https://youtu.be/plfRsthxOXI
 
-Since Bricks 2.0, this feature has been **enabled by default**. You can disable it from **Bricks Settings > Performance > Cascade layer**, though it is not recommended.
+## Accessing fluid spacing {#access}
 
-This feature leverages cascade layers to define how Bricks' default styles interact with other styles on the page.
+Open the **Style Manager** from the builder toolbar, then select **Spacing** in the Style Manager sidebar. From there you can create and edit spacing scales.
 
-## How it works
+The minimum and maximum screen widths and the HTML font-size used for rem calculations are set once in the [Style Manager settings](https://academy.bricksbuilder.io/builder/features/style-manager/#settings) and apply to all spacing and typography scales (default: `360px` and `1440px`).
 
-This feature introduces a Bricks layer stack:
+![Style Manager Spacing tab with a scale named Spacing: prefix space-, scale type T-shirt, baseline step m, minimum and maximum settings, and steps from space-2xs to space-4xl with their minimum and maximum values.](https://academy.bricksbuilder.io/assets/bricks-style-manager-spacing-scale.webp)
 
-- **`bricks.reset`** (a lower-priority layer): This sublayer is empty, providing a safety net for advanced users. Bricks itself does not apply any styles in this layer.
-- **`bricks`**: This layer contains Bricks' default styles and element CSS, making them easier to override using un-layered styles or styles in higher-priority user-defined layers.
-- **Additional Bricks layers**: Some frontend assets use more specific layers such as `bricks.gutenberg`, `bricks.icons`, or `bricks.libs` so related reset, editor, icon, or library styles can keep their intended order.
+## Creating a spacing scale {#create-scale}
 
-Here’s an example to illustrate the problem and the solution:
+Every spacing scale is a variable category. Enter a scale name, for example `Spacing`, and click **Create**. A new scale starts with these settings:
 
-### The problem: Selector specificity
+- **Variable prefix:** `space-`
+- **Scale type:** T-shirt, with seven steps from `2xs` to `2xl`
+- **Baseline step:** `m`
+- **Minimum (Mobile):** base size `16px`, scale ratio 1.25
+- **Maximum (Desktop):** base size `20px`, scale ratio 1.333
 
-In the default Bricks styles, a common pattern might look like this:
+With these settings, `space-m` runs from `16px` on small screens to `20px` on large screens, and every other step is calculated from it with the scale ratio.
 
-```php
-[class*="brxe-"] {
-    max-width: 100%;
-}
-```
+The prefix, scale type, baseline step and ratios work the same way as in the typography scale generator. See [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/#controls-overview) for each control.
 
-If you tried to override this with a general element selector, such as:
+## Generating variables {#generating-variables}
 
-```php
-div {
-    max-width: 400px;
-}
-```
+Changes to the scale settings are previewed in the list first. Click **Regenerate variables** to create or update the variables of the category (without pending changes, the button reads **Generate variables**).
 
-…the override wouldn't work because the attribute selector `[class*="brxe-"]` has a higher specificity then the `div`.
+Generating replaces all variables of the category, and Bricks asks you to confirm this when the category already has variables. As long as the number of steps and the scale type stay the same, the names stay the same too, so every `var(--space-l)` in your design picks up the new value.
 
-One potential workaround could be wrapping Bricks' attribute selectors in `:where()` to reduce specificity:
+Generated variables appear in the variable picker of every spacing and size control, grouped by their category.
 
-```php
-:where([class*="brxe-"]) {
-    max-width: 100%;
-}
-```
+## Adding larger steps for section padding {#add-steps}
 
-However, this approach would require wrapping every selector, which is not only complex but also impractical at scale.
+With the default settings, the largest step, `space-2xl`, ends at about `47px`. That is usually too small for the padding of a section.
 
-### The solution: Cascade layers
+Hover over the last row of the list and click **+** to add a larger step (`3xl`, then `4xl`, `5xl` and so on). With the default settings, `space-5xl` runs from about `61px` on small screens to `112px` on large screens. Hover over the first row to add a smaller step instead. To remove the smallest or largest step, hover over the first or last row and click **−**.
 
-With cascade layers, we can simply define the default styles within a layer named `bricks`.
+## Using spacing in a theme style {#theme-style}
 
-Styles outside this layer (un-layered) or in a higher-priority layer automatically precede the default Bricks styles.
+To give every section the same padding, set it once in a [theme style](https://academy.bricksbuilder.io/builder/styling/theme-styles/) instead of on each section: **Theme styles** > your theme style > **Elements** > **Section** > **Padding**.
 
-Here's how the layers are structured:
+Each side has its own variable picker. With **Opposites linked** turned on, setting the top value also sets the bottom value, and setting the left value also sets the right value. For example, use `var(--space-5xl)` for top and bottom and `var(--space-l)` for the sides. The **Container** group in the same theme style has its own padding, row gap and column gap.
 
-```php
-@layer bricks.reset;
+<div className="screenshot screenshot--control-panel">
 
-@layer bricks {
-    [class*="brxe-"] {
-        max-width: 100%;
-    }
-    /* Other default Bricks styles */
-}
-```
+![Theme style Section settings: the Padding control with var(--space-5xl) on top and bottom and var(--space-l) on the left and right, opposites linked.](https://academy.bricksbuilder.io/assets/bricks-theme-style-section-padding-variables.webp)
 
-Now, when you add your own styles outside the `bricks` layer, like this:
+</div>
 
-```php
-div {
-    max-width: 400px;
-}
-```
+To make a whole page tighter or roomier later, change the step in the theme style, for example from `var(--space-5xl)` to `var(--space-4xl)`. Every section that follows the theme style updates on every page.
 
-…they will precede the default Bricks styles because un-layered styles and higher-priority layers take precedence, regardless of the selector.
+## Clearing padding on elements {#clear-element-padding}
 
-### The role of `bricks.reset` {#bricks-reset}
+Padding set directly on an element, including padding set on a breakpoint, takes precedence over the theme style. Clear it on the sections that should follow the theme style.
 
-The `bricks.reset` sublayer ensures flexibility when overriding default Bricks styles.
+To clear several sections at once, select them in the Structure panel. Click the first section, then Shift-click the last one to select all sections in between, or hold `CMD` (macOS) or `CTRL` (Windows/Linux) and click to add single elements. The panel switches to **Bulk edit** and shows how many elements are selected. Clearing a field clears it on all of them. If the sections have their own padding on a breakpoint, switch to that breakpoint and clear it there as well.
 
-Normally, styles in the `bricks` layer are easy to override, but if a default style uses `!important`, the cascade order flips, making it harder to override with un-layered styles or higher-priority layers. You can learn more about this behaviour [here](https://css-tricks.com/css-cascade-layers/#aa-establishing-a-layer-order).
+![Bulk edit of five selected sections in the Builder: the cleared Padding fields show the inherited theme style values as placeholders.](https://academy.bricksbuilder.io/assets/bricks-structure-bulk-edit-section-padding.webp)
 
-The `bricks.reset` layer, being lower priority, provides a fallback for safely defining custom styles in these rare cases. While we aim to avoid using `!important` in our default styles unless absolutely required, this sublayer is there as a safeguard.
+For an element that should deliberately differ, pick another step of the same scale instead of typing a value.
 
-## Why this matters
+## Utility classes {#utility-classes}
 
-By moving default Bricks styles into a dedicated cascade layer, we ensure:
-
-1. **Easier overrides**: Un-layered or higher-priority layered styles can override the default Bricks styles without battling selector specificity.
-2. **Simplified maintenance**: Instead of manually tweaking every selector's specificity, cascade layers offer a clean, scalable solution.
-
-## Resources
-
-- **Kevin Powell's YouTube video on cascade layers**: [A look at CSS Cascade Layers](https://www.youtube.com/watch?v=NDNRGW-_1EE)
-- **In-depth guide on CSS cascade layers**: [CSS-Tricks: Cascade Layers Guide](https://css-tricks.com/css-cascade-layers/)
+Below the list, the spacing scale can generate utility classes such as `gap-m` or `p-l`. Only generate the classes you actually use.
 
 ---
 
@@ -519,341 +749,6 @@ To unify the layout:
 
 ---
 
-# CSS Grid Layout
-
-Source: https://academy.bricksbuilder.io/builder/styling/css-grid-layout/
-
-*Build CSS Grid layouts in Bricks and control columns, rows, placement, and alignment directly from the builder.*
-
-Available since Bricks 1.6.1 CSS grid allows you to create two-dimensional layouts (columns & rows). Whereas CSS flexbox, which Bricks uses as the default layout model, is designed for one-dimensional layouts (either column or row).
-
-## Creating a grid layout
-
-You can turn any layout element (section, container, block, div) into a CSS grid layout by setting the **Display** value to `grid`. This element is your **Grid Container**.
-
-Every direct child element of your Grid container is a **Grid Item**, with additional settings for **Grid column** & **Grid row** to place an item it within the grid.
-
-When editing a grid container in the builder a grid overlay becomes visible indicating the [grid cells](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Cell). Clicking the little four-square element action icon lets to show/hide this overlay.
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid.jpg)
-
-<figcaption>
-
-Grid container (display: grid) with 6 grid items (direct children) and 20px gap
-
-</figcaption>
-
-As you can see in the screenshot above grid items are laid out in rows by default, covering the full width of the grid container. Which in itself doesn't unlock the true power of CSS grid, until you start ...
-
-## Visual Grid Builder {#visual-grid-builder}
-
-When a layout element's **Display** value is set to `grid`, Bricks adds a Visual Grid Builder action to the grid control. Open it to create and adjust columns, rows, and gaps visually instead of writing every `grid-template-columns` or `grid-template-rows` value by hand.
-
-The Visual Grid Builder shows the grid panel, row and column controls, breakpoint controls, undo/redo history, and actions such as filling or resetting the grid. Column, row, and gap values are saved back to the grid controls. Grid item placement is saved to child grid controls where possible; for query loop items, active class styling, non-nestable elements, or component roots, Bricks writes generated placement CSS into the selected grid's custom CSS between Visual Grid Builder markers.
-
-Since Bricks 2.5, a notice explains when placed items prevent reducing the column or row count. Identifiable blocking items are highlighted in the grid panel. Move, resize, or reset those items before trying the reduction again. See [when columns or rows cannot be reduced](https://academy.bricksbuilder.io/builder/features/visual-grid-builder/#grid-reduction).
-
-## Setting up column & row tracks (explicit grid)
-
-Once we've created our grid container it is time to define our grid column & row [tracks](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Tracks).
-
-We can do this explicitly via the **Grid template columns** ([`grid-template-columns`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns)) & **Grid template rows** ([`grid-template-rows`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows)) settings of our grid container.
-
-Let's explore a few examples together ...
-
-`***grid-template-columns: 200px 1fr 2fr***`
-
-Each value of the `grid-template-columns` property creates a column track.
-
-The example above creates a three-column grid layout.
-
-Column 1 has a fixed width of 200px. Column 2 is `1fr` a column 3 is `2fr` wide.
-
-`**fr**` is a new flexible unit, called the fractional unit, which takes up x parts of the available space.
-
-How is `fr` calculated?
-
-Let's say our grid container has a width of 1100px (the container's default width).
-
-We first need to subtract all non-fr values and gaps: So minus the fixed 200px width of column 1 the remaining available width is 900px.
-
-We have 3 fractional units in total (1fr from column 2 plus 2fr from column 3) to allocate the remaining space towards.
-
-Meaning 1fr equals 300px (= 900px / 3). So column 2 is 300px wide (= 1fr x 300px), and column 3 is 600px (= 2fr x 300px) wide.
-
-`***grid-template-rows: 100px 300px***`
-
-Each value of the `grid-template-row`s property creates a row track.
-
-The example above explicitly defines the first two rows. Row 1 is 100px high, and row 2 is 300px high.
-
-As we only explicitly defined the height for the first two rows, the height of any row after row 2 is determined by the height of its content by default. We can change this behaviour by creating an implicit grid ...
-
-### Implicit grid
-
-The grid container automatically generates additional (column & row) tracks for grid items that fall outside of your explicitly defined grid. This is called the implicit grid.
-
-You can define the column & row sizes of this implicit grid via the **Grid auto columns** (`grid-auto-columns`) and **Grid auto rows** (`grid-auto-rows`) settings of your grid container.
-
-### Min & max grid track sizes
-
-The [`minmax`](https://developer.mozilla.org/en-US/docs/Web/CSS/minmax) CSS function lets you set a minimum and maximum track size.
-
-It accepts two arguments. The first one is the minimum value, and the second one is the maximum value of your grid track.
-
-`grid-template-columns: repeat(3, minmax(200px, 1fr))`
-
-Creates an explicit 3-column grid where each grid item has a min. width of 200px, and a max. width of 1fr.
-
-The problem is this sort of explicit grid is that is it not responsive. It overflows when the viewport is less than 600px wide (3 columns of min. 200px), and the number of columns doesn't adjust to different breakpoints out of the box.
-
-### auto-fill & auto-fit keywords
-
-We can use the `auto-fill` or `auto-fit` keywords to address those responsive issues. Allowing us to create responsive grid layouts without media queries.
-
-So instead of setting an explicit 3 column grid, we use the `auto-fill` or `auto-fit` keyword like this:
-
-`grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`
-
-Which keyword to use depends on the desired behavior. `auto-fit` expands grid items to fill the available space. While `auto-fill` does not (it keeps the available space).
-
-### Repeat track sizes
-
-The [repeat](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) CSS function lets you define a repeating track size pattern in a compact format.
-
-It accepts two arguments. The first one is the number of times the track should repeat and the second one is the definition of the tracks.
-
-`grid-template-columns: repeat(3, 1fr)`
-Creates an explicit 3-column grid.
-
-`grid-template-rows: 100px repeat(2, 1fr) 200px`
-Creates an explicit 4-row grid. Where row 1 is 100px high, row 2 & 3 are 1fr each, and row 4 is 200px high.
-
-## Placing grid items (by line number) {#placing-grid-items-by-line-number}
-
-[Grid lines](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Lines) mark the start or end of a column or row track. The count starts at 1.
-
-We can use those line numbers to place a grid item onto the grid.
-
-The example below shows an explicit three column grid layout, whose grid items cover three rows.
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines.jpg)
-
-That means this grid has 4 column lines and 4 row lines.
-
-When inspecting the grid layout of any website by clicking the little blue `grid` button next to the element node in the browser, in this case Chrome, shows you the grid lines as well:
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines-browser-scaled.jpg)
-
-In our example above we positioned **Grid Item 2** via the Grid column ([`grid-column`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column)) and Grid row ([`grid-row`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row)) settings like this, so it takes up two columns and two rows:
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-column-grid-row.jpg)
-
-The **Grid column** & **Grid row** settings are available for all grid items (direct children of the grid container).
-
-Syntax: The first value specifies the starting line number. Followed by a forward slash (`/`). Followed by the second value, which specifies the end line number.
-
-In our example above we've set the Grid column to "2 / 4". Telling the grid we want Grid Item 2 to start at column line 2 and end at column line 4. The Grid row is set to "1 / 3", meaning Grid Item 2 starts at row line 1 and ends at row line 3.
-
-We could have achieved the same layout by setting the grid column & Grid row setting to "`span 2`". `span` is a keyword that tells the grid layout how many columns or rows the item should span.
-
-## Notes
-
-Named grid areas ([`grid-template-areas`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas)) have to be defined via custom CSS.
-
-Placing grid items inside a query loop are best done via `nth-child` custom CSS.
-
-This article is meant to provide an overview of CSS grid, and not a complete reference. We recommend following the resources linked below to learn more about CSS grid.
-
-### Additional resources
-
-- [A Complete Guide to CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) (by CSS tricks)
-- [learncssgrid.com](https://learncssgrid.com/) (comprehensive CSS grid overview)
-- [cssgrid.io](https://cssgrid.io/) (free CSS grid course by Wes Bos)
-
----
-
-# Custom Fonts
-
-Source: https://academy.bricksbuilder.io/builder/styling/custom-fonts/
-
-*Upload and manage custom fonts in Bricks so they can be used across theme styles, classes, and element typography.*
-
-Your website typography has a huge impact on how your site is perceived, and it'll pay off to spend some time to get this aspect right.
-
-Bricks allows you to add any font you want. From web-safe fonts to Google fonts, and of course, uploading your own custom fonts in your WordPress dashboard under **Bricks > Custom Fonts**. The latter which we are going to have a more in-depth look at now.
-
-> **Note**
->
-> **Bricks 2.0 introduces the [Font Manager](https://academy.bricksbuilder.io/builder/styling/font-manager/) for uploading and managing custom fonts directly inside the builder. This is the recommended workflow for Bricks 2.0 and newer. The legacy Bricks > Custom Fonts screen remains available in the WordPress dashboard.**
-
-You can also preload uploaded custom fonts under **Bricks > Settings > Performance > Preload custom fonts** to help avoid FOUT (Flash of unstyled text).
-
-## How To Create & Upload Custom Fonts
-
-https://youtu.be/6QB84hoycgw
-
-To create a new custom font go to **Bricks > Custom Fonts** in your WordPress dashboard, and click **Add New**.
-
-First, let's give your custom font a title. This title shows in the *font-family* dropdown control when editing the typography in the builder.
-
-Now your can start uploading your font files for all the font variants (*font-weight* and *font-style*) you plan to use on your site:
-
-![](https://academy.bricksbuilder.io/assets/doce-custom-fonts-edit-font-variants-1024x786.png)
-
-<figcaption>
-
-Editing your custom font and managing all its font files and variant.
-
-</figcaption>
-
-You can see in the example above that we've uploaded a .WOFF and .WOFF2 font file for the standard font-weight (400) and a "Normal" font style.
-
-If we'd have font files for font-weight 700 (bold) and font-style "Italic" we'd click the "Add a font variant" button. Select the font-weight value "700" and the font-style "Italic", and then upload the correct font files for this variant.
-
-Once you've created all relevant font variants and uploaded all font files accordingly, you can save your fonts. Your new custom font is now available in the builder.
-
-Uploading a custom font only makes it available in Bricks typography controls. To use it on the frontend, select the font in a typography setting, such as an element, global class, Theme Style, page setting, or template setting.
-
-When a custom font has multiple weights or styles, select the matching font family and weight/style together in the same typography control. This lets Bricks match the setting to the correct saved variation, especially when **Preload custom fonts** is enabled.
-
-You can also see a font preview when editing your font or on the "Custom Fonts" page.
-
-> **Note**
->
-> If your custom fonts are not showing correctly, please check your [WordPress URL settings](https://academy.bricksbuilder.io/builder/setup/known-issues/#custom-fonts).
-
-## Supported Font Formats
-
-The following font formats are enabled by default:
-
-- **WOFF (Web Open Font Format)**: This is the recommend font format used by all modern browsers. Font data is compressed and therefore loads faster than the same font provided via TrueType or OpenType files. Full support for IE9+.
-- **WOFF2 (Web Open Font Format 2.0)**: TrueType/OpenType font with even better compression than WOFF 1.0. No IE browser support.
-- **TTF (TrueType Font)**: Uncompressed font data, but partial IE9+ support.
-
-The recommended font format is WOFF, with a current [browser](https://caniuse.com/woff)[support of 98.26%](https://caniuse.com/woff), and full support for IE9+.
-
-## How To Enable More Font Formats
-
-If you need to support IE8 you can programatically enable the EOT font format (or any other font format) by adding the following code to your Bricks child theme:
-
-```php
-add_filter( 'bricks/custom_fonts/mime_types', function( $mime_types ) {
-  // Enable EOT font format for <IE9 browser support
-  array_unshift( $mime_types, ['eot' => 'font/eot'] );
-
-  return $mime_types;
-} );
-```
-
-Once you've created at least one custom font a "Custom Fonts" section with all your custom fonts will show underneath the "Standard Fonts" in any "font-family" control:
-
-![](https://academy.bricksbuilder.io/assets/docs-custom-fonts-control.png)
-
-#### Pro Tip: How To Become GDPR Compliant By Hosting Google Fonts Yourself {#google-fonts}
-
-When using a Google Font on your website, you have to get consent from your website visitors before displaying the font.
-
-You can avoid this whole issue by downloading all relevant font variants for the Google Fonts you want to use on your site, and then upload them as "Custom fonts" in Bricks.
-
-> **Note**
->
-> The "[Google Webfonts Helper](https://gwfh.mranftl.com/fonts)" project is a great resource to directly download all `.eot`, `.woff`, `.woff2`, `.svg`, `.ttf` files of a Google font.
-
-Bricks 1.4 allows you to “Disable Google Fonts” altogether via the Bricks settings under “Performance”:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.4-disable-google-fonts-setting-1024x944.png)
-
-<figcaption>
-
-Bricks > Settings > Performance: Disable Google Fonts
-
-</figcaption>
-
-### Free Fonts Resources
-
-- [fontsquirrel.com](https://www.fontsquirrel.com)
-- [reedesignresources.net/category/free-fonts](https://freedesignresources.net/category/free-fonts)
-- [awwwards.com/awwwards/collections/free-fonts](https://www.awwwards.com/awwwards/collections/free-fonts)
-
----
-
-# Fluid Spacing
-
-Source: https://academy.bricksbuilder.io/builder/styling/fluid-spacing/
-
-*Create a fluid spacing scale in Bricks and use its variables for padding, margins and gaps that grow smoothly from small to large screens.*
-
-A fluid spacing scale replaces fixed padding, margin and gap values with CSS variables that grow with the screen. Each variable uses a `clamp()` value: its minimum on small screens, its maximum on large screens, and a smooth transition in between. One spacing variable can replace a padding value and the separate values you would otherwise set on each breakpoint.
-
-https://youtu.be/plfRsthxOXI
-
-## Accessing fluid spacing {#access}
-
-Open the **Style Manager** from the builder toolbar, then select **Spacing** in the Style Manager sidebar. From there you can create and edit spacing scales.
-
-The minimum and maximum screen widths and the HTML font-size used for rem calculations are set once in the [Style Manager settings](https://academy.bricksbuilder.io/builder/features/style-manager/#settings) and apply to all spacing and typography scales (default: `360px` and `1440px`).
-
-![Style Manager Spacing tab with a scale named Spacing: prefix space-, scale type T-shirt, baseline step m, minimum and maximum settings, and steps from space-2xs to space-4xl with their minimum and maximum values.](https://academy.bricksbuilder.io/assets/bricks-style-manager-spacing-scale.webp)
-
-## Creating a spacing scale {#create-scale}
-
-Every spacing scale is a variable category. Enter a scale name, for example `Spacing`, and click **Create**. A new scale starts with these settings:
-
-- **Variable prefix:** `space-`
-- **Scale type:** T-shirt, with seven steps from `2xs` to `2xl`
-- **Baseline step:** `m`
-- **Minimum (Mobile):** base size `16px`, scale ratio 1.25
-- **Maximum (Desktop):** base size `20px`, scale ratio 1.333
-
-With these settings, `space-m` runs from `16px` on small screens to `20px` on large screens, and every other step is calculated from it with the scale ratio.
-
-The prefix, scale type, baseline step and ratios work the same way as in the typography scale generator. See [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/#controls-overview) for each control.
-
-## Generating variables {#generating-variables}
-
-Changes to the scale settings are previewed in the list first. Click **Regenerate variables** to create or update the variables of the category (without pending changes, the button reads **Generate variables**).
-
-Generating replaces all variables of the category, and Bricks asks you to confirm this when the category already has variables. As long as the number of steps and the scale type stay the same, the names stay the same too, so every `var(--space-l)` in your design picks up the new value.
-
-Generated variables appear in the variable picker of every spacing and size control, grouped by their category.
-
-## Adding larger steps for section padding {#add-steps}
-
-With the default settings, the largest step, `space-2xl`, ends at about `47px`. That is usually too small for the padding of a section.
-
-Hover over the last row of the list and click **+** to add a larger step (`3xl`, then `4xl`, `5xl` and so on). With the default settings, `space-5xl` runs from about `61px` on small screens to `112px` on large screens. Hover over the first row to add a smaller step instead. To remove the smallest or largest step, hover over the first or last row and click **−**.
-
-## Using spacing in a theme style {#theme-style}
-
-To give every section the same padding, set it once in a [theme style](https://academy.bricksbuilder.io/builder/styling/theme-styles/) instead of on each section: **Theme styles** > your theme style > **Elements** > **Section** > **Padding**.
-
-Each side has its own variable picker. With **Opposites linked** turned on, setting the top value also sets the bottom value, and setting the left value also sets the right value. For example, use `var(--space-5xl)` for top and bottom and `var(--space-l)` for the sides. The **Container** group in the same theme style has its own padding, row gap and column gap.
-
-<div className="screenshot screenshot--control-panel">
-
-![Theme style Section settings: the Padding control with var(--space-5xl) on top and bottom and var(--space-l) on the left and right, opposites linked.](https://academy.bricksbuilder.io/assets/bricks-theme-style-section-padding-variables.webp)
-
-</div>
-
-To make a whole page tighter or roomier later, change the step in the theme style, for example from `var(--space-5xl)` to `var(--space-4xl)`. Every section that follows the theme style updates on every page.
-
-## Clearing padding on elements {#clear-element-padding}
-
-Padding set directly on an element, including padding set on a breakpoint, takes precedence over the theme style. Clear it on the sections that should follow the theme style.
-
-To clear several sections at once, select them in the Structure panel. Click the first section, then Shift-click the last one to select all sections in between, or hold `CMD` (macOS) or `CTRL` (Windows/Linux) and click to add single elements. The panel switches to **Bulk edit** and shows how many elements are selected. Clearing a field clears it on all of them. If the sections have their own padding on a breakpoint, switch to that breakpoint and clear it there as well.
-
-![Bulk edit of five selected sections in the Builder: the cleared Padding fields show the inherited theme style values as placeholders.](https://academy.bricksbuilder.io/assets/bricks-structure-bulk-edit-section-padding.webp)
-
-For an element that should deliberately differ, pick another step of the same scale instead of typing a value.
-
-## Utility classes {#utility-classes}
-
-Below the list, the spacing scale can generate utility classes such as `gap-m` or `p-l`. Only generate the classes you actually use.
-
----
-
 # Fluid Typography
 
 Source: https://academy.bricksbuilder.io/builder/styling/fluid-typography/
@@ -968,6 +863,111 @@ The list in the center shows every step of the scale with its minimum and maximu
 The `eye` icon in the Style Manager header toggles the canvas preview, so you can see the page next to the Style Manager while you work.
 
 ![Style Manager Typography tab with a Headings scale: prefix heading-, minimum and maximum settings, and steps from heading-2xs to heading-3xl with their minimum and maximum preview.](https://academy.bricksbuilder.io/assets/bricks-fluid-typo-scale-list.webp)
+
+---
+
+# Custom Fonts
+
+Source: https://academy.bricksbuilder.io/builder/styling/custom-fonts/
+
+*Upload and manage custom fonts in Bricks so they can be used across theme styles, classes, and element typography.*
+
+Your website typography has a huge impact on how your site is perceived, and it'll pay off to spend some time to get this aspect right.
+
+Bricks allows you to add any font you want. From web-safe fonts to Google fonts, and of course, uploading your own custom fonts in your WordPress dashboard under **Bricks > Custom Fonts**. The latter which we are going to have a more in-depth look at now.
+
+> **Note**
+>
+> **Bricks 2.0 introduces the [Font Manager](https://academy.bricksbuilder.io/builder/styling/font-manager/) for uploading and managing custom fonts directly inside the builder. This is the recommended workflow for Bricks 2.0 and newer. The legacy Bricks > Custom Fonts screen remains available in the WordPress dashboard.**
+
+You can also preload uploaded custom fonts under **Bricks > Settings > Performance > Preload custom fonts** to help avoid FOUT (Flash of unstyled text).
+
+## How To Create & Upload Custom Fonts
+
+https://youtu.be/6QB84hoycgw
+
+To create a new custom font go to **Bricks > Custom Fonts** in your WordPress dashboard, and click **Add New**.
+
+First, let's give your custom font a title. This title shows in the *font-family* dropdown control when editing the typography in the builder.
+
+Now your can start uploading your font files for all the font variants (*font-weight* and *font-style*) you plan to use on your site:
+
+![](https://academy.bricksbuilder.io/assets/doce-custom-fonts-edit-font-variants-1024x786.png)
+
+<figcaption>
+
+Editing your custom font and managing all its font files and variant.
+
+</figcaption>
+
+You can see in the example above that we've uploaded a .WOFF and .WOFF2 font file for the standard font-weight (400) and a "Normal" font style.
+
+If we'd have font files for font-weight 700 (bold) and font-style "Italic" we'd click the "Add a font variant" button. Select the font-weight value "700" and the font-style "Italic", and then upload the correct font files for this variant.
+
+Once you've created all relevant font variants and uploaded all font files accordingly, you can save your fonts. Your new custom font is now available in the builder.
+
+Uploading a custom font only makes it available in Bricks typography controls. To use it on the frontend, select the font in a typography setting, such as an element, global class, Theme Style, page setting, or template setting.
+
+When a custom font has multiple weights or styles, select the matching font family and weight/style together in the same typography control. This lets Bricks match the setting to the correct saved variation, especially when **Preload custom fonts** is enabled.
+
+You can also see a font preview when editing your font or on the "Custom Fonts" page.
+
+> **Note**
+>
+> If your custom fonts are not showing correctly, please check your [WordPress URL settings](https://academy.bricksbuilder.io/builder/setup/known-issues/#custom-fonts).
+
+## Supported Font Formats
+
+The following font formats are enabled by default:
+
+- **WOFF (Web Open Font Format)**: This is the recommend font format used by all modern browsers. Font data is compressed and therefore loads faster than the same font provided via TrueType or OpenType files. Full support for IE9+.
+- **WOFF2 (Web Open Font Format 2.0)**: TrueType/OpenType font with even better compression than WOFF 1.0. No IE browser support.
+- **TTF (TrueType Font)**: Uncompressed font data, but partial IE9+ support.
+
+The recommended font format is WOFF, with a current [browser](https://caniuse.com/woff)[support of 98.26%](https://caniuse.com/woff), and full support for IE9+.
+
+## How To Enable More Font Formats
+
+If you need to support IE8 you can programatically enable the EOT font format (or any other font format) by adding the following code to your Bricks child theme:
+
+```php
+add_filter( 'bricks/custom_fonts/mime_types', function( $mime_types ) {
+  // Enable EOT font format for <IE9 browser support
+  array_unshift( $mime_types, ['eot' => 'font/eot'] );
+
+  return $mime_types;
+} );
+```
+
+Once you've created at least one custom font a "Custom Fonts" section with all your custom fonts will show underneath the "Standard Fonts" in any "font-family" control:
+
+![](https://academy.bricksbuilder.io/assets/docs-custom-fonts-control.png)
+
+#### Pro Tip: How To Become GDPR Compliant By Hosting Google Fonts Yourself {#google-fonts}
+
+When using a Google Font on your website, you have to get consent from your website visitors before displaying the font.
+
+You can avoid this whole issue by downloading all relevant font variants for the Google Fonts you want to use on your site, and then upload them as "Custom fonts" in Bricks.
+
+> **Note**
+>
+> The "[Google Webfonts Helper](https://gwfh.mranftl.com/fonts)" project is a great resource to directly download all `.eot`, `.woff`, `.woff2`, `.svg`, `.ttf` files of a Google font.
+
+Bricks 1.4 allows you to “Disable Google Fonts” altogether via the Bricks settings under “Performance”:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.4-disable-google-fonts-setting-1024x944.png)
+
+<figcaption>
+
+Bricks > Settings > Performance: Disable Google Fonts
+
+</figcaption>
+
+### Free Fonts Resources
+
+- [fontsquirrel.com](https://www.fontsquirrel.com)
+- [reedesignresources.net/category/free-fonts](https://freedesignresources.net/category/free-fonts)
+- [awwwards.com/awwwards/collections/free-fonts](https://www.awwwards.com/awwwards/collections/free-fonts)
 
 ---
 
@@ -1184,6 +1184,14 @@ This setting is separate from custom font preloading.
 
 ## Troubleshooting
 
+### Custom fonts could not be saved safely
+
+In Bricks 2.5, saving a custom font can update the font family, its variations, and shared settings together. Bricks requires InnoDB for the tables involved so it can undo those changes if any part of the save fails. Other tables on your site can still use MyISAM.
+
+If you see this error, ask your host to check the storage engine for `wp_posts`, `wp_postmeta`, and `wp_options`. Your site may use a different prefix than `wp_`. If any of these tables use MyISAM, ask your host to back up the database and convert the affected tables to InnoDB. Then try saving the font again.
+
+If all three already use InnoDB, ask your host to confirm that your site's WordPress database account can read the storage engine for each table. On multisite, if the save also updates shared settings on another site, have your host check that site's options table as well.
+
 ### The Font Manager icon is missing
 
 Check the user's builder permissions. The user needs **Access font manager**.
@@ -1371,302 +1379,3 @@ You can control when the global class import manager opens by navigating to **Wo
 - **Show for new classes**: The manager opens for all new classes, allowing users to review and manage them, while conflicting classes are automatically discarded.
 - **Show for new & conflicting classes**: The manager opens for both new and conflicting classes, providing full control over the import process.
 - **Never**: The manager is disabled. New classes are imported automatically, and conflicting classes are automatically discarded.
-
----
-
-# Global Class Manager
-
-Source: https://academy.bricksbuilder.io/builder/styling/global-class-manager/
-
-*Create, organize, and maintain CSS classes directly in Bricks with Global Class Manager.*
-
-The Global Class Manager is the central place to maintain your reusable CSS classes in Bricks. It is different from the class selector on an element: the element panel is for assigning and editing classes while you work on a specific element; the Class Manager is for editing custom CSS, organizing, importing, exporting, locking, deleting, and reviewing the whole class library.
-
-Use the Class Manager when your site has more than a few reusable classes or when you maintain a design system across pages, templates, and imported layouts.
-
-For the element-level workflow of assigning and styling classes while editing an element, see [Global CSS Classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/).
-
-## Accessing the class manager
-
-To access the Class Manager, click the **Style Manager** icon in the builder toolbar. Then select the **Classes** tab.
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-class-manager-scaled.png)
-
-The Class Manager can be disabled under `Bricks > Settings > General > Disable global class manager`.
-
-Access is also permission-based. A user may be able to use the builder without having permission to access the Class Manager, create classes, edit classes, delete classes, lock classes, or copy and paste class styles.
-
-## What the Class Manager stores
-
-A global class is a site-level record. It can contain:
-
-- A class ID.
-- A class name.
-- Style settings.
-- Breakpoint-specific custom CSS.
-- Custom selectors and pseudo-state settings.
-- A category.
-
-Bricks also tracks lock state, trash/restore data, and import conflict metadata around those class records so the manager can protect classes and resolve imports safely.
-
-Elements that use a class store a reference to the class. This is why class imports and conflicts matter: a class name is what you see, but Bricks also needs to keep element references mapped correctly.
-
-## Class Manager vs element class selector
-
-Use the element class selector when you want to:
-
-- Add a class to the selected element.
-- Remove a class from the selected element.
-- Select the active class and edit its styles through element controls.
-- Work with element-specific pseudo states and custom selectors.
-
-Use the Class Manager when you want to:
-
-- Create or rename classes without selecting a specific element.
-- Edit custom CSS for one selected class.
-- Organize classes into categories.
-- Bulk rename or duplicate classes.
-- Lock or unlock multiple classes.
-- Move classes to trash, restore them, or delete them permanently.
-- Export and import classes.
-- Review usage, conflicts, and imported classes.
-
-To generate names from element labels or review the classes used by one structure, use [Generate Classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) from the Structure panel's context menu.
-
-## Create and edit classes
-
-In the Class Manager, use the new-class input at the bottom of the class list to create a class.
-
-You can also select one or more classes and use the editor column to:
-
-- Rename one class.
-- Bulk rename multiple classes with find/replace, prefix, or suffix.
-- Duplicate classes with find/replace, prefix, or suffix.
-- Assign selected classes to a category.
-- Lock or unlock selected classes.
-
-If you rename or duplicate a class, Bricks checks for duplicate class names and skips names that would conflict.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager.png)
-
-## Edit custom CSS for a class
-
-Starting in Bricks 2.4, you can edit a class's custom CSS directly in the Class Manager. You do not need to find an element that uses the class first.
-
-Select one class to open its **Custom CSS** editor in the editor column. Use `%root%` to target the selected class:
-
-```css
-%root% {
-  color: firebrick;
-}
-```
-
-The breakpoint navigation above the editor lets you add CSS for each responsive breakpoint. An indicator shows which breakpoints contain a value. Changes appear in the canvas preview while you edit, and the indicator on the Class Manager save button shows that the class has unsaved changes.
-
-![](https://academy.bricksbuilder.io/assets/global-class-manager-custom-css.webp)
-
-Click the Class Manager save button to save the CSS with the class. When global class synchronization is enabled, custom CSS changes use the same conflict checks as other class changes.
-
-Renaming or duplicating the class preserves its custom CSS. If the stored CSS contains the previous class root selector, Bricks updates that selector for the renamed or duplicated class. CSS written outside Bricks-managed class settings is not changed.
-
-## Categories
-
-Categories help you organize large class libraries. They do not change CSS output by themselves; they are an organizational layer in the builder.
-
-You can:
-
-- Create categories.
-- Rename categories.
-- Reorder categories.
-- Filter the class list by category.
-- Export categories with the classes that belong to them.
-
-If a class has no category, or its stored category no longer exists, Bricks treats it as uncategorized.
-
-## Search, sorting, and filters
-
-Use the Class Manager header to reduce the class list before editing or exporting.
-
-Available filters include:
-
-- Text include/exclude filters.
-- Alphabetical sorting.
-- Used on this site.
-- Unused on this site.
-- Used on this page.
-- Unused on this page.
-- Has styles.
-- Has no styles.
-- Locked.
-- Unlocked.
-
-Usage filters are useful for cleanup, but review results carefully before deleting classes. A class can be unused on the current page and still be used elsewhere.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-subheader.png)
-
-## Lock classes
-
-Locking protects classes from accidental changes. A locked class can still exist in the class library and can still be assigned where permissions allow, but its styles and custom CSS cannot be edited until it is unlocked.
-
-If a selection contains a locked class, Bricks also blocks rename and delete actions for that selection. Unlock the class before renaming it, moving it to trash, or deleting it permanently.
-
-Use locks for foundational design-system classes such as layout wrappers, button bases, typography classes, or generated utility classes that should not be changed casually.
-
-Locking is permission-based. Users without lock/unlock permission cannot change the lock state.
-
-## Trash, restore, and permanent delete
-
-Deleting a class with an ID from the active list moves it to trash. Trashed classes can be restored from the trash view. Classes with a missing ID use the separate [recovery workflow](#classes-with-missing-names-or-ids).
-
-When a class is restored, Bricks attempts to restore it to its previous position. If a class with the same name already exists, Bricks may rename the restored class to avoid the name conflict.
-
-Permanent delete removes the class from the trash. Use permanent delete only after verifying that the class should not be restored.
-
-> **Note**
->
-> Moving a class to trash is not the same as removing a class from one element. Removing a class from an element only removes that element's assignment. Moving a class to trash removes the class from the active class library.
-
-## Classes with missing names or IDs
-
-A global class needs a name for its CSS selector and an internal ID for Bricks to track it. Imported class data can be missing either value. Starting in Bricks 2.5, affected classes show a **Missing class name** or **Missing class ID** badge in the Class Manager list. Empty values and values containing only whitespace count as missing.
-
-If both values are missing, the class shows **Missing class ID**. These badges identify incomplete class records; they do not validate every possible CSS class name or guarantee that an import will reject invalid data.
-
-### Restore a missing class name
-
-A class with an ID but no name can be renamed without replacing its existing class record.
-
-1. Open **Style Manager > Classes**.
-2. Click the class marked **Missing class name**.
-3. In the editor column, choose **Rename**, enter a name in the **Name** field, and click **Rename**.
-4. Save your class changes with the Class Manager save button.
-
-Until the class has a name, custom CSS editing, categorizing, locking, duplicating, exporting the selection, and drag reordering are unavailable for it. If a selection includes a class with a missing name, the corresponding selection actions are unavailable too.
-
-If you do not need the class, use **Move to trash** in the class-list toolbar instead. Existing locks still block renaming and moving a class to trash.
-
-![Class Manager with a class marked Missing class name selected and the Name field and Rename button visible.](https://academy.bricksbuilder.io/assets/global-class-manager-missing-class-name.webp)
-
-### Remove a class with a missing ID
-
-Click a class marked **Missing class ID** to open its recovery panel. The panel explains why other actions are unavailable and provides a **Remove** button.
-
-Click **Remove**, then save your class changes. This removes the record directly from the active class library. It does not move it to trash, so it cannot be restored from the trash view.
-
-Classes with a missing ID must be selected individually. **Select all** skips them. If you still need the class, create a replacement with a name and assign it to the relevant elements.
-
-## Exporting and importing classes
-
-The Global Class Manager facilitates the exporting and importing of CSS classes, making it easier to maintain a consistent styling framework across various Bricks projects.
-
-### Exporting classes
-
-You have two options for exporting classes:
-
-1. **Export all:** Click the export button at the top of the manager to export the current class library.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-all-1024x682.png)
-
-2. **Export selected:** Select one or more classes and click the export-selected icon in the classes column.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-selected-1024x682.png)
-
-Exports include category metadata for classes that belong to a category.
-
-### Importing classes
-
-In the import popup, drag and drop a JSON file containing exported classes.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-1024x682.png)
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-file.png)
-
-## Import conflicts
-
-When importing classes, Bricks checks for conflicts by class ID and class name.
-
-A conflict can happen when:
-
-- The imported class has the same ID as a local class but different data.
-- The imported class has the same name as a local class.
-- A template or pasted layout references a class that already exists locally.
-
-Depending on the global class import setting, Bricks can:
-
-- Add new classes automatically and show only conflicts for review.
-- Ask you to review new classes.
-- Skip conflicting classes.
-- Ask you to review both new and conflicting classes.
-- Map imported class IDs to existing local class IDs so inserted elements keep a valid class reference.
-
-When reviewing an import, you can accept, reject, rename, duplicate, categorize, lock, or mark conflicting classes to override local classes.
-
-If you're importing global classes and need to handle **conflicts** or organize new classes before they are added to your project, check out the [Global Class Import Manager](https://academy.bricksbuilder.io/builder/styling/global-class-import-manager/). This feature, introduced in Bricks 1.12, provides a structured way to resolve conflicts and categorize imported classes, ensuring a smooth and controlled workflow.
-
-## Template and paste imports
-
-Templates, remote templates, copied elements, and converted layouts can bring global classes with them.
-
-When Bricks inserts content that references imported classes, it must keep the element's class references valid. If the imported class is identical to an existing class, Bricks can map the imported class to the existing one. If the class differs, Bricks can route the class through the import review workflow.
-
-This is why reviewing class imports matters: accepting a class can change the class library, while mapping a class can make the inserted content reuse an existing local class.
-
-## Generated CSS lifecycle
-
-Bricks does not output every class record on every page just because it exists in the Class Manager.
-
-Global class CSS is generated for classes that are used by elements in the current rendered context. Bricks also generates class CSS per element type so element-specific controls can output the correct selectors for that class.
-
-Starting in Bricks 2.4, the **Output global class CSS in Class Manager order** setting under [Bricks settings](https://academy.bricksbuilder.io/builder/setup/settings/#miscellaneous) can make generated global class CSS follow the class order shown in the Class Manager. This affects same-specificity class overrides. It does not make unused classes output CSS.
-
-This has a few practical effects:
-
-- An unused class can exist in the Class Manager without producing frontend CSS on a page.
-- A class with no styles can be assigned but may not output useful CSS.
-- A class can output different generated rules depending on the element types that use it.
-- If a site uses external CSS files, class changes may require Bricks to regenerate CSS files.
-
-## Conflict detection while saving
-
-If global class synchronization/conflict checking is enabled, Bricks can detect when another user changed global classes after your builder session loaded.
-
-The save flow can report:
-
-- Classes added by another user.
-- Classes modified by another user.
-- Classes deleted or trashed by another user.
-- True conflicts where both your session and another session changed the same class.
-
-Resolve the notification before continuing. This protects shared class systems on teams.
-
-## Recover an earlier class
-
-Use [Global data revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) to inspect recorded class changes or recover an earlier value, including after deletion. Select **Revisions** in the class editor, or open **Manage > Global data revisions** and select **Classes**. Restoring a recorded class changes that item, while other classes keep their current values. This is separate from restoring a class out of trash.
-
-## Best practices
-
-- Use clear class names that describe purpose, not only appearance.
-- Keep foundational classes locked once they are stable.
-- Use categories for large systems such as layout, typography, buttons, cards, utilities, and components.
-- Avoid deleting classes based only on the current page's usage filter.
-- Review imports before accepting them on client sites.
-- Keep utility classes small and predictable.
-- Avoid creating several classes that set the same property in conflicting ways.
-
-## Troubleshooting
-
-### A class is in the manager but has no visible effect
-
-Check whether the class is assigned to an element, has styles, and is not overridden by element ID styles or custom CSS.
-
-### I cannot edit a class
-
-The class may be locked, your user role may not have the required permission, or the Class Manager may be disabled.
-
-### I restored a class and its name changed
-
-That can happen when a class with the same name already exists. Rename the restored class if you need a different convention.
-
-### Imported content does not look like the source site
-
-Check whether imported classes were accepted, mapped to local classes, or rejected. Also check whether required variables, color palettes, or theme styles were imported.

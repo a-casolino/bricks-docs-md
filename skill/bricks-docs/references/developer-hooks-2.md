@@ -1,3 +1,178 @@
+# Filter: bricks/filter_element/count_source_wcField
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-filter_element-count_source_wcfield/
+
+*Filters the count data specifically for WooCommerce field filters (e.g., price, rating). This allows you to customize the counts displayed next to filter.*
+
+Filters the count data specifically for WooCommerce field filters (e.g., price, rating). This allows you to customize the counts displayed next to filter options.
+
+## Parameters
+
+- `$count_source` (*array*): Associative array where keys are filter values and values are their respective counts.
+- `$element` (*object*): The filter element instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/filter_element/count_source_wcField', function( $count_source, $element ) {
+    // Example: Hide counts for rating filter by setting them to 0 (if logic hides 0 counts)
+    // Or manipulate them for specific ratings
+    return $count_source;
+}, 10, 2 );
+```
+
+---
+
+# Filter: bricks/filter_element/data_source_{filter_source}
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-filter_element-data_source-filter_source/
+
+*Filters the data source (options) for a specific filter source. The {$filtersource} portion of the hook name should be replaced with the actual source name.*
+
+Filters the data source (options) for a specific filter source. The `{$filter_source}` portion of the hook name should be replaced with the actual source name.
+
+Built-in `taxonomy`, `wpField`, and `customField` sources are handled before this dynamic filter runs. Use this hook for custom filter sources that Bricks does not populate internally.
+
+## Parameters
+
+- `$data_source` (*array*): Array of filter options. Each option should be an associative array with keys like `value`, `text`, `class`, etc.
+- `$element` (*object*): The filter element instance.
+
+## Example usage
+
+```php
+// Populate options for a custom source 'my_source'
+add_filter( 'bricks/filter_element/data_source_my_source', function( $data_source, $element ) {
+    $data_source[] = [
+        'value' => 'option_1',
+        'text'  => 'Option 1',
+    ];
+
+    $data_source[] = [
+        'value' => 'option_2',
+        'text'  => 'Option 2',
+    ];
+
+    return $data_source;
+}, 10, 2 );
+```
+
+---
+
+# Filter: bricks/filter_element/data_source_wcField
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-filter_element-data_source_wcfield/
+
+*Filters the data source (options) specifically for WooCommerce field filters. This allows you to customize the options displayed for WooCommerce filters like.*
+
+Filters the data source (options) specifically for WooCommerce field filters. This allows you to customize the options displayed for WooCommerce filters like product visibility, stock status, etc.
+
+## Parameters
+
+- `$data_source` (*array*): Array of filter options.
+- `$element` (*object*): The filter element instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/filter_element/data_source_wcField', function( $data_source, $element ) {
+    // Example: Add a custom option to a WooCommerce filter
+    // Note: You might need to check $element->settings to target specific WC fields
+    if ( isset( $element->settings['sourceFieldType'] ) && $element->settings['sourceFieldType'] === 'stock_status' ) {
+         // Modify stock status options
+    }
+
+    return $data_source;
+}, 10, 2 );
+```
+
+---
+
+# Filter: bricks/filter_element/datepicker_date_format
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-filter_element-datepicker_date_format/
+
+*Filters the PHP date format string used by the Filter: Datepicker element. This determines how dates are parsed and formatted for comparison with the database.*
+
+Filters the PHP date format string used by the Filter: Datepicker element. This determines how dates are parsed and formatted for comparison with the database values.
+
+## Parameters
+
+- `$date_format` (*string*): The PHP date format string (e.g., `Y-m-d`, `d/m/Y`).
+- `$provider` (*string*): The data provider (e.g., `acf`, `metabox`, `pods`, `jetengine`).
+- `$element` (*object*): The filter element instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/filter_element/datepicker_date_format', function( $date_format, $provider, $element ) {
+    // Example: Use a specific format for ACF date fields
+    if ( $provider === 'acf' ) {
+        return 'Ymd'; // ACF often stores dates as Ymd
+    }
+
+    return $date_format;
+}, 10, 3 );
+```
+
+---
+
+# Filter: bricks/filter_element/datepicker_db_date_format
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-filter_element-datepicker_db_date_format/
+
+*Filters the database date format used by a Datepicker filter element.*
+
+Filters the database date format used by a Datepicker filter element. This is intended for custom field providers that store dates in a different format.
+
+## Parameters
+
+- `$db_format` (string): The database date format Bricks will use.
+- `$provider` (string): The active custom field provider.
+- `$element` (object): The Datepicker filter element instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/filter_element/datepicker_db_date_format', function( $db_format, $provider, $element ) {
+    if ( $provider === 'my_provider' ) {
+        return 'Ymd';
+    }
+
+    return $db_format;
+}, 10, 3 );
+```
+
+---
+
+# Filter: bricks/filter_element/filtered_source
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-filter_element-filtered_source/
+
+*Filters the data retrieved from the index representing the available filter options and their counts based on the current query results.*
+
+Filters the data retrieved from the index representing the available filter options and their counts based on the current query results.
+
+## Parameters
+
+- `$filtered_source` (*array*): Associative array where keys are filter values and values are their respective counts (based on the current filtered query).
+- `$element` (*object*): The filter element instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/filter_element/filtered_source', function( $filtered_source, $element ) {
+    // Example: Ensure a specific value is always present with a count of 0 if missing
+    if ( ! isset( $filtered_source['some_value'] ) ) {
+        $filtered_source['some_value'] = 0;
+    }
+
+    return $filtered_source;
+}, 10, 2 );
+```
+
+---
+
 # Filter: bricks/fix_filter_element_db
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-fix_filter_element_db/
@@ -67,6 +242,57 @@ add_filter( 'bricks/form/file_directory', function( $directory_path, $form, $inp
 
 ---
 
+# Filter: bricks/form/recaptcha_score_threshold
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-recaptcha_score_threshold/
+
+*Filters the minimum score required for Google reCAPTCHA v3 validation in Bricks forms. Scores range from 0.0 (likely a bot) to 1.0 (likely a human).*
+
+Filters the minimum score required for Google reCAPTCHA v3 validation in Bricks forms. Scores range from 0.0 (likely a bot) to 1.0 (likely a human).
+
+## Parameters
+
+- `$score` (*float*): The minimum score threshold. Default is `0.5`.
+
+## Example usage
+
+```php
+add_filter( 'bricks/form/recaptcha_score_threshold', function( $score ) {
+    // Increase threshold to 0.8 for stricter validation
+    return 0.8;
+} );
+```
+
+---
+
+# Filter: bricks/form/response
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-response/
+
+*Filters the JSON response sent to the browser after a Bricks form submission. This allows you to customize the success message, redirection URL, or add extra.*
+
+Filters the JSON response sent to the browser after a Bricks form submission. This allows you to customize the success message, redirection URL, or add extra data to the response.
+
+## Parameters
+
+- `$response` (*array*): The response data array (e.g., `['type' => 'success', 'message' => '...', 'redirectUrl' => '...']`).
+- `$form` (*object*): The Form integration instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/form/response', function( $response, $form ) {
+    // Example: Append a "Thank you" note to the success message
+    if ( isset( $response['type'] ) && $response['type'] === 'success' ) {
+        $response['message'] .= ' ' . esc_html__( 'Thank you for contacting us!', 'my-domain' );
+    }
+
+    return $response;
+}, 10, 2 );
+```
+
+---
+
 # Filter: bricks/form/save-submission/form_data
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-save-submission-form_data/
@@ -112,57 +338,6 @@ add_filter( 'bricks/form/save-submission/form_data', function( $form_data, $form
 
 ---
 
-# Filter: bricks/form/response
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-response/
-
-*Filters the JSON response sent to the browser after a Bricks form submission. This allows you to customize the success message, redirection URL, or add extra.*
-
-Filters the JSON response sent to the browser after a Bricks form submission. This allows you to customize the success message, redirection URL, or add extra data to the response.
-
-## Parameters
-
-- `$response` (*array*): The response data array (e.g., `['type' => 'success', 'message' => '...', 'redirectUrl' => '...']`).
-- `$form` (*object*): The Form integration instance.
-
-## Example usage
-
-```php
-add_filter( 'bricks/form/response', function( $response, $form ) {
-    // Example: Append a "Thank you" note to the success message
-    if ( isset( $response['type'] ) && $response['type'] === 'success' ) {
-        $response['message'] .= ' ' . esc_html__( 'Thank you for contacting us!', 'my-domain' );
-    }
-
-    return $response;
-}, 10, 2 );
-```
-
----
-
-# Filter: bricks/form/recaptcha_score_threshold
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-recaptcha_score_threshold/
-
-*Filters the minimum score required for Google reCAPTCHA v3 validation in Bricks forms. Scores range from 0.0 (likely a bot) to 1.0 (likely a human).*
-
-Filters the minimum score required for Google reCAPTCHA v3 validation in Bricks forms. Scores range from 0.0 (likely a bot) to 1.0 (likely a human).
-
-## Parameters
-
-- `$score` (*float*): The minimum score threshold. Default is `0.5`.
-
-## Example usage
-
-```php
-add_filter( 'bricks/form/recaptcha_score_threshold', function( $score ) {
-    // Increase threshold to 0.8 for stricter validation
-    return 0.8;
-} );
-```
-
----
-
 # Filter: bricks/form/submission-table/file_url
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-submission-table-file_url/
@@ -188,34 +363,6 @@ add_filter( 'bricks/form/submission-table/file_url', function( $file_url, $file,
 
     return $file_url;
 }, 10, 3 );
-```
-
----
-
-# Filter: bricks/form/tinymce_settings
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-tinymce_settings/
-
-*Filters the TinyMCE configuration settings for \"Rich Text\" fields in Bricks forms. This allows you to customize the toolbar, menus, and other editor options.*
-
-Filters the TinyMCE configuration settings for "Rich Text" fields in Bricks forms. This allows you to customize the toolbar, menus, and other editor options.
-
-## Parameters
-
-- `$settings` (*array*): Array of TinyMCE settings.
-
-## Example usage
-
-```php
-add_filter( 'bricks/form/tinymce_settings', function( $settings ) {
-    // Example: Disable the menubar
-    $settings['menubar'] = false;
-
-    // Example: Simplify the toolbar
-    $settings['toolbar'] = 'bold italic underline | bullist numlist | link unlink';
-
-    return $settings;
-} );
 ```
 
 ---
@@ -258,28 +405,29 @@ add_filter( 'bricks/form/validate', function( $errors, $form ) {
 
 ---
 
-# Filter: bricks/frontend/disable_opengraph
+# Filter: bricks/form/tinymce_settings
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-frontend-disable_opengraph/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-form-tinymce_settings/
 
-*Determines whether Bricks should generate and output Open Graph meta tags (e.g., og:title, og:image). Use this to disable Bricks' Open Graph implementation if.*
+*Filters the TinyMCE configuration settings for \"Rich Text\" fields in Bricks forms. This allows you to customize the toolbar, menus, and other editor options.*
 
-Determines whether Bricks should generate and output Open Graph meta tags (e.g., `og:title`, `og:image`). Use this to disable Bricks' Open Graph implementation if you are using a third-party SEO plugin that already handles this.
+Filters the TinyMCE configuration settings for "Rich Text" fields in Bricks forms. This allows you to customize the toolbar, menus, and other editor options.
 
 ## Parameters
 
-- `$disable` (*bool*): Whether to disable Open Graph tags.
+- `$settings` (*array*): Array of TinyMCE settings.
 
 ## Example usage
 
 ```php
-add_filter( 'bricks/frontend/disable_opengraph', function( $disable ) {
-    // Example: Disable Open Graph tags on 'product' post type
-    if ( is_singular( 'product' ) ) {
-        return true;
-    }
+add_filter( 'bricks/form/tinymce_settings', function( $settings ) {
+    // Example: Disable the menubar
+    $settings['menubar'] = false;
 
-    return $disable;
+    // Example: Simplify the toolbar
+    $settings['toolbar'] = 'bold italic underline | bullist numlist | link unlink';
+
+    return $settings;
 } );
 ```
 
@@ -333,6 +481,33 @@ add_filter( 'bricks/frontend/render_loop', function( $output, $element, $contain
 
 ---
 
+# Filter: bricks/frontend/disable_opengraph
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-frontend-disable_opengraph/
+
+*Determines whether Bricks should generate and output Open Graph meta tags (e.g., og:title, og:image). Use this to disable Bricks' Open Graph implementation if.*
+
+Determines whether Bricks should generate and output Open Graph meta tags (e.g., `og:title`, `og:image`). Use this to disable Bricks' Open Graph implementation if you are using a third-party SEO plugin that already handles this.
+
+## Parameters
+
+- `$disable` (*bool*): Whether to disable Open Graph tags.
+
+## Example usage
+
+```php
+add_filter( 'bricks/frontend/disable_opengraph', function( $disable ) {
+    // Example: Disable Open Graph tags on 'product' post type
+    if ( is_singular( 'product' ) ) {
+        return true;
+    }
+
+    return $disable;
+} );
+```
+
+---
+
 # Filter: bricks/get_builder_edit_link
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-get_builder_edit_link/
@@ -353,33 +528,6 @@ add_filter( 'bricks/get_builder_edit_link', function( $url, $post_id ) {
     // Example: Append a custom parameter to the builder URL
     return add_query_arg( 'my_param', 'value', $url );
 }, 10, 2 );
-```
-
----
-
-# Filter: bricks/get_template_authors
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-get_template_authors/
-
-*Filters the list of authors displayed in the Bricks template manager. This allows you to customize which authors are selectable when filtering templates.*
-
-Filters the list of authors displayed in the Bricks template manager. This allows you to customize which authors are selectable when filtering templates.
-
-## Parameters
-
-- `$authors` (*array*): Array of author display names.
-
-## Example usage
-
-```php
-add_filter( 'bricks/get_template_authors', function( $authors ) {
-    // Example: Remove 'admin' from the authors list
-    if ( ( $key = array_search( 'admin', $authors ) ) !== false ) {
-        unset( $authors[ $key ] );
-    }
-
-    return $authors;
-} );
 ```
 
 ---
@@ -410,6 +558,33 @@ add_filter( 'bricks/get_remote_templates_data', function( $remote_templates ) {
     }
 
     return $remote_templates;
+} );
+```
+
+---
+
+# Filter: bricks/get_template_authors
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-get_template_authors/
+
+*Filters the list of authors displayed in the Bricks template manager. This allows you to customize which authors are selectable when filtering templates.*
+
+Filters the list of authors displayed in the Bricks template manager. This allows you to customize which authors are selectable when filtering templates.
+
+## Parameters
+
+- `$authors` (*array*): Array of author display names.
+
+## Example usage
+
+```php
+add_filter( 'bricks/get_template_authors', function( $authors ) {
+    // Example: Remove 'admin' from the authors list
+    if ( ( $key = array_search( 'admin', $authors ) ) !== false ) {
+        unset( $authors[ $key ] );
+    }
+
+    return $authors;
 } );
 ```
 
@@ -627,6 +802,41 @@ add_filter( 'bricks/get_terms_options/excluded_taxonomies', function( $excluded_
 
 ---
 
+# Filter: bricks/global_history/keep_latest
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-global_history-keep_latest/
+
+*Set the minimum number of recent history entries kept for each shared Bricks item during cleanup.*
+
+Since Bricks 2.5, `bricks/global_history/keep_latest` changes how many of an item's latest [Global Data Revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) entries are protected from automatic cleanup.
+
+## Parameter and return value
+
+- `$latest` (*int*): The number of latest entries to keep per resource/item pair. Default: `20`.
+- Return the desired count. Bricks casts it to an integer and uses a minimum of `1`. Returning `0` or `false` does not disable retention or request unlimited history.
+
+## Example usage
+
+Keep at least the latest 40 entries for each recorded item:
+
+```php
+add_filter( 'bricks/global_history/keep_latest', function( $latest ) {
+    return 40;
+} );
+```
+
+Add the filter in a plugin or child theme that loads during WP-Cron requests.
+
+## How it combines with the age limit
+
+Bricks also keeps every entry within the period set by [`bricks/global_history/keep_days`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-global_history-keep_days/), which defaults to 90 days. Cleanup deletes an entry only when it is both outside the protected latest count and older than that period.
+
+With the example above, an item can keep more than 40 entries if they are recent. It can also keep 40 entries older than 90 days when those are its latest entries. The count is a minimum retained per item, not a storage cap.
+
+The filter is read during the scheduled daily cleanup. Changing it does not prune records immediately or recover records already removed. WP-Cron must run for scheduled cleanup to take place.
+
+---
+
 # Filter: bricks/global_history/keep_days
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-global_history-keep_days/
@@ -664,41 +874,6 @@ This filter does not control page revisions or draft undo points. For finished d
 
 ---
 
-# Filter: bricks/global_history/keep_latest
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-global_history-keep_latest/
-
-*Set the minimum number of recent history entries kept for each shared Bricks item during cleanup.*
-
-Since Bricks 2.5, `bricks/global_history/keep_latest` changes how many of an item's latest [Global Data Revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) entries are protected from automatic cleanup.
-
-## Parameter and return value
-
-- `$latest` (*int*): The number of latest entries to keep per resource/item pair. Default: `20`.
-- Return the desired count. Bricks casts it to an integer and uses a minimum of `1`. Returning `0` or `false` does not disable retention or request unlimited history.
-
-## Example usage
-
-Keep at least the latest 40 entries for each recorded item:
-
-```php
-add_filter( 'bricks/global_history/keep_latest', function( $latest ) {
-    return 40;
-} );
-```
-
-Add the filter in a plugin or child theme that loads during WP-Cron requests.
-
-## How it combines with the age limit
-
-Bricks also keeps every entry within the period set by [`bricks/global_history/keep_days`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-global_history-keep_days/), which defaults to 90 days. Cleanup deletes an entry only when it is both outside the protected latest count and older than that period.
-
-With the example above, an item can keep more than 40 entries if they are recent. It can also keep 40 entries older than 90 days when those are its latest entries. The count is a minimum retained per item, not a storage cap.
-
-The filter is read during the scheduled daily cleanup. Changing it does not prune records immediately or recover records already removed. WP-Cron must run for scheduled cleanup to take place.
-
----
-
 # Filter: bricks/handle_no_results_children_elements
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-handle_no_results_children_elements/
@@ -718,6 +893,32 @@ add_filter( 'bricks/handle_no_results_children_elements', function( $run ) {
     // Example: Always enable this logic, even if native Query Filters are disabled
     return true;
 } );
+```
+
+---
+
+# Filter: bricks/metabox/checkbox_value
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-metabox-checkbox_value/
+
+*Filters the output value of a Meta Box checkbox field when rendered via Bricks dynamic data. By default, Bricks converts truthy values to \"Yes\" and falsy values.*
+
+Filters the output value of a Meta Box checkbox field when rendered via Bricks dynamic data. By default, Bricks converts truthy values to "Yes" and falsy values to "No".
+
+## Parameters
+
+- `$value` (*string*): The processed value (e.g., "Yes" or "No").
+- `$original_value` (*mixed*): The raw value from the database.
+- `$field` (*array*): The Meta Box field settings array.
+- `$post` (*WP_Post*): The current post object.
+
+## Example usage
+
+```php
+add_filter( 'bricks/metabox/checkbox_value', function( $value, $original_value, $field, $post ) {
+    // Example: Return "Active" or "Inactive"
+    return $original_value ? 'Active' : 'Inactive';
+}, 10, 4 );
 ```
 
 ---
@@ -858,32 +1059,6 @@ Only return `exists` when the provider has confirmed that the remote original is
 The filter changes classification of the original file. It does not download offloaded media, supply a remote file size, or make local repair actions work on remote files.
 
 Image-size checks can still inspect local derivative files. Operations such as image regeneration and optimization require a readable local source within the uploads directory. Restore a local copy through your offload integration before attempting repairs that require it.
-
----
-
-# Filter: bricks/metabox/checkbox_value
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-metabox-checkbox_value/
-
-*Filters the output value of a Meta Box checkbox field when rendered via Bricks dynamic data. By default, Bricks converts truthy values to \"Yes\" and falsy values.*
-
-Filters the output value of a Meta Box checkbox field when rendered via Bricks dynamic data. By default, Bricks converts truthy values to "Yes" and falsy values to "No".
-
-## Parameters
-
-- `$value` (*string*): The processed value (e.g., "Yes" or "No").
-- `$original_value` (*mixed*): The raw value from the database.
-- `$field` (*array*): The Meta Box field settings array.
-- `$post` (*WP_Post*): The current post object.
-
-## Example usage
-
-```php
-add_filter( 'bricks/metabox/checkbox_value', function( $value, $original_value, $field, $post ) {
-    // Example: Return "Active" or "Inactive"
-    return $original_value ? 'Active' : 'Inactive';
-}, 10, 4 );
-```
 
 ---
 
@@ -1056,6 +1231,40 @@ add_filter( 'bricks/pagination/current_page', function( $current_page, $query_se
 
 ---
 
+# Filter: bricks/pagination/custom_logic
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-pagination-custom_logic/
+
+*Enable custom pagination logic in Bricks when your query type needs custom current-page and total-page handling.*
+
+The `bricks/pagination/custom_logic` filter allows you to implement custom pagination logic in Bricks Builder based on specific query settings. `@since 2.2`
+
+In this example, we'll demonstrate how to apply custom pagination logic to a custom loop.
+
+Next, you will need to use the following 2 filters to amend the current page and total page arguments when generating HTML for the pagination:
+
+- `bricks/pagination/current_page`
+- `bricks/pagination/total_pages`
+
+```php
+// Return true if want to use custom logic, default is false
+add_filter( 'bricks/pagination/custom_logic', function( $custom_logic, $query_settings, $element ) {
+  $query_object_type = $query_settings['query']['objectType'] ?? false;
+
+  // If not my custom loop, return original value
+  if( $query_object_type !== 'my_custom_loop' ) {
+    return $custom_logic;
+  }
+
+  // You can access the element settings via $element->settings
+
+  return true;
+}, 10, 3);
+
+```
+
+---
+
 # Filter: bricks/pagination/total_pages
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-pagination-total_pages/
@@ -1121,40 +1330,6 @@ add_filter( 'bricks/polylang/builder_ajax_params', function( $params, $post_id )
 
 ---
 
-# Filter: bricks/pagination/custom_logic
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-pagination-custom_logic/
-
-*Enable custom pagination logic in Bricks when your query type needs custom current-page and total-page handling.*
-
-The `bricks/pagination/custom_logic` filter allows you to implement custom pagination logic in Bricks Builder based on specific query settings. `@since 2.2`
-
-In this example, we'll demonstrate how to apply custom pagination logic to a custom loop.
-
-Next, you will need to use the following 2 filters to amend the current page and total page arguments when generating HTML for the pagination:
-
-- `bricks/pagination/current_page`
-- `bricks/pagination/total_pages`
-
-```php
-// Return true if want to use custom logic, default is false
-add_filter( 'bricks/pagination/custom_logic', function( $custom_logic, $query_settings, $element ) {
-  $query_object_type = $query_settings['query']['objectType'] ?? false;
-
-  // If not my custom loop, return original value
-  if( $query_object_type !== 'my_custom_loop' ) {
-    return $custom_logic;
-  }
-
-  // You can access the element settings via $element->settings
-
-  return true;
-}, 10, 3);
-
-```
-
----
-
 # Filter: bricks/polylang/exclude_controls_from_translation
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-polylang-exclude_controls_from_translation/
@@ -1211,6 +1386,31 @@ add_filter( 'bricks/popup/attributes', function( $attributes, $popup_id ) {
 
 ---
 
+# Filter: bricks/query/archive_query_arguments
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-archive_query_arguments/
+
+*Filters the list of WPQuery arguments that are preserved from the main WordPress query when \"Is main query\" is enabled in a query loop. This ensures that.*
+
+Filters the list of `WP_Query` arguments that are preserved from the main WordPress query when "Is main query" is enabled in a query loop. This ensures that essential archive parameters (like pagination, taxonomy terms) are passed to the Bricks query.
+
+## Parameters
+
+- `$arguments` (*array*): Array of `WP_Query` argument keys (e.g., `post_type`, `posts_per_page`, `tax_query`).
+
+## Example usage
+
+```php
+add_filter( 'bricks/query/archive_query_arguments', function( $arguments ) {
+    // Example: specific custom query var from the main query
+    $arguments[] = 'my_custom_var';
+
+    return $arguments;
+} );
+```
+
+---
+
 # Filter: bricks/query/archive_query_supported_object_types
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-archive_query_supported_object_types/
@@ -1236,27 +1436,30 @@ add_filter( 'bricks/query/archive_query_supported_object_types', function( $obje
 
 ---
 
-# Filter: bricks/query/archive_query_arguments
+# Filter: bricks/query/fake_result
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-archive_query_arguments/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-fake_result/
 
-*Filters the list of WPQuery arguments that are preserved from the main WordPress query when \"Is main query\" is enabled in a query loop. This ensures that.*
+*Filters the results of a \"fake\" query execution. Fake queries are auxiliary queries run by Bricks (e.g., to count total results for filters without pagination).*
 
-Filters the list of `WP_Query` arguments that are preserved from the main WordPress query when "Is main query" is enabled in a query loop. This ensures that essential archive parameters (like pagination, taxonomy terms) are passed to the Bricks query.
+Filters the results of a "fake" query execution. Fake queries are auxiliary queries run by Bricks (e.g., to count total results for filters without pagination) that mirror the main query but with modified parameters (like `posts_per_page = -1`).
 
 ## Parameters
 
-- `$arguments` (*array*): Array of `WP_Query` argument keys (e.g., `post_type`, `posts_per_page`, `tax_query`).
+- `$results` (*array*): The query results (e.g., array of WP_Post objects or IDs).
+- `$query` (*object*): The Bricks Query instance.
 
 ## Example usage
 
 ```php
-add_filter( 'bricks/query/archive_query_arguments', function( $arguments ) {
-    // Example: specific custom query var from the main query
-    $arguments[] = 'my_custom_var';
+add_filter( 'bricks/query/fake_result', function( $results, $query ) {
+    // Example: Manipulate the results for a specific query ID
+    if ( $query->id === 'my_filtered_loop' ) {
+        // Custom logic to modify results
+    }
 
-    return $arguments;
-} );
+    return $results;
+}, 10, 2 );
 ```
 
 ---
@@ -1317,30 +1520,25 @@ add_filter( 'bricks/query/force_is_looping', function( $force, $query_id, $eleme
 
 ---
 
-# Filter: bricks/query/fake_result
+# Filter: bricks/query/force_loop_index
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-fake_result/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-force_loop_index/
 
-*Filters the results of a \"fake\" query execution. Fake queries are auxiliary queries run by Bricks (e.g., to count total results for filters without pagination).*
+*Forces Bricks\\Query::getloopindex() to return a specific value. This is useful for AJAX contexts (like popups) where you need to simulate a specific loop.*
 
-Filters the results of a "fake" query execution. Fake queries are auxiliary queries run by Bricks (e.g., to count total results for filters without pagination) that mirror the main query but with modified parameters (like `posts_per_page = -1`).
+Forces `Bricks\Query::get_loop_index()` to return a specific value. This is useful for AJAX contexts (like popups) where you need to simulate a specific loop iteration to render correct data or styles.
 
 ## Parameters
 
-- `$results` (*array*): The query results (e.g., array of WP_Post objects or IDs).
-- `$query` (*object*): The Bricks Query instance.
+- `$index` (*string|int*): The forced loop index. Default is `''` (empty string), meaning no override.
 
 ## Example usage
 
 ```php
-add_filter( 'bricks/query/fake_result', function( $results, $query ) {
-    // Example: Manipulate the results for a specific query ID
-    if ( $query->id === 'my_filtered_loop' ) {
-        // Custom logic to modify results
-    }
-
-    return $results;
-}, 10, 2 );
+add_filter( 'bricks/query/force_loop_index', function( $index ) {
+    // Example: Force loop index to 0
+    return 0;
+} );
 ```
 
 ---
@@ -1369,29 +1567,6 @@ add_filter( 'bricks/query/prepare_query_vars_from_settings', function( $settings
 
     return $settings;
 }, 10, 2 );
-```
-
----
-
-# Filter: bricks/query/force_loop_index
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-force_loop_index/
-
-*Forces Bricks\\Query::getloopindex() to return a specific value. This is useful for AJAX contexts (like popups) where you need to simulate a specific loop.*
-
-Forces `Bricks\Query::get_loop_index()` to return a specific value. This is useful for AJAX contexts (like popups) where you need to simulate a specific loop iteration to render correct data or styles.
-
-## Parameters
-
-- `$index` (*string|int*): The forced loop index. Default is `''` (empty string), meaning no override.
-
-## Example usage
-
-```php
-add_filter( 'bricks/query/force_loop_index', function( $index ) {
-    // Example: Force loop index to 0
-    return 0;
-} );
 ```
 
 ---
@@ -1480,6 +1655,32 @@ For an ACF loop that returns an array, a result filter scoped to the loop elemen
 
 ---
 
+# Filter: bricks/query_api/body
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_api-body/
+
+*Filters the body used by a Query API element request.*
+
+Filters the body data used by a Query API element request before Bricks adds it to the HTTP request.
+
+Bricks only builds a body for request methods that support one in the Query API implementation, currently `POST`.
+
+## Parameters
+
+- `$body_data` (string|array|null): The request body data Bricks has built.
+- `$element_id` (string): The Query API element ID.
+- `$query_api` (object): The Query API integration instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/query_api/body', function( $body_data, $element_id, $query_api ) {
+    return $body_data;
+}, 10, 3 );
+```
+
+---
+
 # Filter: bricks/query/run_fake
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-run_fake/
@@ -1537,32 +1738,6 @@ add_filter( 'bricks/query/supress_render_content', function( $suppress, $query )
 
 ---
 
-# Filter: bricks/query_api/body
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_api-body/
-
-*Filters the body used by a Query API element request.*
-
-Filters the body data used by a Query API element request before Bricks adds it to the HTTP request.
-
-Bricks only builds a body for request methods that support one in the Query API implementation, currently `POST`.
-
-## Parameters
-
-- `$body_data` (string|array|null): The request body data Bricks has built.
-- `$element_id` (string): The Query API element ID.
-- `$query_api` (object): The Query API integration instance.
-
-## Example usage
-
-```php
-add_filter( 'bricks/query_api/body', function( $body_data, $element_id, $query_api ) {
-    return $body_data;
-}, 10, 3 );
-```
-
----
-
 # Filter: bricks/query_api/headers
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_api-headers/
@@ -1584,6 +1759,36 @@ add_filter( 'bricks/query_api/headers', function( $headers, $element_id, $query_
     $headers['X-Client'] = 'my-site';
 
     return $headers;
+}, 10, 3 );
+```
+
+---
+
+# Filter: bricks/query_api/total_pages
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_api-total_pages/
+
+*Filters the total number of pages calculated for an external API query loop. This is useful when the API response structure for pagination doesn't match Bricks'.*
+
+Filters the total number of pages calculated for an external API query loop. This is useful when the API response structure for pagination doesn't match Bricks' standard extraction logic.
+
+## Parameters
+
+- `$total_pages` (*int*): The calculated total number of pages.
+- `$element_id` (*string*): The ID of the query element.
+- `$query_api` (*object*): The `Bricks\Integrations\Query\Query_API` instance.
+
+## Example usage
+
+```php
+add_filter( 'bricks/query_api/total_pages', function( $total_pages, $element_id, $query_api ) {
+    // Example: Set total pages for a specific API query
+    if ( $element_id === 'my_api_loop' ) {
+        // Assume you stored the total in a custom property or need a fixed value
+        return 10;
+    }
+
+    return $total_pages;
 }, 10, 3 );
 ```
 
@@ -1648,36 +1853,6 @@ add_filter( 'bricks/query_filters/custom_field_index_rows', function( $rows, $ob
 
     return $rows;
 }, 10, 5 );
-```
-
----
-
-# Filter: bricks/query_api/total_pages
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_api-total_pages/
-
-*Filters the total number of pages calculated for an external API query loop. This is useful when the API response structure for pagination doesn't match Bricks'.*
-
-Filters the total number of pages calculated for an external API query loop. This is useful when the API response structure for pagination doesn't match Bricks' standard extraction logic.
-
-## Parameters
-
-- `$total_pages` (*int*): The calculated total number of pages.
-- `$element_id` (*string*): The ID of the query element.
-- `$query_api` (*object*): The `Bricks\Integrations\Query\Query_API` instance.
-
-## Example usage
-
-```php
-add_filter( 'bricks/query_api/total_pages', function( $total_pages, $element_id, $query_api ) {
-    // Example: Set total pages for a specific API query
-    if ( $element_id === 'my_api_loop' ) {
-        // Assume you stored the total in a custom property or need a fixed value
-        return 10;
-    }
-
-    return $total_pages;
-}, 10, 3 );
 ```
 
 ---
@@ -1752,6 +1927,88 @@ add_filter( 'bricks/query_filters/datepicker_custom_field_meta_query', function(
         ],
     ];
 }, 20, 4 );
+```
+
+---
+
+# Filter: bricks/query_filters/filter_query_vars
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-filter_query_vars/
+
+*Filters the query variables generated by an active filter element before they are applied to the query loop. This allows you to customize how specific filters.*
+
+Filters the query variables generated by an active filter element before they are applied to the query loop. This allows you to customize how specific filters affect the query.
+
+## Parameters
+
+- `$query_vars` (*array*): The `WP_Query` arguments generated by this filter.
+- `$filter` (*array*): The active filter data (settings, selected values).
+- `$query_id` (*string*): The ID of the query loop being filtered.
+- `$filter_index` (*int*): The index of this filter in the active filters list.
+
+## Example usage
+
+```php
+add_filter( 'bricks/query_filters/filter_query_vars', function( $query_vars, $filter, $query_id, $filter_index ) {
+    // Example: Add extra query args for a specific filter
+    if ( $filter['settings']['fieldName'] === 'my_special_filter' ) {
+        $query_vars['post_status'] = 'publish';
+    }
+
+    return $query_vars;
+}, 10, 4 );
+```
+
+---
+
+# Filter: bricks/query_filters/get_filter_object_ids
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-get_filter_object_ids/
+
+*Filters the object IDs used to build query filter counts.*
+
+Filters the object IDs used to build query filter counts. Use it when an integration needs to supply or alter the base object IDs for a query/filter source.
+
+## Parameters
+
+- `$all_object_ids` (array): The object IDs Bricks has collected.
+- `$query_id` (string): The query element ID.
+- `$query_type` (string): The query type being processed.
+- `$source` (string): The filter source.
+
+## Example usage
+
+```php
+add_filter( 'bricks/query_filters/get_filter_object_ids', function( $all_object_ids, $query_id, $query_type, $source ) {
+    return $all_object_ids;
+}, 10, 4 );
+```
+
+---
+
+# Filter: bricks/query_filters/element_data
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-element_data/
+
+*Filters the data for a filter element before it is saved to the internal index table (bricksfilterelements). This allows plugins to attach extra metadata (like.*
+
+Filters the data for a filter element before it is saved to the internal index table (`bricks_filter_elements`). This allows plugins to attach extra metadata (like language) to the filter configuration.
+
+## Parameters
+
+- `$element_data` (*array*): The data array to be saved (e.g., `filter_id`, `settings`, `post_id`, `language`).
+- `$element` (*array*): The raw element data from the builder.
+- `$post_id` (*int*): The ID of the post/template containing the element.
+
+## Example usage
+
+```php
+add_filter( 'bricks/query_filters/element_data', function( $element_data, $element, $post_id ) {
+    // Example: Add a custom property to the saved data
+    $element_data['my_custom_prop'] = 'value';
+
+    return $element_data;
+}, 10, 3 );
 ```
 
 ---
@@ -1834,88 +2091,6 @@ The hook runs once per rendered query/filter group during initialization, includ
 A recognized filter URL restores the complete selection across URL-enabled queries on the page. Omitted filters remain clear, and an explicit empty parameter also suppresses defaults. Queries with URL parameters disabled still apply defaults.
 
 Defaults apply before the first query, including Submit-based filters. Reset clears defaults while respecting exclusions. AJAX updates, pagination, Load more, and history restoration do not reapply them. A fresh visit or reload without filter parameters applies defaults again. See [default state behavior](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-state).
-
----
-
-# Filter: bricks/query_filters/element_data
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-element_data/
-
-*Filters the data for a filter element before it is saved to the internal index table (bricksfilterelements). This allows plugins to attach extra metadata (like.*
-
-Filters the data for a filter element before it is saved to the internal index table (`bricks_filter_elements`). This allows plugins to attach extra metadata (like language) to the filter configuration.
-
-## Parameters
-
-- `$element_data` (*array*): The data array to be saved (e.g., `filter_id`, `settings`, `post_id`, `language`).
-- `$element` (*array*): The raw element data from the builder.
-- `$post_id` (*int*): The ID of the post/template containing the element.
-
-## Example usage
-
-```php
-add_filter( 'bricks/query_filters/element_data', function( $element_data, $element, $post_id ) {
-    // Example: Add a custom property to the saved data
-    $element_data['my_custom_prop'] = 'value';
-
-    return $element_data;
-}, 10, 3 );
-```
-
----
-
-# Filter: bricks/query_filters/filter_query_vars
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-filter_query_vars/
-
-*Filters the query variables generated by an active filter element before they are applied to the query loop. This allows you to customize how specific filters.*
-
-Filters the query variables generated by an active filter element before they are applied to the query loop. This allows you to customize how specific filters affect the query.
-
-## Parameters
-
-- `$query_vars` (*array*): The `WP_Query` arguments generated by this filter.
-- `$filter` (*array*): The active filter data (settings, selected values).
-- `$query_id` (*string*): The ID of the query loop being filtered.
-- `$filter_index` (*int*): The index of this filter in the active filters list.
-
-## Example usage
-
-```php
-add_filter( 'bricks/query_filters/filter_query_vars', function( $query_vars, $filter, $query_id, $filter_index ) {
-    // Example: Add extra query args for a specific filter
-    if ( $filter['settings']['fieldName'] === 'my_special_filter' ) {
-        $query_vars['post_status'] = 'publish';
-    }
-
-    return $query_vars;
-}, 10, 4 );
-```
-
----
-
-# Filter: bricks/query_filters/get_filter_object_ids
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-get_filter_object_ids/
-
-*Filters the object IDs used to build query filter counts.*
-
-Filters the object IDs used to build query filter counts. Use it when an integration needs to supply or alter the base object IDs for a query/filter source.
-
-## Parameters
-
-- `$all_object_ids` (array): The object IDs Bricks has collected.
-- `$query_id` (string): The query element ID.
-- `$query_type` (string): The query type being processed.
-- `$source` (string): The filter source.
-
-## Example usage
-
-```php
-add_filter( 'bricks/query_filters/get_filter_object_ids', function( $all_object_ids, $query_id, $query_type, $source ) {
-    return $all_object_ids;
-}, 10, 4 );
-```
 
 ---
 
@@ -2023,6 +2198,37 @@ add_filter( 'bricks/query_filters/index_post/my_custom_source', function( $rows,
 
 ---
 
+# Filter: bricks/query_filters/index_user/meta_exists
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-index_user-meta_exists/
+
+*Determines if a custom field (meta key) exists for a specific user during the indexing process. This is used when a third-party provider (like ACF or Meta Box).*
+
+Determines if a custom field (meta key) exists for a specific user during the indexing process. This is used when a third-party provider (like ACF or Meta Box) is selected, to avoid indexing empty or non-existent fields for users.
+
+## Parameters
+
+- `$exists` (*bool*): Whether the meta key exists. Default is `false`.
+- `$user_id` (*int*): The ID of the user being checked.
+- `$meta_key` (*string*): The meta key of the custom field.
+- `$provider` (*string*): The data provider (e.g., `acf`, `metabox`).
+
+## Example usage
+
+```php
+add_filter( 'bricks/query_filters/index_user/meta_exists', function( $exists, $user_id, $meta_key, $provider ) {
+    // Example: Custom check for a serialized meta field on a user
+    if ( $meta_key === 'user_custom_data' ) {
+        $data = get_user_meta( $user_id, $meta_key, true );
+        return ! empty( $data );
+    }
+
+    return $exists;
+}, 10, 4 );
+```
+
+---
+
 # Filter: bricks/query_filters/index_post/wcField
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-index_post-wcfield/
@@ -2081,37 +2287,6 @@ add_filter( 'bricks/query_filters/range_custom_field_meta_query', function( $met
     }
 
     return $meta_query;
-}, 10, 4 );
-```
-
----
-
-# Filter: bricks/query_filters/index_user/meta_exists
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query_filters-index_user-meta_exists/
-
-*Determines if a custom field (meta key) exists for a specific user during the indexing process. This is used when a third-party provider (like ACF or Meta Box).*
-
-Determines if a custom field (meta key) exists for a specific user during the indexing process. This is used when a third-party provider (like ACF or Meta Box) is selected, to avoid indexing empty or non-existent fields for users.
-
-## Parameters
-
-- `$exists` (*bool*): Whether the meta key exists. Default is `false`.
-- `$user_id` (*int*): The ID of the user being checked.
-- `$meta_key` (*string*): The meta key of the custom field.
-- `$provider` (*string*): The data provider (e.g., `acf`, `metabox`).
-
-## Example usage
-
-```php
-add_filter( 'bricks/query_filters/index_user/meta_exists', function( $exists, $user_id, $meta_key, $provider ) {
-    // Example: Custom check for a serialized meta field on a user
-    if ( $meta_key === 'user_custom_data' ) {
-        $data = get_user_meta( $user_id, $meta_key, true );
-        return ! empty( $data );
-    }
-
-    return $exists;
 }, 10, 4 );
 ```
 
@@ -2308,31 +2483,6 @@ add_filter( 'bricks/remote_get', function( $args, $url ) {
 
 ---
 
-# Filter: bricks/render_header
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-render_header/
-
-*Filters the rendered HTML of the Bricks header template. This allows you to wrap the header in custom markup or modify its output before it is echoed to the.*
-
-Filters the rendered HTML of the Bricks header template. This allows you to wrap the header in custom markup or modify its output before it is echoed to the page.
-
-## Parameters
-
-- `$header_html` (*string*): The rendered HTML of the header.
-
-## Example usage
-
-```php
-add_filter( 'bricks/render_header', function( $header_html ) {
-    // Example: Add a notification bar before the header
-    $notification = '<div class="notification-bar">Welcome!</div>';
-    
-    return $notification . $header_html;
-} );
-```
-
----
-
 # Filter: bricks/remote_post
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-remote_post/
@@ -2384,25 +2534,26 @@ add_filter( 'bricks/render_footer', function( $footer_html ) {
 
 ---
 
-# Filter: bricks/resolve_attachment_id
+# Filter: bricks/render_header
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-resolve_attachment_id/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-render_header/
 
-*Filters an attachment ID before Bricks uses it for frontend output.*
+*Filters the rendered HTML of the Bricks header template. This allows you to wrap the header in custom markup or modify its output before it is echoed to the.*
 
-Filters an attachment ID before Bricks uses it for frontend output. This is useful for multilingual plugins or media integrations that need to resolve translated attachment IDs.
-
-Bricks casts the filtered value with `absint()`. If the filtered value is empty or invalid, Bricks keeps the original attachment ID so image output does not break.
+Filters the rendered HTML of the Bricks header template. This allows you to wrap the header in custom markup or modify its output before it is echoed to the page.
 
 ## Parameters
 
-- `$attachment_id` (int): The attachment post ID Bricks is about to use.
+- `$header_html` (*string*): The rendered HTML of the header.
 
 ## Example usage
 
 ```php
-add_filter( 'bricks/resolve_attachment_id', function( $attachment_id ) {
-    return $attachment_id;
+add_filter( 'bricks/render_header', function( $header_html ) {
+    // Example: Add a notification bar before the header
+    $notification = '<div class="notification-bar">Welcome!</div>';
+    
+    return $notification . $header_html;
 } );
 ```
 
@@ -2436,126 +2587,24 @@ add_filter( 'bricks/render_with_bricks', function( $render, $post_id ) {
 
 ---
 
-# Filter: bricks/rtl_languages
+# Filter: bricks/resolve_attachment_id
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-rtl_languages/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-resolve_attachment_id/
 
-*Filters the list of language codes that Bricks considers right-to-left (RTL). This affects the layout direction of the builder interface when a specific locale.*
+*Filters an attachment ID before Bricks uses it for frontend output.*
 
-Filters the list of language codes that Bricks considers right-to-left (RTL). This affects the layout direction of the builder interface when a specific locale is active.
+Filters an attachment ID before Bricks uses it for frontend output. This is useful for multilingual plugins or media integrations that need to resolve translated attachment IDs.
+
+Bricks casts the filtered value with `absint()`. If the filtered value is empty or invalid, Bricks keeps the original attachment ID so image output does not break.
 
 ## Parameters
 
-- `$languages` (*array*): Array of RTL language codes (e.g., `['ar', 'he', 'fa']`).
+- `$attachment_id` (int): The attachment post ID Bricks is about to use.
 
 ## Example usage
 
 ```php
-add_filter( 'bricks/rtl_languages', function( $languages ) {
-    // Add a custom RTL language code
-    $languages[] = 'abc';
-
-    return $languages;
+add_filter( 'bricks/resolve_attachment_id', function( $attachment_id ) {
+    return $attachment_id;
 } );
-```
-
----
-
-# Filter: bricks/section_template/run_on_hook
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-section_template-run_on_hook/
-
-*Control whether a Section template is injected at an action hook using custom PHP logic, such as checking a post's custom field.*
-
-Since Bricks 2.5, use `bricks/section_template/run_on_hook` to control whether a [Section template is injected at an action hook](https://academy.bricksbuilder.io/builder/features/an-intro-to-templates/#hook). For example, require a custom field to have a particular value before showing a promotional section.
-
-Bricks evaluates the template's saved conditions first, then passes the decision to this filter before registering the template's styles and rendering callback.
-
-## Parameters
-
-The filter receives five arguments:
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `$run_hook` | `bool` | Whether the saved conditions allow this template to run at this hook and priority. |
-| `$template_id` | `int` | The Section template's post ID. |
-| `$hook_name` | `string` | The destination action hook name, such as `bricks_before_footer`. |
-| `$hook_priority` | `int` | The destination action's priority. Defaults to `10` when no priority is saved. |
-| `$conditions` | `array` | The template conditions grouped for this hook name and priority, including any include and exclude conditions in that group. |
-
-Return a boolean:
-
-- Return `$run_hook` to preserve the existing decision.
-- Return `false` to prevent injection for this template, hook name, and priority.
-- Return `true` to allow injection even if the saved conditions did not match, including when an exclude condition matched.
-
-The filter only runs for existing hook assignments on Section templates. Returning `true` does not create a hook assignment for a template without one.
-
-## Example: Require a custom field
-
-This example shows a Section template before the footer only on individual posts or pages whose `section_allowed` custom field contains `yes`.
-
-1. Edit a Section template and open **Settings > Template Settings > Conditions**.
-2. Add an **Entire website** condition, set **Hook: Name** to `bricks_before_footer`, and set **Hook: Priority** to `10`.
-3. Add the following PHP to your child theme's `functions.php` or a custom plugin. Replace `123` with the Section template's ID.
-4. Set the `section_allowed` custom field to `yes` on a post or page, then view it on the frontend.
-
-```php
-add_filter( 'bricks/section_template/run_on_hook', function( $run_hook, $template_id, $hook_name, $hook_priority, $conditions ) {
-  // Leave other templates, hooks, and priorities unchanged.
-  if ( (int) $template_id !== 123 || $hook_name !== 'bricks_before_footer' || $hook_priority !== 10 ) {
-    return $run_hook;
-  }
-
-  // Preserve saved conditions and limit the custom-field check to singular pages.
-  if ( ! $run_hook || ! is_singular() ) {
-    return false;
-  }
-
-  $post_id = get_queried_object_id();
-
-  return get_post_meta( $post_id, 'section_allowed', true ) === 'yes';
-}, 10, 5 );
-```
-
-For this assignment, a missing field or any value other than `yes` prevents injection. Other hook names and priorities on the same template keep their existing decisions. If you add exclude conditions to this assignment, the example preserves them.
-
-The `10` in `}, 10, 5 );` is the priority of your filter callback. `$hook_priority` is the priority of the destination action configured in the template condition. The final `5` tells WordPress to pass all five filter arguments.
-
-## Execution timing and scope
-
-The filter runs for each template, hook name, and priority group during hook assignment. On a normal frontend request, Bricks assigns templates on the WordPress `wp` action at priority `20`. Register your filter before that point, as the example above does.
-
-Use data available during hook assignment. The filter does not run each time the destination action fires, so it cannot make a separate decision for each item in a loop rendered later. If Bricks reassigns hooked templates after the request context changes, the filter runs again for those assignments.
-
-Returning `false` skips the style registration and rendering callback for that assignment. It does not prevent the same template from being rendered through another assignment, the Template element, or a shortcode. Hook injection is skipped inside the builder; check the result on the frontend.
-
-Section hook assignments use a separate condition evaluator from template scoring. Use this filter for hook-injected Section templates and [`bricks/screen_conditions/scores`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-screen_conditions-scores/) for template and theme style scoring.
-
----
-
-# Filter: bricks/security_check_before_save/new_elements
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-security_check_before_save-new_elements/
-
-*Filters the array of new elements before they are saved to the database, specifically during the security check process (e.g., when validating {echo:} tags)..*
-
-Filters the array of new elements before they are saved to the database, specifically during the security check process (e.g., when validating `{echo:}` tags). This allows you to inspect or modify the element data before it persists.
-
-## Parameters
-
-- `$new_elements` (*array*): Array of new element data structures.
-- `$old_elements_indexed` (*array*): Array of existing elements, indexed by their ID, for comparison.
-
-## Example usage
-
-```php
-add_filter( 'bricks/security_check_before_save/new_elements', function( $new_elements, $old_elements_indexed ) {
-    // Example: Loop through new elements and log changes
-    foreach ( $new_elements as $element ) {
-        // Custom logic here
-    }
-
-    return $new_elements;
-}, 10, 2 );
 ```

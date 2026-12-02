@@ -138,6 +138,7 @@ You can:
 - Search attachment IDs, file names, titles, captions, descriptions, and alternative text.
 - Filter by media type, MIME subtype, uploader, attachment status, upload date, dimensions, file size, missing alternative text, and Media Health status.
 - Upload local files or import public files from URLs.
+- [Optimize images before upload](https://academy.bricksbuilder.io/builder/features/media-browser/#optimize-images-before-upload) or optimize attachments already in the library, individually or in bulk.
 - Switch between grid, masonry, and list views.
 - Inspect files and edit attachment metadata.
 - Select files across result pages for bulk metadata, download, folder, image-size, and deletion actions.

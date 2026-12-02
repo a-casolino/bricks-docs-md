@@ -1,4 +1,4 @@
-*Schema for Bricks Slidercarousel elementbricks (Nestable) element*
+*Schema for Bricks Slider (Nestable) element*
 
 | Property | Value |
 |---|---|
@@ -33,7 +33,17 @@
 | `autoScrollPauseOnHover` | checkbox | Pause on hover | — |
 | `autoScrollPauseOnFocus` | checkbox | Pause on focus | — |
 | `playbackControl` | checkbox | Show playback control | — |
+| `playbackPauseText` | text | Pause | — |
+| `playbackPlayText` | text | Play | — |
+| `playbackControlTypography` | typography | Typography | `font` on `> .bricks-slider-playback` |
+| `playbackControlBackground` | color | Background | `background-color` on `> .bricks-slider-playback` |
+| `playbackControlBorder` | border | Border | `border` on `> .bricks-slider-playback` |
+| `playbackControlPadding` | dimensions | Padding | `padding` on `> .bricks-slider-playback` |
 | `playbackControlPosition` | select | Position | `position` on `> .bricks-slider-playback` |
+| `playbackControlTop` | number | Top | `top` on `> .bricks-slider-playback`, `bottom` on `> .bricks-slider-playback` |
+| `playbackControlRight` | number | Right | `right` on `> .bricks-slider-playback`, `left` on `> .bricks-slider-playback` |
+| `playbackControlBottom` | number | Bottom | `bottom` on `> .bricks-slider-playback`, `top` on `> .bricks-slider-playback` |
+| `playbackControlLeft` | number | Left | `left` on `> .bricks-slider-playback`, `right` on `> .bricks-slider-playback` |
 | `rewind` | checkbox | Rewind | — |
 | `rewindByDrag` | checkbox | Rewind by drag | — |
 | `rewindSpeed` | number | Speed in ms | — |
@@ -50,18 +60,19 @@
 | `arrowColor` | color | Color | `color` on `> .splide__arrows > .splide__arrow`, `fill` on `> .splide__arrows > .splide__arrow\{pseudo\} svg` |
 | `arrowSize` | number | Size | `font-size` on `> .splide__arrows > .splide__arrow`, `height` on `> .splide__arrows > .splide__arrow svg`, `width` on `> .splide__arrows > .splide__arrow svg`, `min-height` on `> .splide__arrows > .splide__arrow`, `min-width` on `> .splide__arrows > .splide__arrow` |
 | `arrowTextShadow` | text-shadow | Text shadow | `text-shadow` on `> .splide__arrows > .splide__arrow` |
+| `arrowTypography` | typography | Typography | `font` on `> .splide__arrows > .splide__arrow` |
 | `arrowDisabledBackground` | color | Background | `background-color` on `> .splide__arrows > .splide__arrow:disabled` |
 | `arrowDisabledBorder` | border | Border | `border` on `> .splide__arrows > .splide__arrow:disabled` |
 | `arrowDisabledColor` | color | Color | `color` on `> .splide__arrows > .splide__arrow:disabled`, `fill` on `> .splide__arrows > .splide__arrow:disabled svg` |
 | `arrowDisabledOpacity` | number | Opacity | `opacity` on `> .splide__arrows > .splide__arrow:disabled` |
 | `prevArrow` | icon | Prev arrow | `—` on `> .splide__arrows > .splide__arrow--prev > *` |
-| `prevArrowTop` | number | prevArrowTop | `top` on `> .splide__arrows > .splide__arrow--prev` |
+| `prevArrowTop` | number | Top | `top` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowRight` | number | Right | `right` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowBottom` | number | Bottom | `bottom` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowLeft` | number | Left | `left` on `> .splide__arrows > .splide__arrow--prev` |
 | `prevArrowTransform` | transform | Transform | `transform` on `> .splide__arrows > .splide__arrow--prev` |
 | `nextArrow` | icon | Next arrow | `—` on `> .splide__arrows > .splide__arrow--next > *` |
-| `nextArrowTop` | number | nextArrowTop | `top` on `> .splide__arrows > .splide__arrow--next` |
+| `nextArrowTop` | number | Top | `top` on `> .splide__arrows > .splide__arrow--next` |
 | `nextArrowRight` | number | Right | `right` on `> .splide__arrows > .splide__arrow--next` |
 | `nextArrowBottom` | number | Bottom | `bottom` on `> .splide__arrows > .splide__arrow--next` |
 | `nextArrowLeft` | number | Left | `left` on `> .splide__arrows > .splide__arrow--next` |
@@ -76,7 +87,7 @@
 | `paginationWidthActive` | number | Width | `width` on `> .splide__pagination .splide__pagination__page.is-active` |
 | `paginationColorActive` | color | Color | `color` on `> .splide__pagination .splide__pagination__page.is-active`, `background-color` on `> .splide__pagination .splide__pagination__page.is-active` |
 | `paginationBorderActive` | border | Border | `border` on `> .splide__pagination .splide__pagination__page.is-active` |
-| `paginationTop` | number | paginationTop | `top` on `> .splide__pagination`, `bottom` on `> .splide__pagination` |
+| `paginationTop` | number | Top | `top` on `> .splide__pagination`, `bottom` on `> .splide__pagination` |
 | `paginationRight` | number | Right | `right` on `> .splide__pagination`, `left` on `> .splide__pagination`, `transform` on `> .splide__pagination` |
 | `paginationBottom` | number | Bottom | `bottom` on `> .splide__pagination` |
 | `paginationLeft` | number | Left | `left` on `> .splide__pagination`, `right` on `> .splide__pagination`, `transform` on `> .splide__pagination` |

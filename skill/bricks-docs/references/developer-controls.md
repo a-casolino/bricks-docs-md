@@ -1,40 +1,3 @@
-# Align Items Control (Flexbox)
-
-Source: https://academy.bricksbuilder.io/developer/controls/align-items-control/
-
-*Reference for the Bricks Align Items Control (Flexbox) control, including its options, CSS mapping, and usage in custom elements.*
-
-Use the align-items control to allow users to set the `align-items` CSS property (alignment along the [cross-axis](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)) of your CSS flexbox layout.
-
-There is also a [`justify-content`](https://academy.bricksbuilder.io/developer/controls/justify-content-control/) control to allow users to set the alignment along the main axis of your CSS flexbox layout:
-
-```php
-public function set_controls() {
-  $this->controls['alignItems'] = [ // Setting key
-    'tab'   => 'content',
-    'label' => esc_html__( 'Align items', 'bricks' ),
-    'type'  => 'align-items',
-    'css'   => [
-      [
-        'property' => 'align-items',
-        'selector' => '.flexbox-wrapper',
-      ],
-    ],
-    // 'isHorizontal' => false,
-    // 'exclude' => [
-      // 'flex-start',
-      // 'center',
-      // 'flex-end',
-      // 'space-between',
-      // 'space-around',
-      // 'space-evenly',
-    // ],
-  ];
-}
-```
-
----
-
 # Apply Control
 
 Source: https://academy.bricksbuilder.io/developer/controls/apply-control/
@@ -51,47 +14,6 @@ $this->controls['apply'] = [
   'label' => esc_html__( 'Apply preview', 'bricks' ),
 ];
 ```
-
----
-
-# Audio Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/audio-control/
-
-*Reference for the Bricks Audio control, including its options, CSS mapping, and usage in custom elements.*
-
-The audio control lets you select an audio file from the media library. It also gives you various options to show/hide artist and title, choose between a light/dark theme, autoplay the audio file, etc. It has no custom control parameters.
-
-```php
-class Prefix_Element_Audio extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['file'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Audio file', 'bricks' ),
-      'type' => 'audio',
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    $settings = $this->settings;
-
-    if ( isset( $settings['file']['url'] ) ) {
-      echo wp_audio_shortcode( [
-        'src'      => $settings['file']['url'],
-        'loop'     => isset( $settings['loop'] ) ? $settings['loop'] : false,
-        'autoplay' => isset( $settings['autoplay'] ) ? $settings['autoplay'] : false,
-        'preload'  => isset( $settings['preload'] ) ? $settings['preload'] : 'none',
-      ] );
-    }
-  }
-}
-```
-
-### Resources
-
-[https://codex.wordpress.org/Function_Reference/wp_audio_shortcode](https://codex.wordpress.org/Function_Reference/wp_audio_shortcode)
 
 ---
 
@@ -175,6 +97,47 @@ class Prefix_Element_Background extends \Bricks\Element {
   }
 }
 ```
+
+---
+
+# Audio Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/audio-control/
+
+*Reference for the Bricks Audio control, including its options, CSS mapping, and usage in custom elements.*
+
+The audio control lets you select an audio file from the media library. It also gives you various options to show/hide artist and title, choose between a light/dark theme, autoplay the audio file, etc. It has no custom control parameters.
+
+```php
+class Prefix_Element_Audio extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['file'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Audio file', 'bricks' ),
+      'type' => 'audio',
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    $settings = $this->settings;
+
+    if ( isset( $settings['file']['url'] ) ) {
+      echo wp_audio_shortcode( [
+        'src'      => $settings['file']['url'],
+        'loop'     => isset( $settings['loop'] ) ? $settings['loop'] : false,
+        'autoplay' => isset( $settings['autoplay'] ) ? $settings['autoplay'] : false,
+        'preload'  => isset( $settings['preload'] ) ? $settings['preload'] : 'none',
+      ] );
+    }
+  }
+}
+```
+
+### Resources
+
+[https://codex.wordpress.org/Function_Reference/wp_audio_shortcode](https://codex.wordpress.org/Function_Reference/wp_audio_shortcode)
 
 ---
 
@@ -362,113 +325,38 @@ class Prefix_Element_Code extends \Bricks\Element {
 
 ---
 
-# Datepicker Control
+# Align Items Control (Flexbox)
 
-Source: https://academy.bricksbuilder.io/developer/controls/datepicker-control/
+Source: https://academy.bricksbuilder.io/developer/controls/align-items-control/
 
-*Reference for the Bricks Datepicker control, including its options, CSS mapping, and usage in custom elements.*
+*Reference for the Bricks Align Items Control (Flexbox) control, including its options, CSS mapping, and usage in custom elements.*
 
-The datepicker control provides a great interface for selecting a specific date and time and outputting it in the [format of your choice](http://hilios.github.io/jQuery.countdown/documentation.html#directives).
+Use the align-items control to allow users to set the `align-items` CSS property (alignment along the [cross-axis](https://developer.mozilla.org/en-US/docs/Web/CSS/align-items)) of your CSS flexbox layout.
 
-The Datepicker control leverages the Flatpickr library to offer a robust date selection interface. Since Bricks 1.9.8 an `options` property has been added which allows for further customization.
-
-## Properties:
-
-### Property: options (since 1.9.8)
-
-- **Type:** array (associative)
-- **Description:** Enables customization of the datepicker by passing an associative array of options defined in the Flatpickr library.
-- **Default values:**
-  - **enableTime:** Defaults to `true` unless explicitly set through a passed property.
-  - **altInput:** Defaults to `true` unless specified otherwise through a passed property.
-
-**Example usage:**
+There is also a [`justify-content`](https://academy.bricksbuilder.io/developer/controls/justify-content-control/) control to allow users to set the alignment along the main axis of your CSS flexbox layout:
 
 ```php
-$this->controls['date'] = [
-  'tab' => 'content',
-  'label' => esc_html__('Date', 'bricks'),
-  'type' => 'datepicker',
-  'options' => [
-    'enableTime' => true,  // Enables time selection.
-    'time_24hr' => true,   // Displays time picker in 24-hour mode.
-    'noCalendar' => true   // Hides the calendar day selection.
-  ]
-];
-```
-
-In this example, the `options` array is configured to create a time picker that operates in 24-hour format without showing a calendar for day selection. The `enableTime` option is set to true to ensure time can be selected, `time_24hr` is enabled for 24-hour time format, and `noCalendar` is set to true to hide the calendar component. Adjust the `options` array as needed to customize the datepicker to meet different requirements.
-
-For a full list of customizable options available in Flatpickr, please refer to the [Flatpickr Options documentation](https://flatpickr.js.org/options/).
-
-### Property: enableTime
-
-- **Type:** boolean
-- **Description:** Determines whether time selection is enabled. Overridden if any settings are passed in the `options` property.
-- **Default:** true
-
-### Property: altInput
-
-- **Type:** boolean
-- **Description:** Enables an alternative, more user-friendly input style. Overridden if any settings are passed in the `options` property.
-- **Default:** true
-
-## Example: Countdown element
-
-```php
-// Example: Countdown element
-class Prefix_Element_Countdown extends \Bricks\Element {
-  public $category = 'general';
-  public $name     = 'countdown';
-  public $icon     = 'ti-timer';
-  public $scripts  = ['bricksCountdown'];
-
-  public function get_label() {
-    return esc_html__( 'Countdown', 'bricks' );
-  }
-
-  public function set_controls() {
-    $this->controls['date'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Date', 'bricks' ),
-      'type' => 'datepicker',
-      'options' => ['enableTime' => true, 'altInput' => true],
-      'default' => '2019-01-01 12:00',
-    ];
-
-    $this->controls['format'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Format', 'bricks' ),
-      'type' => 'text',
-      'default' => '%D days %H hours %M minutes %S seconds.',
-      'description' => sprintf(
-        '%s <a target="_blank" href="http://hilios.github.io/jQuery.countdown/documentation.html#directives">%s</a>.',
-        esc_html__( 'For formatting options see', 'bricks' ),
-        esc_html__( 'directives', 'bricks' )
-      ),
-    ];
-  }
-
-  public function render() {
-    $this->set_attribute( 'wrapper', 'class', 'countdown-wrapper' );
-
-    $countdown_options = [
-      'date' => isset( $this->settings['date'] ) ? $this->settings['date'] : '',
-      'format' => isset( $this->settings['format'] ) ? $this->settings['format'] : '',
-    ];
-
-    $this->set_attribute( 'wrapper', 'data-bricks-countdown-options', wp_json_encode( $countdown_options ) );
-
-    // Render
-    if ( ! isset( $this->settings['date'] ) || ! isset( $this->settings['format'] ) ) {
-      return $this->render_element_placeholder( [
-        'icon-class' => 'ti-timer',
-        'text'       => esc_html__( 'No date/format set.', 'bricks' ),
-      ] );
-    } else {
-      echo '<div ' . $this->render_attributes( 'wrapper' ) . '></div>';
-    }
-  }
+public function set_controls() {
+  $this->controls['alignItems'] = [ // Setting key
+    'tab'   => 'content',
+    'label' => esc_html__( 'Align items', 'bricks' ),
+    'type'  => 'align-items',
+    'css'   => [
+      [
+        'property' => 'align-items',
+        'selector' => '.flexbox-wrapper',
+      ],
+    ],
+    // 'isHorizontal' => false,
+    // 'exclude' => [
+      // 'flex-start',
+      // 'center',
+      // 'flex-end',
+      // 'space-between',
+      // 'space-around',
+      // 'space-evenly',
+    // ],
+  ];
 }
 ```
 
@@ -567,54 +455,6 @@ add_filter( 'bricks/builder/color_palette', function( $colors ) {
 > **Note**
 >
 > If you have saved any custom colors with the builder you need to reset your global settings in order for your new default colors to take effect.
-
----
-
-# Dimensions Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/dimensions-control/
-
-*Reference for the Bricks Dimensions control, including its options, CSS mapping, and usage in custom elements.*
-
-The dimensions control is perfect for adding multi-directional CSS properties such as margin and padding (top/right/bottom/left). You can set the directions to anything you want via the `directions` property.
-
-```php
-class Prefix_Element_Dimensions extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['exampleDimensions'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Title padding', 'bricks' ),
-      'type' => 'dimensions',
-      'css' => [
-        [
-          'property' => 'padding',
-          'selector' => '.prefix-element-dimensions-title',
-        ]
-      ],
-      'default' => [
-        'top' => '30px',
-        'right' => 0,
-        'bottom' => '10em',
-        'left' => 0,
-      ],
-      // 'unitless' => false, // false by default
-      // Custom directions
-      // 'directions' => [
-        // 'offsetX' => esc_html__( 'Offset X', 'bricks' ),
-        // 'offsetY' => esc_html__( 'Offset Y', 'bricks' ),
-        // 'spread'  => esc_html__( 'Spread', 'bricks' ),
-        // 'blur'    => esc_html__( 'Offset Y', 'bricks' ),
-      // ],
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    echo '<h5 class="prefix-element-dimensions-title">' . get_bloginfo( 'name' ) . '</h5>';
-  }
-}
-```
 
 ---
 
@@ -856,35 +696,112 @@ class Prefix_Element_Filters extends \Bricks\Element {
 
 ---
 
-# Gradient Control
+# Datepicker Control
 
-Source: https://academy.bricksbuilder.io/developer/controls/gradient-control/
+Source: https://academy.bricksbuilder.io/developer/controls/datepicker-control/
 
-*Reference for the Bricks Gradient control, including its options, CSS mapping, and usage in custom elements.*
+*Reference for the Bricks Datepicker control, including its options, CSS mapping, and usage in custom elements.*
 
-The gradient control lets you define an unlimited number of gradients that you can apply to text, background, and as an overlay.
+The datepicker control provides a great interface for selecting a specific date and time and outputting it in the [format of your choice](http://hilios.github.io/jQuery.countdown/documentation.html#directives).
 
-For generated gradients, you can set the CSS selector, adjust the angle between 0 and 360°, and set a color stop for each color. Since Bricks 2.5, the **Custom** type accepts complete gradient values and CSS variable references. See [Custom gradients](https://academy.bricksbuilder.io/builder/styling/gradients-overlays/#custom-gradients) for the Builder workflow.
+The Datepicker control leverages the Flatpickr library to offer a robust date selection interface. Since Bricks 1.9.8 an `options` property has been added which allows for further customization.
+
+## Properties:
+
+### Property: options (since 1.9.8)
+
+- **Type:** array (associative)
+- **Description:** Enables customization of the datepicker by passing an associative array of options defined in the Flatpickr library.
+- **Default values:**
+  - **enableTime:** Defaults to `true` unless explicitly set through a passed property.
+  - **altInput:** Defaults to `true` unless specified otherwise through a passed property.
+
+**Example usage:**
 
 ```php
-class Prefix_Element_Gradient extends \Bricks\Element {
-  // Set builder controls
+$this->controls['date'] = [
+  'tab' => 'content',
+  'label' => esc_html__('Date', 'bricks'),
+  'type' => 'datepicker',
+  'options' => [
+    'enableTime' => true,  // Enables time selection.
+    'time_24hr' => true,   // Displays time picker in 24-hour mode.
+    'noCalendar' => true   // Hides the calendar day selection.
+  ]
+];
+```
+
+In this example, the `options` array is configured to create a time picker that operates in 24-hour format without showing a calendar for day selection. The `enableTime` option is set to true to ensure time can be selected, `time_24hr` is enabled for 24-hour time format, and `noCalendar` is set to true to hide the calendar component. Adjust the `options` array as needed to customize the datepicker to meet different requirements.
+
+For a full list of customizable options available in Flatpickr, please refer to the [Flatpickr Options documentation](https://flatpickr.js.org/options/).
+
+### Property: enableTime
+
+- **Type:** boolean
+- **Description:** Determines whether time selection is enabled. Overridden if any settings are passed in the `options` property.
+- **Default:** true
+
+### Property: altInput
+
+- **Type:** boolean
+- **Description:** Enables an alternative, more user-friendly input style. Overridden if any settings are passed in the `options` property.
+- **Default:** true
+
+## Example: Countdown element
+
+```php
+// Example: Countdown element
+class Prefix_Element_Countdown extends \Bricks\Element {
+  public $category = 'general';
+  public $name     = 'countdown';
+  public $icon     = 'ti-timer';
+  public $scripts  = ['bricksCountdown'];
+
+  public function get_label() {
+    return esc_html__( 'Countdown', 'bricks' );
+  }
+
   public function set_controls() {
-    $this->controls['exampleGradient'] = [
+    $this->controls['date'] = [
       'tab' => 'content',
-      'label' => esc_html__( 'Gradient', 'bricks' ),
-      'type' => 'gradient',
-      'css' => [
-        [
-          'property' => 'background-image',
-        ],
-      ],
+      'label' => esc_html__( 'Date', 'bricks' ),
+      'type' => 'datepicker',
+      'options' => ['enableTime' => true, 'altInput' => true],
+      'default' => '2019-01-01 12:00',
+    ];
+
+    $this->controls['format'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Format', 'bricks' ),
+      'type' => 'text',
+      'default' => '%D days %H hours %M minutes %S seconds.',
+      'description' => sprintf(
+        '%s <a target="_blank" href="http://hilios.github.io/jQuery.countdown/documentation.html#directives">%s</a>.',
+        esc_html__( 'For formatting options see', 'bricks' ),
+        esc_html__( 'directives', 'bricks' )
+      ),
     ];
   }
 
-  // Render element HTML
   public function render() {
-    echo get_bloginfo( 'name' );
+    $this->set_attribute( 'wrapper', 'class', 'countdown-wrapper' );
+
+    $countdown_options = [
+      'date' => isset( $this->settings['date'] ) ? $this->settings['date'] : '',
+      'format' => isset( $this->settings['format'] ) ? $this->settings['format'] : '',
+    ];
+
+    $this->set_attribute( 'wrapper', 'data-bricks-countdown-options', wp_json_encode( $countdown_options ) );
+
+    // Render
+    if ( ! isset( $this->settings['date'] ) || ! isset( $this->settings['format'] ) ) {
+      return $this->render_element_placeholder( [
+        'icon-class' => 'ti-timer',
+        'text'       => esc_html__( 'No date/format set.', 'bricks' ),
+      ] );
+    } else {
+      echo '<div ' . $this->render_attributes( 'wrapper' ) . '></div>';
+    }
   }
 }
 ```
@@ -931,6 +848,41 @@ class Prefix_Element_Icon extends \Bricks\Element {
     if ( isset( $this->settings['exampleIcon'] ) ) {
       Helpers::render_control_icon( $settings['exampleIcon'], ['test-class', 'test-class-2'] );
     }
+  }
+}
+```
+
+---
+
+# Gradient Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/gradient-control/
+
+*Reference for the Bricks Gradient control, including its options, CSS mapping, and usage in custom elements.*
+
+The gradient control lets you define an unlimited number of gradients that you can apply to text, background, and as an overlay.
+
+For generated gradients, you can set the CSS selector, adjust the angle between 0 and 360°, and set a color stop for each color. Since Bricks 2.5, the **Custom** type accepts complete gradient values and CSS variable references. See [Custom gradients](https://academy.bricksbuilder.io/builder/styling/gradients-overlays/#custom-gradients) for the Builder workflow.
+
+```php
+class Prefix_Element_Gradient extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleGradient'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Gradient', 'bricks' ),
+      'type' => 'gradient',
+      'css' => [
+        [
+          'property' => 'background-image',
+        ],
+      ],
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    echo get_bloginfo( 'name' );
   }
 }
 ```
@@ -986,6 +938,54 @@ class Prefix_Element_Image extends \Bricks\Element {
     } else {
       esc_html_e( 'No image selected.', 'bricks' );
     }
+  }
+}
+```
+
+---
+
+# Dimensions Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/dimensions-control/
+
+*Reference for the Bricks Dimensions control, including its options, CSS mapping, and usage in custom elements.*
+
+The dimensions control is perfect for adding multi-directional CSS properties such as margin and padding (top/right/bottom/left). You can set the directions to anything you want via the `directions` property.
+
+```php
+class Prefix_Element_Dimensions extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleDimensions'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Title padding', 'bricks' ),
+      'type' => 'dimensions',
+      'css' => [
+        [
+          'property' => 'padding',
+          'selector' => '.prefix-element-dimensions-title',
+        ]
+      ],
+      'default' => [
+        'top' => '30px',
+        'right' => 0,
+        'bottom' => '10em',
+        'left' => 0,
+      ],
+      // 'unitless' => false, // false by default
+      // Custom directions
+      // 'directions' => [
+        // 'offsetX' => esc_html__( 'Offset X', 'bricks' ),
+        // 'offsetY' => esc_html__( 'Offset Y', 'bricks' ),
+        // 'spread'  => esc_html__( 'Spread', 'bricks' ),
+        // 'blur'    => esc_html__( 'Offset Y', 'bricks' ),
+      // ],
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    echo '<h5 class="prefix-element-dimensions-title">' . get_bloginfo( 'name' ) . '</h5>';
   }
 }
 ```
@@ -1420,74 +1420,6 @@ class Prefix_Element_Posts extends \Bricks\Element {
 
 ---
 
-# SVG Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/svg-control/
-
-*Reference for the Bricks SVG control, including its options, CSS mapping, and usage in custom elements.*
-
-The SVG control lets you select an SVG (Scalable Vector Graphic) file from the media library. The selected SVG returns an array with the following keys:
-
-- `id` (media library item ID)
-- `filename`
-- `url`
-
-We recommend rendering the SVG inline as shown in the code example below. This way you can easily customize it via CSS.
-
-```php
-class Prefix_Element_Svg extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['exampleSvg'] = [
-      'tab' => 'content',
-      'type' => 'svg',
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    if ( isset( $this->settings['exampleSvg']['url'] ) ) {
-      echo file_get_contents( esc_url( $this->settings['exampleSvg']['url'] ) );
-    } else {
-      esc_html_e( 'No SVG selected.', 'bricks' );
-    }
-  }
-}
-```
-
-### Resources
-
-- [https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg)
-- [https://css-tricks.com/using-svg/](https://css-tricks.com/using-svg/)
-
----
-
-# Text Align Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/text-align-control/
-
-*Reference for the Bricks Text Align control, including its options, CSS mapping, and usage in custom elements.*
-
-Use the **text-align** control to allow users to set the text-align CSS property like so:
-
-```php
-public function set_controls() {
-  $this->controls['textAlign'] = [ // Setting key
-    'tab' => 'content',
-    'label' => esc_html__( 'Text align', 'bricks' ),
-    'type' => 'text-align',
-    'css' => [
-      [
-        'property' => 'text-align',
-        'selector' => '.text-wrapper',
-      ],
-    ],
-  ];
-}
-```
-
----
-
 # Slider Control
 
 Source: https://academy.bricksbuilder.io/developer/controls/slider-control/
@@ -1542,6 +1474,32 @@ class Prefix_Element_Slider extends \Bricks\Element {
 
 ---
 
+# Text Align Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/text-align-control/
+
+*Reference for the Bricks Text Align control, including its options, CSS mapping, and usage in custom elements.*
+
+Use the **text-align** control to allow users to set the text-align CSS property like so:
+
+```php
+public function set_controls() {
+  $this->controls['textAlign'] = [ // Setting key
+    'tab' => 'content',
+    'label' => esc_html__( 'Text align', 'bricks' ),
+    'type' => 'text-align',
+    'css' => [
+      [
+        'property' => 'text-align',
+        'selector' => '.text-wrapper',
+      ],
+    ],
+  ];
+}
+```
+
+---
+
 # Text Control
 
 Source: https://academy.bricksbuilder.io/developer/controls/text-control/
@@ -1578,6 +1536,48 @@ class Prefix_Element_Text extends \Bricks\Element {
       : __( 'No text provided.', 'bricks' );
 
     echo '<div ' . $this->render_attributes( '_root' ) . '>' . esc_html( $text ) . '</div>';
+  }
+}
+```
+
+### Resources
+
+- [https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg)
+- [https://css-tricks.com/using-svg/](https://css-tricks.com/using-svg/)
+
+---
+
+# SVG Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/svg-control/
+
+*Reference for the Bricks SVG control, including its options, CSS mapping, and usage in custom elements.*
+
+The SVG control lets you select an SVG (Scalable Vector Graphic) file from the media library. The selected SVG returns an array with the following keys:
+
+- `id` (media library item ID)
+- `filename`
+- `url`
+
+We recommend rendering the SVG inline as shown in the code example below. This way you can easily customize it via CSS.
+
+```php
+class Prefix_Element_Svg extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleSvg'] = [
+      'tab' => 'content',
+      'type' => 'svg',
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    if ( isset( $this->settings['exampleSvg']['url'] ) ) {
+      echo file_get_contents( esc_url( $this->settings['exampleSvg']['url'] ) );
+    } else {
+      esc_html_e( 'No SVG selected.', 'bricks' );
+    }
   }
 }
 ```

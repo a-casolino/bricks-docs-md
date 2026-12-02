@@ -166,6 +166,14 @@ This CSS is output with that Theme Style. It is not breakpoint-aware in the same
 
 Use the Stylesheet group for CSS that belongs to the same Theme Style context. Use global custom CSS for site-wide code that should not depend on Theme Style conditions.
 
+## Links and Buttons in WordPress content {#links-and-buttons}
+
+The **Links** group styles ordinary text links in supported content elements. Its default selector excludes Bricks Buttons inside WordPress-sourced Post Content, including Buttons rendered as component blocks or shortcodes. Those Buttons keep their Button and component styles.
+
+Use **Elements > Button** or the Button's own style controls and global classes to style Buttons. If a site deliberately needs Link styles on Buttons, add an explicit selector under **Links > Link: CSS selectors**, or use the [`bricks/link_css_selectors` filter](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-link_css_selectors/).
+
+When upgrading a site that previously relied on Link typography for these Buttons, review their appearance. If the site uses [external CSS files](https://academy.bricksbuilder.io/builder/setup/settings/#css-loading-method), regenerate Bricks CSS files after updating.
+
 ## Typography notes
 
 Theme Styles can set typography defaults for HTML, body text, headings, links, and element-specific typography controls.

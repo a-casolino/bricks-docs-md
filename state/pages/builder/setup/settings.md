@@ -430,9 +430,9 @@ See [Global data revisions](https://academy.bricksbuilder.io/builder/interface/g
 - **Dropdown: Hide dynamic data label**: Hides the human-readable label and shows only the tag key in the dropdown.
 - **Dropdown: Expand panel when dropdown is visible**: Widens the control panel when the dynamic data dropdown is open so more items are visible.
 
-### Global data sync <span title="Experimental">experimental</span>
+### Global data sync
 
-When multiple people work in the builder at the same time, saves can overwrite each other's global class changes. Enabling this syncs global classes on every builder save across all open builder instances.
+Since Bricks 2.5, conflict-safe saving for shared data is always active. The experimental toggle has been removed. Bricks merges changes to different shared items and asks you to resolve competing changes to the same item. See [Saving shared data from multiple Builder sessions](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts).
 
 ### CSS Sync <span title="Experimental">experimental</span> {#css-sync}
 
