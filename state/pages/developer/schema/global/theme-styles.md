@@ -34,8 +34,8 @@ Theme style controls for the "accordion" section. Default CSS selector: .brxe-ac
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `accordionIcon` | icon | Icon | — |
-| `accordionIconExpanded` | icon | Icon expanded | — |
+| `accordionIcon` | icon | Icon | `—` on `:where(.accordion-title > svg.icon:not(.expanded))` |
+| `accordionIconExpanded` | icon | Icon expanded | `—` on `:where(.accordion-title > svg.icon.expanded)` |
 | `titleTypography` | typography | Title typography | `font` on `.accordion-title .title` |
 | `subtitleTypography` | typography | Subtitle typography | `font` on `.accordion-subtitle` |
 | `contentTypography` | typography | Content typography | `font` on `.accordion-content-wrapper` |

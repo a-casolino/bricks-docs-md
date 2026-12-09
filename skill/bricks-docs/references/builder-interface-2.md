@@ -1,212 +1,99 @@
-# Review Links
+# Explore Alternatives and Compare
 
-Source: https://academy.bricksbuilder.io/builder/interface/review-links/
+Source: https://academy.bricksbuilder.io/builder/interface/explore-alternatives/
 
-*Share a saved Bricks draft or site version with someone without a WordPress login, set its expiry, and turn access off.*
+*Preview alternative copy and styles, compare drafts with the live site, and apply a chosen combination before publishing.*
 
-Review links let a client or teammate view a saved [page draft](https://academy.bricksbuilder.io/builder/interface/drafts/) or [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) without a WordPress login. They can browse the design, but cannot edit it, publish it, submit forms, or leave comments inside Bricks.
+Explore lets you try prepared alternatives, such as two headlines or several accent colors, on a draft. Compare shows up to four views of the same page so you can inspect different combinations, [page drafts](https://academy.bricksbuilder.io/builder/interface/drafts/), [site versions](https://academy.bricksbuilder.io/builder/interface/site-versions/), or the live site together.
 
-Available since Bricks 2.5. Review links require the experimental Drafts feature and are disabled by default.
+## Requirements
 
-## Enable review links {#enable}
+Explore and Compare are available in Bricks 2.5 with **Enable drafts** turned on under **Bricks → Settings → Builder**. Drafts are experimental and disabled by default.
 
-In **Bricks > Settings > Builder > Drafts**, enable **Enable drafts**, then **Enable review links**, and save the settings.
+You need an active draft or site version that your account can edit. The **Explore alternatives** entry appears only when that version already contains alternatives. **Compare with live** works without alternatives.
 
-To create a link, you must be allowed to edit the draft or site version you are sharing. A link does not give the recipient Builder access.
+Alternative groups are currently created through [Bricks abilities](https://academy.bricksbuilder.io/builder/features/ai-abilities-and-skills/), for example by a connected AI assistant using `bricks/create-alternatives`. The Builder provides the interface for previewing and applying those groups; it does not have controls for creating groups or writing their choices manually.
 
-## Create and copy a link {#create}
+## Prepare alternatives
 
-1. Open the draft or site version in the Builder and save the changes you want reviewed.
-2. Open the version menu before **Save**, then choose **Review links…**. Bricks opens **Versions** with that version selected. Alternatively, use **Manage versions…** and select it from the list on the left.
-3. In **Review links** on the right, set **Expires after** to **1 day**, **7 days**, **14 days**, or **30 days**. The default is **7 days**.
-4. Click **Create review link**.
-5. Click **Copy** and send the generated link to your reviewer.
+Each **group** represents one decision, such as Headline or Accent color. Each **choice** contains proposed changes to existing element settings, global class settings, or variable values. You can select one choice per group and combine choices from different groups.
 
-Copy the link while it is shown. Bricks displays the full link only once; the list retains its expiry and active/inactive status. If you did not keep the link, create another one.
+For example, ask a connected assistant:
 
-Anyone who receives the link can use it until it expires or is turned off. Share it only with the people who should see the work.
+> In the page's draft, prepare two headline alternatives and two accent-color alternatives. Keep the existing elements. Put headlines and colors in separate groups so I can mix them, and give me the Explore and Compare links.
 
-![Review-link controls with a seven-day expiry and active links that can be turned off.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-link-settings.webp)
+The assistant can use an existing page draft, create one if needed, or work in a specified site version. Preparing alternatives saves the options for review without applying their proposed changes.
 
-A link opens the saved version, not unsaved canvas edits. Further saves to that version appear when the reviewer reloads or revisits it. Use a separate named site version if another round of edits must stay separate from the work already under review.
+## Open Explore or Compare
 
-## What the reviewer sees {#reviewer}
+While editing a draft or site version, open the version menu beside Save:
 
-The link opens the frontend without the WordPress admin bar. A small **Review** panel shows the version name and **Available until** date. **Hide** collapses it; **Show review panel** opens it again.
+- Choose **Explore alternatives** to preview its groups in one view.
+- Choose **Compare with live** to open the version and live page together.
 
-The reviewer can follow links on the same site while staying in the review. A page-draft link starts on that page; a site-version link starts at the site's homepage. A page draft can be reviewed before its page is published, but the link does not unlock unrelated private or unpublished posts.
+These views open over the Builder. If the current draft has unsaved edits, Bricks saves them into the draft before opening the view. Click **Close** to return to editing.
 
-**Leave review** returns to the corresponding live URL. An unpublished page may have no public live page to show.
-
-![An anonymous review showing the Atelier North service cards and the Autumn services Review panel.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-frontend.webp)
-
-If the version contains alternatives, the panel offers **Explore alternatives**. The reviewer can inspect different combinations and comparisons, but cannot apply one to the draft or record a preferred choice in Bricks. See [Explore Alternatives and Compare](https://academy.bricksbuilder.io/builder/interface/explore-alternatives/).
-
-Review links are view-only, including when opened by a logged-in editor. They do not provide comments, an approval button, or a “choose this version” submission. Collect feedback through your usual email or project conversation. Forms in a review do not submit.
-
-## Expiry and turning links off {#expiry}
-
-Open **Versions**, select the shared draft or version, then find its **Review links** list. **Active until** shows the expiry. Click **Turn off** to stop a link before that date.
-
-The person who created a link, or an administrator who retains access to its version, can turn it off. Create a new link when you need a later expiry; the existing link is not extended.
-
-A link stops working when:
-
-- Its expiry is reached or it is turned off.
-- The draft or version is discarded.
-- A publish succeeds, including publishing a site version that remains open for further work.
-- Its creator loses permission to edit that draft or version.
-- Drafts or review links are disabled in Bricks settings.
-
-The recipient then sees **Review link unavailable** and can request a new link. After publishing a site version, create a fresh link for the next review so the old one cannot expose later work.
-
----
-
-# Keyboard Shortcuts
-
-Source: https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/
-
-*Customize Bricks keyboard shortcuts, restore defaults, share your settings, and use shortcuts with Builder Interface profiles.*
-
-Keyboard shortcuts let you save, open panels, edit elements, and move through the builder without reaching for the toolbar. In Bricks 2.5, you can change, disable, restore, import, and export those shortcuts.
-
-`CMD` means Command on macOS. Use `CTRL` on Windows and Linux. The shortcuts below show the Bricks defaults; your personal settings or an assigned [Builder Interface profile](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/) can change them.
-
-## Open Keyboard shortcuts
-
-Open **Manage** in the builder toolbar, then click **Keyboard shortcuts**. It is also available from the [Command Palette](https://academy.bricksbuilder.io/builder/interface/command-palette/).
+In **Manage versions**, select a version and click **Compare**. An editor can also open an Explore or Compare link returned by the connected assistant. These editor links require a login and permission to edit the version; use a [review link](#review-links) for someone without an account.
 
 <div className="screenshot screenshot--control-panel">
 
-![The builder settings list with Keyboard shortcuts directly below Filter Manager.](https://academy.bricksbuilder.io/assets/keyboard-shortcuts/keyboard-shortcuts-settings.webp)
+![The compact draft menu with Publish, Discard, Compare with live, and Explore alternatives.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/draft-menu.webp)
 
 </div>
 
-The manager lists commands by category. Search for an action or shortcut, or select a category such as **Workspace**, **Editing**, or **Elements**. To find a command by pressing its keys, click the keyboard icon beside Search, then press the combination. Press `ESC` to clear the recorded search.
+## Try a combination
 
-Each row shows the action, its context, the source of its shortcut, and the current key combination. The notice above the list tells you whether you are editing personal shortcuts or a Builder Interface draft.
+The options panel shows the active view's groups. Select a choice under each group you want to change. Choose **As drafted** to show that group's current saved draft values without an alternative applied.
 
-![The Keyboard shortcuts manager with personal shortcut settings, category filters, and Disable and Reset controls.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-manager.webp)
+For example, select the second Headline and the first Accent color. The page preview shows that combination. Switching choices previews their effect without saving those choices to the draft or publishing them.
 
-Changing your personal shortcuts requires the **Customize builder interface** permission. See [Builder access](https://academy.bricksbuilder.io/builder/interface/builder-access/) for role and user permissions.
+![Explore showing independent Headline and Accent color groups with Room to grow and Terracotta selected.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/explore-alternatives.webp)
 
-## Change a shortcut
+If a view has no alternative groups, the options panel is hidden. You can still compare its page with another view.
 
-For example, to change the Preview shortcut:
+## Compare views {#compare}
 
-1. Search for **Preview**.
-2. Click its current shortcut. The button shows **Press shortcut keys**.
-3. Press your preferred combination, such as `CMD / CTRL + ALT + U`.
-4. Click **Save**.
+Click **Add view** to copy the active view and its current choices. Then use the version selector in each view's header to choose the page's **Draft**, an available named site version, or **Live site**.
 
-The new shortcut is saved for your WordPress user account on this site. Reload the builder and press the new combination to toggle Preview.
+Click a view's header to make it active. Its border is highlighted, and the options panel changes to the groups belonging to that view's version. Each view keeps its own combination. Changing one view's version clears its previous alternative selections.
 
-![Preview remapped to Command, Option, and U.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-remap.webp)
+For example, compare:
 
-Press `ESC` to stop recording a combination. `TAB` also leaves recording and moves focus to the next control. **Cancel** closes the manager without saving your changes.
+| View | Version | Alternatives |
+| --- | --- | --- |
+| 1 | Live site | Current published page |
+| 2 | Autumn services | Clear direction headline, Forest accent |
+| 3 | Autumn services | Room to grow headline, Terracotta accent |
 
-### Disable or restore a shortcut
+The selectors offer drafts and site versions you can edit. A page draft belongs to its own page; another page's draft is not offered for this comparison. Site versions show the current page within that version.
 
-- Click the **Disable** (power) icon to disable that command's shortcut. The action remains available through its normal builder controls.
-- Click the **Reset** icon beside a command to remove your override and inherit its default again.
-- Click **Reset** in the footer to clear all your shortcut overrides.
+![Live site compared with two Autumn services combinations, with the third view active and its own choices shown.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/compare-views.webp)
 
-Click **Save** to keep disabled shortcuts or resets. Resetting shortcuts does not reset your toolbar or panel layout. If restoring a default would create a conflict, change the other conflicting shortcut first.
+Up to four views are supported. Use **Expand** to inspect one at a larger size, then **Show all views** to return. The × button removes a view from the comparison without deleting its draft or site version.
 
-### Conflicts and reserved keys
+### Responsive previews and scrolling
 
-Bricks rejects combinations that would trigger conflicting commands. The message names the conflicting command, and the existing shortcut stays unchanged. Choose a different combination or change the other command first.
+The breakpoint buttons use the site's configured Bricks breakpoints. Choosing a width changes every view together. Each page renders at that width and scales down to fit its available space, so a desktop page can remain a desktop preview inside a narrow comparison pane.
 
-![A conflict message explains that the attempted Save shortcut is already used by Command palette.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-conflict.webp)
+Scroll one page view to move the others to the same vertical position. Switching alternative choices keeps the view's scroll position where the new content allows it. Pages with different heights may not line up exactly.
 
-Some combinations are reserved for browser, operating-system, or accessibility behavior. For example, you cannot assign a global command to `CMD / CTRL + L`, which focuses the browser address bar, or to an unmodified letter. `ESC` and `TAB` keep their built-in behavior.
+## Apply a combination {#apply}
 
-A warning can appear for combinations used by text editing or browser printing. Read the warning before choosing **Use anyway**. Text and code editors keep their own editing behavior where needed, so a canvas shortcut can behave differently while you are typing in an input or editor. Copy, Paste, Undo, and Redo act on text while a text editor owns the focus.
+Select the view containing the combination you want, then click **Apply to draft**. Bricks applies that view's selected choices to its own draft or site version. Groups left on **As drafted** keep their current values. Applying requires the same permissions as editing the affected page, classes, or variables directly.
 
-## Shortcut sources and profiles
+Applying does not publish the page. Close the view to return to the Builder. If you applied choices to a different site version, select that version in the toolbar to continue editing it. Use the draft or site version's publishing workflow when it is ready.
 
-Bricks resolves shortcut settings in this order:
+Shared classes and variables follow the [drafts shared-data rules](https://academy.bricksbuilder.io/builder/interface/drafts/#shared-data): changes affecting live content stay in the draft until publication. Updates that do not affect live content are shared across the site immediately, ready to use on other pages and templates. Applying alternatives uses the same rules.
 
-1. Bricks defaults.
-2. Site defaults.
-3. Your personal preferences.
-4. An assigned Builder Interface profile.
+After applying, **As drafted** shows the updated draft. Selecting it does not undo a combination you already applied. If Bricks reports that the alternatives changed since you opened them, reload the view and review the current choices before applying again.
 
-An assigned profile takes priority for the commands it defines. Those rows show the profile name and are read-only in your personal shortcut manager. Other commands remain customizable when your permissions allow it.
+## Review links {#review-links}
 
-If a profile uses a combination assigned to another command in your preferences, Bricks suppresses the conflicting lower-priority shortcut. Your stored preference is kept. Removing the profile assignment restores it, or you can choose a different personal combination while the profile is assigned.
+With [review links](https://academy.bricksbuilder.io/builder/interface/review-links/) enabled, you can share a draft or site version with someone who does not have a WordPress login. When it contains alternatives, the review panel includes **Explore alternatives**.
 
-To include shortcuts in a reusable profile, open **Builder interface → Keyboard shortcuts → Manage**. Edit the shortcuts and click **Save** to return to the Builder Interface draft. Then save or overwrite the profile. Saving a profile does not assign it to users automatically. See [Builder Interface Customiser and Profiles](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/#keyboard-shortcuts).
+Reviewers can switch options and add views to inspect combinations within the shared version. Their view has no version selector and no **Apply to draft** button. They cannot publish, save a preferred combination, or submit comments through the review link. Ask them to send their feedback separately.
 
-## Import and export
-
-Click the import/export icon in the manager header.
-
-- **Export** downloads your shortcut customizations as a JSON file, including shortcuts you have disabled. It does not export the full workspace layout or every inherited default.
-- **Import** adds the file's customizations to your current shortcut settings. Click **Save** after a successful import to keep them.
-
-If the file contains conflicting, reserved, unsupported, or profile-managed bindings, Bricks rejects the import without applying part of the file. Export and import a full Builder Interface profile when you want to share both the workspace layout and its shortcuts.
-
-## Default shortcuts
-
-These combinations are customizable in Bricks 2.5. Actions still require the relevant builder permissions and selection or editor context.
-
-| Shortcut | Action |
-| --- | --- |
-| `CMD / CTRL + S` | Save changes |
-| `CMD / CTRL + SHIFT + S` | [Force save](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) page and shared data (conflicts still require a choice) |
-| `CMD / CTRL + K` | Open Command palette |
-| `CMD / CTRL + .` | Toggle Style Manager |
-| `CMD / CTRL + SHIFT + .` | Toggle Builder Browser |
-| `CMD / CTRL + SHIFT + L` | Open Templates in the Builder Browser |
-| `CMD / CTRL + P` | Toggle Preview |
-| `CMD / CTRL + SHIFT + V` | View on frontend |
-| `CMD / CTRL + B` | Go to the next breakpoint |
-| `CMD / CTRL + SHIFT + E` | Open Elements and focus its search |
-| `CMD / CTRL + SHIFT + C` | Open Components |
-| `CMD / CTRL + SHIFT + X` | Toggle Structure |
-| `CMD / CTRL + F` | Focus [Structure search](https://academy.bricksbuilder.io/builder/interface/structure-panel-search/) when outside a text field and there are elements to search |
-| `CMD / CTRL + SHIFT + H` | Open History |
-| `CMD / CTRL + SHIFT + F` | Search element controls |
-| `CMD / CTRL + Z` | Undo a builder change |
-| `CMD / CTRL + SHIFT + Z` | Redo a builder change |
-| `CMD / CTRL + C` | Copy selected elements |
-| `CMD / CTRL + V` | Paste copied elements |
-| `CMD / CTRL + SHIFT + D` | Duplicate selected elements |
-| `CMD / CTRL + Delete` | Delete selected elements and their children |
-| `CMD / CTRL + ENTER` | Toggle classes for the selected element |
-| `CMD / CTRL + SHIFT + G` | Open [Generate classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) for the selected element |
-| `CMD / CTRL + SHIFT + P` | Wrap the selection in the configured wrapper element |
-| `CMD / CTRL + SHIFT + ARROW LEFT` | Select the parent element |
-| `CMD / CTRL + SHIFT + ARROW RIGHT` | Select the first child element |
-| `CMD / CTRL + SHIFT + ARROW UP` | Select the previous element at the same level |
-| `CMD / CTRL + SHIFT + ARROW DOWN` | Select the next element at the same level |
-| `CMD / CTRL + ENTER` in the media picker | Insert the selected media |
-| `CMD / CTRL + R` in a focused Code control | Run code, when code execution is allowed |
-
-The same combination can serve different actions in separate contexts. For example, `CMD / CTRL + ENTER` inserts selected media while the media picker is open, and opens the classes UI when an element is selected on the canvas.
-
-## Built-in interaction keys
-
-These keys belong to focused controls, navigation, or direct manipulation and cannot be remapped. Expand **Built-in interaction keys** at the bottom of the manager to see the list.
-
-| Keys | Behavior |
-| --- | --- |
-| `ESC` | Close or dismiss the current popup or editing state |
-| `TAB` / `SHIFT + TAB` | Move keyboard focus |
-| `ENTER` / `SPACE` | Activate a focused control |
-| `ALT / OPTION + T` | Focus the builder toolbar, then use Tab to move through it |
-| `CMD / CTRL + ALT + 1–9` | Open an element-control quick-access group |
-| Number keys in Browser or Style Manager | Switch visible sections or tabs when focus is outside a text field |
-| `CMD / CTRL + ENTER` in Command palette | Insert the element structure from the focused palette |
-| `ENTER` / `SHIFT + ENTER` in Structure search | Select the next / previous match |
-| `CMD / CTRL + G` / `CMD / CTRL + SHIFT + G` in Structure search | Select the next / previous match |
-| `CMD / CTRL` while inserting | Insert outside the active parent element |
-| `SHIFT` while editing on the canvas | Use the existing precision, selection, or direct-edit modifier for that action |
-
-Arrow-key navigation, typing, and native editing shortcuts in text fields, rich-text editors, code editors, and picker lists remain owned by those interfaces.
-
-While typing in a field or editing text inline, Undo and Redo use the text editor's history. Leave the field or finish inline editing to use these shortcuts for builder changes.
+For recovering an earlier saved class, variable, component, or other shared item, use [Global data history](https://academy.bricksbuilder.io/builder/interface/global-data-history/).
 
 ---
 
@@ -490,6 +377,116 @@ In Bricks 1.11.1, we introduced the responsive control indicator which helps you
 
 ---
 
+# Review Links
+
+Source: https://academy.bricksbuilder.io/builder/interface/review-links/
+
+*Share a saved Bricks draft or site version with someone without a WordPress login, set its expiry, and turn access off.*
+
+Review links let a client or teammate view a saved [page draft](https://academy.bricksbuilder.io/builder/interface/drafts/) or [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) without a WordPress login. They can browse the design, but cannot edit it, publish it, submit forms, or leave comments inside Bricks.
+
+Available since Bricks 2.5. Review links require the experimental Drafts feature and are disabled by default.
+
+## Enable review links {#enable}
+
+In **Bricks > Settings > Builder > Drafts**, enable **Enable drafts**, then **Enable review links**, and save the settings.
+
+To create a link, you must be allowed to edit the draft or site version you are sharing. A link does not give the recipient Builder access.
+
+## Create and copy a link {#create}
+
+1. Open the draft or site version in the Builder and save the changes you want reviewed.
+2. Open the version menu before **Save**, then choose **Review links…**. Bricks opens **Versions** with that version selected. Alternatively, use **Manage versions…** and select it from the list on the left.
+3. In **Review links** on the right, set **Expires after** to **1 day**, **7 days**, **14 days**, or **30 days**. The default is **7 days**.
+4. Click **Create review link**.
+5. Click **Copy** and send the generated link to your reviewer.
+
+Copy the link while it is shown. Bricks displays the full link only once; the list retains its expiry and active/inactive status. If you did not keep the link, create another one.
+
+Anyone who receives the link can use it until it expires or is turned off. Share it only with the people who should see the work.
+
+![Review-link controls with a seven-day expiry and active links that can be turned off.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-link-settings.webp)
+
+A link opens the saved version, not unsaved canvas edits. Further saves to that version appear when the reviewer reloads or revisits it. Use a separate named site version if another round of edits must stay separate from the work already under review.
+
+## What the reviewer sees {#reviewer}
+
+The link opens the frontend without the WordPress admin bar. A small **Review** panel shows the version name and **Available until** date. **Hide** collapses it; **Show review panel** opens it again.
+
+The reviewer can follow links on the same site while staying in the review. A page-draft link starts on that page; a site-version link starts at the site's homepage. A page draft can be reviewed before its page is published, but the link does not unlock unrelated private or unpublished posts.
+
+**Leave review** returns to the corresponding live URL. An unpublished page may have no public live page to show.
+
+![An anonymous review showing the Atelier North service cards and the Autumn services Review panel.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-frontend.webp)
+
+If the version contains alternatives, the panel offers **Explore alternatives**. The reviewer can inspect different combinations and comparisons, but cannot apply one to the draft or record a preferred choice in Bricks. See [Explore Alternatives and Compare](https://academy.bricksbuilder.io/builder/interface/explore-alternatives/).
+
+Review links are view-only, including when opened by a logged-in editor. They do not provide comments, an approval button, or a “choose this version” submission. Collect feedback through your usual email or project conversation. Forms in a review do not submit.
+
+## Expiry and turning links off {#expiry}
+
+Open **Versions**, select the shared draft or version, then find its **Review links** list. **Active until** shows the expiry. Click **Turn off** to stop a link before that date.
+
+The person who created a link, or an administrator who retains access to its version, can turn it off. Create a new link when you need a later expiry; the existing link is not extended.
+
+A link stops working when:
+
+- Its expiry is reached or it is turned off.
+- The draft or version is discarded.
+- A publish succeeds, including publishing a site version that remains open for further work.
+- Its creator loses permission to edit that draft or version.
+- Drafts or review links are disabled in Bricks settings.
+
+The recipient then sees **Review link unavailable** and can request a new link. After publishing a site version, create a fresh link for the next review so the old one cannot expose later work.
+
+---
+
+# Revisions
+
+Source: https://academy.bricksbuilder.io/builder/interface/revisions/
+
+*Review, restore, and manage Bricks revisions so you can safely recover earlier builder states.*
+
+Page and template revisions are recovery copies of saved Bricks elements and page settings. [Drafts](https://academy.bricksbuilder.io/builder/interface/drafts/) and [Site Versions](https://academy.bricksbuilder.io/builder/interface/site-versions/) hold pending changes before publishing.
+
+When you save builder data changes, Bricks creates a revision/snapshot of the relevant Bricks data and page settings (template, page, etc.) using the official WordPress Revisions API.
+
+[Global Data Revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) recovers individual shared items separately from page and template revisions.
+
+Bricks also stores autosaves separately. Autosaves are backup copies from the autosave process, while regular revisions are created when Bricks element data or page settings are included in a manual save. After a regular revision is created, Bricks clears the related autosave.
+
+To browse, preview, and apply revisions, open **Manage > History / Revisions** from the builder toolbar, then select the **Revisions** tab. Access to revisions requires the **Access revisions** builder permission.
+
+The **History** tab lists recent undo and redo steps from your editing session. The **Revisions** tab contains saved versions and available autosaves, so use it to recover work from an earlier session.
+
+Select any revision in this list to preview it. The canvas should automatically update showing you the selected revision.
+
+Click **Apply** to continue editing the selected revision. Click **Discard** to continue editing your current version.
+
+If your builder capability includes **Delete revisions**, you can delete individual revisions or delete all revisions from the Revisions panel.
+
+![](https://academy.bricksbuilder.io/assets/builder-revisions-1024x576.png)
+
+## Manage the number of Bricks revisions {#bricks_max_revisions_to_keep}
+
+In order to limit the number of Bricks revisions, you may define the constant `BRICKS_MAX_REVISIONS_TO_KEEP` like so (insert this code in the Bricks child theme):
+
+```php
+if ( ! defined( 'BRICKS_MAX_REVISIONS_TO_KEEP' ) ) {
+    define( 'BRICKS_MAX_REVISIONS_TO_KEEP', 10 );
+}
+```
+
+By default, Bricks sets the maximum to 100 revisions per post for the Bricks templates and enabled post types.
+
+You may set the following values:
+
+- true: unlimited revisions
+- false or 0: do not store any Bricks' revisions
+- value above 0: store up to this number of revisions per post. Old revisions are automatically deleted.
+
+---
+
 # Save & Publish
 
 Source: https://academy.bricksbuilder.io/builder/interface/save-publish/
@@ -554,52 +551,6 @@ Conflict-safe saving protects shared data such as global classes and components.
 Saving a page or post whose WordPress status is **Draft** does not publish that post. While editing its **Live** version, use the **Publish** action in the toolbar when it is ready to go public.
 
 If you are editing a Bricks page draft, its **Publish** action first reviews and applies the pending Bricks changes. After returning to Live, publish the WordPress post separately if it is still unpublished. See [Drafts](https://academy.bricksbuilder.io/builder/interface/drafts/) for the distinction.
-
----
-
-# Revisions
-
-Source: https://academy.bricksbuilder.io/builder/interface/revisions/
-
-*Review, restore, and manage Bricks revisions so you can safely recover earlier builder states.*
-
-Page and template revisions are recovery copies of saved Bricks elements and page settings. [Drafts](https://academy.bricksbuilder.io/builder/interface/drafts/) and [Site Versions](https://academy.bricksbuilder.io/builder/interface/site-versions/) hold pending changes before publishing.
-
-When you save builder data changes, Bricks creates a revision/snapshot of the relevant Bricks data and page settings (template, page, etc.) using the official WordPress Revisions API.
-
-[Global Data Revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) recovers individual shared items separately from page and template revisions.
-
-Bricks also stores autosaves separately. Autosaves are backup copies from the autosave process, while regular revisions are created when Bricks element data or page settings are included in a manual save. After a regular revision is created, Bricks clears the related autosave.
-
-To browse, preview, and apply revisions, open **Manage > History / Revisions** from the builder toolbar, then select the **Revisions** tab. Access to revisions requires the **Access revisions** builder permission.
-
-The **History** tab lists recent undo and redo steps from your editing session. The **Revisions** tab contains saved versions and available autosaves, so use it to recover work from an earlier session.
-
-Select any revision in this list to preview it. The canvas should automatically update showing you the selected revision.
-
-Click **Apply** to continue editing the selected revision. Click **Discard** to continue editing your current version.
-
-If your builder capability includes **Delete revisions**, you can delete individual revisions or delete all revisions from the Revisions panel.
-
-![](https://academy.bricksbuilder.io/assets/builder-revisions-1024x576.png)
-
-## Manage the number of Bricks revisions {#bricks_max_revisions_to_keep}
-
-In order to limit the number of Bricks revisions, you may define the constant `BRICKS_MAX_REVISIONS_TO_KEEP` like so (insert this code in the Bricks child theme):
-
-```php
-if ( ! defined( 'BRICKS_MAX_REVISIONS_TO_KEEP' ) ) {
-    define( 'BRICKS_MAX_REVISIONS_TO_KEEP', 10 );
-}
-```
-
-By default, Bricks sets the maximum to 100 revisions per post for the Bricks templates and enabled post types.
-
-You may set the following values:
-
-- true: unlimited revisions
-- false or 0: do not store any Bricks' revisions
-- value above 0: store up to this number of revisions per post. Old revisions are automatically deleted.
 
 ---
 

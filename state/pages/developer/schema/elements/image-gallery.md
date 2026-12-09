@@ -13,6 +13,7 @@
 |---|---|---|---|
 | `items` | image-gallery | Images | — |
 | `layout` | select | Layout | — |
+| `horizontalOrder` | checkbox | Horizontal order | — |
 | `random` | checkbox | Random order | — |
 | `columns` | number | Columns | `--columns` |
 | `gutter` | number | Spacing | `--gutter` |

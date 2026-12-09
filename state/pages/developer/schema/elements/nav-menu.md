@@ -13,7 +13,7 @@
 |---|---|---|---|
 | `menu` | select | Menu | — |
 | `ariaLabel` | text | ARIA label | — |
-| `menuAlignment` | direction | Alignment | `flex-direction` on `.bricks-nav-menu` |
+| `menuAlignment` | direction | Alignment | `flex-direction` on `> :where(nav) > .bricks-nav-menu`, `flex-direction` on `> :where(nav) > * > .bricks-nav-menu` |
 | `menuJustifyContent` | justify-content | Justify content | `justify-content` on `.bricks-nav-menu > li > a`, `justify-content` on `.bricks-nav-menu > li > .brx-submenu-toggle` |
 | `menuGap` | number | Gap | `gap` on `.bricks-nav-menu` |
 | `menuMargin` | spacing | Margin | `margin` on `.bricks-nav-menu > li` |

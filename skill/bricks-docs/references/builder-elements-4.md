@@ -1,1419 +1,1774 @@
-# Checkout customer details
+# Map (Leaflet)
 
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-customer-details/
+Source: https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/
 
-*Displays billing and shipping customer detail fields on Checkout.*
+*Display tile-based maps, populate markers from a query, or sync them with a filterable listing using Map Connectors.*
 
-Displays billing and shipping customer detail fields on Checkout.
+**Map (Leaflet)** displays maps using tile layers such as OpenStreetMap. Configure the tile provider under **Layers**, add locations under **Markers**, and set the center, zoom, and interactions under **Map**. It does not require a Google Maps API key. Tile providers may have their own access and attribution requirements.
 
-## Where this element works
+Starting with **Bricks 2.5**, the element supports query-generated markers, **Sync with query**, clustering, text and image markers with active styles, and custom Info Boxes.
 
-Checkout templates (and order-received context for thank-you flows).
+## Layers
 
-## Key settings
+Add a row to **Layers** for each tile source visitors should be able to select. Each row has:
 
-- **Remove billing fields** (select)
-- **Remove shipping fields** (select)
-- **Title** (separator)
-- **Hide** (checkbox)
-- **Typography** (typography)
-- **Labels** (separator)
-- **Margin** (spacing)
-- **Fields** (separator)
-- **Placeholder typography** (typography)
-- **Hide additional information** (checkbox)
+- **Name**: Label in the layer switcher.
+- **URL**: Tile URL template, such as `https://tile.openstreetmap.org/{z}/{x}/{y}.png`.
+- **Min Zoom** and **Max Zoom**: Zoom levels supported by the tile provider.
+- **Error Tile URL**: Fallback image for failed tiles.
+- **Attribution**: Credits required by the provider.
 
-## Usage tips
+The default layer uses OpenStreetMap. See the [Leaflet integration guide](https://academy.bricksbuilder.io/integrations/map-leaflet/#layers) for tile URL placeholders and provider examples.
 
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
+## Choose the marker source {#marker-source}
 
----
-
-# Checkout login
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-login/
-
-*Displays the returning customer login prompt on Checkout.*
-
-Displays the returning customer login prompt on Checkout.
-
-## Where this element works
-
-Checkout templates (and order-received context for thank-you flows).
-
-## Key settings
-
-- **Location** (select)
-- **Toggleable form** (checkbox)
-- **Text** (text)
-- **Justify content** (justify-content)
-- **Gap** (number)
-- **Button** (separator)
-- **Disable text** (checkbox)
-- **Icon** (icon)
-- **Icon typography** (typography)
-- **Icon expanded** (icon, since 2.5) - Alternate icon while the toggleable form is open.
-- **Icon expanded typography** (typography, since 2.5) - Styling for the expanded icon.
-- **Transition (ms)** (number, since 2.5) - Opening and closing duration when **Toggleable form** is enabled. Set `0` for an immediate change.
-- **Disable login message** (checkbox)
-
-## Usage tips
-
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
-# Checkout order payment
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-payment/
-
-*Displays available payment methods and payment actions on Checkout.*
-
-Displays available payment methods and payment actions on Checkout.
-
-## Where this element works
-
-Checkout templates (and order-received context for thank-you flows).
-
-## Key settings
-
-- **Preview order ID** (number)
-- **Margin** (spacing)
-- **Padding** (spacing)
-- **Background** (color)
-- **Border** (border)
-- **Label typography** (typography)
-- **Description** (separator)
-- **Typography** (typography)
-- **Privacy** (separator)
-- **Button** (separator)
-
-## Usage tips
-
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
-# Checkout order table
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-table/
-
-*Displays the checkout order table with line items, totals, and taxes.*
-
-Displays the checkout order table with line items, totals, and taxes.
-
-## Where this element works
-
-Checkout templates (and order-received context for thank-you flows).
-
-## Key settings
-
-- **Preview order ID** (number)
-- **Padding** (spacing)
-- **Background** (color)
-- **Border** (border)
-- **Typography** (typography)
-
-## Usage tips
-
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
-# Checkout order review
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-review/
-
-*Displays the order review section on Checkout.*
-
-Displays the order review section on Checkout.
-
-## Where this element works
-
-Checkout templates (and order-received context for thank-you flows).
-
-## Key settings
-
-- **Hide title** (checkbox)
-- **Title** (text)
-- **Title typography** (typography)
-- **Subtitles typography** (typography)
-- **Items** (separator)
-- **Typography** (typography)
-- **Padding** (spacing)
-- **Border** (border)
-- **Margin** (spacing)
-- **Background** (color)
-
-## Usage tips
-
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
-# Checkout thank you
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-thankyou/
-
-*Displays the order received / thank you content after checkout.*
-
-Displays the order received / thank you content after checkout.
-
-## Where this element works
-
-Checkout templates (and order-received context for thank-you flows).
-
-## Key settings
-
-- **Preview order ID** (number)
-- **Hide message** (checkbox)
-- **Margin** (spacing)
-- **Padding** (spacing)
-- **Background** (color)
-- **Border** (border)
-- **Typography** (typography)
-- **Label typography** (typography)
-- **Action buttons** (separator)
-- **Gap** (number)
-
-## Usage tips
-
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
-# Dynamic fragment
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/dynamic-fragment/
-
-*Re-renders WooCommerce cart-dependent content after cart changes.*
-
-Re-renders WooCommerce cart-dependent content after cart changes.
-
-https://youtu.be/Q6wYRAvVN0Y
-
-> **Note**
->
-> This element requires **Bricks > Settings > WooCommerce > Enable advanced modular elements**.
-
-## Where this element works
-
-WooCommerce-aware Bricks layouts, such as page content, headers, and footers that need to update after cart changes.
-
-## Key settings
-
-- **Insert a structure** (select) - Choose a generated starter structure.
-- **Generate** (button) - Adds the selected structure to the element.
-
-## Generated structures
-
-- **Mini cart**
-- **Free shipping progress**
-
-Generated structures are appended to the current content and do not overwrite existing content.
-
-![](https://academy.bricksbuilder.io/assets/dynamic-fragment-states.png)
-
-## Usage tips
-
-- Use Dynamic fragment for cart-dependent content outside the main Cart page, such as a [custom mini cart](https://academy.bricksbuilder.io/integrations/woocommerce/create-custom-mini-cart-dynamic-fragment/), free shipping progress, or cart totals.
-- Keep the fragment focused on content that needs to refresh after add-to-cart, remove-from-cart, or quantity changes.
-- Keep the Dynamic fragment wrapper outside other query loops. A cart loop can be placed inside the fragment.
-
-## Free shipping progress
-
-The **Free shipping progress** structure adds a Progress Bar that shows how much more the cart needs for free shipping. Place the Dynamic fragment where shoppers see it on every page, for example a bar at the top of the header template, so it updates as products are added.
-
-- **Minimum amount:** Bricks reads it from WooCommerce. It is the **Minimum order amount** of the **Free shipping** method in the shipping zone that matches the cart, with **Free shipping requires** set to a minimum order amount (alone or combined with a coupon). Change it in **WooCommerce > Settings > Shipping**, not in Bricks. If several free shipping methods match, Bricks uses the one with the smallest remaining amount.
-- **Cart amount:** the cart subtotal minus coupon discounts, unless **Apply minimum order rule before coupon discount** is enabled on the free shipping method.
-- **Label:** `Add {woo_free_shipping_remaining} more for free shipping`.
-- **Value:** `{woo_free_shipping_progress:value}`, a number from 0 to 100 (the percentage of the minimum the cart has reached).
-- **Conditions:** the bar only renders while a minimum exists (`{woo_free_shipping_min_amount:value}` is not 0) and the cart is below it (`{woo_free_shipping_progress:value}` is less than 100).
-
-Once the cart reaches the minimum, the bar is hidden. The structure has no message for that state. To show one, add an element such as Basic Text inside the same Dynamic fragment and give it the condition **Dynamic data** `{woo_free_shipping_progress:value}` `==` `100`.
-
-![Builder showing a Dynamic fragment in the header template with the generated Free shipping progress bar and a Basic Text "Your order ships free" with a condition that shows it when the free shipping progress equals 100.](https://academy.bricksbuilder.io/assets/dynamic-fragment-free-shipping-reached-condition.webp)
-
-The Builder canvas previews a sample cart, so the bar can show "Add $0.00 more" and the conditions are not applied there. Check the real amounts on the frontend with products in the cart.
-
-## Custom mini cart
-
-For a mini cart, add a Dynamic fragment inside an Offcanvas in the header template and generate the **Mini cart** structure. A second Dynamic fragment in the header holds the cart icon and item count, so the count updates too. [Create a custom mini cart with Dynamic fragment](https://academy.bricksbuilder.io/integrations/woocommerce/create-custom-mini-cart-dynamic-fragment/) walks through the full setup, including the interactions that open the panel.
-
-See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the cart tags you can use inside the fragment.
-
-## Refresh behavior
-
-Dynamic fragment refreshes after WooCommerce cart, coupon, and checkout events such as add to cart, remove from cart, cart emptied, cart totals updated, checkout updated, and coupon apply/remove events.
-
-After a refresh, Bricks reruns frontend functions and dispatches:
-
-```js
-document.body.addEventListener('bricks/woocommerce/fragments/refreshed', (event) => {
-  console.log(event.detail.fragments)
-})
-```
-
-This refresh event also covers initial synchronization and checkout recalculations that do not change cart items. For a custom success notice or popup, use the [Bricks cart contents changed](https://academy.bricksbuilder.io/builder/features/interactions/#cart-contents-changed) interaction trigger, available since Bricks 2.4. It runs after a confirmed AJAX addition, removal, or quantity change and the related UI updates finish.
-
-## Limitations
-
-- Dynamic fragment is frontend-only.
-- Do not place the Dynamic fragment wrapper inside a query loop.
-- Component instances are not supported.
-- The source area must be header, content, or footer.
-
----
-
-# Checkout v2
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/
-
-*Displays the WooCommerce checkout page as editable Checkout, Login required, Pay, Thank you, and Order receipt states.*
-
-Displays the WooCommerce checkout page as editable Checkout, Login required, Pay, Thank you, and Order receipt states.
-
-> **Note**
->
-> This element requires **Bricks > Settings > WooCommerce > Enable advanced modular elements**.
-
-## Where this element works
-
-Checkout page.
-
-## Key settings
-
-- **State** (radio) - Switches the builder preview between checkout states.
-
-## States
-
-- **Checkout** - Customer details, order summary, payment options, and place order layout.
-- **Login required** - Login screen shown when WooCommerce requires login before an order-related checkout screen.
-- **Pay** - Payment screen for unpaid orders.
-- **Thank you** - Order confirmation screen after checkout.
-- **Order receipt** - Receipt screen for unpaid order links that no longer need payment.
-
-![](https://academy.bricksbuilder.io/assets/checkout-v2-states.png)
-
-## Generated structures
-
-The Checkout state can generate these structures:
-
-- **Complete checkout**
-- **Billing fields**
-- **Shipping fields**
-- **Payment options**
-- **Additional fields**
-- **Order summary**
-- **Place order**
-
-When **Complete checkout** is selected, **Generate as multistep** creates a ready-made multistep checkout layout.
-
-The **Billing fields** and **Complete checkout** structures also generate the account credential fields currently required by WooCommerce. Bricks places these fields inside a **Checkout account fields** wrapper so WooCommerce's account-creation settings control their frontend visibility.
-
-The Login required, Pay, Thank you, and Order receipt states each provide a complete block for that state.
-
-> **Note**
->
-> Some Checkout v2 support elements, including generated form fields, checkout steps, step navigation items, payment options, and place order sections, rely on the correct Checkout v2 state context. If you cannot find a support element in the regular Elements panel, use **Insert a structure** and then edit the generated element in the Structure panel.
-
-![](https://academy.bricksbuilder.io/assets/checkout-v2-structure-example.png)
-
-## Customize the Checkout state
-
-https://youtu.be/xD0ihyBFErQ
-
-Everything inside the Checkout state is a regular Bricks element. Each form field is its own **WooCommerce form field** element with **Label**, **Hide label**, and **Placeholder** settings, so you can move, group, and lay out fields like any other elements.
-
-The layout from the Woo Setup Wizard also uses the Bricks **Notice**, **Checkout coupon**, and **Checkout login** elements. Enable them under **Bricks > Settings > WooCommerce**, next to **Enable advanced modular elements**.
-
-Common changes after generating the checkout:
-
-- **Collapse the login form:** Select **Checkout login** and enable **Toggleable form**. Returning customers then see a single "Returning customer? Click here to login" line that opens the form.
-- **Remove a field:** Select the **Checkout** state and choose the field under **Remove unwanted fields** > **Billing** or **Shipping**. This removes it from WooCommerce's checkout fields. Delete the field's element in the Structure panel as well. In Bricks 2.4.3, the element otherwise still renders as an optional field, and WooCommerce ignores anything customers type into it.
-- **Reorder fields:** Drag field elements in the Structure panel. The generated layout places **Billing: Apartment** after the email field, so you may want to move it below **Billing: Street address**.
-- **Style all fields at once:** Use the **Style** groups on the **Checkout** state, such as **Input / Textarea / Select** for borders and corners, instead of styling each field. The searchable Country and State dropdowns have their own **Select2** groups, so give them the same border.
-- **Style the button:** Select **Checkout place order** to set the button's background, text color, and border radius.
-- **Show the order number:** Click **Switch**, choose the **Thank you** state, and add `{woo_order_number}` to its heading, for example `Thank you! Order #{woo_order_number} is confirmed`. The builder previews a sample order, so the number only appears on real orders.
-
-The builder preview of the Checkout state uses a sample cart and shows sample notices and hook placeholders such as `{do_action:woocommerce_...}`. They do not appear on the frontend. Test the result on the frontend with a real cart.
-
-### Floating labels
-
-The **Floating label** style (Checkout state > **Style**) places field labels inside the fields and moves them up when a field has a value. The Woo Setup Wizard enables it for the Checkout and Login required states. Keep the field labels visible for it to work.
-
-In Bricks 2.4.3, when the store sells to a single country, the Country field renders as a plain select and its floating label overlaps the selected country. Until this is fixed, add this rule under **Bricks > Settings > Custom code > Custom CSS**:
-
-```css
-.bricks-floating-label .brxe-woocommerce-form-field:has(> .woocommerce-input-wrapper > select:not(.select2-hidden-accessible)) > label {
-  top: 10px;
-  transform: scale(.75);
-  transform-origin: left top;
-}
-```
-
-## Shipping option labels
-
-> **Note**
->
-> The customized shipping-label behavior and Bricks filters described below are available since Bricks 2.4.5.
-
-The **Shipping options** element displays the available shipping methods for each package. An ordinary rate shows the method name as its primary label and the formatted price or **Free** as its secondary label.
-
-When a plugin or custom callback changes `woocommerce_cart_shipping_method_full_label` and supplies usable label content, Bricks displays that complete label once as the primary label. Safe HTML is preserved. For example, a customized label containing **Pickup points: $19.90** appears once, without an additional **Pickup points** name or separate price. If the customization contains no text or meaningful image alternative text, Bricks keeps the method name as the primary label.
-
-Select **Shipping options** in the Structure panel to style its labels:
-
-- **Label** controls style the primary label, including a customized full label.
-- **Secondary label** controls style the separate price or other secondary content, when present.
-
-Review existing checkout layouts that styled a plugin's full label through **Secondary label**. The customized full label now uses **Label** styles.
-
-Developers can customize each label independently with [`bricks/woocommerce/shipping_options/primary_label`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-woocommerce-shipping_options-primary_label/) and [`bricks/woocommerce/shipping_options/secondary_label`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-woocommerce-shipping_options-secondary_label/). Both receive the label HTML, the calculated `WC_Shipping_Rate`, and the Shipping options element instance. These filters change the displayed labels without changing the calculated shipping charge or selected rate.
-
-The secondary filter receives an empty string when a customized full label supplies the primary label. Return separate secondary content if needed, or an empty string to omit it. Bricks only adds the input's `aria-describedby` link when a secondary label is rendered.
-
-## Payment section for free orders
-
-In the **Checkout** state, payment methods are hidden when the cart does not require payment, such as after a coupon reduces the total to zero. They reappear when a shipping or coupon change makes payment necessary again.
-
-The `brx-woo-payment-section` class lets the surrounding payment section, including its heading, hide and reappear with the payment methods. Newly generated **Payment options** and **Complete checkout** structures include this class on the **Payment Options** wrapper, including the multistep layout.
-
-Existing checkout layouts are not updated automatically. If the class is missing, add it manually:
-
-1. Edit the assigned Checkout page with Bricks and select the **Checkout** state.
-2. In the Structure panel, select the wrapper containing the payment heading and **Payment options** element. In generated layouts, this is the **Payment Options** Block.
-3. Open **Style > CSS > CSS classes** and add `brx-woo-payment-section` without a leading dot. Keep any existing classes, separated by spaces.
-4. Keep the terms checkbox and **Place order** controls outside this wrapper so customers can still submit free orders. In a multistep layout, add the class to the payment section wrapper inside the step, rather than the entire Checkout step.
-5. Save and test the checkout on the frontend with both a zero total and a total that requires payment.
-
-Without this wrapper class, the payment methods still hide for free orders, but the surrounding heading and section can remain visible.
-
-## Account creation during checkout
-
-Checkout v2 follows the guest checkout and account creation settings under **WooCommerce > Settings > Accounts & Privacy**.
-
-| Guest checkout | Account creation during checkout | Checkout behavior |
+| Mode | Use it for | Location data comes from |
 | --- | --- | --- |
-| Enabled | Disabled | Guests can check out without account fields. |
-| Enabled | Enabled | Guests can select **Create an account?** to reveal the required account fields. |
-| Disabled | Enabled | Account creation is required. The account fields remain visible without the optional **Create an account?** checkbox. |
-| Disabled | Disabled | Logged-out customers see the Checkout v2 **Login required** state. |
+| Static | A fixed set of locations | Rows in the **Markers** repeater |
+| Query loop | Markers generated from posts, terms, or other query results | Dynamic data in the first marker row |
+| Sync with query | A map beside a listing that changes through filters, AJAX pagination, or Load More | Map Connectors inside a separate query loop |
 
-WooCommerce decides which credential fields are required:
+Leaflet requires latitude and longitude. It does not convert street addresses into coordinates. Address-only Map Connectors are ignored.
 
-| Generate account login | Send password setup link | Credential fields |
-| --- | --- | --- |
-| Enabled | Enabled | None |
-| Disabled | Enabled | Username |
-| Enabled | Disabled | Password |
-| Disabled | Disabled | Username and password |
+### Static markers {#static-markers}
 
-Generated username and password fields are required. Bricks reads these fields from WooCommerce's current checkout field registry, including fields added by third-party plugins, instead of assuming a fixed set.
+Add a row under **Markers** for each location. Enter **Coordinates** as `latitude, longitude`, for example `52.5164, 13.3776`. Dynamic data is supported. Static and query markers with missing, nonnumeric, or out-of-range coordinates are skipped.
 
-The **Allow customers to create an account on the My Account page** setting applies to Account Page v2 registration and does not change account creation during Checkout v2.
+Use **Label** to distinguish rows in the builder. It is separate from the screen reader **Label** in the marker settings. Add **Popup (Text)** for content shown when the marker is clicked. Each row can override the map's text or image marker defaults.
 
-## Multistep checkout
+### Query loop {#query-loop}
 
-Use [Checkout v2 multistep checkout](https://academy.bricksbuilder.io/integrations/woocommerce/multistep-checkout-v2/) when you want the Checkout state split into multiple steps.
+Use the map's own query when you need markers without a separate visible results listing.
 
-You can create the multistep layout with the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) by choosing **Advanced multistep (v2)**, or generate it from the Checkout state by selecting **Complete checkout** and enabling **Generate as multistep**.
+1. Under **Markers**, enable **Query loop**.
+2. Open **Query** and choose the content to retrieve.
+3. In the first marker row, use dynamic data for **Coordinates** and any marker text, images, or **Popup (Text)** that should change for each result.
+4. For a custom popup design, select an **Info Box: Template (Popup)**. See [Info Boxes](#info-boxes).
 
-![](https://academy.bricksbuilder.io/assets/checkout-v2-multistep.png)
+Bricks uses the first marker row as the template for every query result. The screenshots below use a Publisher terms query with an ACF Google Map field named `map_location`. Its **Coordinates** value is:
 
-The generated layout includes Checkout steps navigation, checkout step nav items, checkout step wrappers, and next/back interactions.
-
-![](https://academy.bricksbuilder.io/assets/checkout-v2-multistep-structure-example.png)
-
-![](https://academy.bricksbuilder.io/assets/checkout-v2-multistep-frontend.png)
-
-## Field maintenance
-
-When order notes are disabled in WooCommerce, a saved Order notes field can remain visible in the builder while being hidden on the frontend. Remove unused notes elements or empty headings from **Additional fields**, keeping any fields used by checkout extensions.
-
-Checkout v2 includes a **Sync checkout fields** control group with actions to compare generated fields with the site's current WooCommerce checkout fields:
-
-- **Check checkout fields**
-- **Generate missing fields**
-- **Remove invalid fields**
-- **Remove duplicate fields**
-
-Use these after changing WooCommerce checkout fields, for example the **Company name**, **Address line 2**, or **Phone** field in **Appearance > Customize > WooCommerce > Checkout**, or after installing or removing plugins that change checkout fields. The layout does not follow those changes by itself, because every field is its own element.
-
-https://youtu.be/caoSy6gGefE
-
-Select the **Checkout** state and click **Check checkout fields**. Bricks compares the field elements in the state with the checkout fields WooCommerce currently uses and lists them as missing, invalid, or duplicate. Invalid field elements are also marked in red in the Structure panel. The **Generate missing fields**, **Remove invalid fields**, and **Remove duplicate fields** buttons appear once the check has found something to fix.
-
-- **Generate missing fields** adds an element for each missing field. Billing, shipping, and additional fields are added at the top of the Checkout state, not inside their sections. Drag each one into place in the Structure panel, for example below **Billing: Last name**. A shipping field left at the top also shows when the customer does not ship to a different address.
-- **Remove invalid fields** deletes field elements that WooCommerce no longer uses, such as Phone after the field is set to **Hidden**.
-- **Remove duplicate fields** deletes extra elements for the same field.
-
-New elements copy the field's current label and placeholder from WooCommerce. Field sync does not update the labels or placeholders of existing field elements.
-
-In Bricks 2.4.3, a removed field can stay visible in the builder canvas even though the Structure panel no longer lists it. Save and reload the builder; the canvas then matches the frontend.
-
-The audit includes WooCommerce's `account` field section. Missing account fields are inserted into the **Checkout account fields** wrapper.
-
-Enabling **Generate account login** or **Send password setup link** does not remove the corresponding saved username or password element from an existing Checkout v2 structure. Until you run field sync, an element that WooCommerce no longer registers can still render as an optional field, but WooCommerce does not process its value because it generates that credential. Run **Check checkout fields**, then **Remove invalid fields**.
-
-Checkout structures created with a Bricks 2.4 beta may contain a standalone **Create account** checkbox or may not contain the account wrapper. Regenerate the checkout structure or use the field sync actions after updating. Bricks creates the wrapper when missing account fields are generated and removes an obsolete standalone checkbox after the replacement wrapper and checkbox exist.
-
-![](https://academy.bricksbuilder.io/assets/checkout-v2-sync-checkout-fields.png)
-
-## Query loops, dynamic tags, and interactions
-
-For saved Thank you layouts, see [Failed-order messages](https://academy.bricksbuilder.io/integrations/woocommerce/checkout/#failed-order-messages) to replace a typed payment failure message with `{woo_order_failed_text}`.
-
-Checkout v2 supports WooCommerce v2 query loops for applied coupons, fees, taxes, order items, order totals, order downloads, and customer notes.
-
-It also adds checkout/order tags such as `{woo_checkout_current_step_number}`, `{woo_order_number}`, `{woo_order_total}`, `{woo_order_item_count}`, and `{woo_order_total_with_item_count}`.
-
-For multistep checkout layouts, use the **Checkout step** interaction action to move to the next step, previous step, a specific step, or a specific checkout field.
-
-See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the complete reference.
-
-## Usage tips
-
-- Use [WooCommerce advanced modular elements](https://academy.bricksbuilder.io/integrations/woocommerce/advanced-modular-elements/) or the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) to create the recommended Checkout v2 structure.
-- Design every checkout state that customers can reach, especially Pay, Thank you, Order receipt, and Login required.
-- Use the classic [Checkout template workflow](https://academy.bricksbuilder.io/integrations/woocommerce/checkout/) if you prefer separate checkout templates.
-
----
-
-# Notice
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/notice/
-
-*Displays WooCommerce system notices (success, info, and error messages).*
-
-Displays WooCommerce system notices (success, info, and error messages).
-
-## Where this element works
-
-Shop/archive templates and WooCommerce pages where the related data exists.
-
-## Key settings
-
-- **Preview notice type** (select)
-
-## Usage tips
-
-- Keep notice styles highly readable so customers can quickly understand errors and confirmation messages.
-- Check all notice types (success, info, error) in real cart and checkout scenarios.
-
-Since Bricks 2.5, use a Notice element in a non-AJAX popup with the [Coupon error interaction](https://academy.bricksbuilder.io/builder/features/interactions/#coupon-error) to show the returned coupon error. Follow the [WooCommerce Notice setup](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-notices/#woocommerce-notice-element) before placing the element.
-
----
-
-# Mini cart
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/mini-cart/
-
-*Displays a mini cart icon with cart count and dropdown cart details.*
-
-Displays a mini cart icon with cart count and dropdown cart details.
-
-## Settings
-
-- **Icon** (icon) - Cart icon. Default: ti-shopping-cart.
-- **Icon typography** (typography) - Typography for cart icon. Only available when Icon is set.
-- **Open on add to cart (AJAX)** (checkbox) - Open mini cart when products are added via AJAX.
-
-### Hide an empty cart (since 2.5)
-
-Enable **Hide if empty** to hide the entire Mini cart element on the frontend when the cart has no products. It remains visible in the Builder so you can edit it. This is separate from **Cart count > Visibility**, which only controls the count badge. The element updates after AJAX cart changes.
-
-### Cart count
-
-- **Visibility** (select) - Show/hide cart count. Options: Hide (Always), Show (Always). Default: Hide if empty.
-- **Background color** (color) - Cart count background color. Only available when Visibility is not Hide (Always).
-- **Border** (border) - Cart count border settings. Only available when Visibility is not Hide (Always).
-- **Typography** (typography) - Cart count typography. Only available when Visibility is not Hide (Always).
-- **Transform** (transform) - Cart count transform. Only available when Visibility is not Hide (Always) and Off-Canvas is not Top or Bottom.
-- **Height** (number with units) - Cart count height. Only available when Visibility is not Hide (Always).
-- **Width** (number with units) - Cart count width. Only available when Visibility is not Hide (Always).
-- **Top** (number with units) - Cart count top position. Only available when Visibility is not Hide (Always).
-- **Right** (number with units) - Cart count right position. Only available when Visibility is not Hide (Always).
-- **Bottom** (number with units) - Cart count bottom position. Only available when Visibility is not Hide (Always).
-- **Left** (number with units) - Cart count left position. Only available when Visibility is not Hide (Always).
-
-### Cart subtotal
-
-- **Position** (select) - Subtotal position. Options: Right, Left.
-- **Gap** (number with units) - Gap between icon and subtotal. Only available when Position is set.
-- **Typography** (typography) - Subtotal typography. Only available when Position is set.
-
-### Custom empty cart template (since 2.5)
-
-To show a custom empty state in the cart details instead:
-
-1. Create and publish a **Section** template containing the empty-cart message or layout.
-2. Select the Mini cart and open **Content > Cart details**.
-3. Leave **Hide** off and select the Section under **Empty cart template**.
-4. Enable **Preview empty state** to inspect the template in the Builder. This preview setting does not change the visitor's cart.
-5. Save and test the frontend with an empty cart, then add and remove a product.
-
-Leave **Hide if empty** off if visitors should be able to open this empty state. An unpublished, empty, or non-Section template cannot be used. Avoid placing the Mini cart inside the same Section template selected as its empty state.
+```text
+{acf_map_location:array_value|lat}, {acf_map_location:array_value|lng}
+```
 
 <div className="screenshot screenshot--control-panel">
 
-![Mini cart controls with Hide if empty off, an Empty cart template selected, and Preview empty state enabled.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mini-cart-empty-panel.webp)
+![The first Leaflet marker row uses dynamic latitude and longitude from an ACF map field.](https://academy.bricksbuilder.io/assets/leaflet-query-marker-coordinates-2x.webp)
 
 </div>
 
-The selected Section replaces the default empty-cart message:
+<div className="screenshot screenshot--control-panel">
 
-![An empty Mini cart displays a custom message and an Explore the collection button.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mini-cart-empty-result.webp)
+![Leaflet Query loop enabled with a Terms query targeting the Publishers taxonomy.](https://academy.bricksbuilder.io/assets/leaflet-query-source-settings-2x.webp)
 
-### Cart details
+</div>
 
-- **Hide** (checkbox) - Hide cart details dropdown.
-- **Don't close on click outside mini cart** (checkbox) - Prevent auto-close on outside clicks. Only available when Hide is not checked.
-- **Off-Canvas** (select) - Off-canvas position. Options: Top, Right, Bottom, Left. Only available when Hide is not checked.
-- **Height** (number with units) - Cart details height. Only available when Hide is not checked and Off-Canvas is not Top or Bottom.
-- **Width** (number with units) - Cart details width. Default: 400px. Only available when Hide is not checked and Off-Canvas is not Top or Bottom.
-- **Image width** (number with units) - Product image width. Default: 60px. Only available when Hide is not checked.
-- **Padding** (spacing) - Cart details padding. Only available when Hide is not checked.
-- **Position** (dimensions) - Cart details position. Only available when Hide is not checked and Off-Canvas is Disabled.
-- **Transform** (transform) - Cart details transform. Only available when Hide is not checked and Off-Canvas is not Top or Bottom.
-- **Background** (color) - Cart details background color. Only available when Hide is not checked.
-- **Border** (border) - Cart details border settings. Only available when Hide is not checked.
-- **Box shadow** (box-shadow) - Cart details box shadow. Only available when Hide is not checked.
-- **Typography (Title)** (typography) - Title typography. Only available when Hide is not checked.
-- **Typography (Quantity)** (typography) - Quantity typography. Only available when Hide is not checked.
+To update markers through filters, pagination, or Load More, create a separate results loop and use [Sync with query](#sync-with-query).
 
-#### Buttons
+### Sync with query {#sync-with-query}
 
-- **Background color** (color) - Button background color. Only available when Hide is not checked.
-- **Border** (border) - Button border settings. Only available when Hide is not checked.
-- **Typography** (typography) - Button typography. Only available when Hide is not checked.
+Use this mode to keep markers connected to a visible listing, such as property cards beside a map.
 
-#### Close
+1. Create a [Query Loop](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/) on a layout element, such as a Block or Div.
+2. Place one [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/) inside the repeated item.
+3. Set the connector's **Latitude** and **Longitude** using dynamic data from each result. Add marker overrides or an Info Box template if needed.
+4. On Map (Leaflet), leave **Query loop** off. Under **Markers > Sync with query**, select the results loop.
+5. Point filters, AJAX Pagination, Load More, and any Query Results Summary at that same results loop.
+6. Enable **Map > Fit map on markers change** if the map should adjust its view after the results change.
 
-- **Icon** (icon) - Close icon. Only available when Hide is not checked.
-- **Typography** (typography) - Close typography. Only available when Hide is not checked and Icon is set. Excludes: font-family, font-weight, font-style, text-align, text-decoration, text-transform, line-height, letter-spacing.
-- **Position** (dimensions) - Close position. Only available when Hide is not checked and Icon is set.
-- **Padding** (spacing) - Close padding. Only available when Hide is not checked and Icon is set.
-- **Background color** (color) - Close background color. Only available when Hide is not checked and Icon is set.
-- **Border** (border) - Close border settings. Only available when Hide is not checked and Icon is set.
+Markers refresh when the connected loop changes on the frontend. Set **Text: No results** under **Markers** to customize the message when there are no locations. The default is `No locations found`. **No results typography** styles the message, and **No results position** places it at the top, bottom, or center of the map.
 
----
+![Publisher cards beside Leaflet markers populated from the same Terms query.](https://academy.bricksbuilder.io/assets/leaflet-synced-publisher-list-2x.webp)
 
-# Products filter
+The builder previews the connected loop's markers. Test visitor filtering, pagination, and Load More on the frontend.
 
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-filter/
+### Geolocation filtering {#geolocation-filtering}
 
-*Displays product filters for WooCommerce product listings.*
+Starting with **Bricks 2.5**, a [Filter - Geolocation](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element) can limit the connected Posts, Terms, or Users listing to a radius around a location. Set its **Target query** to the results loop containing the Map Connectors, then select that same loop under the map's **Sync with query** control. The map's own query and static markers are not filter targets.
 
-Displays product filters for WooCommerce product listings.
+The filter connects automatically when exactly one Geolocation filter and one matching map use the query. For multiple filters or maps, select **Map (Optional)** on the filter. Each filter connects to one map, and each map can be controlled by one filter.
 
-## Settings
+Device-location searches and **Search on map drag** work without Google APIs. Optional address search uses Google Maps JavaScript API and Geocoding API, and autocomplete additionally requires Places API (New). These services are separate from Leaflet's tile provider.
 
-- **Filters** (repeater) - Product filter configurations.
-  - **Filter type** (select) - Type of filter. Options: Taxonomy, Product attribute, Other.
-  - **Filter by** (select) - Specific filter to apply (depends on type).
-  - **Filter input** (select) - Input type. Options: Dropdown, Checkbox, Radio list, Text list, Box list.
-  - **Any option text** (text) - Text for "any" option. Default: "Any".
-  - **Only parent terms** (checkbox) - Show only parent terms.
-  - **Show empty terms** (checkbox) - Include terms with no products.
-  - **Filter title** (text) - Title for the filter.
-  - **Hide title** (checkbox) - Hide filter title.
-  - **Collapse** (checkbox) - Make filter collapsible.
-- **Spacing** (number) - Gap between filters. Default: 30px.
+The map shows the applied search origin and radius, including when no locations match. Configure their appearance on the filter. Enable **Search on map drag** on the filter to search around the map center after a visitor finishes panning. Dragging must be enabled on the map. In **Visitor controlled** mode, visitors choose whether to search using a **Search as I move the map** checkbox; **Automatic** mode searches after every qualifying drag. Zooming alone does not trigger a search. **Apply on: On submit** stages the new location until submitted.
 
-### Title
-- **Margin** (spacing) - Title margin. Default: 0 0 15px 0.
-- **Padding** (spacing) - Title padding.
-- **Typography** (typography) - Title typography.
-- **Background color** (color) - Title background color.
+### Scroll the active item into view {#scroll-active-item}
 
----
+In Sync mode, enable **Scroll active item into view** under **Markers** to scroll to a marker's connected result when the marker is clicked or selected through an **Open address (Map)** interaction. This works even when the marker has no Info Box. It is off by default.
 
-# Products orderby
+- **Scroll behavior**: **Follow site setting** (default), **Smooth**, or **Instant**.
+- **Scroll position**: **Nearest** (default), **Start**, or **Center**.
 
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-orderby/
+Bricks finds the result's nearest vertically scrollable parent, or scrolls the page when there is none. **Nearest** leaves an already visible item in place. No scroll-container selector is needed.
 
-*Displays a dropdown to sort WooCommerce products.*
+The selected result's Map Connector also receives `map-marker-active`, including when no Info Box is configured. Use this class to [style the connected card](https://academy.bricksbuilder.io/builder/elements/general/map-connector/#active-marker-state).
 
-Displays a dropdown to sort WooCommerce products.
+<div className="screenshot screenshot--control-panel">
 
-## Settings
+![Leaflet synced to Publishers (Terms), with Scroll active item into view enabled, Smooth behavior, and Center positioning.](https://academy.bricksbuilder.io/assets/leaflet-sync-query-settings-2x.webp)
 
-- **Order by** (select) - Available sorting options. Multiple selection. Leave empty to use WooCommerce default list.
+</div>
 
----
+## Marker appearance {#marker-appearance}
 
-# Products pagination
+Under **Markers > Marker**, choose **Type: Image** (default) or **Text**. Settings on individual marker rows or Map Connectors override the map's defaults.
 
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-pagination/
+### Text markers
 
-*Displays pagination for WooCommerce product listings.*
+Set the marker text and its active text, then style typography, background, border, box shadow, and padding for each state. **Max. width** limits the text marker's width. Dynamic data can display a property's price or a location's name.
 
-Displays pagination for WooCommerce product listings.
+### Image markers
 
-## Settings
+Choose the normal and active marker images. Each state has height, width, border, and box shadow controls. Existing Leaflet **Icon** and **Marker (Default)** settings remain supported for saved maps.
 
-- **Alignment** (align-items) - Pagination alignment.
-- **Previous Icon** (icon) - Icon for previous page link.
-- **Next Icon** (icon) - Icon for next page link.
-- **End Size** (number) - How many numbers on either the start and the end list edges. Minimum: 1.
-- **Mid Size** (number) - How many numbers to either side of the current page. Minimum: 1.
+Use the marker's screen reader **Label** to describe its location or purpose.
 
----
+### Clustering
 
-# Products total results
+Enable **Cluster: Markers** to group nearby markers. Set **Cluster: Background color** and **Cluster: Text color** to style the cluster icons. The clustering library loads only when clustering is enabled.
 
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-total-results/
+![Publisher-name text markers and purple clusters showing marker counts on a Leaflet map.](https://academy.bricksbuilder.io/assets/leaflet-text-markers-clustering-2x.webp)
 
-*Displays the total number of products found and current result range.*
+## Info Boxes and interactions {#info-boxes}
 
-Displays the total number of products found and current result range.
+Static markers use **Popup (Text)**. Query and Sync modes support custom Bricks popup templates:
 
----
+1. Create a Popup template and enable **Template Settings > Popup > Info Box (Map)**.
+2. Design and publish the template. Use dynamic data for the current query result.
+3. In Query mode, select it under **Markers > Info Box: Template (Popup)** on the map. In Sync mode, select it on the Map Connector instead.
 
-# Products archive description
+Info Box templates support **Fetch content via AJAX** and its loader animation. See the [Info Box template guide](https://academy.bricksbuilder.io/builder/elements/general/map/#info-box-popup-template) for template setup.
 
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-archive-description/
+Use **Open address (Map)** on an element inside the connected result to select its marker and open its Info Box. Use **Close address (Map)** on a button or icon inside the Info Box to close it. These actions are available under [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/#action).
 
-*Displays the description for WooCommerce product archives (shop page, categories, tags).*
+![A custom publisher Info Box showing Hachette Book Group, Saint Joseph, MO, a View publisher link, and a close button.](https://academy.bricksbuilder.io/assets/leaflet-custom-infobox-detail.webp)
 
-Displays the description for WooCommerce product archives (shop page, categories, tags).
+## Map view and behavior {#map-view}
 
----
+| Setting | Behavior |
+| --- | --- |
+| Height | Map height. The placeholder is `300px`. |
+| Map center | Center coordinates as `latitude, longitude`. |
+| Disable initial fit map | Keep the configured center and zoom on page load. Off by default. |
+| Fit map on markers change | Adjust the view after synced query results change. Off by default. |
+| Zoom level (Initial) | Starting zoom. Defaults to `13`. Used when centering a single marker automatically. |
+| Zoom level (Min) / (Max) | Constrain how far the map can zoom. |
 
-# Products
+By default, the initial view centers a single marker at the configured zoom or fits multiple markers.
 
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products/
+**Disable initial fit map** and **Fit map on markers change** are independent. Enable the first to preserve the view on page load, and the second if later query updates should fit the current markers.
 
-*Displays WooCommerce products in a grid layout with customizable fields and widgets.*
+An active Geolocation search keeps its origin and radius visible instead of fitting the view to the result markers. A successful search with no matching locations retains the search area.
 
-Displays WooCommerce products in a grid layout with customizable fields and widgets.
+> **Existing Leaflet maps**
+>
+> Starting with Bricks 2.5, existing static Leaflet maps also use automatic initial fitting. To retain a manually configured center and zoom, enable **Map > Disable initial fit map**, including for maps with one marker.
 
-## Settings
+<div className="screenshot screenshot--control-panel">
 
-- **Columns** (number) - Number of columns. Range: 1-6. Default: 4. Supports breakpoints.
-- **Gap** (number) - Spacing between products. Default: 30px.
+![Leaflet Map settings with Disable initial fit map enabled, Fit map on markers change disabled, and the center and zoom controls visible.](https://academy.bricksbuilder.io/assets/leaflet-initial-fit-settings-2x.webp)
 
-### Query
-- Product query controls (via Woocommerce_Helpers::get_product_query_controls).
+</div>
 
-### Fields
-- **Content** (repeater) - Dynamic data fields to display. Default includes WooCommerce hooks and product fields like title, image, price, add to cart.
-- **Link entire product** (checkbox) - Make entire product clickable if no field links exist.
-
-### Widgets
-- **Show Before Grid** (select) - Widgets to show before products grid. Options: Pagination, Result Count, Order by. Multiple selection.
-- **Show After Grid** (select) - Widgets to show after products grid. Options: Pagination, Result Count, Order by. Multiple selection.
-- **Sort by options** (select) - Available sorting options. Default: Default sorting. Multiple selection.
-
----
-
-# WooCommerce Template Hook
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/template-hook/
-
-*Renders output from a selected WooCommerce template hook so you can place WooCommerce hook content in your layout.*
-
-Renders output from a selected WooCommerce template hook so you can place WooCommerce hook content in your layout.
-
-## Where this element works
-
-Any WooCommerce template where the selected hook is executed.
-
-## Key settings
-
-- **Template** (select)
-- **Hook** (select)
-- **Show tips** (checkbox)
-
-## Usage tips
-
-- Pick hooks intentionally and avoid duplicating WooCommerce default output in the same area.
-- If expected content does not appear, confirm the selected hook runs in the current template context.
-
----
-
-# Alert
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/alert/
-
-*The Alert element displays informational messages with different types and optional dismiss functionality.*
-
-The Alert element displays informational messages with different types and optional dismiss functionality.
-
-## Settings
-
-- **Content** (rich text) - The alert message content. Supports dynamic data and rich text.
-
-- **Type** (select) - The alert style type. Options: `info`, `success`, `warning`, `danger`, `muted`. Default: `info`.
-
-- **Dismissable** (checkbox) - Adds a close button to allow users to dismiss the alert.
+The Map group also includes zoom snapping and increments, double-click and scroll wheel zoom, box zoom, zoom and attribution controls, closing popups on map clicks, dragging, and resize tracking. See [Leaflet's map options](https://leafletjs.com/reference.html#map) for the underlying behavior.
 
 > **Developer reference**
 >
-> See the [Alert Schema](https://academy.bricksbuilder.io/developer/schema/elements/alert/) for the full JSON schema of this element's settings and controls.
+> See the [Map (Leaflet) Schema](https://academy.bricksbuilder.io/developer/schema/elements/map-leaflet/) for the element's settings and controls.
 
 ---
 
-# Accordion (nestable)
+# Map
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/accordion-nested/
+Source: https://academy.bricksbuilder.io/builder/elements/general/map/
 
-*The Nestable Accordion element allows creating hierarchical collapsible content with drag-and-drop nesting in the builder.*
+*Display Google Maps, sync markers with a query loop, style the connected active item, and scroll it into view when a marker is selected.*
 
-The Nestable Accordion element allows creating hierarchical collapsible content with drag-and-drop nesting in the builder.
+The **Map** element in Bricks allows you to display Google Maps with a range of capabilities, from showing a single location to dynamically rendering multiple markers based on queries.
+
+You can get started quickly by adding a Google Maps API key. Follow this guide to set it up: [How to set up your Google Maps API key](https://academy.bricksbuilder.io/integrations/how-to-set-up-your-google-maps-api-key/).
+
+Without an API key, the Map element is still functional but limited to displaying **a single marker** only.
+
+![](https://academy.bricksbuilder.io/assets/map-without-google-maps-api.png)
+
+To ensure a marker is shown, simply enter a pair of coordinates (latitude and longitude, separated by a comma) in the **Address** field.
+
+## Choose how the map renders
+
+With an API key saved, **Render mode** lets you choose **Google Maps JavaScript API** (the default) or **Iframe embed**. Use Iframe embed when the map only needs a single address and you do not need API-only features such as multiple markers, clustering, query syncing, or custom Info Boxes. The iframe mode does not load the Google Maps JavaScript API for that map. Set its **Loading** option to `lazy` (the default) or `eager`.
+
+Without an API key, the map uses the single-address iframe mode automatically. The Render mode selector appears only when an API key is saved.
+
+## Displaying multiple addresses
+
+To unlock advanced features such as multiple locations, clustering, and custom Info Boxes, save a valid **Google Maps API key** and use the **Google Maps JavaScript API** render mode. You will then see more controls on the element.
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-addresses.png)
+
+Bricks supports three address input modes:
+
+### 1) Static
+
+Manually define multiple locations using the "Addresses" **Repeater** control of the Map element. This mode supports only the default Google Maps Info Box.
+
+### 2) Query loop
+
+Use this mode to populate map markers with addresses or coordinates from a query.
+
+For example, if you have a **custom post type** like "Properties" where each property contains an address, enabling the Query loop allows you to show markers of all property addresses on the map. `(@since 2.0)`
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-query-loop.png)
+
+You can also define a [custom Info Box](#info-box-popup-template) using a popup template.
+
+In our example above, we selected the custom post type `property`, where each address is stored in a custom field (ACF). Providing the latitude & longitude coordinates will be more accurate than a physical address.
+
+The map's own query only populates markers. To update markers through filters, pagination, or Load More, use a separate results loop containing [Map Connectors](#map-connector-element) and sync the map to it.
+
+### 3) Sync with query
+
+Ideal for use cases where the map is shown alongside a dynamic query loop such as a directory, Sync with query allows the map to update live with the query as users interact via **AJAX Pagination**, **Load More**, or **Query Filters**.
+
+This mode requires adding a [Map Connector](#map-connector-element) element inside the target query loop. Point filters, pagination, Load More, and any results summary at that loop.
+
+The builder previews the connected loop's markers. Test filtering and pagination on the frontend. [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#sync-with-query) also supports this workflow.
+
+It also supports [custom Info Boxes](#info-box-popup-template) using popup templates.
+
+**Example setup:** You want to display a query loop on the same page as your map and connect the two. If this query loop uses **AJAX Pagination**, **Query Filters**, or **Load More**, enabling Sync with query allows the map markers to update dynamically in real-time as users interact with those features.
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-sync-with-query.png)
+
+**Map markers update according to query results**:
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-sync-with-query-filters.png)
+
+### Geolocation filtering {#geolocation-filtering}
+
+Starting with **Bricks 2.5**, use a [Filter - Geolocation](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element) to search the connected listing within a radius of an address, device location, or map center. Target a Posts, Terms, or Users results loop containing Map Connectors, and select the same loop under **Addresses > Sync with query**. The map must use **Google Maps JavaScript API** rendering. Static maps and the map's own query are not filter targets.
+
+The filter reads saved coordinates from its configured data source. It does not geocode stored street addresses during indexing. Use matching location fields on the Map Connectors.
+
+One matching Geolocation filter and one synchronized map connect automatically. If several filters or maps use the query, select **Map (Optional)** on the filter. Each filter connects to one map, and each map can be controlled by one filter.
+
+The map shows the applied search origin and radius, including searches with no matching locations. Configure the origin marker and circle on the filter. Address search requires Maps JavaScript API and Geocoding API; autocomplete additionally requires Places API (New).
+
+Enable **Search on map drag** on the filter to use the map center after the visitor finishes panning. Dragging must be enabled on the map. **Visitor controlled** mode displays a **Search as I move the map** checkbox; **Automatic** mode searches after every qualifying drag. Zooming alone does not trigger a search. **Apply on: On submit** stages the new location until submitted.
+
+Under **Addresses**, use **No results text**, **No results typography**, and **No results position** to configure the empty-state message. Position it at the top or bottom to keep the origin marker visible.
+
+### Scroll the Active Item Into View {#scroll-active-item}
+
+Starting with **Bricks 2.5**, selecting a marker can scroll its connected query-loop item into view. This works when clicking a marker or selecting it through an **Open address (Map)** interaction, including markers without an Info Box.
+
+1. Save a Google Maps API key and use **Google Maps JavaScript API** render mode.
+2. Add a [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/) inside the target query loop and configure its location data.
+3. On the Map element, select the loop under **Addresses > Sync with query**.
+4. Enable **Scroll active item into view**. It is off by default.
+5. Choose the scrolling behavior and position, then save and test the frontend.
+
+| Setting | Options |
+| --- | --- |
+| Scroll behavior | **Follow site setting** (default) uses the scroll container's or page's CSS scroll behavior. **Smooth** animates scrolling. **Instant** scrolls immediately. |
+| Scroll position | **Nearest** (default) moves only as far as needed to bring the item into view. **Start** aligns its top with the scroll area. **Center** centers it vertically. |
+
+Bricks finds the connected loop item automatically and scrolls its nearest vertically scrollable parent. If there is no such parent, it scrolls the page. You do not need an interaction on each result, a target selector, or a scroll-container selector. With **Nearest**, an item already visible, or an oversized item spanning the scroll area, stays in place.
+
+<div className="screenshot screenshot--control-panel">
+
+![Map settings targeting the Publisher card query, with Scroll active item into view enabled, Smooth behavior, and Center positioning.](https://academy.bricksbuilder.io/assets/map-scroll-active-item-settings.webp)
+
+</div>
+
+## Markers
+
+![](https://academy.bricksbuilder.io/assets/markers-control.png)
+
+### Cluster markers
+
+Enable this option to automatically group nearby markers into a cluster. `(@since 2.0)`
+
+![](https://academy.bricksbuilder.io/assets/cluster-markers.png)
+
+## General Settings
+
+### Map ID
+
+![](https://academy.bricksbuilder.io/assets/map_id-control.png)
+
+Enter your **Google Maps ID** (available in your Google Cloud Console) to enable the latest Maps features `(@since 2.0)`  
+When set:
+
+- Bricks uses Google's modern `AdvancedMarker` API.
+- Map styles are managed via your Google Console (style settings in Bricks are disabled).
+- Deprecated browser console warnings are avoided.
+
+### Map Center
+
+![](https://academy.bricksbuilder.io/assets/map-center-control.png)
+
+Set the default center point of the map. With **Sync with query**, AJAX updates preserve the current view unless **Fit map on markers change** is enabled. When fitting is enabled and no locations remain, the map returns to its configured center and zoom. An active Geolocation search preserves its search origin and radius when there are no results.
+
+### Initial view and marker updates {#map-fitting}
+
+By default, the initial view centers a single marker at the configured zoom or fits multiple markers. Enable **Disable initial fit map** to retain the configured center and zoom on page load.
+
+**Fit map on markers change** separately controls whether the view adjusts after synced-query updates. It is off by default.
+
+### Others
+
+![](https://academy.bricksbuilder.io/assets/general-settings.png)
+
+## Map Connector (element)
+
+**The Map Connector element `(@since 2.0)` is required when using Sync with query.**
+
+Place it inside the target query loop that you want to sync with your map. It generates an invisible `<template>` node containing location data, which is then read by the map to dynamically render the markers.
+
+**Note:** It's strongly recommended to provide **latitude and longitude** values whenever available. If you rely solely on addresses and require geocoding every time markers are rendered, you may incur charges from the Google Maps Platform Geocoding API.
+
+![](https://academy.bricksbuilder.io/assets/map-connector.png)
+
+You can also define the Info Box (popup template) that should show when a marker is clicked. Make sure the selected popup template has the **"Info Box (Map)"** option enabled in its settings.
+
+## Info Box (Popup template)
+
+Introduced in version 2.0, the **Info Box (Map)** option is available in Popup template settings.
+
+![](https://academy.bricksbuilder.io/assets/infobox-popup.png)
+
+- Once enabled, the popup will display with a default width of 300px in the builder and remove the backdrop for preview.
+- You can customize the design of the Info Box in the builder.
+- Supports **Fetch content via AJAX**.
+- Supports **AJAX loader** animation when loading dynamically.
+- It is recommended to set **Populate Content** to the post or term being looped so dynamic data displays correctly in the builder.
+
+![](https://academy.bricksbuilder.io/assets/infobox-popup-preview.png)
+
+## Map Interactions
+
+Two new map interaction actions are introduced in Bricks 2.0:
+
+- Open address (Map)
+- Close address (Map)
+
+![](https://academy.bricksbuilder.io/assets/interaction.png)
+
+Use cases:
+
+- Use a button or element inside the query loop to **open** the Info Box for the corresponding marker.
+- Add a close icon inside the Info Box popup to allow users to manually **close** it.
+
+These interactions provide greater control and flexibility over how Info Boxes behave in dynamic mapping scenarios.
+
+When an Info Box opens, Bricks adds the `infobox-opened` class to the interaction elements associated with that marker. The class is removed when the Info Box closes. You can use this class to style the open state or a parent element that contains the interaction element:
+
+```css
+.looping-div:has(.infobox-opened) {
+  background-color: blue;
+}
+```
+
+### Style the Active Connected Item {#active-connected-item}
+
+Starting with **Bricks 2.5**, Bricks adds `map-marker-active` to the **Map Connector** associated with the selected marker. The class updates when a marker is clicked or selected through **Open address (Map)**, even if the marker has no Info Box. Bricks removes it when another marker is selected or the marker state is reset, including when query updates rebuild the markers.
+
+Because the connector is an invisible `<template>` node, style the visible loop item that contains it. For example, assign the `property-card` class to the repeated card and add:
+
+```css
+.property-card:has(.map-marker-active) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+```
+
+The active connector class and **Scroll active item into view** work independently. Use `map-marker-active` to style the selected location's card. Continue using `infobox-opened` on interaction elements for the Info Box's open/close state.
+
+![Selecting a map marker scrolls the publisher list to Penguin Random House and outlines its connected card.](https://academy.bricksbuilder.io/assets/map-active-connected-item.webp)
+
+## Resolving Google Maps Script Conflicts with Other Plugins
+
+Starting with **Bricks 2.5**, Bricks reuses a Google Maps API runtime that another integration has loaded or is loading. It preserves that integration's key, language, and callbacks. A manual script-dequeue workaround is usually unnecessary.
+
+If the map or address search fails, check that the key used by the shared Google loader permits the APIs your page needs. A key configured by another plugin can have different service or website restrictions from the key saved in Bricks. Consent tools and script optimizers can also control when Google becomes available.
+
+After upgrading, review custom code that deregisters `bricks-google-maps` or starts the map on a fixed timer. Test the map and address search together on the frontend before removing an existing workaround.
 
 ## Settings
 
-- **Children** (nestable) - Drag and drop elements to create accordion items. Each item can contain nested content. Set "ID" on items to open via anchor link (no spaces, no pound sign).
+### Addresses
 
-- **Expand item indexes** (text) - Comma-separated indexes of items to expand on page load (starting at 0).
+- **Addresses** (repeater) - Add map locations. Each address has:
+  - **Latitude** (text) - Latitude coordinate. Placeholder: `52.5164154966524`.
+  - **Longitude** (text) - Longitude coordinate. Placeholder: `13.377643715349544`.
+  - **Address** (text) - Address for geocoding (alternative to coordinates). Placeholder: `Berlin, Germany`.
+  - **Info Box template** (select) - Template for infobox popup.
+  - **Title** (text) - Infobox title.
+  - **Subtitle** (text) - Infobox subtitle.
+  - **Content** (textarea) - Infobox content.
+  - **Images** (image-gallery) - Images for infobox.
+  - **Width** (number) - Infobox width. Placeholder: `300`.
+  - **Label** (text) - Screen reader label for accessibility.
+  - **Marker: Text** (text) - Text marker content. Placeholder: `Marker`.
+  - **Marker: Text (Active)** (text) - Active text marker content. Placeholder: `Marker`.
+  - **Marker: Image** (image) - Image marker.
+  - **Marker: Image (Active)** (image) - Active image marker.
 
-- **Independent toggle** (checkbox) - Allow multiple items to be open simultaneously. Enable to open & close an item without toggling other items.
+### Query loop
 
-- **Transition (ms)** (number) - Animation duration for expanding/collapsing in milliseconds. Default: 200.
+- **Has loop** (checkbox) - Enable query loop for dynamic addresses.
+- **Query** (query) - Configure which posts to display.
+- **Info Box: Template** (select) - Template for infobox popup in query loop.
 
-- **FAQ schema** (checkbox) - Generate FAQPage structured data (JSON-LD) for search engines.
+### Sync with query
+
+- **Sync with query** (query-list) - Connect to existing query loop for dynamic markers.
+- **Text: No results** (text) - Message when no locations found. Placeholder: `No locations found`.
+- **Scroll active item into view** (checkbox, Bricks 2.5) - Scroll to the connected loop item when its marker is selected. Off by default. Requires a selected query and JavaScript API rendering.
+- **Scroll behavior** (select) - Follow site setting (default), Smooth, or Instant. Available when scrolling is enabled.
+- **Scroll position** (select) - Nearest (default), Start, or Center. Available when scrolling is enabled.
+
+### Markers
+
+- **Cluster: Markers** (checkbox) - Enable marker clustering.
+- **Cluster: Background color** (color) - Cluster background color.
+- **Cluster: Text color** (color) - Cluster text color.
+
+- **Marker** (separator) - Global marker settings.
+- **Type** (select) - Marker type. Options: `image`, `text`. Default: `image`.
+
+#### Marker: Text
+
+- **Max. width** (number with units) - Maximum text marker width.
+- **Typography** (typography) - Text marker font settings.
+- **Background color** (color) - Text marker background.
+- **Border** (border) - Text marker border styling.
+- **Box shadow** (box-shadow) - Text marker shadow.
+- **Padding** (spacing) - Text marker padding.
+
+#### Marker: Text (Active)
+
+- **Typography** (typography) - Active text marker font settings.
+- **Background color** (color) - Active text marker background.
+- **Border** (border) - Active text marker border styling.
+- **Box shadow** (box-shadow) - Active text marker shadow.
+- **Padding** (spacing) - Active text marker padding.
+
+#### Marker: Image
+
+- **Marker** (image) - Default marker image.
+- **Height** (number) - Marker height in pixels. Placeholder: `40`.
+- **Width** (number) - Marker width in pixels. Placeholder: `40`.
+- **Border** (border) - Marker border styling.
+- **Box shadow** (box-shadow) - Marker shadow.
+
+#### Marker: Image (Active)
+
+- **Marker (Active)** (image) - Active marker image.
+- **Height** (number) - Active marker height in pixels. Placeholder: `40`.
+- **Width** (number) - Active marker width in pixels. Placeholder: `40`.
+- **Border** (border) - Active marker border styling.
+- **Box shadow** (box-shadow) - Active marker shadow.
+
+### Map
+
+- **Map ID** (text) - Google Maps ID from Cloud Console for advanced features.
+- **Render mode** (select) - With an API key saved, choose Google Maps JavaScript API or Iframe embed. Default: Google Maps JavaScript API.
+- **Loading** (select) - For iframe rendering, choose `lazy` or `eager`. Default: `lazy`.
+
+#### Map center
+
+- **Latitude (Center)** (text) - Map center latitude. Placeholder: `52.5164154966524`.
+- **Longitude (Center)** (text) - Map center longitude. Placeholder: `13.377643715349544`.
+- **Address (Center)** (text) - Map center address. Placeholder: `Berlin, Germany`.
+
+#### General settings
+
+- **Height** (number with units) - Map container height. Placeholder: `300px`.
+- **Zoom level** (number) - Initial map zoom level. Range: 0-20. Placeholder: `12`.
+- **Map type** (select) - Map style. Options: `roadmap`, `satellite`, `hybrid`, `terrain`. Default: `roadmap`.
+- **Map style** (select) - Predefined map styles. Requires roadmap type.
+- **Custom map style** (code) - JSON code for custom styling from Snazzy Maps.
+- **Apply: Custom map style** (apply) - Apply custom style changes.
+- **Disable initial fit map** (checkbox) - Preserve the configured center and zoom on page load. Off by default.
+- **Fit map on markers change** (checkbox) - Adjust the view after synced query results change. Off by default.
+- **Scroll** (checkbox) - Enable scroll wheel zooming. Default: true.
+- **Draggable** (checkbox) - Enable map dragging. Default: true.
+- **Fullscreen Control** (checkbox) - Show fullscreen button.
+- **Map Type Control** (checkbox) - Show map type selector.
+- **Street View Control** (checkbox) - Show street view button. Default: true.
+- **Disable Default UI** (checkbox) - Hide all default controls.
+- **Disable clickable POI** (checkbox) - Disable clicking on points of interest.
+- **Zoom Control** (checkbox) - Show zoom controls. Default: true.
+- **Zoom level (Min)** (number) - Minimum zoom level.
+- **Zoom level (Max)** (number) - Maximum zoom level.
+
+### No API Key Mode
+
+When no Google Maps API key is configured, the element falls back to Google Maps Embed API with limited functionality:
+
+- **Address** (text) - Single address for embedded map. Placeholder: `Berlin, Germany`.
+- **Loading** (select) - Loading behavior. Options: `eager`, `lazy`. Default: `lazy`.
+
+> **Developer reference**
+>
+> See the [Map (Google) Schema](https://academy.bricksbuilder.io/developer/schema/elements/map/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Nav (Nestable)
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/nav-nested/
+
+*The Nav (Nestable) element creates hierarchical navigation menus with dropdown functionality, multilevel support, and mobile-responsive behavior. It supports.*
+
+The Nav (Nestable) element creates hierarchical navigation menus with dropdown functionality, multilevel support, and mobile-responsive behavior. It supports nested menu structures and can be used to build complex navigation systems.
+
+## Settings
+
+### HTML Tag & Accessibility
+
+- **HTML tag** (text) - HTML tag for the navigation element. Supports dynamic data. Default placeholder: `nav`. Validates HTML tag format.
+
+- **aria-label** (text) - Accessibility label for the navigation. Supports dynamic data. Default placeholder: "Menu".
+
+### Top Level (Item)
+
+- **Gap** (number with units) - Gap between top-level navigation items. Controls `gap` property for `.brx-nav-nested-items` selector.
+
+- **Justify content** (justify-content) - Horizontal alignment of top-level items. Deprecated since version 1.10. Description suggests using "Align items" under "Mobile menu" instead. Direction: row. Excludes space options.
+
+- **Padding** (spacing) - Padding for top-level navigation items. Controls `padding` property for multiple selectors including `.brx-nav-nested-items > li > a`, text links, icons, SVG elements, and submenu toggles.
+
+- **Background color** (color) - Background color for top-level items. Controls `background-color` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Border** (border) - Border styling for top-level items. Controls `border` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Typography** (typography) - Typography settings for top-level items. Controls `font` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Transform** (transform) - Transform settings for top-level items. Controls `transform` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Transition** (text) - Transition settings for top-level items. Supports dynamic data. Controls `transition` property for list items, links, text links, icons, SVG elements, submenu toggles, and submenu toggle children.
+
+#### Active State
+
+- **Active** (separator) - Visual separator for active state controls.
+
+- **Background color** (color) - Background color for active/current page items. Controls `background-color` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current` selectors.
+
+- **Border** (border) - Border styling for active items. Controls `border` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current` selectors.
+
+- **Typography** (typography) - Typography settings for active items. Controls `font` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current > *` selectors.
+
+#### Dropdown (Top Level Only)
+
+- **Dropdown** (separator) - Separator for top-level dropdown controls. Description: "Only applies to top level dropdown elements."
+
+- **Text padding** (spacing) - Padding for dropdown text. Controls `padding` property for `.brx-nav-nested-items > li > .brx-submenu-toggle > span` selector.
+
+- **Icon padding** (spacing) - Padding for dropdown icons. Controls `padding` property for `.brx-nav-nested-items > li > .brx-submenu-toggle button` selector.
+
+- **Gap** (number with units) - Gap between text and icon in dropdown toggles. Controls `gap` property for `.brx-nav-nested-items > li > .brx-submenu-toggle` selector.
+
+### Dropdown
+
+#### Text
+
+- **Text** (separator) - Separator for dropdown text controls. Description: "Control dropdown element text."
+
+- **Text padding** (spacing) - Padding for dropdown text. Controls `padding` property for `.brx-submenu-toggle span` selector (applies to all dropdowns).
+
+#### Icon
+
+- **Icon** (separator) - Separator for dropdown icon controls. Description: "Edit dropdown to set icon individually."
+
+- **Icon padding** (spacing) - Padding for dropdown icons. Controls `padding` property for `.brx-submenu-toggle button` selector.
+
+- **Gap** (number with units) - Gap between text and icon in dropdown toggles. Controls `gap` property for `.brx-submenu-toggle` selector.
+
+- **Icon position** (select) - Position of the dropdown icon. Options from icon position control options. Default placeholder: "Right". Controls `flex-direction` property for `.brx-submenu-toggle` selector (sets to `row-reverse` when left).
+
+- **Icon size** (number with units) - Size of the dropdown icon. Controls `font-size` property for `.brx-submenu-toggle button` selector.
+
+- **Icon color** (color) - Color of the dropdown icon. Controls `color` property for `.brx-submenu-toggle button` selector.
+
+- **Icon transform** (transform) - Transform settings for dropdown icons. Controls `transform` property for `.brx-submenu-toggle button > *` selector (targets icon only).
+
+- **Icon transform (Open)** (transform) - Transform settings for dropdown icons when open. Controls `transform` property for `.brx-submenu-toggle button[aria-expanded="true"] > *` selector (targets icon only).
+
+- **Icon transition** (text) - Transition settings for dropdown icons. Supports dynamic data. Controls `transition` property for `.brx-submenu-toggle button[aria-expanded] > *` selector (targets icon only). Uses `!important` to override other transitions.
+
+#### Content
+
+- **Content** (separator) - Separator for dropdown content controls. Description: "Sub menu, mega menu, or multilevel area."
+
+- **Min. width** (number with units) - Minimum width for dropdown content. Controls `min-width` property for `.brx-dropdown-content` selector. Triggers re-render.
+
+- **Background color** (color) - Background color for dropdown content. Controls `background-color` property for `.brx-dropdown-content` selector.
+
+- **Border** (border) - Border styling for dropdown content. Controls `border` property for `.brx-dropdown-content` selector.
+
+- **Box shadow** (box-shadow) - Box shadow for dropdown content. Controls `box-shadow` property for `.brx-dropdown-content` selector.
+
+- **Typography** (typography) - Typography settings for dropdown content. Controls `font` property for `.brx-dropdown-content` selector.
+
+- **Transform** (transform) - Transform settings for dropdown content. Controls `transform` property for `.brx-nav-nested-items > .brxe-dropdown > .brx-dropdown-content` selector.
+
+- **Transform (Open)** (transform) - Transform settings for dropdown content when open. Controls `transform` property for `.brx-nav-nested-items > .brxe-dropdown.open > .brx-dropdown-content` selector.
+
+- **Transition** (text) - Transition settings for dropdown content. Supports dynamic data. Controls `transition` property for `.brx-dropdown-content` selector.
+
+- **Z-index** (number) - Z-index for dropdown elements. Controls `z-index` property for `.brxe-dropdown` selector. Default placeholder: 1001.
+
+#### Item
+
+- **Item** (separator) - Separator for dropdown item controls.
+
+- **Padding** (spacing) - Padding for dropdown items. Controls `padding` property for `.brx-dropdown-content > li > a` and `.brx-dropdown-content :where(.brx-submenu-toggle > *)` selectors.
+
+- **Background** (color) - Background color for dropdown items. Controls `background-color` property for `.brx-dropdown-content > li` and `.brx-dropdown-content .brx-submenu-toggle` selectors.
+
+- **Border** (border) - Border styling for dropdown items. Controls `border` property for `.brx-dropdown-content > li:not(.brxe-dropdown)` and `.brx-dropdown-content .brx-submenu-toggle` selectors.
+
+- **Typography** (typography) - Typography settings for dropdown items. Controls `font` property for `.brx-dropdown-content > li > a` and `.brx-dropdown-content .brx-submenu-toggle > *` selectors.
+
+- **Transition** (text) - Transition settings for dropdown items. Supports dynamic data. Controls `transition` property for dropdown content items, links, submenu toggles, and megamenu elements.
+
+#### Multilevel
+
+- **Multilevel** (separator) - Separator for multilevel controls. Description: "Show only active dropdown. Toggle on click. Inner dropdowns inherit multilevel."
+
+- **Enable** (checkbox) - Enable multilevel dropdown functionality.
+
+- **Back: Text** (text) - Text for the back button in multilevel navigation. Only available when multilevel is enabled.
+
+- **Back: Typography** (typography) - Typography settings for the back button. Only available when multilevel is enabled. Controls `font` property for `.brx-multilevel-back` selector.
+
+- **Back: Background** (color) - Background color for the back button. Only available when multilevel is enabled. Controls `background-color` property for `.brx-multilevel-back` selector.
+
+### Mobile Menu
+
+- **Mobile menu** (separator) - Separator for mobile menu controls. Description: "Insert "Toggle" element after "Nav items" to show/hide your mobile menu."
+
+- **Keep open while styling** (checkbox) - Keep mobile menu open during styling in the builder. Adds `brx-open` class. Not saved as setting.
+
+- **Hide at breakpoint** / **Show at breakpoint** (select) - Breakpoint at which to show/hide mobile menu. Options include all breakpoints plus "Always" and "Never". Default placeholder: "Mobile landscape". Triggers re-render.
+
+- **Width** (number with units) - Width of the mobile menu. Controls `width` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Height** (number with units) - Height of the mobile menu. Controls `height` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Padding (Dropdown)** (spacing) - Padding for dropdown content in mobile view. Controls padding for `&.brx-open .brx-dropdown-content > *` selector. Description: "Used to create visual hierarchy between nested dropdowns."
+
+- **Align items** (align-items) - Vertical alignment of mobile menu items. Controls `align-items` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Justify content** (justify-content) - Horizontal alignment of mobile menu items. Controls `justify-content` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Position** (dimensions) - Position settings for the mobile menu. Controls multiple position properties.
+
+- **Background color** (color) - Background color for the mobile menu. Controls `background-color` property for mobile menu selectors.
+
+#### Item
+
+- **Item** (separator) - Separator for mobile menu item controls.
+
+- **Align items** (align-items) - Vertical alignment of mobile menu items. Excludes `stretch` option. Controls `align-items` property for various mobile menu item selectors.
+
+> **Developer reference**
+>
+> See the [Nav (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/nav-nested/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Offcanvas
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/offcanvas/
+
+*The Offcanvas element is a nestable panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding.*
+
+The **Offcanvas** element is a **nestable** panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding a [Toggle](https://academy.bricksbuilder.io/builder/elements/general/toggle/) elsewhere on the page that targets this Offcanvas (see the in-element info link to the menu builder article).
+
+The default structure includes an inner **Block** (`.brx-offcanvas-inner`) for your content—often with starter **Text** and a **Toggle** labeled for closing—and a second **Block** acting as the **Backdrop** (`.brx-offcanvas-backdrop`), which you can remove if you do not want a backdrop.
+
+https://youtu.be/Lhyh52twZoE
+
+## Settings
+
+- **Direction** (select) — `top`, `right`, `bottom`, or `left`. Default: left.
+
+- **Effect** (select) — `slide` or `offset`.
+
+- **Close on** (select) — `backdrop` (click), `esc`, `none`, or default: backdrop and ESC.
+
+- **Width**, **Height** (number with units) — Size of the inner panel (`.brx-offcanvas-inner`).
+
+- **Transition: Duration** (number with units) — Open/close animation; set to `0s` to disable.
+
+- **Transition: Timing function** (text) — Easing, e.g. `cubic-bezier(0.25, 0, 0.25, 1)`.
+
+- **aria-label** (text) — Root dialog label; defaults to “Offcanvas”.
+
+- **Keep open while styling** (checkbox) — Builder helper class `brx-open` to keep the panel open while designing.
+
+- **No scroll (body)** (checkbox) — Prevents body scrolling while open.
+
+- **Scroll to top** (checkbox) — Scrolls to top when the Offcanvas opens.
+
+- **Disable auto focus** (checkbox) — Skips auto-focusing the first focusable element when opening.
+
+- **Open on page load** (checkbox) — Opens on the front end when the page loads (not applied in the builder).
+
+## Build a mobile menu
+
+This example replaces the menu element's built-in mobile menu with an Offcanvas, so the phone menu can have its own design and extra content such as contact details.
+
+1. Open the header template, select the header section, and add an **Offcanvas**. It is hidden on the canvas until you select it.
+2. Turn on **Keep open while styling**. Without it, the panel closes as soon as you select an element inside it.
+3. Set **Direction**, **Width**, and **No scroll (body)** to suit the design, for example `Right` and `86%`.
+4. Replace the starter Basic Text with your menu, for example a [Nav Menu](https://academy.bricksbuilder.io/builder/elements/wordpress/nav-menu/) element that uses the same WordPress menu as the desktop header. Set its **Show at breakpoint** to `Never`, so it always shows the links instead of its own menu button.
+5. Add a **Toggle** to the header. Select the Offcanvas, hover the **b** icon at the top of the panel, and click **#** (Copy: CSS ID). Paste the ID into the Toggle's **CSS selector**.
+6. On the Toggle's **Style** tab, set **Display** (Layout group) to `none` on desktop. Switch to the breakpoint where the menu should change, for example Tablet portrait, set the Toggle's Display to `flex`, and set the desktop menu's Display to `none`. Smaller breakpoints inherit both settings.
+7. Save. Keep open while styling is a Builder helper: it is not saved and does not affect the frontend.
+
+![Builder with the header template open: the Offcanvas is selected with Direction Right, Width 86%, and No scroll (body) on. The Structure panel shows the Offcanvas with Content (Toggle (Close), Nav Menu, Contact) and Backdrop.](https://academy.bricksbuilder.io/assets/offcanvas-builder-mobile-menu.webp)
+
+<div className="screenshot screenshot--control-panel">
+
+![Toggle settings with the Offcanvas CSS ID pasted into CSS selector. Attribute and Value keep their defaults, class and brx-open.](https://academy.bricksbuilder.io/assets/offcanvas-toggle-css-selector.webp)
+
+</div>
+
+> **Note**
+>
+> Without a CSS selector, a Toggle opens the first Offcanvas on the page. This includes the Toggles inside a [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/) when the page also has an Offcanvas, for example one in the header template. Give each Toggle a CSS selector when a page has more than one element to toggle.
+
+## Opening, closing, and keyboard focus
+
+A Toggle opens the Offcanvas by adding the class `brx-open` to it. While the Offcanvas is open:
+
+- Focus moves to the first focusable element inside it. Turn on **Disable auto focus** to skip this. If the close Toggle is the first element in Content, focus lands on it.
+- **Tab** and **Shift+Tab** stay inside the panel: from the last focusable element, Tab wraps back to the first.
+- With **No scroll (body)** on, the page behind the panel does not scroll.
+- The Toggle that opened it has `aria-expanded="true"`.
+
+The Offcanvas closes on a click on the backdrop, on **Esc**, or with a Toggle inside it. **Close on** limits this to the backdrop or Esc, or turns both off. When it closes, focus returns to the Toggle that opened it. While closed, the panel is hidden, so its links cannot be reached with Tab.
+
+> **Developer reference**
+>
+> See the [Offcanvas Schema](https://academy.bricksbuilder.io/developer/schema/elements/offcanvas/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Pricing tables
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/pricing-tables/
+
+*The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.*
+
+The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.
+
+## Settings
+
+- **Pricing tables** (repeater) - Configure multiple pricing tables. Each table includes:
+
+  - **Show under** (select) - Which tab to display the table under. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
+
+  - **Table background** (background) - Background styling for the table.
+
+  - **Table border** (border) - Border styling for the table.
+
+  - **Table box shadow** (box-shadow) - Shadow effect for the table.
+
+  ### Header
+
+  - **Title** (text) - Table title. Placeholder: `Title`.
+
+  - **Subtitle** (text) - Table subtitle. Placeholder: `Subtitle`.
+
+  - **Padding** (spacing) - Header padding.
+
+  - **Background color** (color) - Header background color.
+
+  - **Border** (border) - Header border styling.
+
+  - **Title typography** (typography) - Title font settings.
+
+  - **Subtitle typography** (typography) - Subtitle font settings.
+
+  ### Pricing
+
+  - **Padding** (spacing) - Pricing section padding.
+
+  - **Price prefix** (text) - Text before price (e.g., currency symbol).
+
+  - **Price** (text) - Main price amount.
+
+  - **Price suffix** (text) - Text after price.
+
+  - **Price meta** (text) - Additional pricing info (e.g., "per month").
+
+  - **Meta typography** (typography) - Price meta font settings.
+
+  - **Price typography** (typography) - Price font settings.
+
+  - **Background color** (color) - Pricing section background.
+
+  - **Border** (border) - Pricing section border.
+
+  - **Original price** (text) - Strikethrough original price.
+
+  - **Original price typography** (typography) - Original price font settings.
+
+  ### Features
+
+  - **Padding** (spacing) - Features section padding. Default: 10px top, 30px right, 10px bottom, 30px left.
+
+  - **Features** (textarea) - Feature list, one per line.
+
+  - **Alignment** (justify-content) - Feature text alignment. Default: `Center`.
+
+  - **Icon** (icon) - Icon for features.
+
+  - **Icon color** (color) - Feature icon color.
+
+  - **Icon size** (number with units) - Feature icon size.
+
+  - **Icon position** (select) - Icon placement. Options: `Right`, `Left`. Default: `Left`.
+
+  - **Background color** (color) - Features section background.
+
+  - **Border** (border) - Features section border.
+
+  - **Typography** (typography) - Features text font settings.
+
+  ### Footer
+
+  - **Padding** (spacing) - Footer padding.
+
+  - **Background color** (color) - Footer background color.
+
+  - **Border** (border) - Footer border styling.
+
+  ### Button
+
+  - **Button text** (text) - Call-to-action button text. Placeholder: `Button text`.
+
+  - **Link** (link) - Button destination. Placeholder: `https://yoursite.com`.
+
+  - **Width** (number with units) - Button width.
+
+  - **Size** (select) - Button size options.
+
+  - **Style** (select) - Button style. Default: `None`.
+
+  - **Background color** (color) - Button background color.
+
+  - **Border** (border) - Button border styling.
+
+  - **Typography** (typography) - Button text font settings.
+
+  ### Additional info
+
+  - **Additional info** (textarea) - Extra information below button.
+
+  - **Typography** (typography) - Additional info font settings.
+
+  ### Ribbon
+
+  - **Text** (text) - Ribbon label text.
+
+  - **Position** (select) - Ribbon placement. Options: `Left`, `Right`. Default: `Right`.
+
+  - **Background color** (color) - Ribbon background color.
+
+  - **Typography** (typography) - Ribbon text font settings.
+
+- **Columns** (number) - Number of columns for table layout. Minimum: 1.
+
+- **Spacing** (number with units) - Gap between tables. Default: 30px.
+
+- **Align tables** (align-items) - Vertical alignment of tables. Default: `Stretch`.
+
+## Tabs
+
+- **Show tabs** (checkbox) - Enable tabbed pricing layout.
+
+- **Tab 1 label** (text) - First tab label. Placeholder: `Monthly`.
+
+- **Tab 2 label** (text) - Second tab label. Placeholder: `Yearly`.
+
+- **Default tab** (select) - Initially active tab. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
+
+- **Alignment** (justify-content) - Tab alignment. Default: `Center`.
+
+- **Margin** (spacing) - Tabs container margin.
+
+- **Background** (color) - Tabs container background.
+
+- **Border** (border) - Tabs container border.
+
+- **Box shadow** (box-shadow) - Tabs container shadow.
+
+### Tab
+
+- **Width** (number with units) - Individual tab width.
+
+- **Margin** (spacing) - Individual tab margin.
+
+- **Padding** (spacing) - Individual tab padding.
+
+- **Background** (color) - Tab background color.
+
+- **Border** (border) - Tab border styling.
+
+- **Box shadow** (box-shadow) - Tab shadow.
+
+- **Typography** (typography) - Tab text font settings.
+
+- **Active background** (color) - Active tab background color.
+
+- **Active border** (border) - Active tab border styling.
+
+- **Active box shadow** (box-shadow) - Active tab shadow.
+
+- **Active typography** (typography) - Active tab text font settings.
+
+> **Developer reference**
+>
+> See the [Pricing Tables Schema](https://academy.bricksbuilder.io/developer/schema/elements/pricing-tables/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Pie chart
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/pie-chart/
+
+*The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.*
+
+The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.
+
+## Settings
+
+- **Percentage** (number) - The percentage value to display (0-100). Default: 60.
+
+- **Chart size in px** (number) - Diameter of the chart in pixels. Default: 160.
+
+- **Line width in px** (number) - Thickness of the progress line. Default: 8.
+
+- **Line cap** (select) - Style of the line ends. Options: `butt`, `round`, `square`. Default: `square`.
+
+- **Content** (select) - What to display in the center. Options: `percent`, `icon`, `text`. Default: `percent`.
+
+- **Icon** (icon) - Icon to display in the center. Only shown when Content is set to "icon".
+
+- **Text** (text) - Custom text to display in the center. Only shown when Content is set to "text".
+
+- **Bar color** (color) - Color of the progress bar. Default: Primary theme color.
+
+- **Track color** (color) - Color of the background track. Default: Light background color.
+
+- **Scale length in px** (number) - Length of the scale marks.
+
+- **Scale color** (color) - Color of the scale marks. Only shown when Scale length is set.
+
+> **Developer reference**
+>
+> See the [Pie Chart Schema](https://academy.bricksbuilder.io/developer/schema/elements/pie-chart/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Progress bar
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/progress-bar/
+
+*The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.*
+
+The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.
+
+## Settings
+
+- **Bars** (repeater) - Add multiple progress bars. Each bar has:
+  - **Label** (text) - Text label for the progress bar.
+  - **Percentage** (number) - Progress percentage (0-100). Supports dynamic data.
+  - **Bar color** (color) - Color of the progress fill.
+
+- **Height** (number with units) - Height of the progress bars. Default: 8px.
+
+- **Spacing** (number with units) - Gap between progress bars. Default: 20px.
+
+- **Show percentage** (checkbox) - Display percentage values next to labels. Default: checked.
+
+- **Bar color** (color) - Default color for all progress bars.
+
+- **Bar background color** (color) - Background color of the progress bar tracks.
+
+- **Bar border** (border) - Border styling for the progress bars.
+
+- **Label typography** (typography) - Font settings for the labels.
+
+- **Percentage typography** (typography) - Font settings for the percentage values. Only shown when "Show percentage" is enabled.
+
+> **Developer reference**
+>
+> See the [Progress Bar Schema](https://academy.bricksbuilder.io/developer/schema/elements/progress-bar/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Rating
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/rating/
+
+*The Rating element displays a numeric score as a row of icons (default: stars). It supports fractional values (e.g. 3.5 on a 5-point scale) by filling whole.*
+
+The **Rating** element displays a numeric score as a row of icons (default: stars). It supports **fractional** values (e.g. `3.5` on a 5-point scale) by filling whole icons, one partial icon with a width mask, and empty icons for the remainder.
+
+This is separate from [Product rating](https://academy.bricksbuilder.io/builder/elements/product/product-rating/) (WooCommerce). Use **Rating** for static or dynamic review scores anywhere on the site.
+
+## Settings
+
+- **Rating** (number) — Current score. Min `0`, step `0.1`. Supports dynamic data. Default: `3.5`.
+
+- **Max. rating** (number) — Scale maximum (e.g. `5`). Min `1`. Supports dynamic data.
+
+- **Gap** (number with units) — Space between icons (`gap` on the root).
+
+### Icon
+
+- **Icon** (icon) — Optional custom icon; default is the built-in star SVG.
+
+- **Icon color: Full** (color) — Filled / active portion.
+
+- **Icon color: Empty** (color) — Empty / inactive portion.
+
+- **Icon size** (number with units).
+
+### Schema
+
+Optional **schema.org** **Review** + **Rating** JSON-LD.
+
+- **Generate review schema** (checkbox).
+
+When enabled, the following are required:
+
+- **Required: Reviewed item type** (text) — e.g. `Product`, `Service`.
+
+- **Required: Reviewed item name** (text).
+
+Optional:
+
+- **Optional: Review author** (text).
+
+- **Additional item reviewed properties** (repeater) — `Property name`, `Property value`, `Value type` (`Text`, `Number`, `Nested object`).
+
+- **Additional review properties** (repeater) — Same shape; adds fields on the **Review** object (e.g. `reviewBody`, `datePublished`).
+
+The structured data maps your **Rating** and **Max. rating** into a `Rating` node with `bestRating` `5` (normalized from your scale).
+
+> **Developer reference**
+>
+> See the [Rating Schema](https://academy.bricksbuilder.io/developer/schema/elements/rating/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Slot
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/slot/
+
+*The Slot element is used inside Bricks components as a placeholder: when you place a component instance on the canvas, the content you add into that instance is.*
+
+The **Slot** element is used **inside Bricks components** as a **placeholder**: when you place a component instance on the canvas, the content you add into that instance is rendered in place of each Slot.
+
+On the front end, the Slot outputs **nothing by itself**—it only renders the child elements assigned to that slot on the **component instance** (`slotChildren` for that Slot id). If there is no matching instance or no children, the Slot outputs nothing.
+
+The element shows a single **info** control explaining that it acts as a placeholder for instance content.
+
+> **Nestable**
+>
+> Slot uses the nestable builder UI (`bricks-nestable`) but does not ship with default nested children; structure is defined in your **component** template.
+
+> **Developer reference**
+>
+> See the [Slot Schema](https://academy.bricksbuilder.io/developer/schema/elements/slot/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Tabs (nestable)
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/tabs-nested/
+
+*Build tabbed content with nested elements and switch to an accordion layout at a chosen breakpoint.*
+
+The Tabs (nestable) element groups content into tabs. Each title and content pane contains editable Bricks elements. Since Bricks 2.5, the same content can switch to an accordion layout on smaller screens.
+
+## Settings
+
+- **Direction** (direction) - Layout direction of the tabs. Controls the `flex-direction` CSS property. Set "ID" on tab menu "Div" to open a tab via anchor link (no spaces, no pound sign).
+
+- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
+
+- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0. A matching custom ID set on a tab title opens that tab when used in the URL hash.
+
+- **Accordion layout at breakpoint** (select) - Switch to an accordion below the selected breakpoint width. Default: **None**. Choose from the site's configured [breakpoints](https://academy.bricksbuilder.io/builder/interface/responsive-editing/).
+
+## Accordion layout {#accordion-layout}
+
+Select the Tabs (nestable) element and choose **Accordion layout at breakpoint**. For example, choose **Mobile landscape** to keep a horizontal menu on wider screens and place each title directly above its content on narrower screens.
+
+![Tabs settings with Accordion layout at breakpoint set to Mobile landscape.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-accordion-settings.webp)
+
+![Strategy, Design, and Development shown as tabs on a wide screen.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-desktop.webp)
+
+The accordion applies strictly below the selected width. At that width and above, Bricks restores the tabs layout. For a breakpoint width of `767px`, the accordion appears below `767px`, and tabs appear at `767px` and above.
+
+![The same services arranged as an accordion on a narrow screen, with Design open.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-mobile.webp)
+
+Both layouts use the same titles and content. Selecting another title opens its pane and closes the previous one. The **Open tab index** sets the initial pane; you do not need to create separate mobile content.
+
+In accordion layout, use `TAB` to move between titles and `ENTER` or `SPACE` to open a pane. Titles configured to open on hover remain operable by click and keyboard. Links and form controls nested inside a title keep their own behavior.
+
+Keep the native **Tab menu** and **Tab content** structure, with matching title and pane counts. Panes must be direct children of Tab content for the accordion layout to work. Wrapping the panes in an extra element keeps the ordinary tabs layout.
+
+## Styling
+
+Title styles apply in both layouts. In accordion layout, **Content → Padding** applies inside each pane so it does not indent the titles.
 
 ### Title
 
-- **Min. height** (number with units) - Minimum height for title areas. Default: 50px.
+- **Width** (number with units) - Width of tab titles. Default: `auto`.
 
-- **Margin** (spacing) - Margin around title wrappers.
+- **Margin** (spacing) - Margin around tab titles.
 
-- **Padding** (spacing) - Padding inside title wrappers.
+- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
 
-- **Background color** (color) - Background color for title wrappers.
+- **Background** (color) - Background color of tab titles.
 
-- **Border** (border) - Border styling for title wrappers.
+- **Border** (border) - Border styling for tab titles.
 
-- **Typography** (typography) - Typography settings for title text and headings.
+- **Typography** (typography) - Font styling for tab titles.
 
-#### Active Title
+#### Active
 
-- **Background color** (color) - Background color for active/expanded title wrappers.
+- **Background color** (color) - Background color of active tab titles. Default: `#dddedf`.
 
-- **Border** (border) - Border styling for active/expanded title wrappers.
+- **Border** (border) - Border styling for active tab titles.
 
-- **Typography** (typography) - Typography settings for active/expanded title text and headings.
+- **Typography** (typography) - Font styling for active tab titles.
 
 ### Content
 
-- **Margin** (spacing) - Margin around content wrappers.
+- **Margin** (spacing) - Margin around tab content.
 
-- **Padding** (spacing) - Padding inside content wrappers. Default: 15px top/bottom, 0px left/right.
+- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
 
-- **Background color** (color) - Background color for content wrappers.
+- **Text color** (color) - Text color of tab content.
 
-- **Border** (border) - Border styling for content wrappers.
+- **Background color** (color) - Background color of tab content.
 
-- **Typography** (typography) - Typography settings for content text.
+- **Border** (border) - Border styling for tab content. Default: `1px solid` (all sides).
 
 > **Developer reference**
 >
-> See the [Accordion (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/accordion-nested/) for the full JSON schema of this element's settings and controls.
+> See the [Tabs (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs-nested/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-# Accordion
+# Tabs
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/accordion/
+Source: https://academy.bricksbuilder.io/builder/elements/general/tabs/
 
-*The Accordion element creates collapsible content sections with titles and expandable content.*
+*The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.*
 
-The Accordion element creates collapsible content sections with titles and expandable content.
+The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.
 
 ## Settings
 
-- **Accordion** (repeater) - Add accordion items. Each item has:
-  - **Title** (text) - The clickable title of the accordion item.
-  - **ID** (text) - Anchor ID for linking to the item (no spaces, no pound sign).
-  - **Subtitle** (text) - Optional subtitle below the title.
-  - **Content** (rich text) - The expandable content of the item.
+- **Tabs** (repeater) - Add tab items. Each tab has:
+  - **Icon** (icon) - Optional icon for the tab.
+  - **Icon position** (select) - Position of the icon relative to text. Options from iconPosition control options. Default: `Left`. Requires icon to be set.
+  - **Title** (text) - The tab title.
+  - **ID** (text) - Anchor ID for linking to the tab.
+  - **Content** (editor) - The content shown when the tab is active.
 
-- **Expand item indexes** (text) - Comma-separated indexes of items to expand on page load (starting at 0).
+- **Layout** (select) - Tab orientation. Options: `horizontal`, `vertical`. Default: `horizontal`.
 
-- **Independent toggle** (checkbox) - Allow multiple items to be open simultaneously. Enable to open & close an item without toggling other items.
+- **Accordion layout at breakpoint** (select) - Switch to accordion layout below this breakpoint. Options from available breakpoints.
 
-- **Transition (ms)** (number) - Animation duration for expanding/collapsing in milliseconds. Default: 200.
+- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
 
-- **FAQ schema** (checkbox) - Generate FAQPage structured data (JSON-LD) for search engines.
+- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0.
 
 ### Title
 
-- **HTML tag** (select) - HTML tag for titles. Options: `div`, `h1`-`h6`. Default: `h3`.
+- **Stretch** (checkbox) - Make tab titles stretch to fill available space (horizontal layout only). Sets `flex-grow: 1` on `.tab-title`.
 
-- **Icon** (icon) - Icon for collapsed state. Default: right arrow (ion-ios-arrow-forward).
+- **Align** (justify-content) - Horizontal alignment of tab titles (horizontal layout only). Controls `justify-content` on `.tab-menu`.
 
-- **Icon typography** (typography) - Font settings for the collapsed icon.
+- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
 
-- **Icon expanded** (icon) - Icon for expanded state. Default: down arrow (ion-ios-arrow-down).
+- **Background** (color) - Background color of tab titles.
 
-- **Icon expanded typography** (typography) - Font settings for the expanded icon.
+- **Border** (border) - Border styling for tab titles. Default: `1px solid #dedede` (top, right, left only, no bottom).
 
-- **Icon position** (select) - Position of the icon relative to text. Default: Right.
+- **Typography** (typography) - Font styling for tab titles.
 
-- **Icon rotate in °** (number) - Rotation angle for the icon in degrees. Icon rotation for expanded accordion.
+- **Active background** (color) - Background color of active tab titles.
 
-- **Margin** (spacing) - Margin around title wrappers.
+- **Active border** (border) - Border styling for active tab titles.
 
-- **Padding** (spacing) - Padding inside title wrappers.
-
-- **Title typography** (typography) - Typography settings for title text.
-
-- **Subtitle typography** (typography) - Typography settings for subtitle text.
-
-- **Background color** (color) - Background color for title wrappers.
-
-- **Border** (border) - Border styling for title wrappers.
-
-- **Box shadow** (box-shadow) - Box shadow for title wrappers.
-
-- **Active typography** (typography) - Typography settings for active/expanded title text.
-
-- **Active background** (color) - Background color for active/expanded title wrappers.
-
-- **Active border** (border) - Border styling for active/expanded title wrappers.
+- **Active typography** (typography) - Font styling for active tab titles.
 
 ### Content
 
-- **Margin** (spacing) - Margin around content wrappers.
+- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
 
-- **Padding** (spacing) - Padding inside content wrappers.
+- **Text align** (text-align) - Text alignment for tab content.
 
-- **Content typography** (typography) - Typography settings for content text.
+- **Text color** (color) - Text color of tab content.
 
-- **Background color** (color) - Background color for content wrappers.
+- **Background color** (color) - Background color of tab content.
 
-- **Border** (border) - Border styling for content wrappers.
-
-> **Developer reference**
->
-> See the [Accordion Schema](https://academy.bricksbuilder.io/developer/schema/elements/accordion/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Back to Top
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/back-to-top/
-
-*The Back to Top element renders a button (default tag: button) that scrolls the visitor back to the top of the page. It is nestable: you typically place an Icon.*
-
-The **Back to Top** element renders a button (default tag: `button`) that scrolls the visitor back to the top of the page. It is **nestable**: you typically place an **Icon** and/or **Text** element inside it (the defaults use an up-arrow icon and the label “Back to Top”).
-
-## Settings
-
-- **HTML tag** (text) — Root element tag. Default: `button`.
-
-- **aria-label** (text) — Accessible name when the control has no visible descriptive text.
-
-### Position
-
-- **Position** (select) — CSS `position` (placeholder suggests `fixed`).
-- **Top**, **Right**, **Bottom**, **Left** (number with units) — Position offsets.
-
-### Misc
-
-Bricks surfaces **z-index**, **gap** (space between nested children), and **CSS transition** on this element (moved from the default tabs).
-
-- **Visible after** (number) — Show the button only after the user has scrolled this many pixels. If empty and **Visible on scroll up** is off, the button stays visible.
-- **Visible on scroll up** (checkbox) — Show the button when the user scrolls upward.
-- **Smooth scroll** (checkbox) — Smooth scroll to the top when activated.
-- **Move focus to top** (checkbox) — Move keyboard focus to the top of the page after activation (accessibility).
+- **Border** (border) - Border styling for tab content. Default: `1px solid #dedede` (all sides).
 
 > **Developer reference**
 >
-> See the [Back to Top Schema](https://academy.bricksbuilder.io/developer/schema/elements/back-to-top/) for the full JSON schema of this element's settings and controls.
+> See the [Tabs Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-# Breadcrumbs
+# Team members
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/breadcrumbs/
+Source: https://academy.bricksbuilder.io/builder/elements/general/team-members/
 
-*Breadcrumbs are an essential part of website navigation, providing users with a clear path to navigate through the site hierarchy. They improve the overall user.*
+*The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.*
 
-Breadcrumbs are an essential part of website navigation, providing users with a clear path to navigate through the site hierarchy. They improve the overall user experience by helping users know their location within the site and easily navigate back to previous pages.
-
-The Breadcrumbs element generates different breadcrumb items depending on the type of page being viewed.
-
-It supports various page types, including single posts or pages (`is_singular()`), the homepage (`is_home()`), categories (`is_category()`), taxonomies (`is_tax()`), post type archives (`is_post_type_archive()`), tags (`is_tag()`), date archives (`is_date()`), author pages (`is_author()`), search results (`is_search()`), and error pages (`is_404()`).
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-element.png)
+The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.
 
 ## Settings
 
-- **Gap** (number with units) - Gap between breadcrumb items. Controls `gap` property.
+### Team members
 
-### Structure
+- **Team members** (repeater) - Add team member profiles. Each member has:
+  - **Image** (image) - Profile photo.
+  - **Title** (text) - Name of the team member.
+  - **Subtitle** (text) - Job title or role.
+  - **Content** (textarea) - Description or bio.
 
-This section allows you to customize the structure of breadcrumb items. Currently it supports single pages and the date archive.
+### Layout
 
-#### Date archive structure
+- **Columns** (number) - Number of columns in the grid (1-6). Controls `grid-template-columns` with `repeat(%s, 1fr)`.
 
-![](https://academy.bricksbuilder.io/assets/date-archive-context.png)
+- **Gap** (number with units) - Spacing between team member cards. Controls `gap` property. Default placeholder: `20`.
 
-#### Single page structure
+- **Background** (color) - Background color of member cards. Applied to `.member` selector.
 
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-structure-section.png)
+- **Border** (border) - Border styling for member cards. Applied to `.member` selector.
 
-By default, Bricks displays breadcrumb items as follows:
+- **Box shadow** (box-shadow) - Shadow effect for member cards. Applied to `.member` selector.
 
-For posts:  
-`Home` > `Parent categories (if any)` > `Category (if any)` > `Post parents (if any)` > `Current post`
+### Image
 
-For other post types:  
-`Home` > `Post archives` > `Post parents (if any)` > `Current post`  
-  
-You can customize the breadcrumb structure for different post types. You can also group multiple post types together if you want them to share the same structure. Any post type not specifically defined in your custom structures will automatically use the default structure.
+- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `left`, `bottom`. Default: `top`.
 
-**Example 1:**  
-For the Tanks post type singular page, I want to display the post type archive and the custom taxonomy as breadcrumb items.
+- **Image ratio** (select) - Aspect ratio for images. Options from swiper image ratio controls.
 
-![](https://academy.bricksbuilder.io/assets/structure-example-1.png)
+- **Width** (number with units) - Width of the images. Applied to `.image` selector.
 
-![](https://academy.bricksbuilder.io/assets/result-example-1.png)
+- **Margin** (spacing) - Margin around the images. Applied to `.image` selector.
 
-**Example 2:**  
-For the products singular page, I want to display custom taxonomy as breadcrumb items.
+- **Border** (border) - Border styling for images. Applied to `.image` selector.
 
-![](https://academy.bricksbuilder.io/assets/structure-example-2.png)
+### Content
 
-![](https://academy.bricksbuilder.io/assets/result-example-2.png)
+- **Padding** (spacing) - Padding inside the content area. Applied to `.content` selector. Default placeholder: `15px` (top), `0px` (right, bottom, left).
 
-- **Post types** (repeater) - Define custom breadcrumb structures for specific post types.
-  - **Post types** (select, multiple) - Select post types to apply this structure to. Options: registered post types. Default: Posts.
-  - **Hide current post** (checkbox) - Hide the current post from breadcrumbs.
-  - **Show parent posts** (checkbox) - Show parent posts in hierarchy.
-  - **Show post type archive** (checkbox) - Show post type archive link.
-  - **Show taxonomy** (checkbox) - Show taxonomy in breadcrumbs.
-  - **Taxonomy slug** (text) - Taxonomy slug to display. Required when Show taxonomy is enabled. Default: "category".
-  - **Taxonomy info** (info) - Only the first assigned term will be displayed. Only shown when Show taxonomy is enabled.
-  - **Show parent terms** (checkbox) - Show parent terms in hierarchy. Only works if the first assigned term is a child term.
+- **Text align** (text-align) - Text alignment for content. Applied to `.content` selector.
 
-- **Date** (separator) - Date-related breadcrumb settings.
+- **Title tag** (select) - HTML tag for member titles. Options: `h2`, `h3`, `h4`, `h5`, `h6`, `p`, `div`. Default: `h4`.
 
-- **Add context** (checkbox) - Add context to dates on archive templates.
+- **Title typography** (typography) - Font styling for member titles. Applied to `.title` selector.
 
-### Home
+- **Subtitle typography** (typography) - Font styling for member subtitles. Applied to `.subtitle` selector.
 
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-home-section.png)
-
-In this section, you can customize the root item (home) of the breadcrumb trail. Adjust the URL, change the label text, select an icon, and determine the icon's position.
-
-- **URL** (text) - Custom URL for home link. Default: home URL.
-
-- **Text** (text) - Label for home link. Default: "Home".
-
-- **Icon** (icon) - Icon for home link.
-
-- **Icon: Gap** (number with units) - Gap between home icon and label. Controls `gap` property for `.item:has(> svg), .item:has(> i)` selector. Only available when Icon is set.
-
-- **Icon: Position** (select) - Position of home icon. Options: Before, After. Default: Before. Only available when Icon is set.
-
-- **Hide label** (checkbox) - Hide home label when icon is present. Only available when Icon is set.
-
-### Separator
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-separator-section.png)
-
-Here, you can modify the appearance and behavior of the separators between breadcrumb links, adjusting both display mode and styling.
-
-- **Separator** (select) - Separator type. Options: Text, Icon, None. Default: Text.
-
-- **Separator** (text) - Separator text. Default: "/". Only available when Separator is Text or empty.
-
-- **Icon** (icon) - Separator icon. Only available when Separator is Icon.
-
-- **Color** (color) - Separator color. Controls `color` property for `.separator` selector.
-
-- **Size** (number with units) - Separator size. Controls `font-size` property for `.separator` selector.
-
-### Item
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-item-section.png)
-
-This section allows you to style each breadcrumb link.
-
-- **Padding** (spacing) - Padding for breadcrumb items. Controls `padding` property for `.item` selector.
-
-- **Background color** (color) - Background color for breadcrumb items. Controls `background-color` property for `.item` selector.
-
-- **Border** (border) - Border settings for breadcrumb items. Controls `border` property for `.item` selector.
-
-- **Typography** (typography) - Typography for breadcrumb items. Controls `font` property for `.item` selector.
-
-### Current
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-current-section.png)
-
-Use these settings to style the last item in the breadcrumb trail, which represents the current page or post.
-
-- **Padding** (spacing) - Padding for current page item. Controls `padding` property for `.item[aria-current="page"]` selector.
-
-- **Background color** (color) - Background color for current page item. Controls `background-color` property for `.item[aria-current="page"]` selector.
-
-- **Border** (border) - Border settings for current page item. Controls `border` property for `.item[aria-current="page"]` selector.
-
-- **Typography** (typography) - Typography for current page item. Controls `font` property for `.item[aria-current="page"]` selector.
+- **Description typography** (typography) - Font styling for member descriptions. Applied to `.description` selector.
 
 > **Developer reference**
 >
-> See the [Breadcrumbs Schema](https://academy.bricksbuilder.io/developer/schema/elements/breadcrumbs/) for the full JSON schema of this element's settings and controls.
+> See the [Team Members Schema](https://academy.bricksbuilder.io/developer/schema/elements/team-members/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-# Animated typing
+# Template
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/animated-typing/
+Source: https://academy.bricksbuilder.io/builder/elements/general/template/
 
-*The Animated Typing element creates a typewriter effect that cycles through a list of strings with customizable timing and behavior.*
+*The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.*
 
-The Animated Typing element creates a typewriter effect that cycles through a list of strings with customizable timing and behavior.
+The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.
 
 ## Settings
 
-- **Tag** (select) - The HTML tag to use for the element. Options: `div`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`. Default: `div`.
+- **Template** (select) - Select a published Bricks template to include. Options include section, content, and popup templates.
 
-- **Prefix** (text) - Text displayed before the animated strings. Default: "We ".
+- **Render without wrapper** (checkbox) - Render the template content directly without the outer div wrapper. Note: Style settings won't apply when this is enabled.
 
-- **Suffix** (text) - Text displayed after the animated strings. Default: " for you!".
+> **Developer reference**
+>
+> See the [Template Schema](https://academy.bricksbuilder.io/developer/schema/elements/template/) for the full JSON schema of this element's settings and controls.
 
-- **Strings** (repeater) - List of strings to cycle through. Each item has a **Text** field. Default: "design", "code", "launch".
+---
+
+# Testimonials
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/testimonials/
+
+*The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.*
+
+The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.
+
+## Settings
+
+### Testimonials
+
+- **Testimonials** (repeater) - Add testimonial entries. Each testimonial has:
+  - **Content** (textarea) - The testimonial text.
+  - **Name** (text) - Name of the person giving the testimonial.
+  - **Title** (text) - Job title or role of the person.
+  - **Image** (image) - Profile image of the person.
 
 ### Settings
 
-- **Type speed in ms** (number) - Speed of typing each character. Default: 55.
+- **Initial slide** (number) - Starting slide index. From swiper controls.
 
-- **Back speed in ms** (number) - Speed of deleting each character. Default: 30.
+- **Slides to show** (number) - Number of testimonials visible at once. From swiper controls.
 
-- **Start delay in ms** (number) - Delay before starting the animation. Default: 500.
+- **Slides to scroll** (number) - Number of slides to advance per swipe. From swiper controls.
 
-- **Back delay in ms** (number) - Delay before starting to delete. Default: 500.
+- **Gutter** (number with units) - Spacing between slides. From swiper controls.
 
-- **Cursor character** (text) - Character used as the cursor. Default: "|".
+- **Align items** (justify-content) - Vertical alignment of testimonial items. Applied to `.repeater-item` selector. Excludes space options.
 
-- **Loop** (checkbox) - Repeat the animation indefinitely. Default: checked.
+- **Text align** (text-align) - Text alignment for testimonials.
 
-- **Shuffle** (checkbox) - Randomize the order of strings each cycle.
+- **Effect** (select) - Transition effect. From swiper controls.
+
+- **Infinite** (checkbox) - Enable infinite loop. From swiper controls.
+
+- **Random order** (checkbox) - Display testimonials in random order.
+
+- **Center mode** (checkbox) - Center the active slide. From swiper controls.
+
+- **Disable lazy load** (checkbox) - Disable lazy loading of images. From swiper controls.
+
+- **Autoplay** (checkbox) - Enable autoplay. From swiper controls.
+
+- **Pause on hover** (checkbox) - Pause autoplay on hover. From swiper controls.
+
+- **Autoplay speed** (number) - Autoplay delay in milliseconds. From swiper controls.
+
+- **Speed** (number) - Transition speed in milliseconds. From swiper controls.
+
+### Image
+
+- **Image align** (align-items) - Vertical alignment of images. Applied to `.repeater-item` selector. Excludes stretch option.
+
+- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `bottom`, `left`. Default: `left`.
+
+- **Image size** (number with units) - Size of the images. Controls both `width` and `height` of `.image` selector. Default placeholder: `60`.
+
+- **Image border** (border) - Border styling for images. Applied to `.image` selector.
+
+- **Image box shadow** (box-shadow) - Shadow effect for images. Applied to `.image` selector.
+
+### Arrows
+
+- **Arrows** (checkbox) - Show navigation arrows. From swiper controls.
+
+- **Arrow height** (number with units) - Height of navigation arrows. From swiper controls.
+
+- **Arrow width** (number with units) - Width of navigation arrows. From swiper controls.
+
+- **Arrow background** (color) - Background color of navigation arrows. From swiper controls.
+
+- **Arrow border** (border) - Border styling for navigation arrows. From swiper controls.
+
+- **Arrow typography** (typography) - Font styling for navigation arrows. From swiper controls. Default color: body color.
+
+- **Previous arrow** (text) - Custom previous arrow icon. From swiper controls.
+
+- **Previous arrow position** - Top, right, bottom, left positioning for previous arrow. From swiper controls.
+
+- **Next arrow** (text) - Custom next arrow icon. From swiper controls.
+
+- **Next arrow position** - Top, right, bottom, left positioning for next arrow. From swiper controls.
+
+### Dots
+
+- **Dots** (checkbox) - Show pagination dots. From swiper controls.
+
+- **Dynamic dots** (checkbox) - Enable dynamic pagination bullets. From swiper controls.
+
+- **Vertical dots** (checkbox) - Display dots vertically. From swiper controls.
+
+- **Dots height** (number with units) - Height of pagination dots. From swiper controls.
+
+- **Dots width** (number with units) - Width of pagination dots. From swiper controls.
+
+- **Dots position** - Top, right, bottom, left positioning for dots. From swiper controls.
+
+- **Dots border** (border) - Border styling for pagination dots. From swiper controls.
+
+- **Dots color** (color) - Color of inactive pagination dots. From swiper controls.
+
+- **Active dots color** (color) - Color of active pagination dot. From swiper controls.
+
+- **Dots spacing** (number with units) - Spacing between pagination dots. From swiper controls.
+
+## Style
+
+- **Testimonial** (typography) - Font styling for testimonial content. Applied to `.testimonial-content-wrapper` selector.
+
+- **Name** (typography) - Font styling for testimonial names. Applied to `.testimonial-name` selector.
+
+- **Title** (typography) - Font styling for testimonial titles. Applied to `.testimonial-title` selector.
 
 > **Developer reference**
 >
-> See the [Anim. Typing Schema](https://academy.bricksbuilder.io/developer/schema/elements/animated-typing/) for the full JSON schema of this element's settings and controls.
+> See the [Testimonials Schema](https://academy.bricksbuilder.io/developer/schema/elements/testimonials/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-# Code
+# Toggle - Mode
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/code/
+Source: https://academy.bricksbuilder.io/builder/elements/general/toggle-mode/
 
-*The Code element allows you to add and execute PHP, HTML, CSS, or JavaScript code with syntax highlighting and optional code execution.*
+*The Toggle - Mode element (toggle-mode) lets visitors switch between light and dark color modes on the front end. It relies on dark variants defined in the.*
 
-The Code element allows you to add and execute PHP, HTML, CSS, or JavaScript code with syntax highlighting and optional code execution.
+The **Toggle - Mode** element (`toggle-mode`) lets visitors switch between **light** and **dark** color modes on the front end. It relies on **dark variants** defined in the Bricks **color manager**; if no dark colors exist, the builder toolbar sun/moon control does not appear, and the same idea applies to how the front end behaves.
+
+The element renders a **button** containing two icon areas (`.toggle.light` and `.toggle.dark`); CSS shows the correct icon for the active mode.
 
 ## Settings
 
-### Code Execution
+An **info** control explains that in the **builder**, you switch light/dark using the toolbar icon when dark colors are configured.
 
-Available only for users with code execution permissions:
+### Mode: Light
 
-- **Execute code** (checkbox) - Run the code on your site instead of displaying it. Only add code you consider safe.
+- **Icon** (icon) — Optional; default is the built-in light-mode graphic.
+- **Color** (color) — Icon color/fill for the light icon.
+- **Size** (number with units) — Icon size for the light icon.
 
-- **Parse dynamic data** (checkbox) - Parse dynamic data tags within the code. Only available when execute code is enabled.
+### Mode: Dark
 
-- **Suppress PHP errors** (checkbox) - Hide caught PHP error diagnostics for this element. An authorized user can add `brx_code_errors=1` to the page URL to override suppression. This parameter does not grant permission to view diagnostics. Only available when execute code is enabled.
+- **Icon Dark** (icon) — Optional; default is the built-in dark-mode graphic.
+- **Color** (color) — Icon color/fill for the dark icon.
+- **Size** (number with units) — Icon size for the dark icon.
 
-- **Render without wrapper** (checkbox) - Render on the frontend without the div wrapper. Style tab settings won't apply when this is enabled. Only available when execute code is enabled.
+### Accessibility
 
-### Code Editors
-
-Use these editors to enter the code to display or execute:
-
-- **PHP & HTML** (code editor) - PHP and HTML code editor with syntax highlighting. Supports dynamic data and variables. Default example includes HTML heading and PHP date output.
-
-- **CSS** (code editor) - CSS code editor with syntax highlighting. CSS is automatically wrapped in style tags. Supports dynamic data and variables.
-
-- **JavaScript** (code editor) - JavaScript code editor with syntax highlighting. JavaScript is automatically wrapped in script tags. Supports dynamic data.
-
-### Syntax Highlighting
-
-Available when code execution is disabled:
-
-- **Theme** (select) - Code syntax highlighting theme. Options: `github` (light), `tomorrow` (light), `tomorrow-night` (dark), `tranquil-heart` (dark). Default: None. Can also be set globally via theme styles.
-
-## Inspect PHP execution errors {#php-errors}
-
-Since Bricks 2.5, a caught PHP exception, parse error, or PHP `Error` can appear as a red diagnostic on the affected Code element. The notice contains the error type and message.
-
-To inspect it, open the Builder or view the frontend while logged in with the Bricks **Execute code** capability and code execution enabled. Anonymous visitors and users without that permission do not receive these diagnostic details. This also applies to frontend AJAX and REST renders.
-
-If **Suppress PHP errors** is enabled, turn it off while diagnosing the element, or add `brx_code_errors=1` to the page URL. The URL parameter only overrides suppression after the permission check; it does not expose errors to an unauthorized visitor.
-
-Fix the PHP, sign the changed code, and render the element again. A successful evaluation clears the previous diagnostic. When execution fails, Bricks discards partial output from that evaluation rather than displaying it alongside the error. PHP warnings, notices, and deprecations are not converted into these caught-error diagnostics.
-
-For errors in a PHP Query Editor rather than a Code element, see [Query editor (PHP)](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#query-editor).
-
-## Component properties {#component-properties}
-
-Since Bricks 2.5, a Code element inside a component can display that instance's property values in its HTML output. Enable **Execute code** and **Parse dynamic data**, then use the copied property tag in the **PHP & HTML** editor:
-
-```html
-<p>Book {prop.title} today.</p>
-```
-
-Property tags are resolved in the rendered HTML after PHP execution. They are not substituted into PHP source, the CSS or JavaScript editors, script/style blocks, or executable HTML attributes. When code execution is disabled, the element displays the tag as part of the code snippet.
-
-For PHP logic, call `bricks_get_component_property()` with the reference key. It returns the typed value, or a `WP_Error` when the property cannot be resolved. Check the result and escape it for the output context:
-
-```php
-<?php
-$title = bricks_get_component_property( 'title' );
-
-if ( ! is_wp_error( $title ) && is_scalar( $title ) ) {
-    echo '<p>' . esc_html( (string) $title ) . '</p>';
-}
-?>
-```
-
-The PHP accessor requires **Execute code** and the usual code permissions and signature. It does not require **Parse dynamic data**. Both approaches need an active component instance. See [Properties as Dynamic Data](https://academy.bricksbuilder.io/builder/features/components/#property-dynamic-data) for reference keys and supported property fields.
+- **aria-label** (text) — Defaults to “Toggle mode” if empty.
 
 > **Developer reference**
 >
-> See the [Code Schema](https://academy.bricksbuilder.io/developer/schema/elements/code/) for the full JSON schema of this element's settings and controls.
+> See the [Toggle Mode Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle-mode/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-# Countdown
+# Toggle
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/countdown/
+Source: https://academy.bricksbuilder.io/builder/elements/general/toggle/
 
-*The Countdown element displays a countdown timer to a specified date with customizable fields and actions.*
+*The Toggle element outputs a button used to open and close other UI—most often an Offcanvas menu. You can use a custom icon or the built-in animated “hamburger”.*
 
-The Countdown element displays a countdown timer to a specified date with customizable fields and actions.
+The **Toggle** element outputs a **button** used to open and close other UI—most often an [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/) menu. You can use a **custom icon** or the built-in animated “hamburger” bars (with optional **Animation** presets).
+
+Bricks shows an inline hint: copy the **element ID** (or a valid CSS selector) of the target into **CSS selector**—for example `.brxe-offcanvas` for an Offcanvas.
 
 ## Settings
 
-- **Date** (datepicker) - The target date and time for the countdown.
+### Icon (optional)
 
-- **Time zone** (select) - The time zone for the countdown calculation. Options include various UTC offsets. Default: UTC+00:00.
+If you add an **Icon**, the bar animation is hidden and the icon is used instead.
 
-- **Date Reached** (select) - Action when the countdown reaches zero. Options: `countdown` (show countdown), `hide` (hide element), `text` (show custom text). Default: `countdown`.
+- **Icon** (icon)
+- **Color** (color) — Icon color/fill.
+- **Size** (number with units) — Icon size.
 
-- **Date Reached: Custom text** (text) - Custom text to display when the date is reached. Only shown when "Date Reached" is set to "text".
+### Toggle
 
-### Fields
+- **CSS selector** (text) — Target node to toggle (e.g. `.brxe-offcanvas`). Placeholder: `.brxe-offcanvas`.
+- **Attribute** (text) — HTML attribute to change (default behavior uses `class`). Placeholder: `class`.
+- **Value** (text) — Value applied when toggling (e.g. open-state class). Placeholder: `brx-open`.
 
-- **Fields** (repeater) - Configure the countdown display fields. Each field has:
-  - **Prefix** (text) - Text before the field value.
-  - **Format** (text) - Format string using %D (days), %H (hours), %M (minutes), %S (seconds). Lowercase removes leading zeros. Default: "%D days", "%H hours", "%M minutes", "%S seconds".
-  - **Suffix** (text) - Text after the field value.
+### Bar (when no custom icon)
 
-- **Direction** (direction) - Flex direction for the fields container.
+- **Animation** (select) — Preset hamburger animation: `close (x)`, `arrow`, `arrow-r`, `arrowalt`, `arrowalt-r`, `arrowturn`, `arrowturn-r`, `minus`, `spin`, `spring`, `squeeze`, `vortex`, or none.
+- **Scale** (number) — Bar scale via `--brxe-toggle-scale`.
+- **Height**, **Radius** (number with units) — Bar dimensions.
+- **Color** (color) — Bar color.
 
-- **Align main axis** (justify-content) - Justify content alignment for fields.
+### Accessibility
 
-- **Align cross axis** (align-items) - Align items for fields.
-
-### Field
-
-- **Direction** (direction) - Flex direction for individual fields.
-
-- **Margin** (spacing) - Margin around individual fields. Default: 0 5px 0 0.
-
-## Dynamic target dates
-
-The Date control accepts a date returned by dynamic data. Bricks supports common date strings such as `YYYY-MM-DD HH:MM`, `YYYY-MM-DD`, and ISO 8601, plus Unix timestamps in seconds or milliseconds.
-
-The dynamic tag must resolve to a plain date or timestamp. Place the Countdown inside a query loop or template to let each post or product resolve its own target date.
-
-For a WooCommerce sale countdown, use the sale end date as the target. The Countdown tracks one date, so use element conditions when it should appear only after a sale starts or while a product is on sale. Bricks does not provide dedicated WooCommerce sale start and end date tags. Store the target in a custom field or provide it through a custom dynamic tag or helper that returns one of the supported formats.
+- **aria-label** (text) — Defaults to “Open” (or “Close” when used as the nested close control inside certain structures such as Nav).
 
 > **Developer reference**
 >
-> See the [Countdown Schema](https://academy.bricksbuilder.io/developer/schema/elements/countdown/) for the full JSON schema of this element's settings and controls.
+> See the [Toggle Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-# Counter
+# Nav menu
 
-Source: https://academy.bricksbuilder.io/builder/elements/general/counter/
+Source: https://academy.bricksbuilder.io/builder/elements/wordpress/nav-menu/
 
-*The Counter element animates a number from a starting value to an ending value with customizable prefix, suffix, and formatting.*
+*The Nav Menu element displays WordPress navigation menus with customizable styling and behavior. It supports mega menus, multilevel navigation, mobile.*
 
-The Counter element animates a number from a starting value to an ending value with customizable prefix, suffix, and formatting.
+The Nav Menu element displays WordPress navigation menus with customizable styling and behavior. It supports mega menus, multilevel navigation, mobile responsiveness, and various animation effects.
 
 ## Settings
 
-- **Count from** (text) - The starting number for the animation. Default: 0.
+### Menu Selection
 
-- **Count to** (text) - The ending number for the animation. Default: 1000.
+- **Menu (WordPress)** (select) - Select a WordPress navigation menu to display. Options are populated from available WordPress menus. Includes a link to manage menus in WordPress admin.
 
-- **Animation in ms** (number) - Duration of the counting animation in milliseconds. Default: 1000.
+- **Alignment** (direction) - Layout direction of the menu. Controls `flex-direction` property for `.bricks-nav-menu` selector.
 
-- **Typography** (typography) - Font settings for the counter number.
+### Top level
 
-### Prefix
+- **Justify content** (justify-content) - Horizontal alignment of menu items. Excludes space options. Controls `justify-content` property for `.bricks-nav-menu > li > a` and `.bricks-nav-menu > li > .brx-submenu-toggle` selectors.
 
-- **Prefix** (text) - Text displayed before the counter number.
+- **Gap** (number with units) - Gap between menu items. Controls `gap` property for `.bricks-nav-menu` selector.
 
-- **Typography** (typography) - Font settings for the prefix text.
+- **Margin** (spacing) - Margin around menu items. Controls `margin` property for `.bricks-nav-menu > li` selector.
 
-### Suffix
+- **Padding** (spacing) - Padding inside menu items. Controls `padding` property for `.bricks-nav-menu > li > a` and `.bricks-nav-menu > li > .brx-submenu-toggle > *` selectors.
 
-- **Suffix** (text) - Text displayed after the counter number.
+- **Background** (background) - Background styling for menu items. Excludes video. Controls `background` property for `.bricks-nav-menu > li > a` and `.bricks-nav-menu > li > .brx-submenu-toggle` selectors.
 
-- **Typography** (typography) - Font settings for the suffix text.
+- **Border** (border) - Border styling for menu items. Controls `border` property for `.bricks-nav-menu > li > a` and `.bricks-nav-menu > li > .brx-submenu-toggle` selectors.
 
-### Separator
+- **Typography** (typography) - Font settings for top-level menu items. Controls `font` property for `.bricks-nav-menu > li > a` and `.bricks-nav-menu > li > .brx-submenu-toggle > *` selectors.
 
-- **Thousand separator** (checkbox) - Add thousand separators to the number.
+#### Active State
 
-- **Separator** (text) - Character used as the thousand separator. Default: ",". Only shown when "Thousand separator" is enabled.
+- **Active** (separator) - Visual separator for active state controls.
+
+- **Active background** (background) - Background styling for active/current page items. Controls `background` property for current menu item selectors including `.bricks-nav-menu > .current-menu-item > a`, `.bricks-nav-menu > .current-menu-item > .brx-submenu-toggle`, and ancestor selectors.
+
+- **Active border** (border) - Border styling for active items. Controls `border` property for current menu item selectors including `.bricks-nav-menu .current-menu-item > a`, `.bricks-nav-menu .current-menu-item > .brx-submenu-toggle`, and ancestor selectors.
+
+- **Active typography** (typography) - Typography settings for active items. Controls `font` property for current menu item selectors including `.bricks-nav-menu .current-menu-item > a`, `.bricks-nav-menu .current-menu-item > .brx-submenu-toggle > *`, and ancestor selectors.
+
+#### Icon
+
+- **Icon** (separator) - Separator for icon controls.
+
+- **Icon (Sub menu)** (icon) - Icon for submenu toggles. Triggers re-render. Controls SVG rendering for `.bricks-nav-menu > li.menu-item > .brx-submenu-toggle svg` selector.
+
+- **Icon transform** (transform) - Transform settings for submenu icons when closed. Controls `transform` property for `.bricks-nav-menu button[aria-expanded="false"] > *` selector.
+
+- **Icon transform (Open)** (transform) - Transform settings for submenu icons when open. Controls `transform` property for `.bricks-nav-menu button[aria-expanded="true"] > *` selector.
+
+- **Icon typography** (typography) - Typography settings for submenu toggle buttons. Excludes font-family, font-weight, font-style, text-align, text-decoration, text-transform, and letter-spacing. Controls `font` property for `.bricks-nav-menu > li.menu-item-has-children > .brx-submenu-toggle button[aria-expanded]` selector.
+
+- **Icon position** (select) - Position of submenu icons. Options from icon position control options. Default placeholder: "Right".
+
+- **Icon margin** (spacing) - Margin around submenu toggle buttons. Controls `margin` property for `.bricks-nav-menu .brx-submenu-toggle button` selector.
+
+- **Icon padding** (spacing) - Padding inside submenu toggle buttons. Controls `padding` property for `.bricks-nav-menu .brx-submenu-toggle button` selector.
+
+### Sub menu
+
+- **Position: Static** (checkbox) - Enable to position submenus in document flow (e.g. inside offcanvas). Description: "Enable to position in document flow (e.g. inside offcanvas)."
+
+- **Background** (background) - Background styling for sub-menus. Excludes video. Controls `background` property for `.bricks-nav-menu .sub-menu` selector.
+
+- **Border** (border) - Border styling for sub-menus. Controls `border` property for `.bricks-nav-menu .sub-menu` selector.
+
+- **Box shadow** (box-shadow) - Shadow effect for sub-menus. Controls `box-shadow` property for `.bricks-nav-menu .sub-menu` selector.
+
+- **Transform** (transform) - Transform settings for sub-menus. Controls `transform` property for `.bricks-nav-menu > li > .sub-menu` and `.bricks-nav-menu > li > .brx-megamenu` selectors.
+
+- **Transform (Open)** (transform) - Transform settings for sub-menus when open. Controls `transform` property for `.bricks-nav-menu > li.open > .sub-menu` and `.bricks-nav-menu > li.open > .brx-megamenu` selectors.
+
+#### Caret
+
+- **Caret** (separator) - Separator for caret controls.
+
+- **Size** (number with units) - Size of the caret (triangle pointer). Triggers re-render. Controls `border-width` property for `.bricks-nav-menu > li > .sub-menu.caret::before` selector.
+
+- **Color** (color) - Color of the caret. Controls `border-bottom-color` property for `.bricks-nav-menu > li > .sub-menu.caret::before` selector. Only available when caret size is set.
+
+- **Transform** (transform) - Transform settings for the caret. Controls `transform` property for `.bricks-nav-menu > li > .sub-menu.caret::before` selector. Only available when caret size is set.
+
+- **Position** (dimensions) - Position settings for the caret. Controls positioning properties for `.bricks-nav-menu > li > .sub-menu.caret::before` selector. Only available when caret size is set.
+
+#### Item
+
+- **Item** (separator) - Separator for submenu item controls.
+
+- **Justify content** (justify-content) - Horizontal alignment of submenu items. Excludes space options. Controls `justify-content` property for `.bricks-nav-menu .sub-menu a` and `.bricks-nav-menu .sub-menu button` selectors.
+
+- **Padding** (spacing) - Padding inside submenu items. Controls `padding` property for `.bricks-nav-menu .sub-menu a` and `.bricks-nav-menu .sub-menu button` selectors.
+
+- **Background** (background) - Background styling for submenu items. Controls `background` property for `.bricks-nav-menu .sub-menu .menu-item` selector.
+
+- **Border** (border) - Border styling for submenu items. Controls `border` property for `.bricks-nav-menu .sub-menu > li` selector.
+
+- **Typography** (typography) - Font settings for submenu items. Controls `font` property for `.bricks-nav-menu .sub-menu > li > a` and `.bricks-nav-menu .sub-menu > li > .brx-submenu-toggle > *` selectors.
+
+#### Active State
+
+- **Active** (separator) - Separator for submenu active state controls.
+
+- **Active background** (background) - Background styling for active submenu items. Controls `background` property for current submenu item selectors including `.bricks-nav-menu .sub-menu > .current-menu-item > a`, `.bricks-nav-menu .sub-menu > .current-menu-item > .brx-submenu-toggle`, and ancestor selectors.
+
+- **Active border** (border) - Border styling for active submenu items. Controls `border` property for current submenu item selectors including `.bricks-nav-menu .sub-menu > .current-menu-item > a`, `.bricks-nav-menu .sub-menu > .current-menu-item > .brx-submenu-toggle`, and ancestor selectors.
+
+- **Active typography** (typography) - Typography settings for active submenu items. Controls `font` property for current submenu item selectors including `.bricks-nav-menu .sub-menu > .current-menu-item > a`, `.bricks-nav-menu .sub-menu > .current-menu-item > .brx-submenu-toggle > *`, and ancestor selectors.
+
+#### Icon
+
+- **Icon** (separator) - Separator for submenu icon controls.
+
+- **Icon** (icon) - Icon for submenu toggles. Triggers re-render. Controls SVG rendering for `.bricks-nav-menu .sub-menu .brx-submenu-toggle svg` selector.
+
+- **Icon size** (number with units) - Size of submenu icons. Controls `height` and `width` properties for `.bricks-nav-menu .sub-menu .brx-submenu-toggle svg` selector, and `font-size` for `.bricks-nav-menu .sub-menu .brx-submenu-toggle i` selector.
+
+- **Icon transform** (transform) - Transform settings for submenu icons. Controls `transform` property for `.bricks-nav-menu .sub-menu button > *` selector.
+
+- **Icon transform (Open)** (transform) - Transform settings for submenu icons when open. Controls `transform` property for `.bricks-nav-menu .sub-menu button[aria-expanded="true"] > *` selector.
+
+- **Icon typography** (typography) - Typography settings for submenu toggle buttons. Excludes font-family, font-weight, font-style, text-align, text-decoration, text-transform, and letter-spacing. Controls `font` property for `.bricks-nav-menu .sub-menu .brx-submenu-toggle > a + button` selector.
+
+- **Icon position** (select) - Position of submenu icons. Options from icon position control options. Default placeholder: "Right".
+
+- **Icon margin** (spacing) - Margin around submenu toggle buttons. Controls `margin` property for `.bricks-nav-menu .sub-menu .brx-submenu-toggle button` selector.
+
+- **Icon padding** (spacing) - Padding inside submenu toggle buttons. Controls `padding` property for `.bricks-nav-menu .sub-menu .brx-submenu-toggle button` selector.
+
+### Mobile menu
+
+- **Mobile menu** (separator) - Separator for mobile menu controls.
+
+- **Hide at breakpoint** / **Show at breakpoint** (select) - Breakpoint at which to show/hide mobile menu. Options include all breakpoints plus "Always" and "Never". Default placeholder: "Mobile landscape". Triggers re-render.
+
+- **Position** (select) - Position of mobile menu. Options: Right, Left. Default placeholder: "Left".
+
+- **Top** (number with units) - Top position of mobile menu. Controls `top` property for `.bricks-mobile-menu-wrapper` selector.
+
+- **Width** (number with units) - Width of mobile menu. Controls `width` property for `.bricks-mobile-menu-wrapper` selector. Default placeholder: "300px".
+
+- **Height** (number with units) - Height of mobile menu. Controls `height` property for `.bricks-mobile-menu-wrapper` selector.
+
+- **Fade in** (checkbox) - Enable fade-in animation for mobile menu.
+
+- **Vertical** (justify-content) - Vertical alignment of mobile menu content. Controls `justify-content` property for `.bricks-mobile-menu-wrapper` selector. Default placeholder: "Top".
+
+- **Horizontal** (align-items) - Horizontal alignment of mobile menu content. Excludes stretch option. Controls `align-items` and `justify-content` properties for `.bricks-mobile-menu-wrapper` selector, and sets `width` to `auto` for `.bricks-mobile-menu-wrapper a`. Default placeholder: "Top".
+
+- **Text align** (text-align) - Text alignment in mobile menu. Controls `text-align` property for `.bricks-mobile-menu-wrapper` selector.
+
+- **Background** (background) - Background styling for mobile menu wrapper. Controls `background` property for `.bricks-mobile-menu-wrapper:before` selector.
+
+- **Background filters** (filters) - Background filters for mobile menu. Controls `filter` property for `.bricks-mobile-menu-wrapper:before` selector.
+
+- **Box shadow** (box-shadow) - Shadow effect for mobile menu. Controls `box-shadow` property for `.bricks-mobile-menu-wrapper:before` selector.
+
+- **Overlay** (background) - Background styling for mobile menu overlay. Excludes video. Controls `background` property for `.bricks-mobile-menu-overlay` selector.
+
+#### Top level
+
+- **Top level** (separator) - Separator for mobile menu top-level controls.
+
+- **Padding** (spacing) - Padding for top-level mobile menu items. Controls `padding` property for `.bricks-mobile-menu > li > a` and `.bricks-mobile-menu > li > .brx-submenu-toggle > *` selectors. Default placeholder: top 0, right 30, bottom 0, left 30.
+
+- **Background** (color) - Background color for mobile menu items. Controls `background-color` property for `.bricks-mobile-menu > li > a` and `.bricks-mobile-menu > li > .brx-submenu-toggle` selectors.
+
+- **Background (Active)** (color) - Background color for active mobile menu items. Controls `background-color` property for `[aria-current="page"]` and `.bricks-mobile-menu > .current-menu-item > .brx-submenu-toggle` selectors.
+
+- **Border** (border) - Border styling for mobile menu items. Controls `border` property for `.bricks-mobile-menu > li > a` and `.bricks-mobile-menu > li > .brx-submenu-toggle` selectors.
+
+- **Border (Active)** (border) - Border styling for active mobile menu items. Controls `border` property for current menu item selectors.
+
+- **Typography** (typography) - Font settings for mobile menu items. Excludes text-align. Controls `font` property for `.bricks-mobile-menu > li > a` and `.bricks-mobile-menu > li > .brx-submenu-toggle > *` selectors.
+
+- **Typography (Active)** (typography) - Typography settings for active mobile menu items. Excludes text-align. Controls `font` property for various current menu item selectors.
+
+#### Icon
+
+- **Icon (Sub menu)** (icon) - Icon for mobile submenu toggles. Triggers re-render. Controls SVG rendering for `.bricks-mobile-menu-wrapper .brx-submenu-toggle svg` selector.
+
+- **Close icon (Sub menu)** (icon) - Close icon for mobile submenu toggles. Triggers re-render. Only available when main icon is set. Controls SVG rendering for `.bricks-mobile-menu-wrapper .brx-submenu-toggle svg.close` selector.
+
+- **Icon typography** (typography) - Typography settings for mobile submenu toggle buttons. Excludes font-family, font-weight, font-style, text-align, text-decoration, text-transform, and letter-spacing. Controls `font` property for `.bricks-mobile-menu > .menu-item-has-children .brx-submenu-toggle button` selector. Only available when icon is set.
+
+- **Icon position** (select) - Position of mobile submenu icons. Options from icon position control options. Default placeholder: "Right".
+
+- **Icon margin** (spacing) - Margin around mobile submenu toggle buttons. Controls `margin` property for `.bricks-mobile-menu .menu-item-has-children .brx-submenu-toggle button` selector.
+
+#### Sub menu
+
+- **Sub menu** (separator) - Separator for mobile submenu controls. Description: "Keep open while styling".
+
+- **Padding** (spacing) - Padding for mobile submenu items. Controls `padding` property for `.bricks-mobile-menu .sub-menu > .menu-item > a` and `.bricks-mobile-menu .sub-menu > .menu-item > .brx-submenu-toggle > *` selectors.
+
+- **Background** (color) - Background color for mobile submenu items. Controls `background-color` property for `.bricks-mobile-menu .sub-menu > .menu-item > a` and `.bricks-mobile-menu .sub-menu > .menu-item > .brx-submenu-toggle` selectors.
+
+- **Background (Active)** (color) - Background color for active mobile submenu items. Controls `background-color` property for current submenu item selectors.
+
+- **Border** (border) - Border styling for mobile submenu items. Controls `border` property for `.bricks-mobile-menu .sub-menu > .menu-item` selector.
+
+- **Border (Active)** (border) - Border styling for active mobile submenu items. Controls `border` property for current submenu item selectors.
+
+- **Typography** (typography) - Font settings for mobile submenu items. Controls `font` property for `.bricks-mobile-menu .sub-menu > li > a` and `.bricks-mobile-menu .sub-menu > li > .brx-submenu-toggle > *` selectors.
+
+- **Active typography** (typography) - Typography settings for active mobile submenu items. Controls `font` property for current submenu item selectors.
+
+#### Hamburger toggle
+
+- **Hamburger toggle** (separator) - Separator for hamburger toggle controls.
+
+- **aria-label** (text) - Accessibility label for hamburger toggle button. Default placeholder: "Open mobile menu".
+
+- **Toggle width** (number with units) - Width of hamburger toggle bars. Controls `width` property for `.bricks-mobile-menu-toggle`, `.bricks-mobile-menu-toggle .bar-top`, `.bricks-mobile-menu-toggle .bar-center`, and `.bricks-mobile-menu-toggle .bar-bottom` selectors with `!important`.
+
+- **Color** (color) - Color of hamburger toggle bars. Controls `color` property for `.bricks-mobile-menu-toggle` selector.
+
+- **Hide close** (checkbox) - Hide hamburger toggle when mobile menu is open. Controls `display` property for `&.show-mobile-menu .bricks-mobile-menu-toggle` selector (sets to `none` with `!important`).
+
+- **Color close** (color) - Color of hamburger toggle when mobile menu is open. Controls `color` property for `&.show-mobile-menu .bricks-mobile-menu-toggle` selector with `!important`.
+
+- **Close position** (dimensions) - Position of hamburger toggle when mobile menu is open. Controls positioning properties for `&.show-mobile-menu .bricks-mobile-menu-toggle` selector.
+
+### Mega menu
+
+- **Enable** (checkbox) - Enable mega menu functionality.
+
+- **Width** (since Bricks 2.5) - Set a responsive mega menu width directly, such as `900px`, `80%`, a CSS variable, or a `clamp()` value. Leave empty to use the horizontal reference width.
+
+- **Alignment** (since Bricks 2.5) - Position a custom-width menu at the left, center, or right of the horizontal reference area. Default: Left.
+
+- **CSS selector (Horizontal)** (text) - Choose the horizontal reference element. Leave empty to use the page body. Percentage widths are relative to this area. See [Set a custom mega menu width](https://academy.bricksbuilder.io/builder/features/menu-builder/#mega-menu-width) for examples.
+
+- **Toggle on** (select) - How mega menus are triggered. Options: Click, Hover, Click or hover. Default placeholder: "Hover". Only available when mega menu is enabled.
+
+- **Transition** (text) - Transition settings for mega menus. Supports dynamic data. Controls `transition` property for `.brx-megamenu` selector. Only available when mega menu is enabled.
+
+- **Transform** (transform) - Transform settings for mega menus. Controls `transform` property for `.bricks-nav-menu > .brx-has-megamenu > .brx-megamenu` selector. Only available when mega menu is enabled.
+
+- **Transform (Open)** (transform) - Transform settings for mega menus when open. Controls `transform` property for `.bricks-nav-menu > .brx-has-megamenu.open > .brx-megamenu` selector. Only available when mega menu is enabled.
+
+### Multilevel
+
+- **Enable** (checkbox) - Enable multilevel navigation functionality.
+
+- **Back: Text** (text) - Text for back button in multilevel navigation. Only available when multilevel is enabled.
+
+- **Back: Typography** (typography) - Typography settings for back button. Controls `font` property for `.brx-multilevel-back` selector. Only available when multilevel is enabled.
+
+- **Back: Background** (color) - Background color for back button. Controls `background-color` property for `.brx-multilevel-back` selector. Only available when multilevel is enabled.
 
 > **Developer reference**
 >
-> See the [Counter Schema](https://academy.bricksbuilder.io/developer/schema/elements/counter/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Dropdown
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/dropdown/
-
-*The Dropdown element is a nestable menu item: a toggle (link/text + optional icon button) with a dropdown panel (default inner structure is a Div with tag ul.*
-
-The **Dropdown** element is a **nestable** menu item: a toggle (link/text + optional icon button) with a **dropdown panel** (default inner structure is a **Div** with tag `ul` and class `brx-dropdown-content` containing links). Use it inside [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/) or similar structures.
-
-Default HTML tag for the root is **`li`**. The script `bricksSubmenuPosition` handles positioning.
-
-## Top-level
-
-- **HTML tag** (text) — Root tag; validated in the builder. Placeholder: `li`.
-
-- **Text** (text) — Label for the trigger. Default: “Dropdown”.
-
-- **Link to** (link) — Optional link around the text (lightbox fields excluded).
-
-- **Attribute: aria-label** (text) — Applied to the **toggle button** when an icon is present. Placeholder: “Toggle dropdown”.
-
-## Icon
-
-- **Icon** (icon) — If set, shown in the toggle **button** next to the text.
-
-- **Icon padding** (spacing) — On `.brx-submenu-toggle button`.
-
-- **Gap** (number with units) — Flex gap on `.brx-submenu-toggle`.
-
-- **Icon position** (select) — Uses flex direction (`row-reverse` when set to place icon on the **left**).
-
-- **Icon size** (number with units) — `font-size` on the button.
-
-- **Icon color** (color).
-
-- **Icon transform**, **Icon transform (Open)** (transform) — Default vs `aria-expanded="true"`.
-
-- **Icon transition** (text) — CSS `transition` on the button.
-
-## Caret
-
-Optional triangle on the dropdown root (adds class `caret` when **Size** is set):
-
-- **Size** (number with units) — `border-width` on `> .brx-dropdown-content::before`.
-
-- **Color** (color) — `border-bottom-color` (when size ≠ 0).
-
-- **Transform** (transform).
-
-- **Position** (dimensions).
-
-## Content
-
-- **Position: Static** (checkbox) — Keeps the panel in document flow (e.g. inside [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/)). Static dropdowns **always toggle on click**, not hover.
-
-- **Toggle on** (select) — `click`, `hover`, or `click or hover`. Hidden when **Static** is enabled (click only).
-
-- **Min. width** (number with units) — On `.brx-dropdown-content`.
-
-- **Transition** (text), **Transform**, **Transform (Open)** — Panel motion (`&.open > .brx-dropdown-content` for open state).
-
-- **Background** (background), **Border**, **Box shadow**, **Typography** — Panel chrome on `.brx-dropdown-content`.
-
-### Item
-
-Row styling for direct links and submenu toggles inside the panel:
-
-- **Justify content** (justify-content).
-
-- **Padding** (spacing).
-
-- **Background** (color), **Border** (border), **Typography**, **Transition** (text).
-
-### Active
-
-States matching `aria-current="page"` / `.aria-current`:
-
-- **Background**, **Border**, **Typography**.
-
-## Mega menu
-
-- **Enable** (checkbox) — Full-width style mega panel (`brx-has-megamenu`); “covers entire available width” by default.
-
-- **Width** (since Bricks 2.5) — Set the mega panel width directly, such as `900px`, `80%`, a CSS variable, or a `clamp()` value. Leave empty to use the full horizontal reference width. Percentages are measured against that reference.
-
-- **Alignment** (since Bricks 2.5) — Position a custom-width panel at the left, center, or right of the horizontal reference area. Default: Left.
-
-- **CSS selector (Horizontal)** (text) — Optional: choose the horizontal reference element. Leave empty to use the page body.
-
-- **CSS selector (Vertical)** (text) — Optional: vertical alignment reference.
-
-Width and alignment support responsive breakpoint values. See [Set a custom mega menu width](https://academy.bricksbuilder.io/builder/features/menu-builder/#mega-menu-width) for examples.
-
-## Multilevel
-
-- **Enable** (checkbox) — Shows one submenu level at a time; toggles on click; inner dropdowns inherit multilevel behavior.
-
-- **Back: Text** (text) — Back control label (default “Back”).
-
-- **Back: Typography**, **Back: Background** — `.brx-multilevel-back` styling.
-
-> **Developer reference**
->
-> See the [Dropdown Schema](https://academy.bricksbuilder.io/developer/schema/elements/dropdown/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Facebook page
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/facebook-page/
-
-*The Facebook Page element embeds a Facebook page plugin with customizable display options.*
-
-The Facebook Page element embeds a Facebook page plugin with customizable display options.
-
-## Settings
-
-- **Facebook page URL** (text) - The URL of the Facebook page to embed. Default: "https://facebook.com/facebook".
-
-- **Height (px)** (number) - Height of the embedded page in pixels. Minimum: 70, Maximum: 500. Default: 500.
-
-- **Width (px)** (number) - Width of the embedded page in pixels. Minimum: 180, Maximum: 500. Default: 340.
-
-- **Tabs** (select) - Tabs to display on the page plugin. Options: `timeline`, `events`, `messages`. Multiple selection allowed.
-
-- **Hide cover** (checkbox) - Hide the page cover photo.
-
-- **Show friends' photos** (checkbox) - Display profile photos of the page's friends.
-
-- **Hide CTA button** (checkbox) - Hide the call-to-action button.
-
-- **Small header** (checkbox) - Use a smaller header size.
-
-> **Developer reference**
->
-> See the [Facebook Page Schema](https://academy.bricksbuilder.io/developer/schema/elements/facebook-page/) for the full JSON schema of this element's settings and controls.
+> See the [Nav Menu Schema](https://academy.bricksbuilder.io/developer/schema/elements/nav-menu/) for the full JSON schema of this element's settings and controls.

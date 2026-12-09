@@ -813,6 +813,148 @@ Review [Builder Access](https://academy.bricksbuilder.io/builder/interface/build
 
 ---
 
+# Drafts
+
+Source: https://academy.bricksbuilder.io/builder/interface/drafts/
+
+*Save pending changes to a Bricks page, preview them against the live site, and review them before publishing.*
+
+Bricks 2.5 drafts let you save changes to an existing page and its templates before making them live. Use a page draft for one page, or a named [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) when work spans several pages.
+
+Drafts are **experimental** and disabled by default.
+
+> **Shared items and live pages**
+>
+> Reusable items that do not affect live content become available across the site immediately. Changes that affect live content stay in the draft until you publish. See [what stays in the draft](#shared-data) for examples and the rules for shared styles.
+
+## Enable drafts
+
+1. In WordPress, open **Bricks > Settings > Builder**.
+2. Under **Drafts**, select **Enable drafts** and save the settings.
+3. Reload the Builder.
+
+![Experimental Drafts settings with Enable drafts and Enable review links checked.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/drafts-settings.webp)
+
+A version switcher appears just before **Save** in the toolbar. It shows **Live** when you are editing the live version, **Draft** for a page draft, or the name of an open site version.
+
+## Save a page as a draft {#save-as-draft}
+
+1. Open the page in Bricks. You can make your edits before creating the draft.
+2. Open the **Live** menu next to Save.
+3. Select **Save page as draft**. The label follows the post type, such as **Save post as draft** or **Save template as draft**.
+4. Bricks switches to **Draft** and saves your unsaved changes into it. Continue editing and use **Save** as usual.
+
+There is one active page draft per page. If the page already has a draft, select **Draft** in the version menu to continue working on it.
+
+![The Atelier North page open in Draft, with Discard, Publish, and the unchanged Save control in the toolbar.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/draft-builder.webp)
+
+### What Save does
+
+| Current version | Save behavior |
+| --- | --- |
+| **Live** | Saves directly to the page and shared data, using the normal conflict checks. Changes to a published page can appear to visitors immediately. |
+| **Draft** | Saves the page's pending changes into its Bricks draft, subject to the shared-data rules below. |
+| A named **site version** | Saves into that version, which can include several pages. |
+
+Enabling drafts does not change Live saves into draft saves. Check the version switcher before saving.
+
+A **Bricks page draft** is separate from a **WordPress draft post**. The former holds pending Bricks changes; the latter is a post whose publication status is Draft. Creating a Bricks draft does not change the WordPress post's status.
+
+## What stays in the draft {#shared-data}
+
+When you create a new class in a draft using the style controls, it becomes available immediately in the site's class library. You can use it on other pages and templates as you work. Adding the class to the library does not apply it to existing live pages.
+
+For example, create a `.service-card` class for a card in your page draft. You can immediately assign it to a card on another page or template, without publishing the first page's draft.
+
+If you edit a class that live pages already use, its changes stay in the draft until you publish. Saving those changes directly to the shared class would also change the pages visitors see. Your draft shows the edited class; live pages keep its published styles.
+
+Bricks checks whether an item affects live content. Edits to an existing class that no live content uses are shared immediately too.
+
+| Change | Behavior |
+| --- | --- |
+| Page content, page settings, and templates edited within the draft | Held until you publish the draft. Publishing a template change affects every page where that template applies. |
+| Theme Styles, breakpoints, and Style Manager settings | Held until you publish, because these can affect the site without an individual page reference. |
+| Classes, components, variables, palettes, queries, filters, icons, or fonts already used on the live site | Changes are held until you publish. |
+| Reusable items that do not affect live content, including new classes and components | Saved immediately to the site's shared library, ready to use on other pages and templates. |
+
+Classes containing custom CSS that targets elements outside the class stay in the draft even when the class is new or unused. That CSS could change live pages without the class being assigned to them.
+
+If Bricks cannot establish that sharing an item is safe, it keeps the change in the draft. Private and scheduled content also counts when checking usage. The save notice tells you which items were shared immediately and which stayed in the draft.
+
+A draft keeps the changes you make, rather than freezing the whole site. Items you have not changed continue to follow the live site. A later live update can therefore appear in your draft preview.
+
+### Boundaries
+
+Drafts cover supported Bricks design changes. They are not a copy of the WordPress installation or database:
+
+- Media uploads and changes to the Media Library are shared. Uploading a file while working in a draft does not make that file private.
+- New WordPress posts and changes made outside the draft's Bricks workflow are not staged by the page draft. This includes block editor edits, plugin settings, and external systems.
+- Builder preferences, such as pinned elements and favorite fonts, are not pending design changes.
+- An action that Bricks cannot support in a draft is refused with a message asking you to open the live version.
+
+## Preview and compare
+
+Save the draft, then open its version menu and choose **Compare with live**. This opens the draft and live page together. See [Explore and compare](https://academy.bricksbuilder.io/builder/interface/explore-alternatives/) for comparison controls and alternatives.
+
+A normal draft preview requires a logged-in user with permission to edit that draft. To show it to someone without a login, enable and create a [review link](https://academy.bricksbuilder.io/builder/interface/review-links/). Copying the Builder or preview URL alone does not grant access.
+
+## Publish a draft {#publish}
+
+1. While editing **Draft**, click **Publish** beside the version switcher.
+2. Review **Pages and templates** and **Shared styles**. Bricks saves any remaining unsaved draft edits before loading this review.
+3. Resolve any conflicts, then click **Publish draft**.
+4. Wait for confirmation. The Builder returns to **Live** and the page draft closes.
+
+On narrower screens, **Publish draft…** and **Discard draft…** move into the version menu. At smaller widths, the switcher shows a version icon instead of its text label; its tooltip still identifies the current context.
+
+![Publish draft review listing the Services page and the service-card class used on a live page.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/draft-publish.webp)
+
+Shared styles can affect more than the page you are editing. Review them before publishing: a component, class, or Theme Style may be used throughout the site.
+
+### If live changed while you worked
+
+Bricks compares the pending changes with the current live site. When both sides changed an item differently, choose **Your draft** or **The live version** for that conflict. When page content can be combined, the dialog asks only about conflicting elements and combines the other changes.
+
+Publishing stays blocked until the conflicts have choices. If the draft or live data changes again during review, Bricks can require another review. Keeping the live version leaves that item as it is on the live site.
+
+These publish decisions are separate from [conflicts while saving shared data](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) between open Builder sessions.
+
+### Undo a publish
+
+When a publish changes live data, Bricks keeps the values it replaced. Click **Undo** in the published confirmation, or open **Manage versions…** and find the recent entry under **Undo a publish**.
+
+Undo restores those replaced values; it is not a restore of the entire site. If someone changed those values again, undo can stop with a conflict instead of replacing their later work. Save or discard any unsaved Live edits before undoing.
+
+For one class, variable, component, or another supported shared item, [Global data history](https://academy.bricksbuilder.io/builder/interface/global-data-history/) offers a separate way to restore an earlier value.
+
+## Discard a draft
+
+Click **Discard** beside the version switcher and confirm. Bricks removes the draft's pending changes and opens the live page.
+
+If the draft created shared items that are still unused, Bricks offers **Discard, keep them** or **Discard and delete them**. It checks for usage before deleting them, including references from other open drafts.
+
+Discarding does not undo edits to existing unused shared items that were already saved live. Those changes were outside the draft's pending changes.
+
+## Return later or move to another page
+
+Opening a page with an active page draft automatically opens that draft for users who can edit it. Select **Live** in the version menu when you deliberately want to work on the live page. That explicit choice is kept when the Builder reloads the same live context.
+
+A page draft stays with its page and the templates you edit within it. Navigating to an unrelated page leaves that page draft; the destination opens in its own context, including its own draft if present. Use a [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) when those pages need to share the same pending changes.
+
+Before switching versions or navigating away, Bricks saves unsaved draft edits and stops the switch if saving fails. Switching from Live with unsaved changes asks for confirmation before replacing them, so save those edits first if you need them.
+
+## Access and availability
+
+A page draft is not restricted to its creator. Other logged-in users who can edit the page and use Bricks on it can open the same draft. Their existing Builder permissions still control which changes they may make.
+
+Publishing also checks the permissions needed for every included change, such as page settings, templates, shared styles, and executable code. If the draft contains changes you cannot publish, ask someone with those permissions to publish it. See [Builder access](https://academy.bricksbuilder.io/builder/interface/builder-access/#drafts-and-versions).
+
+Active drafts remain available until published or discarded. Finished draft records and publish undo points are removed after 30 days by default, measured from their last update. Developers can adjust this period with [`bricks/drafts/keep_days`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-drafts-keep_days/).
+
+Turning off **Enable drafts** makes draft contexts unavailable; a save from an already open draft is refused instead of becoming a Live save. Open Live to continue, or re-enable drafts to resume the pending work.
+
+---
+
 # Adding & Editing Elements
 
 Source: https://academy.bricksbuilder.io/builder/interface/editing-elements/
@@ -999,148 +1141,6 @@ Before making a change, confirm:
 
 ---
 
-# Drafts
-
-Source: https://academy.bricksbuilder.io/builder/interface/drafts/
-
-*Save pending changes to a Bricks page, preview them against the live site, and review them before publishing.*
-
-Bricks 2.5 drafts let you save changes to an existing page and its templates before making them live. Use a page draft for one page, or a named [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) when work spans several pages.
-
-Drafts are **experimental** and disabled by default.
-
-> **Shared items and live pages**
->
-> Reusable items that do not affect live content become available across the site immediately. Changes that affect live content stay in the draft until you publish. See [what stays in the draft](#shared-data) for examples and the rules for shared styles.
-
-## Enable drafts
-
-1. In WordPress, open **Bricks > Settings > Builder**.
-2. Under **Drafts**, select **Enable drafts** and save the settings.
-3. Reload the Builder.
-
-![Experimental Drafts settings with Enable drafts and Enable review links checked.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/drafts-settings.webp)
-
-A version switcher appears just before **Save** in the toolbar. It shows **Live** when you are editing the live version, **Draft** for a page draft, or the name of an open site version.
-
-## Save a page as a draft {#save-as-draft}
-
-1. Open the page in Bricks. You can make your edits before creating the draft.
-2. Open the **Live** menu next to Save.
-3. Select **Save page as draft**. The label follows the post type, such as **Save post as draft** or **Save template as draft**.
-4. Bricks switches to **Draft** and saves your unsaved changes into it. Continue editing and use **Save** as usual.
-
-There is one active page draft per page. If the page already has a draft, select **Draft** in the version menu to continue working on it.
-
-![The Atelier North page open in Draft, with Discard, Publish, and the unchanged Save control in the toolbar.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/draft-builder.webp)
-
-### What Save does
-
-| Current version | Save behavior |
-| --- | --- |
-| **Live** | Saves directly to the page and shared data, using the normal conflict checks. Changes to a published page can appear to visitors immediately. |
-| **Draft** | Saves the page's pending changes into its Bricks draft, subject to the shared-data rules below. |
-| A named **site version** | Saves into that version, which can include several pages. |
-
-Enabling drafts does not change Live saves into draft saves. Check the version switcher before saving.
-
-A **Bricks page draft** is separate from a **WordPress draft post**. The former holds pending Bricks changes; the latter is a post whose publication status is Draft. Creating a Bricks draft does not change the WordPress post's status.
-
-## What stays in the draft {#shared-data}
-
-When you create a new class in a draft using the style controls, it becomes available immediately in the site's class library. You can use it on other pages and templates as you work. Adding the class to the library does not apply it to existing live pages.
-
-For example, create a `.service-card` class for a card in your page draft. You can immediately assign it to a card on another page or template, without publishing the first page's draft.
-
-If you edit a class that live pages already use, its changes stay in the draft until you publish. Saving those changes directly to the shared class would also change the pages visitors see. Your draft shows the edited class; live pages keep its published styles.
-
-Bricks checks whether an item affects live content. Edits to an existing class that no live content uses are shared immediately too.
-
-| Change | Behavior |
-| --- | --- |
-| Page content, page settings, and templates edited within the draft | Held until you publish the draft. Publishing a template change affects every page where that template applies. |
-| Theme Styles, breakpoints, and Style Manager settings | Held until you publish, because these can affect the site without an individual page reference. |
-| Classes, components, variables, palettes, queries, filters, icons, or fonts already used on the live site | Changes are held until you publish. |
-| Reusable items that do not affect live content, including new classes and components | Saved immediately to the site's shared library, ready to use on other pages and templates. |
-
-Classes containing custom CSS that targets elements outside the class stay in the draft even when the class is new or unused. That CSS could change live pages without the class being assigned to them.
-
-If Bricks cannot establish that sharing an item is safe, it keeps the change in the draft. Private and scheduled content also counts when checking usage. The save notice tells you which items were shared immediately and which stayed in the draft.
-
-A draft keeps the changes you make, rather than freezing the whole site. Items you have not changed continue to follow the live site. A later live update can therefore appear in your draft preview.
-
-### Boundaries
-
-Drafts cover supported Bricks design changes. They are not a copy of the WordPress installation or database:
-
-- Media uploads and changes to the Media Library are shared. Uploading a file while working in a draft does not make that file private.
-- New WordPress posts and changes made outside the draft's Bricks workflow are not staged by the page draft. This includes block editor edits, plugin settings, and external systems.
-- Builder preferences, such as pinned elements and favorite fonts, are not pending design changes.
-- An action that Bricks cannot support in a draft is refused with a message asking you to open the live version.
-
-## Preview and compare
-
-Save the draft, then open its version menu and choose **Compare with live**. This opens the draft and live page together. See [Explore and compare](https://academy.bricksbuilder.io/builder/interface/explore-alternatives/) for comparison controls and alternatives.
-
-A normal draft preview requires a logged-in user with permission to edit that draft. To show it to someone without a login, enable and create a [review link](https://academy.bricksbuilder.io/builder/interface/review-links/). Copying the Builder or preview URL alone does not grant access.
-
-## Publish a draft {#publish}
-
-1. While editing **Draft**, click **Publish** beside the version switcher.
-2. Review **Pages and templates** and **Shared styles**. Bricks saves any remaining unsaved draft edits before loading this review.
-3. Resolve any conflicts, then click **Publish draft**.
-4. Wait for confirmation. The Builder returns to **Live** and the page draft closes.
-
-On narrower screens, **Publish draft…** and **Discard draft…** move into the version menu. At smaller widths, the switcher shows a version icon instead of its text label; its tooltip still identifies the current context.
-
-![Publish draft review listing the Services page and the service-card class used on a live page.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/draft-publish.webp)
-
-Shared styles can affect more than the page you are editing. Review them before publishing: a component, class, or Theme Style may be used throughout the site.
-
-### If live changed while you worked
-
-Bricks compares the pending changes with the current live site. When both sides changed an item differently, choose **Your draft** or **The live version** for that conflict. When page content can be combined, the dialog asks only about conflicting elements and combines the other changes.
-
-Publishing stays blocked until the conflicts have choices. If the draft or live data changes again during review, Bricks can require another review. Keeping the live version leaves that item as it is on the live site.
-
-These publish decisions are separate from [conflicts while saving shared data](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) between open Builder sessions.
-
-### Undo a publish
-
-When a publish changes live data, Bricks keeps the values it replaced. Click **Undo** in the published confirmation, or open **Manage versions…** and find the recent entry under **Undo a publish**.
-
-Undo restores those replaced values; it is not a restore of the entire site. If someone changed those values again, undo can stop with a conflict instead of replacing their later work. Save or discard any unsaved Live edits before undoing.
-
-For one class, variable, component, or another supported shared item, [Global data history](https://academy.bricksbuilder.io/builder/interface/global-data-history/) offers a separate way to restore an earlier value.
-
-## Discard a draft
-
-Click **Discard** beside the version switcher and confirm. Bricks removes the draft's pending changes and opens the live page.
-
-If the draft created shared items that are still unused, Bricks offers **Discard, keep them** or **Discard and delete them**. It checks for usage before deleting them, including references from other open drafts.
-
-Discarding does not undo edits to existing unused shared items that were already saved live. Those changes were outside the draft's pending changes.
-
-## Return later or move to another page
-
-Opening a page with an active page draft automatically opens that draft for users who can edit it. Select **Live** in the version menu when you deliberately want to work on the live page. That explicit choice is kept when the Builder reloads the same live context.
-
-A page draft stays with its page and the templates you edit within it. Navigating to an unrelated page leaves that page draft; the destination opens in its own context, including its own draft if present. Use a [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) when those pages need to share the same pending changes.
-
-Before switching versions or navigating away, Bricks saves unsaved draft edits and stops the switch if saving fails. Switching from Live with unsaved changes asks for confirmation before replacing them, so save those edits first if you need them.
-
-## Access and availability
-
-A page draft is not restricted to its creator. Other logged-in users who can edit the page and use Bricks on it can open the same draft. Their existing Builder permissions still control which changes they may make.
-
-Publishing also checks the permissions needed for every included change, such as page settings, templates, shared styles, and executable code. If the draft contains changes you cannot publish, ask someone with those permissions to publish it. See [Builder access](https://academy.bricksbuilder.io/builder/interface/builder-access/#drafts-and-versions).
-
-Active drafts remain available until published or discarded. Finished draft records and publish undo points are removed after 30 days by default, measured from their last update. Developers can adjust this period with [`bricks/drafts/keep_days`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-drafts-keep_days/).
-
-Turning off **Enable drafts** makes draft contexts unavailable; a save from an already open draft is refused instead of becoming a Live save. Open Live to continue, or re-enable drafts to resume the pending work.
-
----
-
 # Start Editing With Bricks
 
 Source: https://academy.bricksbuilder.io/builder/interface/editing-with-bricks/
@@ -1324,105 +1324,6 @@ If the builder detects that the current browser session is no longer logged in, 
 - **Builder opens but controls are missing:** Check builder permissions and whether the selected element is disabled.
 - **Canvas looks stale:** Reload the canvas from the toolbar.
 - **Page looks different on the frontend:** Save the builder, confirm render mode, and test outside preview mode.
-
----
-
-# Explore Alternatives and Compare
-
-Source: https://academy.bricksbuilder.io/builder/interface/explore-alternatives/
-
-*Preview alternative copy and styles, compare drafts with the live site, and apply a chosen combination before publishing.*
-
-Explore lets you try prepared alternatives, such as two headlines or several accent colors, on a draft. Compare shows up to four views of the same page so you can inspect different combinations, [page drafts](https://academy.bricksbuilder.io/builder/interface/drafts/), [site versions](https://academy.bricksbuilder.io/builder/interface/site-versions/), or the live site together.
-
-## Requirements
-
-Explore and Compare are available in Bricks 2.5 with **Enable drafts** turned on under **Bricks → Settings → Builder**. Drafts are experimental and disabled by default.
-
-You need an active draft or site version that your account can edit. The **Explore alternatives** entry appears only when that version already contains alternatives. **Compare with live** works without alternatives.
-
-Alternative groups are currently created through [Bricks abilities](https://academy.bricksbuilder.io/builder/features/ai-abilities-and-skills/), for example by a connected AI assistant using `bricks/create-alternatives`. The Builder provides the interface for previewing and applying those groups; it does not have controls for creating groups or writing their choices manually.
-
-## Prepare alternatives
-
-Each **group** represents one decision, such as Headline or Accent color. Each **choice** contains proposed changes to existing element settings, global class settings, or variable values. You can select one choice per group and combine choices from different groups.
-
-For example, ask a connected assistant:
-
-> In the page's draft, prepare two headline alternatives and two accent-color alternatives. Keep the existing elements. Put headlines and colors in separate groups so I can mix them, and give me the Explore and Compare links.
-
-The assistant can use an existing page draft, create one if needed, or work in a specified site version. Preparing alternatives saves the options for review without applying their proposed changes.
-
-## Open Explore or Compare
-
-While editing a draft or site version, open the version menu beside Save:
-
-- Choose **Explore alternatives** to preview its groups in one view.
-- Choose **Compare with live** to open the version and live page together.
-
-These views open over the Builder. If the current draft has unsaved edits, Bricks saves them into the draft before opening the view. Click **Close** to return to editing.
-
-In **Manage versions**, select a version and click **Compare**. An editor can also open an Explore or Compare link returned by the connected assistant. These editor links require a login and permission to edit the version; use a [review link](#review-links) for someone without an account.
-
-<div className="screenshot screenshot--control-panel">
-
-![The compact draft menu with Publish, Discard, Compare with live, and Explore alternatives.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/draft-menu.webp)
-
-</div>
-
-## Try a combination
-
-The options panel shows the active view's groups. Select a choice under each group you want to change. Choose **As drafted** to show that group's current saved draft values without an alternative applied.
-
-For example, select the second Headline and the first Accent color. The page preview shows that combination. Switching choices previews their effect without saving those choices to the draft or publishing them.
-
-![Explore showing independent Headline and Accent color groups with Room to grow and Terracotta selected.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/explore-alternatives.webp)
-
-If a view has no alternative groups, the options panel is hidden. You can still compare its page with another view.
-
-## Compare views {#compare}
-
-Click **Add view** to copy the active view and its current choices. Then use the version selector in each view's header to choose the page's **Draft**, an available named site version, or **Live site**.
-
-Click a view's header to make it active. Its border is highlighted, and the options panel changes to the groups belonging to that view's version. Each view keeps its own combination. Changing one view's version clears its previous alternative selections.
-
-For example, compare:
-
-| View | Version | Alternatives |
-| --- | --- | --- |
-| 1 | Live site | Current published page |
-| 2 | Autumn services | Clear direction headline, Forest accent |
-| 3 | Autumn services | Room to grow headline, Terracotta accent |
-
-The selectors offer drafts and site versions you can edit. A page draft belongs to its own page; another page's draft is not offered for this comparison. Site versions show the current page within that version.
-
-![Live site compared with two Autumn services combinations, with the third view active and its own choices shown.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/compare-views.webp)
-
-Up to four views are supported. Use **Expand** to inspect one at a larger size, then **Show all views** to return. The × button removes a view from the comparison without deleting its draft or site version.
-
-### Responsive previews and scrolling
-
-The breakpoint buttons use the site's configured Bricks breakpoints. Choosing a width changes every view together. Each page renders at that width and scales down to fit its available space, so a desktop page can remain a desktop preview inside a narrow comparison pane.
-
-Scroll one page view to move the others to the same vertical position. Switching alternative choices keeps the view's scroll position where the new content allows it. Pages with different heights may not line up exactly.
-
-## Apply a combination {#apply}
-
-Select the view containing the combination you want, then click **Apply to draft**. Bricks applies that view's selected choices to its own draft or site version. Groups left on **As drafted** keep their current values. Applying requires the same permissions as editing the affected page, classes, or variables directly.
-
-Applying does not publish the page. Close the view to return to the Builder. If you applied choices to a different site version, select that version in the toolbar to continue editing it. Use the draft or site version's publishing workflow when it is ready.
-
-Shared classes and variables follow the [drafts shared-data rules](https://academy.bricksbuilder.io/builder/interface/drafts/#shared-data): changes affecting live content stay in the draft until publication. Updates that do not affect live content are shared across the site immediately, ready to use on other pages and templates. Applying alternatives uses the same rules.
-
-After applying, **As drafted** shows the updated draft. Selecting it does not undo a combination you already applied. If Bricks reports that the alternatives changed since you opened them, reload the view and review the current choices before applying again.
-
-## Review links {#review-links}
-
-With [review links](https://academy.bricksbuilder.io/builder/interface/review-links/) enabled, you can share a draft or site version with someone who does not have a WordPress login. When it contains alternatives, the review panel includes **Explore alternatives**.
-
-Reviewers can switch options and add views to inspect combinations within the shared version. Their view has no version selector and no **Apply to draft** button. They cannot publish, save a preferred combination, or submit comments through the review link. Ask them to send their feedback separately.
-
-For recovering an earlier saved class, variable, component, or other shared item, use [Global data history](https://academy.bricksbuilder.io/builder/interface/global-data-history/).
 
 ---
 
@@ -1673,3 +1574,151 @@ Use page-level code sparingly. Prefer element settings, classes, Theme Styles, g
 - **Testing scroll snap only in the builder:** Always test on the frontend.
 - **Adding scripts without the right capability:** Script fields require permission to add unfiltered HTML.
 - **Using page code for reusable behavior:** Page Custom Code is local to the current page. Use global settings or enqueue code for site-wide behavior.
+
+---
+
+# Keyboard Shortcuts
+
+Source: https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/
+
+*Customize Bricks keyboard shortcuts, restore defaults, share your settings, and use shortcuts with Builder Interface profiles.*
+
+Keyboard shortcuts let you save, open panels, edit elements, and move through the builder without reaching for the toolbar. In Bricks 2.5, you can change, disable, restore, import, and export those shortcuts.
+
+`CMD` means Command on macOS. Use `CTRL` on Windows and Linux. The shortcuts below show the Bricks defaults; your personal settings or an assigned [Builder Interface profile](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/) can change them.
+
+## Open Keyboard shortcuts
+
+Open **Manage** in the builder toolbar, then click **Keyboard shortcuts**. It is also available from the [Command Palette](https://academy.bricksbuilder.io/builder/interface/command-palette/).
+
+<div className="screenshot screenshot--control-panel">
+
+![The builder settings list with Keyboard shortcuts directly below Filter Manager.](https://academy.bricksbuilder.io/assets/keyboard-shortcuts/keyboard-shortcuts-settings.webp)
+
+</div>
+
+The manager lists commands by category. Search for an action or shortcut, or select a category such as **Workspace**, **Editing**, or **Elements**. To find a command by pressing its keys, click the keyboard icon beside Search, then press the combination. Press `ESC` to clear the recorded search.
+
+Each row shows the action, its context, the source of its shortcut, and the current key combination. The notice above the list tells you whether you are editing personal shortcuts or a Builder Interface draft.
+
+![The Keyboard shortcuts manager with personal shortcut settings, category filters, and Disable and Reset controls.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-manager.webp)
+
+Changing your personal shortcuts requires the **Customize builder interface** permission. See [Builder access](https://academy.bricksbuilder.io/builder/interface/builder-access/) for role and user permissions.
+
+## Change a shortcut
+
+For example, to change the Preview shortcut:
+
+1. Search for **Preview**.
+2. Click its current shortcut. The button shows **Press shortcut keys**.
+3. Press your preferred combination, such as `CMD / CTRL + ALT + U`.
+4. Click **Save**.
+
+The new shortcut is saved for your WordPress user account on this site. Reload the builder and press the new combination to toggle Preview.
+
+![Preview remapped to Command, Option, and U.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-remap.webp)
+
+Press `ESC` to stop recording a combination. `TAB` also leaves recording and moves focus to the next control. **Cancel** closes the manager without saving your changes.
+
+### Disable or restore a shortcut
+
+- Click the **Disable** (power) icon to disable that command's shortcut. The action remains available through its normal builder controls.
+- Click the **Reset** icon beside a command to remove your override and inherit its default again.
+- Click **Reset** in the footer to clear all your shortcut overrides.
+
+Click **Save** to keep disabled shortcuts or resets. Resetting shortcuts does not reset your toolbar or panel layout. If restoring a default would create a conflict, change the other conflicting shortcut first.
+
+### Conflicts and reserved keys
+
+Bricks rejects combinations that would trigger conflicting commands. The message names the conflicting command, and the existing shortcut stays unchanged. Choose a different combination or change the other command first.
+
+![A conflict message explains that the attempted Save shortcut is already used by Command palette.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-conflict.webp)
+
+Some combinations are reserved for browser, operating-system, or accessibility behavior. For example, you cannot assign a global command to `CMD / CTRL + L`, which focuses the browser address bar, or to an unmodified letter. `ESC` and `TAB` keep their built-in behavior.
+
+A warning can appear for combinations used by text editing or browser printing. Read the warning before choosing **Use anyway**. Text and code editors keep their own editing behavior where needed, so a canvas shortcut can behave differently while you are typing in an input or editor. Copy, Paste, Undo, and Redo act on text while a text editor owns the focus.
+
+## Shortcut sources and profiles
+
+Bricks resolves shortcut settings in this order:
+
+1. Bricks defaults.
+2. Site defaults.
+3. Your personal preferences.
+4. An assigned Builder Interface profile.
+
+An assigned profile takes priority for the commands it defines. Those rows show the profile name and are read-only in your personal shortcut manager. Other commands remain customizable when your permissions allow it.
+
+If a profile uses a combination assigned to another command in your preferences, Bricks suppresses the conflicting lower-priority shortcut. Your stored preference is kept. Removing the profile assignment restores it, or you can choose a different personal combination while the profile is assigned.
+
+To include shortcuts in a reusable profile, open **Builder interface → Keyboard shortcuts → Manage**. Edit the shortcuts and click **Save** to return to the Builder Interface draft. Then save or overwrite the profile. Saving a profile does not assign it to users automatically. See [Builder Interface Customiser and Profiles](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/#keyboard-shortcuts).
+
+## Import and export
+
+Click the import/export icon in the manager header.
+
+- **Export** downloads your shortcut customizations as a JSON file, including shortcuts you have disabled. It does not export the full workspace layout or every inherited default.
+- **Import** adds the file's customizations to your current shortcut settings. Click **Save** after a successful import to keep them.
+
+If the file contains conflicting, reserved, unsupported, or profile-managed bindings, Bricks rejects the import without applying part of the file. Export and import a full Builder Interface profile when you want to share both the workspace layout and its shortcuts.
+
+## Default shortcuts
+
+These combinations are customizable in Bricks 2.5. Actions still require the relevant builder permissions and selection or editor context.
+
+| Shortcut | Action |
+| --- | --- |
+| `CMD / CTRL + S` | Save changes |
+| `CMD / CTRL + SHIFT + S` | [Force save](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) page and shared data (conflicts still require a choice) |
+| `CMD / CTRL + K` | Open Command palette |
+| `CMD / CTRL + .` | Toggle Style Manager |
+| `CMD / CTRL + SHIFT + .` | Toggle Builder Browser |
+| `CMD / CTRL + SHIFT + L` | Open Templates in the Builder Browser |
+| `CMD / CTRL + P` | Toggle Preview |
+| `CMD / CTRL + SHIFT + V` | View on frontend |
+| `CMD / CTRL + B` | Go to the next breakpoint |
+| `CMD / CTRL + SHIFT + E` | Open Elements and focus its search |
+| `CMD / CTRL + SHIFT + C` | Open Components |
+| `CMD / CTRL + SHIFT + X` | Toggle Structure |
+| `CMD / CTRL + F` | Focus [Structure search](https://academy.bricksbuilder.io/builder/interface/structure-panel-search/) when outside a text field and there are elements to search |
+| `CMD / CTRL + SHIFT + H` | Open History |
+| `CMD / CTRL + SHIFT + F` | Search element controls |
+| `CMD / CTRL + Z` | Undo a builder change |
+| `CMD / CTRL + SHIFT + Z` | Redo a builder change |
+| `CMD / CTRL + C` | Copy selected elements |
+| `CMD / CTRL + V` | Paste copied elements |
+| `CMD / CTRL + SHIFT + D` | Duplicate selected elements |
+| `CMD / CTRL + Delete` | Delete selected elements and their children |
+| `CMD / CTRL + ENTER` | Toggle classes for the selected element |
+| `CMD / CTRL + SHIFT + G` | Open [Generate classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) for the selected element |
+| `CMD / CTRL + SHIFT + P` | Wrap the selection in the configured wrapper element |
+| `CMD / CTRL + SHIFT + ARROW LEFT` | Select the parent element |
+| `CMD / CTRL + SHIFT + ARROW RIGHT` | Select the first child element |
+| `CMD / CTRL + SHIFT + ARROW UP` | Select the previous element at the same level |
+| `CMD / CTRL + SHIFT + ARROW DOWN` | Select the next element at the same level |
+| `CMD / CTRL + ENTER` in the media picker | Insert the selected media |
+| `CMD / CTRL + R` in a focused Code control | Run code, when code execution is allowed |
+
+The same combination can serve different actions in separate contexts. For example, `CMD / CTRL + ENTER` inserts selected media while the media picker is open, and opens the classes UI when an element is selected on the canvas.
+
+## Built-in interaction keys
+
+These keys belong to focused controls, navigation, or direct manipulation and cannot be remapped. Expand **Built-in interaction keys** at the bottom of the manager to see the list.
+
+| Keys | Behavior |
+| --- | --- |
+| `ESC` | Close or dismiss the current popup or editing state |
+| `TAB` / `SHIFT + TAB` | Move keyboard focus |
+| `ENTER` / `SPACE` | Activate a focused control |
+| `ALT / OPTION + T` | Focus the builder toolbar, then use Tab to move through it |
+| `CMD / CTRL + ALT + 1–9` | Open an element-control quick-access group |
+| Number keys in Browser or Style Manager | Switch visible sections or tabs when focus is outside a text field |
+| `CMD / CTRL + ENTER` in Command palette | Insert the element structure from the focused palette |
+| `ENTER` / `SHIFT + ENTER` in Structure search | Select the next / previous match |
+| `CMD / CTRL + G` / `CMD / CTRL + SHIFT + G` in Structure search | Select the next / previous match |
+| `CMD / CTRL` while inserting | Insert outside the active parent element |
+| `SHIFT` while editing on the canvas | Use the existing precision, selection, or direct-edit modifier for that action |
+
+Arrow-key navigation, typing, and native editing shortcuts in text fields, rich-text editors, code editors, and picker lists remain owned by those interfaces.
+
+While typing in a field or editing text inline, Undo and Redo use the text editor's history. Leave the field or finish inline editing to use these shortcuts for builder changes.

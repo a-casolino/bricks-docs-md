@@ -1,75 +1,191 @@
-# Custom Attributes
+# Custom Code
 
-Source: https://academy.bricksbuilder.io/builder/features/custom-attributes/
+Source: https://academy.bricksbuilder.io/builder/features/custom-code/
 
-*Add custom HTML attributes in Bricks for integrations, JavaScript hooks, accessibility, and advanced frontend behavior.*
+*Add custom CSS, JavaScript, and PHP in Bricks, understand where each code type runs, and manage it safely.*
 
-Bricks 1.3 introduces the possibility to add your own custom HTML attributes to any element.
+Bricks allows you to add custom code (CSS, JavaScript, HTML, and PHP) to different parts of your website.
 
-You can add custom attributes under "Style > Attributes". Set a "Name" and a "Value" and your attribute(s) will be added to the elements' most relevant node. By default, your attributes are added to the element root node. Besides manually entered values you can populate custom attribute values with dynamic data, too.
+https://www.youtube.com/watch?v=oJNm1AFgAGU
 
-In there you'll be able to insert multiple attributes (name and value). Dynamic Data is rendered for attribute values on the frontend.
+## Where custom code can be added
 
-![](https://academy.bricksbuilder.io/assets/feature-custom-attributes.png)
+Bricks has several custom-code locations. Choose the smallest location that matches what you need:
+
+- **Global CSS and scripts**: Use this for code that should load across the entire site.
+- **Page-specific CSS and scripts**: Use this for code that should load only on one page or template.
+- **Element-specific CSS**: Use this for CSS tied to one element or global class.
+- **Code element**: Use this when you need to place PHP/HTML, CSS, or JavaScript at a specific point in the page output.
+
+Executable PHP and SVG code are security-sensitive. They only run when code execution is enabled, the current user has code execution capability, and the saved code has a valid code signature.
+
+## Global CSS and JavaScript
+
+You can add global **Custom CSS** and **Custom JavaScript** under **Bricks > Settings > Custom code**.
+
+Global Custom CSS is added at the end of the document `<head>`.
+
+Custom scripts can be added in three document locations:
+
+- **Header scripts**: Added right before the closing `</head>` tag.
+- **Body (header) scripts**: Added right after the opening `<body>` tag.
+- **Body (footer) scripts**: Added right before the closing `</body>` tag.
+
+Wrap JavaScript entered in the global script fields in `<script>` tags. These fields are intended for items such as analytics snippets, third-party embeds, and other site-wide scripts.
+
+## Page-Specific CSS and JavaScript
+
+To apply custom CSS and JavaScript to a specific page or template, edit it with Bricks and open **Settings > Page Settings > Custom Code**. Code entered there is scoped to the page or template you are editing instead of the entire site.
+
+## Element-Specific Custom CSS {#custom-css}
+
+Select an element, then open **Style > CSS > Custom CSS**. If the rule should apply to every element with a particular global class, select that class before writing the rule.
+
+| Placeholder | What it targets | Editor shortcut |
+| --- | --- | --- |
+| `%root%` | The element or global class wrapper, even when a child selector or pseudo-class is active. | Type `r`, then press `Tab`. |
+| `%selector%` (Bricks 2.5) | The wrapper plus the selected child selector and pseudo-class. With neither selected, it targets the wrapper. | Type `s`, then press `Tab`. |
+
+For example, select the `span` child selector on a Basic Text element that contains a span. Enter these rules in **Custom CSS**:
+
+```css
+%root% {
+  color: firebrick;
+}
+
+%selector% {
+  color: royalblue;
+}
+```
+
+The text inside the span turns blue. The surrounding text inherits the wrapper’s red color.
+
+![Basic Text with the span selector active. The canvas shows the selected child in blue and the surrounding wrapper text in red.](https://academy.bricksbuilder.io/assets/builder/release-2.5/custom-css-selected-span.webp)
+
+To style the span only on hover, select both `span` and `:hover` before entering the `%selector%` rule. For an element with the ID `#intro`, Bricks saves that selector as `#intro span:hover`. You can use either placeholder with CSS Sync on or off.
+
+When upgrading to Bricks 2.5, check any desktop Custom CSS you previously saved under a child selector or pseudo-class. Rules that appeared only in the builder can now affect the frontend, including child-selector rules on component variants.
+
+### CSS code completion via Emmet
+
+You can use CSS abbreviations to write your CSS faster. Instead of writing `margin: 10px`, type `m10` and press `TAB`.
+
+[https://docs.emmet.io/css-abbreviations/](https://docs.emmet.io/css-abbreviations/)
+
+## Bi-directional CSS Sync
+
+Introduced in Bricks 2.4, Bi-directional CSS Sync keeps an element's or global class's Custom CSS synchronized with the corresponding Bricks style controls.
+
+https://www.youtube.com/watch?v=jZZA42hcS-U
+
+Enable this experimental feature under **Bricks > Settings > Builder > CSS Sync**.
+
+Change a supported property in the CSS editor, and its corresponding style control updates automatically. Changes made through a style control are written back to Custom CSS. Unrelated or unsupported CSS remains untouched.
+
+CSS Sync respects the active breakpoint, pseudo-class, and [component variant](https://academy.bricksbuilder.io/builder/features/components/#variant-classes), including when a global class is active. If the same property is defined in Custom CSS and a style control, Custom CSS takes precedence in the builder and on the frontend.
+
+## Code Element (PHP, HTML, CSS, JS) {#code-element}
+
+The **Code** element lets you place PHP/HTML, CSS, and JavaScript at a specific location in the page output.
+
+By default, code entered in the Code element is displayed as a formatted code snippet. To execute PHP/HTML output instead, enable the element's **Execute code** setting.
+
+The Code element has separate editors for:
+
+- **PHP and HTML**: Can be rendered as a code snippet or executed when **Execute code** is enabled.
+- **CSS**: Automatically wrapped in `<style>` tags when executed, unless you already include style tags.
+- **JavaScript**: Automatically wrapped in `<script>` tags when executed, unless you already include script tags.
+
+### Enable code execution
+
+To execute Code element PHP/HTML, first enable **Code execution** under **Bricks > Settings > Custom code**.
+
+Code execution has two layers:
+
+- The global **Enable code execution** setting must be enabled.
+- The user must have the Bricks **Execute code** capability, either through their role or an individual user-profile override.
+
+If code execution is disabled, or if your user does not have the capability, Bricks does not show the executable controls and displays a "Code execution not allowed" notice.
+
+![](https://academy.bricksbuilder.io/assets/bricks-builder-code-execution-1024x803.png)
 
 <figcaption>
 
-Container: Custom Attributes
+Code execution enabled for the Administrator role
 
 </figcaption>
 
-Let's say you want to add an ARIA **role** and **label** to a container that contains multiple images that should be [considered as a single image](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/Role_Img). You'd add the following two attributes when editing your container:
+Make sure to only enable code execution for users and roles you trust.
 
-- Attribute #1 name: **role**
-- Attribute #1 value: **img**
-- Attribute #2 name: **aria-label**
-- Attribute #2 value: **Description of the overall image**
+Code execution can also be disabled by code using the `bricks/code/disable_execution` filter. Older sites may still use the deprecated `bricks/code/allow_execution` filter set to `false`; that also disables execution.
 
-This results in the following container HTML:
+### Code signatures
+
+Executable code only runs when code execution is enabled and the saved code has a valid code signature. Regenerate code signatures whenever your WordPress salts or secret keys change.
+
+Code signatures apply to executable Bricks code such as Code element PHP/HTML, SVG element source code, Query editor code, component query properties, and global query records. Changing signed code invalidates the old signature until the code is signed again.
+
+See [Code signatures](https://academy.bricksbuilder.io/builder/features/code-signatures/) for signing workflows, global regeneration, and the dangerous automatic signing constants.
+
+### How to add PHP and HTML code to your element {#execute}
+
+![](https://academy.bricksbuilder.io/assets/bricks-builder-code-element-execution.png)
+
+<figcaption>
+
+Code Element: Executing HTML and PHP code
+
+</figcaption>
+
+1. Add a **Code** element to the canvas.
+2. Enter PHP/HTML in the **PHP and HTML** editor.
+3. Enable **Execute code**.
+4. Review the code.
+5. Click the **Sign code** icon at the top-right of the code editor, or use `CMD/CTRL + R`.
+6. Save the page.
+
+When **Execute code** is enabled, Bricks verifies the code signature before running the PHP/HTML. If the signature is missing or invalid, Bricks renders an error placeholder instead of executing the code.
+
+The Code element also has optional execution settings:
+
+- **Parse dynamic data**: Parses Bricks dynamic data inside the executable PHP/HTML.
+- **Suppress PHP errors**: Hides caught error diagnostics for the element. Adding `brx_code_errors=1` overrides suppression only for an authorized user; it does not grant diagnostic access. See [Inspect PHP execution errors](https://academy.bricksbuilder.io/builder/elements/general/code/#php-errors) for permissions and frontend behavior.
+- **Render without wrapper**: Outputs the executed result without the Code element wrapper on the frontend.
+
+## Security checklist
+
+Before enabling or signing executable code:
+
+- Grant code execution to the fewest trusted users possible.
+- Prefer page-specific or element-specific CSS/JS when PHP is not needed.
+- Review the code before signing it.
+- Re-sign code after editing it.
+- Regenerate signatures after changing WordPress salts.
+- Run a Code review before global signature regeneration.
+
+### HTML Code Completion via Emmet
+
+You can use abbreviations to generate your HTML structures much faster via a familiar CSS-based syntax.
+
+**Abbreviation:** `#header` (+ TAB key)
+
+**Generates:**
 
 ```html
-<div id="brxe-sfglik" class="brxe-sfglik brxe-container" role="img" aria-label="Description of the overall image">
-... Container elements ...
-</div>
+<div id="header"></div>
 ```
 
-Custom attributes take precedence over default attributes. So if you set a custom **alt** attribute when editing your image, this custom attribute will be used instead of the default image **alt** attribute.
+**Abbreviation:** `h$[title=item$]{Header $}*3`
 
-Elements where custom attributes are added to the following specific HTML tags:
+**Generates:**
 
-| **Bricks Element** | **HTML tag** |
-| --- | --- |
-| Nav Menu | `<nav>` |
-| Heading | `<h1>` or any other heading tag |
-| Text | `<div>` |
-| Button | `<button>` or `<a>` depending if there is a link |
-| Image | `<img>` |
-| SVG | `<svg>`, including when linked |
-| Video | `<div>` |
-| Form | `<form>` |
+```html
+<h1 title="item1">Header 1</h1>
+<h2 title="item2">Header 2</h2>
+<h3 title="item3">Header 3</h3>
+```
 
-For a linked SVG, custom attributes apply to the `<svg>`, not its surrounding `<a>`. To label the link directly, use the SVG element's **Link > aria-label** field. See [Label a linked SVG](https://academy.bricksbuilder.io/builder/elements/media/svg/#label-a-linked-svg) for a File-source example linking to the homepage.
-
-### How To Add Tooltips {#tooltips}
-
-Bricks comes with built-in (CSS-only) tooltips that you can set via custom attributes.
-
-Make sure to set the attribute "Name" to `data-balloon` and the value to whatever you want your tooltip text to be. You also have to set a second HTML attribute named `data-balloon-pos` and then set the value to whatever you want your tooltip to be positioned like:
-
-- top | top-right | top-left
-- right
-- bottom | bottom-right | bottom-left
-- left
-
-For a full list of all available tooltip HTML attributes please visit the official website of the Balloon.css library Bricks uses for its tooltips: [https://kazzkiq.github.io/balloon.css/](https://kazzkiq.github.io/balloon.css/)
-
-> **Note**
->
-> If you are planning to add tooltips on the Icon element, please wrap the Icon element in a Div element and set the attribute on the Div element. Otherwise, balloon library CSS will overwrite the Icon element's CSS and cause it invisible in the frontend.
-
-#### Resources:
-
-- HTML attribute reference: [https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes)
+[https://docs.emmet.io/cheat-sheet/](https://docs.emmet.io/cheat-sheet/)
 
 ---
 
@@ -464,6 +580,42 @@ function run_my_custom_condition( $result, $condition_key, $condition ) {
 
 ---
 
+# Global Elements
+
+Source: https://academy.bricksbuilder.io/builder/features/global-elements/
+
+*Review legacy global elements in Bricks, convert them to components, and understand why new reusable work should use Components instead.*
+
+> **Note**
+>
+> **Global elements are deprecated since Bricks 2.0. Use Components for new reusable builder structures, and convert existing global elements as soon as possible.**
+
+Global elements remain visible for sites that already use them, but they are now a legacy feature. New reusable work should be created as [Components](https://academy.bricksbuilder.io/builder/features/components/), not as global elements.
+
+## Review existing global elements
+
+To find existing global element instances:
+
+1. Go to `Bricks > Settings > General`.
+2. Scroll to **Global elements** under the **Convert** section.
+3. Start the global-elements review to retrieve a list of global element instances.
+
+From there, review the affected pages and templates before converting, unlinking, or deleting anything.
+
+## Convert to components
+
+Use the converter under `Bricks > Settings > General > Convert` to convert global elements to components.
+
+Bricks can convert global elements individually or in bulk. Nestable global elements cannot always be converted directly to components; in those cases, unlink them manually in the builder or use the converter flow that unlinks nestable global elements.
+
+After conversion, delete the remaining global elements from the builder's elements panel.
+
+## When to use templates instead
+
+If you need to reuse a larger section or layout pattern without linked shared editing, save it as a template and insert it where needed. For linked reusable structures, use Components.
+
+---
+
 # Global Import / Export
 
 Source: https://academy.bricksbuilder.io/builder/features/global-import-export/
@@ -684,42 +836,6 @@ Check whether the target site has the required global classes, variables, custom
 Use a ZIP package created by Bricks Global Import / Export. The package must contain the expected manifest and data files, and it must fit within the server upload limits for the target site.
 
 If you are importing an older JSON export from an individual manager, upload the original JSON file in the relevant import flow. Bricks supports selected legacy manager JSON formats, but unsupported or edited JSON files are rejected.
-
----
-
-# Global Elements
-
-Source: https://academy.bricksbuilder.io/builder/features/global-elements/
-
-*Review legacy global elements in Bricks, convert them to components, and understand why new reusable work should use Components instead.*
-
-> **Note**
->
-> **Global elements are deprecated since Bricks 2.0. Use Components for new reusable builder structures, and convert existing global elements as soon as possible.**
-
-Global elements remain visible for sites that already use them, but they are now a legacy feature. New reusable work should be created as [Components](https://academy.bricksbuilder.io/builder/features/components/), not as global elements.
-
-## Review existing global elements
-
-To find existing global element instances:
-
-1. Go to `Bricks > Settings > General`.
-2. Scroll to **Global elements** under the **Convert** section.
-3. Start the global-elements review to retrieve a list of global element instances.
-
-From there, review the affected pages and templates before converting, unlinking, or deleting anything.
-
-## Convert to components
-
-Use the converter under `Bricks > Settings > General > Convert` to convert global elements to components.
-
-Bricks can convert global elements individually or in bulk. Nestable global elements cannot always be converted directly to components; in those cases, unlink them manually in the builder or use the converter flow that unlinks nestable global elements.
-
-After conversion, delete the remaining global elements from the builder's elements panel.
-
-## When to use templates instead
-
-If you need to reuse a larger section or layout pattern without linked shared editing, save it as a template and insert it where needed. For linked reusable structures, use Components.
 
 ---
 
@@ -1670,81 +1786,3 @@ Then add interactions:
 ![](https://academy.bricksbuilder.io/assets/interaction-default-icon.png)
 
 ![](https://academy.bricksbuilder.io/assets/element-interaction-active-icon.png)
-
----
-
-# Lazy Loading
-
-Source: https://academy.bricksbuilder.io/builder/features/lazy-loading/
-
-*Control lazy loading for background images and videos, individual images, or an entire Bricks page or site.*
-
-Lazy loading delays loading media until it is needed near the visible part of the page. For a hero background that visitors see as soon as the page opens, disable lazy loading on that element so Bricks does not wait for it to enter the viewport.
-
-Bricks 2.5 adds **Disable lazy load** to the background controls of Section, Container, Block, and Div elements. The setting applies to both background images and background videos. Global and page-level lazy-loading opt-outs also cover background videos in Bricks 2.5.
-
-## Native image loading in Bricks 2.5
-
-On WordPress 6.4 or newer, Bricks 2.5 uses the browser's native image lazy loading by default. Images keep their real `src` and `srcset`; the browser decides when images with `loading="lazy"` are fetched. Bricks preserves explicit loading and fetch-priority decisions, and does not force every leading image to load lazily.
-
-If custom code depends on the previous placeholder images or `data-src` attributes, enable **Bricks > Settings > Performance > Use JavaScript lazy loading for images**. WordPress versions earlier than 6.4 continue using the JavaScript loader automatically. Background images, background videos, and iframes still use JavaScript loading.
-
-**Lazy load offset** applies to HTML images only when the JavaScript image loader is active. It does not change the browser's native loading distance.
-
-## Disable lazy loading for one background
-
-1. Select the **Section**, **Container**, **Block**, or **Div** that has the background.
-2. Open **Style > Background**.
-3. Enable **Disable lazy load**.
-4. Save and check the page on the frontend.
-
-<div className="screenshot screenshot--control-panel">
-
-![Background control group showing Disable lazy load and its description: Load background images and videos immediately.](https://academy.bricksbuilder.io/assets/background-disable-lazy-load.webp)
-
-</div>
-
-The checkbox is off by default. Enabling it bypasses Bricks' lazy loading for that element's background images and starts its background video initialization without waiting for the element to become visible. This includes file-based videos and YouTube or Vimeo backgrounds. Video playback still depends on the browser's autoplay rules and the video provider.
-
-For example, enable it on a hero Section with a background image, while leaving it off on Sections further down the page. Apply the setting to the element that owns the background. It does not disable lazy loading for every image or video inside that element.
-
-### Why is the checkbox missing?
-
-Bricks hides the background checkbox when lazy loading is already disabled globally or for the current page. In that case, the background already bypasses Bricks' lazy loading. Check the settings below before looking for the element control.
-
-## Disable lazy loading for a page or site
-
-| Scope | Setting |
-| --- | --- |
-| Current page | In the builder, open **Page Settings > General > Disable lazy load**. |
-| Entire site | In WordPress, open **Bricks > Settings > Performance > Disable lazy loading**. |
-
-These settings disable Bricks' built-in lazy loading for images, videos, background images, and background videos in their scope. Use the element control when only one background needs to load immediately.
-
-See [Page Settings](https://academy.bricksbuilder.io/builder/interface/page-settings/#general-settings) and [Bricks Settings](https://academy.bricksbuilder.io/builder/setup/settings/#disable-lazy-loading) for the wider settings context.
-
-## Image and Logo elements
-
-The [Image](https://academy.bricksbuilder.io/builder/elements/basic/image/) and [Logo](https://academy.bricksbuilder.io/builder/elements/media/logo/) elements have a separate **Loading** control with `lazy` and `eager` options. Choose `eager` when the image should load without native lazy loading.
-
-These controls set the HTML image's `loading` attribute and remain available when Bricks' global or page-level lazy loading is disabled. CSS background images do not support that native attribute; use **Style > Background > Disable lazy load** for them.
-
-## Preload a background image
-
-Since Bricks 2.5, enable **Preload** beside the selected image under **Style > Background** when an important background is visible as soon as the page opens, such as a hero image. Bricks adds an image preload hint with high fetch priority and uses responsive media conditions for breakpoint-specific backgrounds.
-
-Dynamic background images inside query loops are not preloaded. Use this selectively. Preloading below-the-fold backgrounds competes with resources needed for the initial view. The control is unavailable for pseudo-class states and background contexts that are hidden on initial load, such as popup backgrounds. A viewport background configured for preloading bypasses Bricks' background lazy loader.
-
-<div className="screenshot screenshot--control-panel">
-
-![A Section's Background controls with a selected image and Preload enabled.](https://academy.bricksbuilder.io/assets/builder/release-2.5/background-preload-panel.webp)
-
-</div>
-
-## Check loading on the frontend
-
-Test on the frontend rather than relying on the builder preview. In your browser's developer tools, open the Network panel, disable the cache, and reload at the top of the page. Compare media requests before and after scrolling to the background.
-
-The **Lazy load offset** in **Bricks > Settings > Performance** controls how early Bricks' JavaScript lazy loader starts loading images and background images. Its default is **300px**. This offset does not control native browser image loading or when background videos load.
-
-If a background image loads before you scroll to it, also check its **Preload** option. A background image configured for viewport preloading bypasses background lazy loading. Disabling lazy loading alone does not add an image preload hint.

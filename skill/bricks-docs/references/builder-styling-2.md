@@ -294,6 +294,99 @@ Check whether imported classes were accepted, mapped to local classes, or reject
 
 ---
 
+# Gradients & Overlays
+
+Source: https://academy.bricksbuilder.io/builder/styling/gradients-overlays/
+
+*Create gradients and overlays in Bricks to add layered backgrounds, image treatments, and color effects.*
+
+Use gradients for element backgrounds, overlays, or text. Select an element and open **Style > Gradient / Overlay** to configure them.
+
+https://youtu.be/U0x0vCAzuc0
+
+## Available controls:
+
+- **Apply to**: Select the type of content you want to add a gradient to (text, background, overlay).
+- **CSS selector**: To target a specific HTML within an element.
+- **Colors**: Define the color stops for a linear, radial, or conic gradient. Use transparent colors when an overlay should reveal the image beneath it.
+- **Type**: Choose linear, radial, or conic. Since Bricks 2.5, **Custom** accepts a complete gradient value or a CSS variable that contains one.
+- **Repeat**: Repeats a linear, radial, or conic gradient. Define color stops to control the repeating pattern. This control is hidden for **Custom**.
+
+### Linear gradient controls:
+
+- **Angle in °**: Set a specific angle for your linear gradient between 0 to 360°.
+
+### Radial gradient controls:
+
+- **Shape**: Choose between 'circle' or 'ellipse'.
+- **Size**: Select from 'closest-side', 'farthest-side', 'closest-corner', 'farthest-corner'. For details on these settings, see the [Mozilla Documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient#size).
+- **Position**: Define the central point of the gradient.
+
+### Conic gradient controls:
+
+- **Starting angle in °**: Specify the starting angle of the gradient between 0 to 360°.
+- **Position**: Set the gradient's center.
+
+## Change one setting at a breakpoint {#responsive-overrides}
+
+Since Bricks 2.5, you can change an individual Gradient / Overlay setting at another breakpoint without recreating the whole gradient. Settings you leave unset inherit from the preceding applicable breakpoint.
+
+For example:
+
+1. At the base breakpoint, create a linear gradient with two colors and **Angle in °** set to `90`.
+2. Switch to Mobile portrait.
+3. Set only **Angle in °** to `0`.
+
+The mobile gradient uses the inherited colors with the new angle. You do not need to add those colors again. Reset the local angle to return to its inherited value.
+
+A breakpoint-specific **Colors** list replaces the inherited list as a whole. If you want different colors at that breakpoint, define the complete color list there.
+
+The local **Colors** list can appear empty at the selected breakpoint while the canvas still uses the inherited colors:
+
+![Mobile portrait Builder canvas shows a gradient using inherited colors, with only Angle in degrees set locally to 0.](https://academy.bricksbuilder.io/assets/builder/release-2.5/gradient-mobile-context.webp)
+
+<div className="screenshot screenshot--control-panel">
+
+![Gradient / Overlay controls with a local angle of 0 and no colors repeated in the local Colors list.](https://academy.bricksbuilder.io/assets/builder/release-2.5/gradient-mobile-panel.webp)
+
+</div>
+
+## Custom gradients {#custom-gradients}
+
+Choose **Type > Custom** to reuse a gradient from a CSS variable or paste a complete CSS gradient function.
+
+The **Value** field expects the value of `background-image`, such as:
+
+```css
+var(--hero-gradient)
+```
+
+Or enter the gradient directly:
+
+```css
+linear-gradient(135deg, #152238 0%, #4263eb 100%)
+```
+
+Enter only the value, without `background-image:` or a trailing semicolon. Bricks uses this value directly instead of building a gradient from the color controls.
+
+**Colors**, **Angle**, **Repeat**, and the radial or conic controls are hidden for **Custom**. Define the angle, stops, and repeating behavior in the value itself. **Apply to** and **CSS selector** remain available, so the same custom gradient can be used for a background, overlay, or text.
+
+---
+
+# Hover Styles
+
+Source: https://academy.bricksbuilder.io/builder/styling/hover-styles/
+
+*Style hover states in Bricks so links, buttons, cards, and other interactive elements respond consistently.*
+
+Bring your site to life and boost visitor engagement by styling the hover state of any interactive element.
+
+In the builder, select the element or class you want to style. Open the pseudo-class menu and choose `:hover`. Any styles you add while `:hover` is active are saved to that hover state instead of the default state.
+
+Use the same pseudo-class workflow for global classes, element ID styles, and other supported states. Learn more in [Styling Element States & Parts](https://academy.bricksbuilder.io/builder/styling/pseudo-classes/).
+
+---
+
 # Global CSS Classes
 
 Source: https://academy.bricksbuilder.io/builder/styling/global-css-classes/
@@ -546,6 +639,355 @@ Review conflicts before accepting imports on production sites, especially when c
 ### An imported class has no name or ID
 
 Starting in Bricks 2.5, you can [recover classes with missing names or IDs](https://academy.bricksbuilder.io/builder/styling/global-class-manager/#classes-with-missing-names-or-ids) in the Class Manager. A class with a missing name can be renamed or moved to trash. A class with a missing ID has a separate **Remove** action and cannot be restored from trash.
+
+---
+
+# Masonry Layout
+
+Source: https://academy.bricksbuilder.io/builder/styling/masonry-layout/
+
+*Create masonry-style layouts in Bricks and understand the current options and constraints for staggered grids.*
+
+Starting with version 1.11.1, you can easily apply a masonry layout to any layout element in Bricks.
+
+The new Masonry Layout controls are available under `Style > Layout > Masonry` for all layout elements (Section, Container, Block, Div).
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-controls.png)
+
+Bricks utilizes the [IsotopeJS](https://isotope.metafizzy.co/) library to create the masonry layout, which it also uses for the **Image Gallery** and **Posts** elements, for optimal performance.
+
+## How It Works {#how-it-works}
+
+When the Masonry layout is enabled, all direct child elements become masonry items.
+
+You can customize the number of columns and adjust spacing for different breakpoints to achieve a responsive layout.
+
+> **Note**
+>
+> **Tip:** Ensure that no conflicting CSS styles are applied to the masonry-enabled element, as they may interfere with the masonry layout. It’s best to clear all custom styles for the element to allow the masonry effect to work smoothly.
+
+You can also use the masonry layout to wrap items in a **query loop** for a dynamic grid effect. This is particularly useful for layouts with posts, products, or any repeated content, enabling you to display query items in a visually engaging, staggered grid format.
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-example-query-loop.png)
+
+## Use Bricks Interaction Animation
+
+If you want to apply custom animations using the **Interactions** panel (e.g., setting an **Entry Viewport Trigger** and **Start Animation** for masonry children), you can disable the default masonry animations by setting **Transition: Duration** to `0`.
+
+This prevents any overlap between the default masonry transitions and your custom animations, ensuring a smoother effect.
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-disable-animation.png)
+
+## Troubleshooting {#troubleshoot}
+
+### Custom CSS Conflicts
+
+If the masonry columns don’t align with your settings, inspect the CSS styles applied to the child elements. Styles such as **width**, **flex-basis** or **align-self** within flex layouts can override the masonry column settings. Adjust or remove these styles to ensure the masonry layout functions as expected.
+
+### Dynamic Content Updates via Custom JavaScript/AJAX
+
+If you have custom code/plugins that adds masonry child nodes via JavaScript or AJAX, it’s likely that the masonry layout may not update correctly. To fix this, you can manually refresh the masonry instance by running the following JavaScript.
+
+```php
+bricksUtils.updateIsotopeInstance('BRICKS_ID');
+
+```
+
+Replace `'BRICKS_ID'` with the specific ID of your masonry element. This function will reinitialize the masonry layout to accommodate the new nodes, ensuring the layout remains intact.
+
+![](https://academy.bricksbuilder.io/assets/masonry-copy-bricks-id-2.png)
+
+---
+
+# Understanding The Layout
+
+Source: https://academy.bricksbuilder.io/builder/styling/layout/
+
+*Understand the Bricks layout model so you know when to use sections, containers, blocks, divs, flexbox, and grid.*
+
+Bricks has four layout elements (since 1.5) to group & lay out your content in a fast, predictable, and streamlined approach:
+
+- **Section**: Use to structure/divide your page (think: one topic per section)
+- **Container**: Contain elements at 1100px width (centered)
+- **Block**: Flexbox with 100% width (e.g. column)
+- **Div**: Plain, unstyled div (grows according to inner elements)
+
+![](https://academy.bricksbuilder.io/assets/bricks-layout-elements-1024x626.png)
+
+<figcaption>
+
+Two-column layout inside a section
+
+</figcaption>
+
+If you are new to web design, we recommend using the Section, Container, and Block element. As they come with presets that work well out-of-the-box without having to configure commonly used settings for every layout element.
+
+![](https://academy.bricksbuilder.io/assets/Bricks-1.5-Layout-Elements.png)
+
+**The Section, Container, & Block element are just Divs with some presets**. By default they use the [flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox) layout model. So you can easily direct, align, and space out elements inside of them.
+
+**The Div element is the most basic element to group & lay out your content.** In Bricks the Div is plain (no predefined styles). So you can style it any way you want.
+
+All layout elements expose a **Display** control. You can keep the flex defaults, switch to `grid` to use CSS grid controls, or use `block`, `inline-block`, `inline`, or `none` when the layout calls for it.
+
+You can customize the defaults of any layout element in your [Theme Styles](https://academy.bricksbuilder.io/builder/styling/theme-styles/).
+
+Quick overview of the main properties of each layout element:
+
+| **Element ** | ** Tag** | **Display** | **Width** | **Where To Use** |
+| --- | --- | --- | --- | --- |
+| Section | `section` | flex | 100% | Root level |
+| Container | `div` | flex | 1100px | Inside Section |
+| Block | `div` | flex | 100% | Inside Section or Container |
+| Div | `div` | No Bricks display preset | - | Anywhere |
+
+## Section {#section}
+
+Use sections as the outermost building block. To separate & space out individuals parts of your page.
+
+A section takes up 100% of the available width. It adjusts in height according to its content. Sections are stacked on top of one another.
+
+When adding a new Section, a "Container" element is automatically added inside the section.
+
+You can remove this Container if you don't need to "contain" any other elements inside of it. As we did in the following hero section example:
+
+![](https://academy.bricksbuilder.io/assets/bricks-hero-section-1024x576.jpg)
+
+<figcaption>
+
+Example: Hero Section (height: 100vh)
+
+</figcaption>
+
+You can overwrite the section defaults under Style Manager → Theme Styles → Element - Section.
+
+To space out your sections, you can set the `margin` or `padding` to your liking. You can also change the default `display` and `height` values.
+
+*Learn more: [Section element](https://academy.bricksbuilder.io/builder/elements/layout/section/)*
+
+## Container {#container}
+
+A Container is automatically centered, and has a default width of 1100px. Which you can customize under Style Manager → Theme Styles → Element - Container.
+
+Place your Container inside a Section. And Block / Div elements inside your Container for a multi-column or multi-row layout.
+
+The following screenshot shows a Container (with 60px `padding`) inside a Section (with `background-image`):
+
+![](https://academy.bricksbuilder.io/assets/bricks-container-inside-section-1024x576.jpg)
+
+*Learn more: [Container element](https://academy.bricksbuilder.io/builder/elements/layout/container/)*
+
+## Block {#block}
+
+The Block element provides the same controls as the Container (layout, query loop, etc.). The difference is that the Block uses a default width of 100% instead of a predefined 1100px width like the Container.
+
+Use the Block element to create equal column/row layouts inside a Section or Container.
+
+*Learn more: *[Block element](https://academy.bricksbuilder.io/builder/elements/layout/block/)
+
+### How To Create Multi-Column Layouts {#columns}
+
+To create a three-column layout inside a Container:
+
+1. Select the Container
+2. Change "Direction" to "Horizontal"
+3. Click the little "+" icon on the canvas 3x to insert 3 Block elements.
+
+The result should look like this:
+
+![](https://academy.bricksbuilder.io/assets/bricks-blocks-inside-container-1024x459.jpg)
+
+<figcaption>
+
+Section > Container > 3 Blocks: 3-column-layout
+
+</figcaption>
+
+The fastest way to create a multi-column layout is to select the Container, click the little "column" layout icon on the canvas, and select the pre-defined column layout of your choice:
+
+![](https://academy.bricksbuilder.io/assets/bricks-insert-layout-tool-1024x293.jpg)
+
+<figcaption>
+
+"Insert Layout" Tool
+
+</figcaption>
+
+[By default](#default), the inserted layout consists of "Block" elements. The "Column" label is just that: a label. It's still a Block element. Visible by the icon in the structure panel. You can also see the element name when you hover over the element icon in the structure panel:
+
+![](https://academy.bricksbuilder.io/assets/bricks-3-column-block-layout-1024x256.jpg)
+
+## Div {#div}
+
+The Div element is the most generic element to group and lay out your content.
+
+In contrast to the other layout elements, **the Div element in Bricks is completely unstyled**. Giving you 100% freedom regarding its markup & styling.
+
+When used inside one of the other layout elements the Div grows and shrinks according to the elements it contains.
+
+*Learn more: *[Div element](https://academy.bricksbuilder.io/builder/elements/layout/div/)
+
+## Flowing content into CSS columns {#css-columns}
+
+Since Bricks 2.5, **Style > Layout > Columns** lets text and other flowing content continue from one column into the next. This is useful for a long text passage. The [Block layout above](#columns) creates separate elements that you arrange beside each other; CSS columns divide the content inside one element.
+
+Select the element containing the content and enter a column count, preferred column width, or both:
+
+| Columns value | Result |
+| --- | --- |
+| `3` | Divide the available width into three columns. |
+| `20rem` | Fit as many columns as the available width allows, using a preferred width of 20rem. |
+| `3 20rem` | Use up to three columns, reducing the count when the available width cannot accommodate them at the preferred width. |
+| `auto` | Let the browser use the automatic column layout. |
+
+Use **Column gap** to set the space between columns. **Columns** also accepts CSS variables.
+
+For example, add several paragraphs to a Text element, set **Columns** to `2`, and set **Column gap** to `2rem`. At a narrow breakpoint, set **Columns** to `1` so readers can follow the text without moving between short columns.
+
+![Columns set to 2 and Column gap set to 2rem in the Layout settings, with text flowing into two columns on the canvas.](https://academy.bricksbuilder.io/assets/builder/layout/css-columns.webp)
+
+For an element using flex or grid, change **Display** to `block` or `inline-block` before using CSS columns. Section, Container, and Block elements use flex by default. Use [CSS Grid](https://academy.bricksbuilder.io/builder/styling/css-grid-layout/) or flexbox when you need to position individual cards or other independent items in rows and columns.
+
+## How to Insert, Wrap, and Convert layout elements {#actions}
+
+You can right-click on any layout element to reveal the context menu. From there you can "Insert", "Wrap", and "Convert" layout elements with one click.
+
+The screenshot below shows how to convert a root Container to a Section by right-clicking on the "Hero" Container in the structure panel, and then selecting the "Section" icon under "Convert":
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.5-context-menu-convert-to-section-1024x550.jpg)
+
+<figcaption>
+
+Context menu: Convert "Container" into a "Section"
+
+</figcaption>
+
+When editing a layout element, you can insert any other layout element by hovering over the "+" icon on the canvas, which provides you with "Container", "Block", "Div" options.
+
+Hold down "CMD / CRTL" to insert an element after the active element.
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.5-element-action-insert.png)
+
+### Element actions: Setting the default element {#default}
+
+Under "Bricks → Settings → Builder → Element actions" you can change the layout element that's being used by default for "Insert", "Wrap", and the "Layout" tool:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.5-setting-element-actions-1024x363.png)
+
+### Optional: Converting your Container-based layout
+
+To convert your existing "Container"-based site to use the new "Section" & "Block" elements, you can run the Converter with the **'Convert "Container" to new "Section" & "Block" elements'** option enabled:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.5-convert-container-to-section-block-1024x192.png)
+
+<figcaption>
+
+Located under: Bricks > Settings > General > Converter
+
+</figcaption>
+
+## Masonry layout {#masonry}
+
+Starting at Bricks 1.11.1 you can enable the "Masonry layout" for all layout elements under `Style > Layout > Masonry`. Learn more at [/builder/styling/masonry-layout/](https://academy.bricksbuilder.io/builder/styling/masonry-layout/)
+
+---
+
+# Styling Element States & Parts
+
+Source: https://academy.bricksbuilder.io/builder/styling/pseudo-classes/
+
+*Style different element states and parts in Bricks with pseudo-classes, pseudo-elements, and responsive variants.*
+
+Bricks lets you apply different styles to an element depending on its state (such as on mouse `:hover` or a `:visited` link) via pseudo-classes.
+
+You can also apply different styles to specific parts of an element via pseudo-elements. Such as the `::first-letter` or the `::first-line`.
+
+The video below shows how to work with pseudo-classes & pseudo-elements in Bricks (1.3.5+) and how you can add pseudo keywords yourself to Bricks:
+
+https://youtu.be/38tXZSkw40U
+
+<figcaption>
+
+How to work with pseudo-classes & pseudo-elements in Bricks.
+
+</figcaption>
+
+> **Note**
+>
+> You can style pseudo-classes and pseudo-elements on individual elements, global classes, and in Theme Styles.
+
+## How to edit a specific element state or part of an element
+
+Click the cursor icon (**Selectors**) next to the selector field in the Element panel to toggle the pseudo-class menu:
+
+![](https://academy.bricksbuilder.io/assets/toggle-pseudo-classes-1.png)
+
+Click the text input to reveal all available pseudo-classes & pseudo-elements:
+
+![](https://academy.bricksbuilder.io/assets/default-pseudo-classes.png)
+
+## How to create your own pseudo-classes & pseudo-elements
+
+By default, Bricks shows `:hover`, `:active` and `:focus` pseudo-classes, but you can add other pseudo-classes or pseudo-elements yourself.
+
+Simply type out the pseudo-class or pseudo-element you want to create (such as `:visited`) and press enter or click the little save icon:
+
+![](https://academy.bricksbuilder.io/assets/adding-other-pseudo-classes.png)
+
+## Edit styles for element states or parts
+
+Click the **Selectors** icon next to the selector field to open the pseudo-class menu. Another click inside the text input reveals all available pseudo-classes & -elements. Select the one you want to edit.
+
+![](https://academy.bricksbuilder.io/assets/edit-styles.png)
+
+The "active" pseudo keyword will now show highlighted in the right corner. The **Selectors** icon will appear highlighted as well, indicating you're now editing the styles for a pseudo-class or pseudo-element:
+
+![](https://academy.bricksbuilder.io/assets/edit-states-styles.png)
+
+In Bricks 2.5, use `%selector%` in an element’s **Style > CSS > Custom CSS** field to include the active pseudo-class. With `:hover` selected, for example, `%selector% { opacity: 0.8; }` changes the opacity on hover. See [Element-Specific Custom CSS](https://academy.bricksbuilder.io/builder/features/custom-code/#custom-css) for an example that also targets a child selector.
+
+At this point, changing the styles controls will only affect the active pseudo-class or pseudo-element. To leave the state, open the Selectors menu and click it again. Avoid using X if you want to keep editing the active global class: X also deselects the class, so further changes apply to the element ID.
+
+After that, you'll notice the input will show a little indicator of how many pseudo-classes or pseudo-elements are configured to this element or theme style:
+
+![](https://academy.bricksbuilder.io/assets/pseudo-classes-assigned.png)
+
+To clear the styles associated with a pseudo-class or a pseudo-element, open the dropdown list where you'll notice a little dot indicator for the states that have styles associated with them. To clear the styles of a specific state, click the dot indicator:
+
+![](https://academy.bricksbuilder.io/assets/clear-styles-pseudo-classes.png)
+
+## Deleting pseudo keywords
+
+You can delete custom-added pseudo-classes or pseudo-elements (except the ones Bricks adds by default).
+
+To do so, open the pseudo-class menu, reveal the dropdown, hover with your mouse over the pseudo keyword you want to delete. Then click the "bin" icon.
+
+![](https://academy.bricksbuilder.io/assets/delete-pseudo-class.png)
+
+> **Note**
+>
+> Deleting a custom pseudo keyword removes it from the list site-wide. Existing styles are kept. Add the keyword again to edit those styles.
+
+## Example 1: Style a child class when a parent is hovered
+
+Let's say there's a Div having a Heading element and that the heading has a class called `text--blue` with blue color text. Now you want to change the heading text to a different color when the Div is hovered.
+
+For this:
+
+1. Set a padding of say 40px all around for the Div element so the end result can be seen.
+2. Select the Div.
+3. Click the **Selectors** icon.
+4. Click in the input field.
+5. Type `:hover .text--blue` and hit return or click the Save (floppy) icon.
+6. With the Div element still as the current element that is selected, go to STYLE → TYPOGRAPHY, click the Color control's circle and set your desired color.
+
+Save and check the frontend. Hovering the Div should change the heading color.
+
+Resources (list of available pseudo keywords):
+
+[https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
+
+[https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
 
 ---
 
@@ -820,448 +1262,6 @@ Remote template variable imports do not import variable categories. JSON imports
 ### Utility classes are missing
 
 Check that the variable category is a scale, that utility classes are configured for that scale, and that Bricks can generate and enqueue the Style Manager CSS file.
-
----
-
-# Gradients & Overlays
-
-Source: https://academy.bricksbuilder.io/builder/styling/gradients-overlays/
-
-*Create gradients and overlays in Bricks to add layered backgrounds, image treatments, and color effects.*
-
-Use gradients for element backgrounds, overlays, or text. Select an element and open **Style > Gradient / Overlay** to configure them.
-
-https://youtu.be/U0x0vCAzuc0
-
-## Available controls:
-
-- **Apply to**: Select the type of content you want to add a gradient to (text, background, overlay).
-- **CSS selector**: To target a specific HTML within an element.
-- **Colors**: Define the color stops for a linear, radial, or conic gradient. Use transparent colors when an overlay should reveal the image beneath it.
-- **Type**: Choose linear, radial, or conic. Since Bricks 2.5, **Custom** accepts a complete gradient value or a CSS variable that contains one.
-- **Repeat**: Repeats a linear, radial, or conic gradient. Define color stops to control the repeating pattern. This control is hidden for **Custom**.
-
-### Linear gradient controls:
-
-- **Angle in °**: Set a specific angle for your linear gradient between 0 to 360°.
-
-### Radial gradient controls:
-
-- **Shape**: Choose between 'circle' or 'ellipse'.
-- **Size**: Select from 'closest-side', 'farthest-side', 'closest-corner', 'farthest-corner'. For details on these settings, see the [Mozilla Documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient#size).
-- **Position**: Define the central point of the gradient.
-
-### Conic gradient controls:
-
-- **Starting angle in °**: Specify the starting angle of the gradient between 0 to 360°.
-- **Position**: Set the gradient's center.
-
-## Change one setting at a breakpoint {#responsive-overrides}
-
-Since Bricks 2.5, you can change an individual Gradient / Overlay setting at another breakpoint without recreating the whole gradient. Settings you leave unset inherit from the preceding applicable breakpoint.
-
-For example:
-
-1. At the base breakpoint, create a linear gradient with two colors and **Angle in °** set to `90`.
-2. Switch to Mobile portrait.
-3. Set only **Angle in °** to `0`.
-
-The mobile gradient uses the inherited colors with the new angle. You do not need to add those colors again. Reset the local angle to return to its inherited value.
-
-A breakpoint-specific **Colors** list replaces the inherited list as a whole. If you want different colors at that breakpoint, define the complete color list there.
-
-The local **Colors** list can appear empty at the selected breakpoint while the canvas still uses the inherited colors:
-
-![Mobile portrait Builder canvas shows a gradient using inherited colors, with only Angle in degrees set locally to 0.](https://academy.bricksbuilder.io/assets/builder/release-2.5/gradient-mobile-context.webp)
-
-<div className="screenshot screenshot--control-panel">
-
-![Gradient / Overlay controls with a local angle of 0 and no colors repeated in the local Colors list.](https://academy.bricksbuilder.io/assets/builder/release-2.5/gradient-mobile-panel.webp)
-
-</div>
-
-## Custom gradients {#custom-gradients}
-
-Choose **Type > Custom** to reuse a gradient from a CSS variable or paste a complete CSS gradient function.
-
-The **Value** field expects the value of `background-image`, such as:
-
-```css
-var(--hero-gradient)
-```
-
-Or enter the gradient directly:
-
-```css
-linear-gradient(135deg, #152238 0%, #4263eb 100%)
-```
-
-Enter only the value, without `background-image:` or a trailing semicolon. Bricks uses this value directly instead of building a gradient from the color controls.
-
-**Colors**, **Angle**, **Repeat**, and the radial or conic controls are hidden for **Custom**. Define the angle, stops, and repeating behavior in the value itself. **Apply to** and **CSS selector** remain available, so the same custom gradient can be used for a background, overlay, or text.
-
----
-
-# Hover Styles
-
-Source: https://academy.bricksbuilder.io/builder/styling/hover-styles/
-
-*Style hover states in Bricks so links, buttons, cards, and other interactive elements respond consistently.*
-
-Bring your site to life and boost visitor engagement by styling the hover state of any interactive element.
-
-In the builder, select the element or class you want to style. Open the pseudo-class menu and choose `:hover`. Any styles you add while `:hover` is active are saved to that hover state instead of the default state.
-
-Use the same pseudo-class workflow for global classes, element ID styles, and other supported states. Learn more in [Styling Element States & Parts](https://academy.bricksbuilder.io/builder/styling/pseudo-classes/).
-
----
-
-# Understanding The Layout
-
-Source: https://academy.bricksbuilder.io/builder/styling/layout/
-
-*Understand the Bricks layout model so you know when to use sections, containers, blocks, divs, flexbox, and grid.*
-
-Bricks has four layout elements (since 1.5) to group & lay out your content in a fast, predictable, and streamlined approach:
-
-- **Section**: Use to structure/divide your page (think: one topic per section)
-- **Container**: Contain elements at 1100px width (centered)
-- **Block**: Flexbox with 100% width (e.g. column)
-- **Div**: Plain, unstyled div (grows according to inner elements)
-
-![](https://academy.bricksbuilder.io/assets/bricks-layout-elements-1024x626.png)
-
-<figcaption>
-
-Two-column layout inside a section
-
-</figcaption>
-
-If you are new to web design, we recommend using the Section, Container, and Block element. As they come with presets that work well out-of-the-box without having to configure commonly used settings for every layout element.
-
-![](https://academy.bricksbuilder.io/assets/Bricks-1.5-Layout-Elements.png)
-
-**The Section, Container, & Block element are just Divs with some presets**. By default they use the [flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox) layout model. So you can easily direct, align, and space out elements inside of them.
-
-**The Div element is the most basic element to group & lay out your content.** In Bricks the Div is plain (no predefined styles). So you can style it any way you want.
-
-All layout elements expose a **Display** control. You can keep the flex defaults, switch to `grid` to use CSS grid controls, or use `block`, `inline-block`, `inline`, or `none` when the layout calls for it.
-
-You can customize the defaults of any layout element in your [Theme Styles](https://academy.bricksbuilder.io/builder/styling/theme-styles/).
-
-Quick overview of the main properties of each layout element:
-
-| **Element ** | ** Tag** | **Display** | **Width** | **Where To Use** |
-| --- | --- | --- | --- | --- |
-| Section | `section` | flex | 100% | Root level |
-| Container | `div` | flex | 1100px | Inside Section |
-| Block | `div` | flex | 100% | Inside Section or Container |
-| Div | `div` | No Bricks display preset | - | Anywhere |
-
-## Section {#section}
-
-Use sections as the outermost building block. To separate & space out individuals parts of your page.
-
-A section takes up 100% of the available width. It adjusts in height according to its content. Sections are stacked on top of one another.
-
-When adding a new Section, a "Container" element is automatically added inside the section.
-
-You can remove this Container if you don't need to "contain" any other elements inside of it. As we did in the following hero section example:
-
-![](https://academy.bricksbuilder.io/assets/bricks-hero-section-1024x576.jpg)
-
-<figcaption>
-
-Example: Hero Section (height: 100vh)
-
-</figcaption>
-
-You can overwrite the section defaults under Style Manager → Theme Styles → Element - Section.
-
-To space out your sections, you can set the `margin` or `padding` to your liking. You can also change the default `display` and `height` values.
-
-*Learn more: [Section element](https://academy.bricksbuilder.io/builder/elements/layout/section/)*
-
-## Container {#container}
-
-A Container is automatically centered, and has a default width of 1100px. Which you can customize under Style Manager → Theme Styles → Element - Container.
-
-Place your Container inside a Section. And Block / Div elements inside your Container for a multi-column or multi-row layout.
-
-The following screenshot shows a Container (with 60px `padding`) inside a Section (with `background-image`):
-
-![](https://academy.bricksbuilder.io/assets/bricks-container-inside-section-1024x576.jpg)
-
-*Learn more: [Container element](https://academy.bricksbuilder.io/builder/elements/layout/container/)*
-
-## Block {#block}
-
-The Block element provides the same controls as the Container (layout, query loop, etc.). The difference is that the Block uses a default width of 100% instead of a predefined 1100px width like the Container.
-
-Use the Block element to create equal column/row layouts inside a Section or Container.
-
-*Learn more: *[Block element](https://academy.bricksbuilder.io/builder/elements/layout/block/)
-
-### How To Create Multi-Column Layouts {#columns}
-
-To create a three-column layout inside a Container:
-
-1. Select the Container
-2. Change "Direction" to "Horizontal"
-3. Click the little "+" icon on the canvas 3x to insert 3 Block elements.
-
-The result should look like this:
-
-![](https://academy.bricksbuilder.io/assets/bricks-blocks-inside-container-1024x459.jpg)
-
-<figcaption>
-
-Section > Container > 3 Blocks: 3-column-layout
-
-</figcaption>
-
-The fastest way to create a multi-column layout is to select the Container, click the little "column" layout icon on the canvas, and select the pre-defined column layout of your choice:
-
-![](https://academy.bricksbuilder.io/assets/bricks-insert-layout-tool-1024x293.jpg)
-
-<figcaption>
-
-"Insert Layout" Tool
-
-</figcaption>
-
-[By default](#default), the inserted layout consists of "Block" elements. The "Column" label is just that: a label. It's still a Block element. Visible by the icon in the structure panel. You can also see the element name when you hover over the element icon in the structure panel:
-
-![](https://academy.bricksbuilder.io/assets/bricks-3-column-block-layout-1024x256.jpg)
-
-## Div {#div}
-
-The Div element is the most generic element to group and lay out your content.
-
-In contrast to the other layout elements, **the Div element in Bricks is completely unstyled**. Giving you 100% freedom regarding its markup & styling.
-
-When used inside one of the other layout elements the Div grows and shrinks according to the elements it contains.
-
-*Learn more: *[Div element](https://academy.bricksbuilder.io/builder/elements/layout/div/)
-
-## Flowing content into CSS columns {#css-columns}
-
-Since Bricks 2.5, **Style > Layout > Columns** lets text and other flowing content continue from one column into the next. This is useful for a long text passage. The [Block layout above](#columns) creates separate elements that you arrange beside each other; CSS columns divide the content inside one element.
-
-Select the element containing the content and enter a column count, preferred column width, or both:
-
-| Columns value | Result |
-| --- | --- |
-| `3` | Divide the available width into three columns. |
-| `20rem` | Fit as many columns as the available width allows, using a preferred width of 20rem. |
-| `3 20rem` | Use up to three columns, reducing the count when the available width cannot accommodate them at the preferred width. |
-| `auto` | Let the browser use the automatic column layout. |
-
-Use **Column gap** to set the space between columns. **Columns** also accepts CSS variables.
-
-For example, add several paragraphs to a Text element, set **Columns** to `2`, and set **Column gap** to `2rem`. At a narrow breakpoint, set **Columns** to `1` so readers can follow the text without moving between short columns.
-
-![Columns set to 2 and Column gap set to 2rem in the Layout settings, with text flowing into two columns on the canvas.](https://academy.bricksbuilder.io/assets/builder/layout/css-columns.webp)
-
-For an element using flex or grid, change **Display** to `block` or `inline-block` before using CSS columns. Section, Container, and Block elements use flex by default. Use [CSS Grid](https://academy.bricksbuilder.io/builder/styling/css-grid-layout/) or flexbox when you need to position individual cards or other independent items in rows and columns.
-
-## How to Insert, Wrap, and Convert layout elements {#actions}
-
-You can right-click on any layout element to reveal the context menu. From there you can "Insert", "Wrap", and "Convert" layout elements with one click.
-
-The screenshot below shows how to convert a root Container to a Section by right-clicking on the "Hero" Container in the structure panel, and then selecting the "Section" icon under "Convert":
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.5-context-menu-convert-to-section-1024x550.jpg)
-
-<figcaption>
-
-Context menu: Convert "Container" into a "Section"
-
-</figcaption>
-
-When editing a layout element, you can insert any other layout element by hovering over the "+" icon on the canvas, which provides you with "Container", "Block", "Div" options.
-
-Hold down "CMD / CRTL" to insert an element after the active element.
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.5-element-action-insert.png)
-
-### Element actions: Setting the default element {#default}
-
-Under "Bricks → Settings → Builder → Element actions" you can change the layout element that's being used by default for "Insert", "Wrap", and the "Layout" tool:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.5-setting-element-actions-1024x363.png)
-
-### Optional: Converting your Container-based layout
-
-To convert your existing "Container"-based site to use the new "Section" & "Block" elements, you can run the Converter with the **'Convert "Container" to new "Section" & "Block" elements'** option enabled:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.5-convert-container-to-section-block-1024x192.png)
-
-<figcaption>
-
-Located under: Bricks > Settings > General > Converter
-
-</figcaption>
-
-## Masonry layout {#masonry}
-
-Starting at Bricks 1.11.1 you can enable the "Masonry layout" for all layout elements under `Style > Layout > Masonry`. Learn more at [/builder/styling/masonry-layout/](https://academy.bricksbuilder.io/builder/styling/masonry-layout/)
-
----
-
-# Masonry Layout
-
-Source: https://academy.bricksbuilder.io/builder/styling/masonry-layout/
-
-*Create masonry-style layouts in Bricks and understand the current options and constraints for staggered grids.*
-
-Starting with version 1.11.1, you can easily apply a masonry layout to any layout element in Bricks.
-
-The new Masonry Layout controls are available under `Style > Layout > Masonry` for all layout elements (Section, Container, Block, Div).
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-controls.png)
-
-Bricks utilizes the [IsotopeJS](https://isotope.metafizzy.co/) library to create the masonry layout, which it also uses for the **Image Gallery** and **Posts** elements, for optimal performance.
-
-## How It Works {#how-it-works}
-
-When the Masonry layout is enabled, all direct child elements become masonry items.
-
-You can customize the number of columns and adjust spacing for different breakpoints to achieve a responsive layout.
-
-> **Note**
->
-> **Tip:** Ensure that no conflicting CSS styles are applied to the masonry-enabled element, as they may interfere with the masonry layout. It’s best to clear all custom styles for the element to allow the masonry effect to work smoothly.
-
-You can also use the masonry layout to wrap items in a **query loop** for a dynamic grid effect. This is particularly useful for layouts with posts, products, or any repeated content, enabling you to display query items in a visually engaging, staggered grid format.
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-example-query-loop.png)
-
-## Use Bricks Interaction Animation
-
-If you want to apply custom animations using the **Interactions** panel (e.g., setting an **Entry Viewport Trigger** and **Start Animation** for masonry children), you can disable the default masonry animations by setting **Transition: Duration** to `0`.
-
-This prevents any overlap between the default masonry transitions and your custom animations, ensuring a smoother effect.
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-disable-animation.png)
-
-## Troubleshooting {#troubleshoot}
-
-### Custom CSS Conflicts
-
-If the masonry columns don’t align with your settings, inspect the CSS styles applied to the child elements. Styles such as **width**, **flex-basis** or **align-self** within flex layouts can override the masonry column settings. Adjust or remove these styles to ensure the masonry layout functions as expected.
-
-### Dynamic Content Updates via Custom JavaScript/AJAX
-
-If you have custom code/plugins that adds masonry child nodes via JavaScript or AJAX, it’s likely that the masonry layout may not update correctly. To fix this, you can manually refresh the masonry instance by running the following JavaScript.
-
-```php
-bricksUtils.updateIsotopeInstance('BRICKS_ID');
-
-```
-
-Replace `'BRICKS_ID'` with the specific ID of your masonry element. This function will reinitialize the masonry layout to accommodate the new nodes, ensuring the layout remains intact.
-
-![](https://academy.bricksbuilder.io/assets/masonry-copy-bricks-id-2.png)
-
----
-
-# Styling Element States & Parts
-
-Source: https://academy.bricksbuilder.io/builder/styling/pseudo-classes/
-
-*Style different element states and parts in Bricks with pseudo-classes, pseudo-elements, and responsive variants.*
-
-Bricks lets you apply different styles to an element depending on its state (such as on mouse `:hover` or a `:visited` link) via pseudo-classes.
-
-You can also apply different styles to specific parts of an element via pseudo-elements. Such as the `::first-letter` or the `::first-line`.
-
-The video below shows how to work with pseudo-classes & pseudo-elements in Bricks (1.3.5+) and how you can add pseudo keywords yourself to Bricks:
-
-https://youtu.be/38tXZSkw40U
-
-<figcaption>
-
-How to work with pseudo-classes & pseudo-elements in Bricks.
-
-</figcaption>
-
-> **Note**
->
-> You can style pseudo-classes and pseudo-elements on individual elements, global classes, and in Theme Styles.
-
-## How to edit a specific element state or part of an element
-
-Click the cursor icon (**Selectors**) next to the selector field in the Element panel to toggle the pseudo-class menu:
-
-![](https://academy.bricksbuilder.io/assets/toggle-pseudo-classes-1.png)
-
-Click the text input to reveal all available pseudo-classes & pseudo-elements:
-
-![](https://academy.bricksbuilder.io/assets/default-pseudo-classes.png)
-
-## How to create your own pseudo-classes & pseudo-elements
-
-By default, Bricks shows `:hover`, `:active` and `:focus` pseudo-classes, but you can add other pseudo-classes or pseudo-elements yourself.
-
-Simply type out the pseudo-class or pseudo-element you want to create (such as `:visited`) and press enter or click the little save icon:
-
-![](https://academy.bricksbuilder.io/assets/adding-other-pseudo-classes.png)
-
-## Edit styles for element states or parts
-
-Click the **Selectors** icon next to the selector field to open the pseudo-class menu. Another click inside the text input reveals all available pseudo-classes & -elements. Select the one you want to edit.
-
-![](https://academy.bricksbuilder.io/assets/edit-styles.png)
-
-The "active" pseudo keyword will now show highlighted in the right corner. The **Selectors** icon will appear highlighted as well, indicating you're now editing the styles for a pseudo-class or pseudo-element:
-
-![](https://academy.bricksbuilder.io/assets/edit-states-styles.png)
-
-In Bricks 2.5, use `%selector%` in an element’s **Style > CSS > Custom CSS** field to include the active pseudo-class. With `:hover` selected, for example, `%selector% { opacity: 0.8; }` changes the opacity on hover. See [Element-Specific Custom CSS](https://academy.bricksbuilder.io/builder/features/custom-code/#custom-css) for an example that also targets a child selector.
-
-At this point, changing the styles controls will only affect the active pseudo-class or pseudo-element. To leave the state, open the Selectors menu and click it again. Avoid using X if you want to keep editing the active global class: X also deselects the class, so further changes apply to the element ID.
-
-After that, you'll notice the input will show a little indicator of how many pseudo-classes or pseudo-elements are configured to this element or theme style:
-
-![](https://academy.bricksbuilder.io/assets/pseudo-classes-assigned.png)
-
-To clear the styles associated with a pseudo-class or a pseudo-element, open the dropdown list where you'll notice a little dot indicator for the states that have styles associated with them. To clear the styles of a specific state, click the dot indicator:
-
-![](https://academy.bricksbuilder.io/assets/clear-styles-pseudo-classes.png)
-
-## Deleting pseudo keywords
-
-You can delete custom-added pseudo-classes or pseudo-elements (except the ones Bricks adds by default).
-
-To do so, open the pseudo-class menu, reveal the dropdown, hover with your mouse over the pseudo keyword you want to delete. Then click the "bin" icon.
-
-![](https://academy.bricksbuilder.io/assets/delete-pseudo-class.png)
-
-> **Note**
->
-> Deleting a custom pseudo keyword removes it from the list site-wide. Existing styles are kept. Add the keyword again to edit those styles.
-
-## Example 1: Style a child class when a parent is hovered
-
-Let's say there's a Div having a Heading element and that the heading has a class called `text--blue` with blue color text. Now you want to change the heading text to a different color when the Div is hovered.
-
-For this:
-
-1. Set a padding of say 40px all around for the Div element so the end result can be seen.
-2. Select the Div.
-3. Click the **Selectors** icon.
-4. Click in the input field.
-5. Type `:hover .text--blue` and hit return or click the Save (floppy) icon.
-6. With the Div element still as the current element that is selected, go to STYLE → TYPOGRAPHY, click the Color control's circle and set your desired color.
-
-Save and check the frontend. Hovering the Div should change the heading color.
-
-Resources (list of available pseudo keywords):
-
-[https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
-
-[https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
 
 ---
 
