@@ -1,32 +1,3 @@
-# Filter: bricks/password_protection/cookie_expires
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/
-
-*Adjust the expiration time for the password cookie used by the password protection template. By default, when a password is set in the template settings, the.*
-
-Adjust the expiration time for the password cookie used by [the password protection template](https://academy.bricksbuilder.io/builder/features/password-protection/). By default, when a password is set in the template settings, the cookie expires after **10 days**. This filter allows you to customize how long the cookie remains valid.
-
-## Example Usage:
-
-```php
-add_filter( 'bricks/password_protection/cookie_expires', function( $expire ) {
-    // Set cookie expiration to 1 hour (3600 seconds)
-    return time() + 3600;
-} );
-```
-
-In this example, the password cookie will expire after 1 hour, requiring users to re-enter the password if they revisit the page after that time.
-
-**Parameters:**
-
-- `$expire` (int): The default expiration timestamp for the password cookie, which is set to **10 days**.
-
-**Return:**
-
-- (int): The Unix timestamp for when the cookie should expire.
-
----
-
 # Filter: bricks/nav_menu/menu
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-nav_menu-menu/
@@ -60,6 +31,71 @@ add_filter( 'bricks/nav_menu/menu', function( $menu, $post_id, $element ) {
   }
 
   return $menu;
+}, 10, 3 );
+```
+
+---
+
+# Filter: bricks/password_protection/cookie_expires
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/
+
+*Adjust the expiration time for the password cookie used by the password protection template. By default, when a password is set in the template settings, the.*
+
+Adjust the expiration time for the password cookie used by [the password protection template](https://academy.bricksbuilder.io/builder/features/password-protection/). By default, when a password is set in the template settings, the cookie expires after **10 days**. This filter allows you to customize how long the cookie remains valid.
+
+## Example Usage:
+
+```php
+add_filter( 'bricks/password_protection/cookie_expires', function( $expire ) {
+    // Set cookie expiration to 1 hour (3600 seconds)
+    return time() + 3600;
+} );
+```
+
+In this example, the password cookie will expire after 1 hour, requiring users to re-enter the password if they revisit the page after that time.
+
+**Parameters:**
+
+- `$expire` (int): The default expiration timestamp for the password cookie, which is set to **10 days**.
+
+**Return:**
+
+- (int): The Unix timestamp for when the cookie should expire.
+
+---
+
+# Filter: bricks/placeholder_image
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-placeholder_image/
+
+*The bricks/placeholderimage filter allows you to override the default placeholder image used in Bricks. This can be useful when you want to display a custom.*
+
+The `bricks/placeholder_image` filter allows you to override the default placeholder image used in Bricks. This can be useful when you want to display a custom placeholder for elements when performing template import or pasting elements from another website. `(@since 2.0)`
+
+## Parameters
+
+- `$image` *(string)* – The default placeholder image path or URL.
+- `$is_svg` *(bool)* – Whether the placeholder should be an SVG. Leave as is.
+- `$format` *(string)* – Can be `'url'` or `'path'` depending on the context Bricks needs it for. Leave as is.
+
+```php
+add_filter( 'bricks/placeholder_image', function( $image, $is_svg, $format ) {
+  // Custom placeholder images (SVG and non-SVG file required)
+  // SVG file: /uploads/2025/04/my-placeholder.svg
+  // Non-SVG file: /uploads/2025/04/my-placeholder-img.png
+  $relative_path = $is_svg ? '2025/04/my-placeholder.svg' : '2025/04/my-placeholder-img.png';
+  $upload_dir    = wp_get_upload_dir();
+
+  if ( $format === 'path' ) {
+    // Return absolute path to the image
+    $image = $upload_dir['basedir'] . '/' . $relative_path;
+  } else {
+    // Return full URL to the image
+    $image = $upload_dir['baseurl'] . '/' . $relative_path;
+  }
+
+  return $image;
 }, 10, 3 );
 ```
 
@@ -101,76 +137,46 @@ In this example, any user with the `manage_options` capability (typically admini
 
 ---
 
-# Filter: bricks/placeholder_image
+# Filter: bricks/query/force_run
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-placeholder_image/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-force_run/
 
-*The bricks/placeholderimage filter allows you to override the default placeholder image used in Bricks. This can be useful when you want to display a custom.*
+*Bricks has enhanced query performance in 1.9.1. Now, each unique query is executed only once per page load, and subsequently, the query results are reused on.*
 
-The `bricks/placeholder_image` filter allows you to override the default placeholder image used in Bricks. This can be useful when you want to display a custom placeholder for elements when performing template import or pasting elements from another website. `(@since 2.0)`
+Bricks has enhanced query performance in 1.9.1. Now, each unique query is executed only once per page load, and subsequently, the query results are reused on the same page. Consequently, certain queries-related PHP filters will no longer be triggered multiple times.
 
-## Parameters
+The following filters may be impacted:
 
-- `$image` *(string)* – The default placeholder image path or URL.
-- `$is_svg` *(bool)* – Whether the placeholder should be an SVG. Leave as is.
-- `$format` *(string)* – Can be `'url'` or `'path'` depending on the context Bricks needs it for. Leave as is.
+- `bricks/posts/merge_query`
+- `bricks/posts/query_vars`
+- `bricks/terms/query_vars`
+- `bricks/users/query_vars`
+- `bricks/query/run`
+- `bricks/query/result`
+- `bricks/query/result_count`
+- `bricks/query/result_max_num_pages`
 
-```php
-add_filter( 'bricks/placeholder_image', function( $image, $is_svg, $format ) {
-  // Custom placeholder images (SVG and non-SVG file required)
-  // SVG file: /uploads/2025/04/my-placeholder.svg
-  // Non-SVG file: /uploads/2025/04/my-placeholder-img.png
-  $relative_path = $is_svg ? '2025/04/my-placeholder.svg' : '2025/04/my-placeholder-img.png';
-  $upload_dir    = wp_get_upload_dir();
-
-  if ( $format === 'path' ) {
-    // Return absolute path to the image
-    $image = $upload_dir['basedir'] . '/' . $relative_path;
-  } else {
-    // Return full URL to the image
-    $image = $upload_dir['baseurl'] . '/' . $relative_path;
-  }
-
-  return $image;
-}, 10, 3 );
-```
-
----
-
-# Filter: bricks/posts/merge_query
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-posts-merge_query/
-
-*Since Bricks 1.3.7 you'll be able to decide if a certain element query should be merged with the WordPress main query, in the archive or search templates, using.*
-
-Since Bricks 1.3.7 you'll be able to decide if a certain element query should be merged with the WordPress main query, in the archive or search templates, using the following filter:
+Nevertheless, developers can utilize this filter to disable this setting for certain queries under specific circumstances.
 
 ```php
-add_filter( 'bricks/posts/merge_query', function( $merge, $element_id ) {
-  if ( $element_id === 'wghgco' ) {
-    return false;
+// Return boolean (default: false)
+add_filter( 'bricks/query/force_run', function( $force_run, $query ) {
+  // Get element ID
+  $element_id  = $query::get_query_element_id();
+  // Get element settings
+  $settings = $query->settings;
+
+  if ( isset( $settings['usingFacetWP'] ) ) {
+    $force_run = true;
   }
 
-  return $merge;
+  return $force_run;
 }, 10, 2 );
 ```
 
-The filter callback receives two arguments:
+Since 1.9.2, you can define `$query_vars['bricks_force_run'] = true` to achieve the same result as well. This will be handy if you are using the Bricks Query Editor or PHP filters like `bricks/posts/query_vars`  etc.
 
-- `$merge` is a boolean variable indicating whether the query should be merged or not (default: true)
-- `$element_id` is a string containing the element ID
-
-This is triggered for all the Bricks elements containing one internal WP_Query query like the Posts and the Carousel element, or any other element where the Query Loop is enabled (Container, Slider, Accordion).
-
-> **Note**
->
-> Starting from Bricks 1.7, you can achieve the same result by utilizing the "Disable Query Merge" option in the [Query Loop](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#posts-query), without the need for a PHP filter. Use this filter for more advanced situations.
-
-## How to find the element ID? {#find-element-id}
-
-Each element in Bricks has a unique ID. You may find the element ID when editing the element and looking into the Global CSS classes input. By default, it shows the element HTML ID (e.g. `#bricks-element-wghgco`). For the purpose of this filter, we only need the last portion of the string, the six-character long element ID (e.g. `wghgco`).
-
-![](https://academy.bricksbuilder.io/assets/Screenshot-2021-12-29-at-09.19.37.png)
+![](https://academy.bricksbuilder.io/assets/bricks-query-force-run-query-vars.png)
 
 ---
 
@@ -403,49 +409,6 @@ add_filter( 'bricks/posts/query_vars', function( $query_vars, $settings, $elemen
 
 ---
 
-# Filter: bricks/query/force_run
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-force_run/
-
-*Bricks has enhanced query performance in 1.9.1. Now, each unique query is executed only once per page load, and subsequently, the query results are reused on.*
-
-Bricks has enhanced query performance in 1.9.1. Now, each unique query is executed only once per page load, and subsequently, the query results are reused on the same page. Consequently, certain queries-related PHP filters will no longer be triggered multiple times.
-
-The following filters may be impacted:
-
-- `bricks/posts/merge_query`
-- `bricks/posts/query_vars`
-- `bricks/terms/query_vars`
-- `bricks/users/query_vars`
-- `bricks/query/run`
-- `bricks/query/result`
-- `bricks/query/result_count`
-- `bricks/query/result_max_num_pages`
-
-Nevertheless, developers can utilize this filter to disable this setting for certain queries under specific circumstances.
-
-```php
-// Return boolean (default: false)
-add_filter( 'bricks/query/force_run', function( $force_run, $query ) {
-  // Get element ID
-  $element_id  = $query::get_query_element_id();
-  // Get element settings
-  $settings = $query->settings;
-
-  if ( isset( $settings['usingFacetWP'] ) ) {
-    $force_run = true;
-  }
-
-  return $force_run;
-}, 10, 2 );
-```
-
-Since 1.9.2, you can define `$query_vars['bricks_force_run'] = true` to achieve the same result as well. This will be handy if you are using the Bricks Query Editor or PHP filters like `bricks/posts/query_vars`  etc.
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-force-run-query-vars.png)
-
----
-
 # Filter: bricks/query/init_loop_index
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-init_loop_index/
@@ -473,6 +436,43 @@ add_filter( 'bricks/query/init_loop_index', function ( $initial_index, $object_t
 }, 10, 3 );
 
 ```
+
+---
+
+# Filter: bricks/posts/merge_query
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-posts-merge_query/
+
+*Since Bricks 1.3.7 you'll be able to decide if a certain element query should be merged with the WordPress main query, in the archive or search templates, using.*
+
+Since Bricks 1.3.7 you'll be able to decide if a certain element query should be merged with the WordPress main query, in the archive or search templates, using the following filter:
+
+```php
+add_filter( 'bricks/posts/merge_query', function( $merge, $element_id ) {
+  if ( $element_id === 'wghgco' ) {
+    return false;
+  }
+
+  return $merge;
+}, 10, 2 );
+```
+
+The filter callback receives two arguments:
+
+- `$merge` is a boolean variable indicating whether the query should be merged or not (default: true)
+- `$element_id` is a string containing the element ID
+
+This is triggered for all the Bricks elements containing one internal WP_Query query like the Posts and the Carousel element, or any other element where the Query Loop is enabled (Container, Slider, Accordion).
+
+> **Note**
+>
+> Starting from Bricks 1.7, you can achieve the same result by utilizing the "Disable Query Merge" option in the [Query Loop](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#posts-query), without the need for a PHP filter. Use this filter for more advanced situations.
+
+## How to find the element ID? {#find-element-id}
+
+Each element in Bricks has a unique ID. You may find the element ID when editing the element and looking into the Global CSS classes input. By default, it shows the element HTML ID (e.g. `#bricks-element-wghgco`). For the purpose of this filter, we only need the last portion of the string, the six-character long element ID (e.g. `wghgco`).
+
+![](https://academy.bricksbuilder.io/assets/Screenshot-2021-12-29-at-09.19.37.png)
 
 ---
 
@@ -808,35 +808,6 @@ In this example, if the `my-custom-param` parameter is detected in the URL, the 
 
 ---
 
-# Filter: bricks/search_form/home_url
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-search_form-home_url/
-
-*The bricks/searchform/homeurl filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the.*
-
-The `bricks/search_form/home_url` filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the flexibility to redirect search queries to a different URL than the default WordPress home URL.
-
-By using this filter, developers can integrate custom search solutions or direct the search form submissions to a specific page, enhancing the search functionality tailored to specific needs.
-
-### Example Usage:
-
-```php
-<code>add_filter( 'bricks/search_form/home_url', function( $home_url ) {</code><code>    // Custom logic to determine the action URL</code><code>    $custom_action_url = 'https://example.com/custom-search-page/'; </code>
-<code>    return $custom_action_url;</code><code>});</code>
-```
-
-In this simple example, the search form action URL is changed to a custom page. This is particularly useful for websites with specialized search requirements or for integrating with external search platforms.
-
-### Parameters:
-
-- `$home_url` (string): The default URL to which the search form points, typically the home URL.
-
-### Return:
-
-- (string): The modified URL for the search form action.
-
----
-
 # Filter: bricks/screen_conditions/scores
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-screen_conditions-scores/
@@ -885,6 +856,35 @@ add_filter( 'bricks/screen_conditions/scores', function( $scores, $condition, $p
   return $scores;
 }, 10, 4 );
 ```
+
+---
+
+# Filter: bricks/search_form/home_url
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-search_form-home_url/
+
+*The bricks/searchform/homeurl filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the.*
+
+The `bricks/search_form/home_url` filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the flexibility to redirect search queries to a different URL than the default WordPress home URL.
+
+By using this filter, developers can integrate custom search solutions or direct the search form submissions to a specific page, enhancing the search functionality tailored to specific needs.
+
+### Example Usage:
+
+```php
+<code>add_filter( 'bricks/search_form/home_url', function( $home_url ) {</code><code>    // Custom logic to determine the action URL</code><code>    $custom_action_url = 'https://example.com/custom-search-page/'; </code>
+<code>    return $custom_action_url;</code><code>});</code>
+```
+
+In this simple example, the search form action URL is changed to a custom page. This is particularly useful for websites with specialized search requirements or for integrating with external search platforms.
+
+### Parameters:
+
+- `$home_url` (string): The default URL to which the search form points, typically the home URL.
+
+### Return:
+
+- (string): The modified URL for the search form action.
 
 ---
 
@@ -1008,6 +1008,31 @@ add_filter( 'bricks/terms/query_vars', function( $query_vars, $settings, $elemen
     return $query_vars;
 }, 10, 4 );
 ```
+
+---
+
+# Filter: bricks/users/query_vars
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-users-query_vars/
+
+*Bricks users query variables can be manipulated before the query runs like so:*
+
+Bricks users query variables can be manipulated before the query runs like so:
+
+```php
+add_filter( 'bricks/users/query_vars', function( $query_vars, $settings, $element_id, $element_name ) {
+    $query_vars['exclude'] = [ 2, 5 ]; // Exclude users id 2 and 5
+
+    return $query_vars;
+}, 10, 4 );
+```
+
+The filter callback receives three arguments:
+
+- `$query_vars` an associative array used to feed the [WP_User_Query](https://developer.wordpress.org/reference/classes/wp_user_query/) class
+- `$settings` an associative array containing the element settings set in the builder
+- `$element_id` is a string containing the unique element ID
+- `$element_name` is a string containing the element name (`@since 1.11.1`)
 
 ---
 
@@ -1139,31 +1164,6 @@ add_filter( 'builder/settings/template/controls_data', function( $data ) {
 
 ---
 
-# Filter: bricks/users/query_vars
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-users-query_vars/
-
-*Bricks users query variables can be manipulated before the query runs like so:*
-
-Bricks users query variables can be manipulated before the query runs like so:
-
-```php
-add_filter( 'bricks/users/query_vars', function( $query_vars, $settings, $element_id, $element_name ) {
-    $query_vars['exclude'] = [ 2, 5 ]; // Exclude users id 2 and 5
-
-    return $query_vars;
-}, 10, 4 );
-```
-
-The filter callback receives three arguments:
-
-- `$query_vars` an associative array used to feed the [WP_User_Query](https://developer.wordpress.org/reference/classes/wp_user_query/) class
-- `$settings` an associative array containing the element settings set in the builder
-- `$element_id` is a string containing the unique element ID
-- `$element_name` is a string containing the element name (`@since 1.11.1`)
-
----
-
 # Filter: bricks/builder/color_palette
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-color-palette/
@@ -1221,16 +1221,6 @@ add_filter( 'bricks/builder/save_messages', function( $messages ) {
 
 ---
 
-# Filter Hooks
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/
-
-*Documented Bricks filter hooks for builder settings, rendering, queries, authentication, code execution, and frontend behavior.*
-
-These are all documented Bricks filter hooks:
-
----
-
 # Filter: bricks/builder/standard_fonts
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-standard-fonts/
@@ -1254,3 +1244,13 @@ add_filter( 'bricks/builder/standard_fonts', function( $standard_fonts ) {
   return $standard_fonts;
 } );
 ```
+
+---
+
+# Filter Hooks
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/
+
+*Documented Bricks filter hooks for builder settings, rendering, queries, authentication, code execution, and frontend behavior.*
+
+These are all documented Bricks filter hooks:

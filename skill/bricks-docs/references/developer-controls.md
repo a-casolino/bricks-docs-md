@@ -1,22 +1,3 @@
-# Apply Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/apply-control/
-
-*Reference for the Bricks Apply control, including its options, CSS mapping, and usage in custom elements.*
-
-The `apply` control saves your settings. You can set the `reload` control property to **true** in order to trigger a builder reload after the "Apply" button has been clicked. We use it in the builder for settings like the template "Populate Content" or the "SEO" page settings.
-
-```php
-$this->controls['apply'] = [
-  'group' => 'template-preview',
-  'type' => 'apply',
-  'reload' => true,
-  'label' => esc_html__( 'Apply preview', 'bricks' ),
-];
-```
-
----
-
 # Align Items Control (Flexbox)
 
 Source: https://academy.bricksbuilder.io/developer/controls/align-items-control/
@@ -50,6 +31,25 @@ public function set_controls() {
     // ],
   ];
 }
+```
+
+---
+
+# Apply Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/apply-control/
+
+*Reference for the Bricks Apply control, including its options, CSS mapping, and usage in custom elements.*
+
+The `apply` control saves your settings. You can set the `reload` control property to **true** in order to trigger a builder reload after the "Apply" button has been clicked. We use it in the builder for settings like the template "Populate Content" or the "SEO" page settings.
+
+```php
+$this->controls['apply'] = [
+  'group' => 'template-preview',
+  'type' => 'apply',
+  'reload' => true,
+  'label' => esc_html__( 'Apply preview', 'bricks' ),
+];
 ```
 
 ---
@@ -92,122 +92,6 @@ class Prefix_Element_Audio extends \Bricks\Element {
 ### Resources
 
 [https://codex.wordpress.org/Function_Reference/wp_audio_shortcode](https://codex.wordpress.org/Function_Reference/wp_audio_shortcode)
-
----
-
-# Box Shadow Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/box-shadow-control/
-
-*Reference for the Bricks Box Shadow control, including its options, CSS mapping, and usage in custom elements.*
-
-The box-shadow control is a CSS control and you can set the following properties:
-
-- Offset X
-- Offset Y
-- Spread
-- Blur
-- Color
-- Inset
-
-```php
-class Prefix_Element_Box_Shadow extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['exampleBoxShadow'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'BoxShadow', 'bricks' ),
-      'type' => 'box-shadow',
-      'css' => [
-        [
-          'property' => 'box-shadow',
-          'selector' => '.prefix-box-shadow-wrapper',
-        ],
-      ],
-      'inline' => true,
-      'small' => true,
-      'default' => [
-        'values' => [
-          'offsetX' => 0,
-          'offsetY' => 0,
-          'blur' => 2,
-          'spread' => 0,
-        ],
-        'color' => [
-          'rgb' => 'rgba(0, 0, 0, .1)',
-        ],
-      ],
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    echo '<div class="prefix-box-shadow-wrapper">';
-    echo get_bloginfo( 'name' );
-    echo '</div>';
-  }
-}
-```
-
-### Resources
-
-[https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow](https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow)
-
----
-
-# Border Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/border-control/
-
-*Reference for the Bricks Border control, including its options, CSS mapping, and usage in custom elements.*
-
-The border control lets you set the following border properties:
-
-- Border width (top/right/bottom/left)
-- Background style (top/right/bottom/left)
-- Background color (none/solid/double/dotted/dashed)
-- Border radius (top/right/bottom/left)
-
-The example below illustrates how to apply a border via the `css` parameter and how to set border defaults.
-
-```php
-class Builder_Element_Prefix_Test extends \Bricks\Element {
-  public function set_controls() {
-    $this->controls['titleBorder'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Title border', 'bricks' ),
-      'type' => 'border',
-      'css' => [
-        [
-          'property' => 'border',
-          'selector' => '.prefix-test-title',
-        ],
-      ],
-      'inline' => true,
-      'small' => true,
-      'default' => [
-        'width' => [
-          'top' => 1,
-          'right' => 0,
-          'bottom' => 0,
-          'left' => 0,
-        ],
-        'style' => 'solid',
-        'color' => [
-          'hex' => '#ffff00',
-        ],
-        'radius' => [
-          'top' => 1,
-          'right' => 1,
-          'bottom' => 1,
-          'left' => 1,
-        ],
-      ],
-
-    ];
-  }
-}
-```
 
 ---
 
@@ -294,6 +178,122 @@ class Prefix_Element_Background extends \Bricks\Element {
 
 ---
 
+# Border Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/border-control/
+
+*Reference for the Bricks Border control, including its options, CSS mapping, and usage in custom elements.*
+
+The border control lets you set the following border properties:
+
+- Border width (top/right/bottom/left)
+- Background style (top/right/bottom/left)
+- Background color (none/solid/double/dotted/dashed)
+- Border radius (top/right/bottom/left)
+
+The example below illustrates how to apply a border via the `css` parameter and how to set border defaults.
+
+```php
+class Builder_Element_Prefix_Test extends \Bricks\Element {
+  public function set_controls() {
+    $this->controls['titleBorder'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Title border', 'bricks' ),
+      'type' => 'border',
+      'css' => [
+        [
+          'property' => 'border',
+          'selector' => '.prefix-test-title',
+        ],
+      ],
+      'inline' => true,
+      'small' => true,
+      'default' => [
+        'width' => [
+          'top' => 1,
+          'right' => 0,
+          'bottom' => 0,
+          'left' => 0,
+        ],
+        'style' => 'solid',
+        'color' => [
+          'hex' => '#ffff00',
+        ],
+        'radius' => [
+          'top' => 1,
+          'right' => 1,
+          'bottom' => 1,
+          'left' => 1,
+        ],
+      ],
+
+    ];
+  }
+}
+```
+
+---
+
+# Box Shadow Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/box-shadow-control/
+
+*Reference for the Bricks Box Shadow control, including its options, CSS mapping, and usage in custom elements.*
+
+The box-shadow control is a CSS control and you can set the following properties:
+
+- Offset X
+- Offset Y
+- Spread
+- Blur
+- Color
+- Inset
+
+```php
+class Prefix_Element_Box_Shadow extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleBoxShadow'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'BoxShadow', 'bricks' ),
+      'type' => 'box-shadow',
+      'css' => [
+        [
+          'property' => 'box-shadow',
+          'selector' => '.prefix-box-shadow-wrapper',
+        ],
+      ],
+      'inline' => true,
+      'small' => true,
+      'default' => [
+        'values' => [
+          'offsetX' => 0,
+          'offsetY' => 0,
+          'blur' => 2,
+          'spread' => 0,
+        ],
+        'color' => [
+          'rgb' => 'rgba(0, 0, 0, .1)',
+        ],
+      ],
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    echo '<div class="prefix-box-shadow-wrapper">';
+    echo get_bloginfo( 'name' );
+    echo '</div>';
+  }
+}
+```
+
+### Resources
+
+[https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow](https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow)
+
+---
+
 # Checkbox Control
 
 Source: https://academy.bricksbuilder.io/developer/controls/checkbox-control/
@@ -325,40 +325,6 @@ class Prefix_Element_Checkbox extends \Bricks\Element {
   }
 }
 ```
-
----
-
-# Code Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/code-control/
-
-*Reference for the Bricks Code control, including its options, CSS mapping, and usage in custom elements.*
-
-The code control embeds a code editor utilizing the amazing CodeMirror library. Users for which you've enabled "**Code Execution**" in the Bricks settings, will be able to execute PHP, HTML, CSS, and JavaScript.
-
-```php
-class Prefix_Element_Code extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['exampleHtml'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'HTML', 'bricks' ),
-      'type' => 'code',
-      'mode' => 'php',
-      'default' => '<h4>Example H4 HTML title</h4>',
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    echo isset( $this->settings['exampleHtml'] ) ? $this->settings['exampleHtml'] : esc_html__( 'No HTML provided.', 'bricks' );
-  }
-}
-```
-
-> **Note**
->
-> You don't need to define your own element CSS and JS controls. Those are already available when editing the element under the Style tab "CSS" control group.
 
 ---
 
@@ -645,81 +611,37 @@ public function set_controls() {
 
 ---
 
-# Filters Control
+# Code Control
 
-Source: https://academy.bricksbuilder.io/developer/controls/filters-control/
+Source: https://academy.bricksbuilder.io/developer/controls/code-control/
 
-*Reference for the Bricks Filters control, including its options, CSS mapping, and usage in custom elements.*
+*Reference for the Bricks Code control, including its options, CSS mapping, and usage in custom elements.*
 
-The filters control applies visual effects to an element, including blur, brightness, contrast, grayscale, hue rotation, invert, opacity, saturation, sepia, and drop shadow. Multiple effects combine in a single CSS `filter` declaration.
-
-**Grayscale** and **Drop shadow** are available from Bricks 2.5.
-
-## Using CSS Filters
-
-Select an element and open **Style > CSS > CSS Filters**. Click the filter icon to open the controls.
-
-<div className="screenshot screenshot--control-panel">
-
-![CSS Filters popup with Grayscale, Drop shadow dimensions, Color, and separate Clear actions.](https://academy.bricksbuilder.io/assets/css-filters-grayscale-drop-shadow.webp)
-
-</div>
-
-### Grayscale
-
-Set **Grayscale** between `0` and `1`: `0` keeps the original colors, `0.5` partially removes color, and `1` removes all color. Clear the field to remove this filter.
-
-### Drop shadow
-
-Drop shadow follows the visible shape of the content, including the opaque parts of a transparent image. This makes it useful for cutout product images, icons, and text. A box shadow follows the element's box instead.
-
-| Setting | Effect |
-| --- | --- |
-| **X** | Horizontal offset. Positive values move the shadow right; negative values move it left. |
-| **Y** | Vertical offset. Positive values move the shadow down; negative values move it up. |
-| **Blur** | Softness of the shadow. Use `0` for a sharp edge and a positive value for a softer shadow. |
-| **Color** | Shadow color. Set its opacity in the color picker for a translucent shadow. |
-
-Numeric dimensions use pixels. You can enter a unit such as `rem`; omitted dimensions use `0`. Drop shadow has no spread or inset setting.
-
-For example, set **Grayscale** to `1`, then set the shadow's **X** to `6`, **Y** to `8`, **Blur** to `4`, and **Color** to `#3366cc`. This combines a monochrome effect with a blue shadow. Both effects can be used alongside the other filter controls.
-
-Click **Clear** beside **Drop shadow** to remove only the shadow. The **Clear** action at the top of the popup removes all filters in this control.
-
-The native control provides one value per filter type. It does not provide SVG filter URLs, repeated filters, or a filter reordering interface. Use [custom CSS](https://academy.bricksbuilder.io/builder/features/custom-code/) for a filter chain that needs those features.
-
-## Adding a filters control to a custom element
-
-Use the `filters` control type and map it to the CSS `filter` property. The example below applies the selected effects to the element's `.css-filter` child.
+The code control embeds a code editor utilizing the amazing CodeMirror library. Users for which you've enabled "**Code Execution**" in the Bricks settings, will be able to execute PHP, HTML, CSS, and JavaScript.
 
 ```php
-class Prefix_Element_Filters extends \Bricks\Element {
+class Prefix_Element_Code extends \Bricks\Element {
   // Set builder controls
   public function set_controls() {
-    $this->controls['exampleFilters'] = [
+    $this->controls['exampleHtml'] = [
       'tab' => 'content',
-      'label' => esc_html__( 'CSS filters', 'bricks' ),
-      'type' => 'filters',
-      'inline' => true,
-      'css' => [
-        [
-          'property' => 'filter',
-          'selector' => '.css-filter',
-        ],
-      ],
+      'label' => esc_html__( 'HTML', 'bricks' ),
+      'type' => 'code',
+      'mode' => 'php',
+      'default' => '<h4>Example H4 HTML title</h4>',
     ];
   }
 
   // Render element HTML
   public function render() {
-    echo '<div class="css-filter">' . esc_html( get_bloginfo( 'name' ) ) . '</div>';
+    echo isset( $this->settings['exampleHtml'] ) ? $this->settings['exampleHtml'] : esc_html__( 'No HTML provided.', 'bricks' );
   }
 }
 ```
 
 > **Note**
 >
-> Elements already have a **CSS Filters** control under **Style > CSS**. Add a custom control when you need to target a specific part of your element.
+> You don't need to define your own element CSS and JS controls. Those are already available when editing the element under the Style tab "CSS" control group.
 
 ---
 
@@ -751,87 +673,6 @@ class Prefix_Element_Editor extends \Bricks\Element {
   public function render() {
     if ( isset( $this->settings['exampleEditor'] ) ) {
       echo '<div class="text-editor">' . $this->settings['exampleEditor'] . '</div>';
-    }
-  }
-}
-```
-
----
-
-# Gradient Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/gradient-control/
-
-*Reference for the Bricks Gradient control, including its options, CSS mapping, and usage in custom elements.*
-
-The gradient control lets you define an unlimited number of gradients that you can apply to text, background, and as an overlay.
-
-For generated gradients, you can set the CSS selector, adjust the angle between 0 and 360°, and set a color stop for each color. Since Bricks 2.5, the **Custom** type accepts complete gradient values and CSS variable references. See [Custom gradients](https://academy.bricksbuilder.io/builder/styling/gradients-overlays/#custom-gradients) for the Builder workflow.
-
-```php
-class Prefix_Element_Gradient extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['exampleGradient'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Gradient', 'bricks' ),
-      'type' => 'gradient',
-      'css' => [
-        [
-          'property' => 'background-image',
-        ],
-      ],
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    echo get_bloginfo( 'name' );
-  }
-}
-```
-
----
-
-# Icon Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/icon-control/
-
-*Reference for the Bricks Icon control, including its options, CSS mapping, and usage in custom elements.*
-
-The icon control lets you select and output icons from the following icon font libraries:
-
-- [Fontawesome 6](https://fontawesome.com/icons?d=gallery&m=free)
-- [Ionicons 4](https://ionic.io/ionicons/v4/cheatsheet.html)
-- [Themify](https://themify.me/themify-icons)
-
-The user can also select individually uploaded SVG files if you've enabled "**SVG Uploads**" under `Bricks > Settings` in your WordPress dashboard, and custom icon sets since Bricks 2.0.
-
-```php
-class Prefix_Element_Icon extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['exampleIcon'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Icon', 'bricks' ),
-      'type' => 'icon',
-      'default' => [
-        'library' => 'themify', // fontawesome/ionicons/themify
-        'icon' => 'ti-star',    // Example: Themify icon class
-      ],
-      'css' => [
-        [
-          'selector' => '.icon-svg', // Use to target SVG file
-        ],
-      ],
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    // Set icon 'class' attribute
-    if ( isset( $this->settings['exampleIcon'] ) ) {
-      Helpers::render_control_icon( $settings['exampleIcon'], ['test-class', 'test-class-2'] );
     }
   }
 }
@@ -937,54 +778,158 @@ The following control parameters are available for all control types. To dive de
 
 ---
 
-# Image Control
+# Filters Control
 
-Source: https://academy.bricksbuilder.io/developer/controls/image-control/
+Source: https://academy.bricksbuilder.io/developer/controls/filters-control/
 
-*Reference for the Bricks Image control, including its options, CSS mapping, and usage in custom elements.*
+*Reference for the Bricks Filters control, including its options, CSS mapping, and usage in custom elements.*
 
-The image control lets you select a single image from your media library. Once an image has been selected you can choose the image size.
+The filters control applies visual effects to an element, including blur, brightness, contrast, grayscale, hue rotation, invert, opacity, saturation, sepia, and drop shadow. Multiple effects combine in a single CSS `filter` declaration.
 
-You can either use the returned image `id` and `size` to render an image on your page or as a `background-image` via the CSS control property. See the code example below.
+**Grayscale** and **Drop shadow** are available from Bricks 2.5.
 
-> **Note**
->
-> **TIP:** Select the smallest possible image size in which the image still looks crisp. This helps to reduce the loading time of your website and is great for SEO, as loading times are an important ranking factor for search engines.
+## Using CSS Filters
+
+Select an element and open **Style > CSS > CSS Filters**. Click the filter icon to open the controls.
+
+<div className="screenshot screenshot--control-panel">
+
+![CSS Filters popup with Grayscale, Drop shadow dimensions, Color, and separate Clear actions.](https://academy.bricksbuilder.io/assets/css-filters-grayscale-drop-shadow.webp)
+
+</div>
+
+### Grayscale
+
+Set **Grayscale** between `0` and `1`: `0` keeps the original colors, `0.5` partially removes color, and `1` removes all color. Clear the field to remove this filter.
+
+### Drop shadow
+
+Drop shadow follows the visible shape of the content, including the opaque parts of a transparent image. This makes it useful for cutout product images, icons, and text. A box shadow follows the element's box instead.
+
+| Setting | Effect |
+| --- | --- |
+| **X** | Horizontal offset. Positive values move the shadow right; negative values move it left. |
+| **Y** | Vertical offset. Positive values move the shadow down; negative values move it up. |
+| **Blur** | Softness of the shadow. Use `0` for a sharp edge and a positive value for a softer shadow. |
+| **Color** | Shadow color. Set its opacity in the color picker for a translucent shadow. |
+
+Numeric dimensions use pixels. You can enter a unit such as `rem`; omitted dimensions use `0`. Drop shadow has no spread or inset setting.
+
+For example, set **Grayscale** to `1`, then set the shadow's **X** to `6`, **Y** to `8`, **Blur** to `4`, and **Color** to `#3366cc`. This combines a monochrome effect with a blue shadow. Both effects can be used alongside the other filter controls.
+
+Click **Clear** beside **Drop shadow** to remove only the shadow. The **Clear** action at the top of the popup removes all filters in this control.
+
+The native control provides one value per filter type. It does not provide SVG filter URLs, repeated filters, or a filter reordering interface. Use [custom CSS](https://academy.bricksbuilder.io/builder/features/custom-code/) for a filter chain that needs those features.
+
+## Adding a filters control to a custom element
+
+Use the `filters` control type and map it to the CSS `filter` property. The example below applies the selected effects to the element's `.css-filter` child.
 
 ```php
-class Prefix_Element_Image extends \Bricks\Element {
+class Prefix_Element_Filters extends \Bricks\Element {
   // Set builder controls
   public function set_controls() {
-    $this->controls['exampleImage'] = [
+    $this->controls['exampleFilters'] = [
       'tab' => 'content',
-      'label' => esc_html__( 'Image', 'bricks' ),
-      'type' => 'image',
-      // Use the selected image as a background image
-      // 'css' => [
-      //   [
-      //     'property' => 'background-image',
-      //     'selector' => '.bricks-video-overlay-image',
-      //   ],
-      // ],
+      'label' => esc_html__( 'CSS filters', 'bricks' ),
+      'type' => 'filters',
+      'inline' => true,
+      'css' => [
+        [
+          'property' => 'filter',
+          'selector' => '.css-filter',
+        ],
+      ],
     ];
   }
 
   // Render element HTML
   public function render() {
-    // Dump 'exampleImage' settings on the screen
-    // var_dump( $this->settings['exampleImage'] );
+    echo '<div class="css-filter">' . esc_html( get_bloginfo( 'name' ) ) . '</div>';
+  }
+}
+```
 
-    if ( isset( $this->settings['exampleImage'] ) ) {
-      // Render <img> tag by prodiving image 'id' and 'size'
-      //
-      echo wp_get_attachment_image(
-        $this->settings['exampleImage']['id'],
-        $this->settings['exampleImage']['size'],
-        false,
-        [] // Image attributes
-      );
-    } else {
-      esc_html_e( 'No image selected.', 'bricks' );
+> **Note**
+>
+> Elements already have a **CSS Filters** control under **Style > CSS**. Add a custom control when you need to target a specific part of your element.
+
+---
+
+# Gradient Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/gradient-control/
+
+*Reference for the Bricks Gradient control, including its options, CSS mapping, and usage in custom elements.*
+
+The gradient control lets you define an unlimited number of gradients that you can apply to text, background, and as an overlay.
+
+For generated gradients, you can set the CSS selector, adjust the angle between 0 and 360°, and set a color stop for each color. Since Bricks 2.5, the **Custom** type accepts complete gradient values and CSS variable references. See [Custom gradients](https://academy.bricksbuilder.io/builder/styling/gradients-overlays/#custom-gradients) for the Builder workflow.
+
+```php
+class Prefix_Element_Gradient extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleGradient'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Gradient', 'bricks' ),
+      'type' => 'gradient',
+      'css' => [
+        [
+          'property' => 'background-image',
+        ],
+      ],
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    echo get_bloginfo( 'name' );
+  }
+}
+```
+
+---
+
+# Icon Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/icon-control/
+
+*Reference for the Bricks Icon control, including its options, CSS mapping, and usage in custom elements.*
+
+The icon control lets you select and output icons from the following icon font libraries:
+
+- [Fontawesome 6](https://fontawesome.com/icons?d=gallery&m=free)
+- [Ionicons 4](https://ionic.io/ionicons/v4/cheatsheet.html)
+- [Themify](https://themify.me/themify-icons)
+
+The user can also select individually uploaded SVG files if you've enabled "**SVG Uploads**" under `Bricks > Settings` in your WordPress dashboard, and custom icon sets since Bricks 2.0.
+
+```php
+class Prefix_Element_Icon extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleIcon'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Icon', 'bricks' ),
+      'type' => 'icon',
+      'default' => [
+        'library' => 'themify', // fontawesome/ionicons/themify
+        'icon' => 'ti-star',    // Example: Themify icon class
+      ],
+      'css' => [
+        [
+          'selector' => '.icon-svg', // Use to target SVG file
+        ],
+      ],
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    // Set icon 'class' attribute
+    if ( isset( $this->settings['exampleIcon'] ) ) {
+      Helpers::render_control_icon( $settings['exampleIcon'], ['test-class', 'test-class-2'] );
     }
   }
 }
@@ -1041,6 +986,61 @@ class Prefix_Element_Image extends \Bricks\Element {
 
 ---
 
+# Image Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/image-control/
+
+*Reference for the Bricks Image control, including its options, CSS mapping, and usage in custom elements.*
+
+The image control lets you select a single image from your media library. Once an image has been selected you can choose the image size.
+
+You can either use the returned image `id` and `size` to render an image on your page or as a `background-image` via the CSS control property. See the code example below.
+
+> **Note**
+>
+> **TIP:** Select the smallest possible image size in which the image still looks crisp. This helps to reduce the loading time of your website and is great for SEO, as loading times are an important ranking factor for search engines.
+
+```php
+class Prefix_Element_Image extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleImage'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Image', 'bricks' ),
+      'type' => 'image',
+      // Use the selected image as a background image
+      // 'css' => [
+      //   [
+      //     'property' => 'background-image',
+      //     'selector' => '.bricks-video-overlay-image',
+      //   ],
+      // ],
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    // Dump 'exampleImage' settings on the screen
+    // var_dump( $this->settings['exampleImage'] );
+
+    if ( isset( $this->settings['exampleImage'] ) ) {
+      // Render <img> tag by prodiving image 'id' and 'size'
+      //
+      echo wp_get_attachment_image(
+        $this->settings['exampleImage']['id'],
+        $this->settings['exampleImage']['size'],
+        false,
+        [] // Image attributes
+      );
+    } else {
+      esc_html_e( 'No image selected.', 'bricks' );
+    }
+  }
+}
+```
+
+---
+
 # Controls
 
 Source: https://academy.bricksbuilder.io/developer/controls/
@@ -1056,43 +1056,6 @@ Bricks controls define how users edit custom element settings inside the builder
 - [Styling Controls](https://academy.bricksbuilder.io/developer/controls/color-control/) for visual styling fields such as color, typography, border, and shadow
 - [Media Controls](https://academy.bricksbuilder.io/developer/controls/image-control/) for images, galleries, icons, SVG, and audio
 - [Advanced Controls](https://academy.bricksbuilder.io/developer/controls/query-control/) for query, repeater, code, filters, and apply workflows
-
----
-
-# Justify Content Control (Flexbox)
-
-Source: https://academy.bricksbuilder.io/developer/controls/justify-content-control/
-
-*Reference for the Bricks Justify Content Control (Flexbox) control, including its options, CSS mapping, and usage in custom elements.*
-
-Use the justify-content control to allow users to set the `justify-content` CSS property (alignment along the [main-axis](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content)) of your CSS flexbox layout.
-
-There is also a [`align-items`](https://academy.bricksbuilder.io/developer/controls/align-items-control/) control to allow users to set the alignment along the cross axis of your CSS flexbox layout:
-
-```php
-public function set_controls() {
-  $this->controls['justifyContent'] = [
-    'tab'   => 'content',
-    'label' => esc_html__( 'Justify content', 'bricks' ),
-    'type'  => 'justify-content',
-    'css'   => [
-      [
-        'property' => 'justify-content',
-        'selector' => '.flexbox-wrapper',
-      ],
-    ],
-    // 'isHorizontal' => false,
-    // 'exclude' => [
-      // 'flex-start',
-      // 'center',
-      // 'flex-end',
-      // 'space-between',
-      // 'space-around',
-      // 'space-evenly',
-    // ],
-  ];
-}
-```
 
 ---
 
@@ -1135,6 +1098,43 @@ class Prefix_Element_Info extends \Bricks\Element {
       'required' => ['type', '=', 'custom'], // Show info control if 'type' = 'custom'
     ];
   }
+}
+```
+
+---
+
+# Justify Content Control (Flexbox)
+
+Source: https://academy.bricksbuilder.io/developer/controls/justify-content-control/
+
+*Reference for the Bricks Justify Content Control (Flexbox) control, including its options, CSS mapping, and usage in custom elements.*
+
+Use the justify-content control to allow users to set the `justify-content` CSS property (alignment along the [main-axis](https://developer.mozilla.org/en-US/docs/Web/CSS/justify-content)) of your CSS flexbox layout.
+
+There is also a [`align-items`](https://academy.bricksbuilder.io/developer/controls/align-items-control/) control to allow users to set the alignment along the cross axis of your CSS flexbox layout:
+
+```php
+public function set_controls() {
+  $this->controls['justifyContent'] = [
+    'tab'   => 'content',
+    'label' => esc_html__( 'Justify content', 'bricks' ),
+    'type'  => 'justify-content',
+    'css'   => [
+      [
+        'property' => 'justify-content',
+        'selector' => '.flexbox-wrapper',
+      ],
+    ],
+    // 'isHorizontal' => false,
+    // 'exclude' => [
+      // 'flex-start',
+      // 'center',
+      // 'flex-end',
+      // 'space-between',
+      // 'space-around',
+      // 'space-evenly',
+    // ],
+  ];
 }
 ```
 
@@ -1355,60 +1355,6 @@ class Prefix_Element_Posts extends \Bricks\Element {
 
 ---
 
-# Slider Control
-
-Source: https://academy.bricksbuilder.io/developer/controls/slider-control/
-
-*Reference for the Bricks Slider control, including its options, CSS mapping, and usage in custom elements.*
-
-The slider control shows a draggable range input field. Default units are `px`, `em` and `rem`. You can set the following control parameters:
-
-- units (array with custom units and `min`, `max`, `step` attributes)
-- unitless (set to `false` for plain number)
-
-```php
-class Prefix_Element_Slider extends \Bricks\Element {
-  // Set builder controls
-  public function set_controls() {
-    $this->controls['exampleSliderFontSize'] = [
-      'tab' => 'content',
-      'label' => esc_html__( 'Font size', 'bricks' ),
-      'type' => 'slider',
-      'css' => [
-        [
-          'property' => 'font-size',
-        ],
-      ],
-      'units' => [
-        'px' => [
-          'min' => 1,
-          'max' => 50,
-          'step' => 1,
-        ],
-        'em' => [
-          'min' => 1,
-          'max' => 20,
-          'step' => 0.1,
-        ],
-      ],
-      'default' => '30px',
-      'description' => esc_html__( 'Slider adjusts font size via CSS.', 'bricks' ),
-    ];
-  }
-
-  // Render element HTML
-  public function render() {
-    echo '<h3>' . get_bloginfo( 'name' ) . '</h3>';
-  }
-}
-```
-
-### Resources
-
-- [https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range)
-
----
-
 # Select Control
 
 Source: https://academy.bricksbuilder.io/developer/controls/select-control/
@@ -1471,6 +1417,60 @@ class Prefix_Element_Posts extends \Bricks\Element {
   }
 }
 ```
+
+---
+
+# Slider Control
+
+Source: https://academy.bricksbuilder.io/developer/controls/slider-control/
+
+*Reference for the Bricks Slider control, including its options, CSS mapping, and usage in custom elements.*
+
+The slider control shows a draggable range input field. Default units are `px`, `em` and `rem`. You can set the following control parameters:
+
+- units (array with custom units and `min`, `max`, `step` attributes)
+- unitless (set to `false` for plain number)
+
+```php
+class Prefix_Element_Slider extends \Bricks\Element {
+  // Set builder controls
+  public function set_controls() {
+    $this->controls['exampleSliderFontSize'] = [
+      'tab' => 'content',
+      'label' => esc_html__( 'Font size', 'bricks' ),
+      'type' => 'slider',
+      'css' => [
+        [
+          'property' => 'font-size',
+        ],
+      ],
+      'units' => [
+        'px' => [
+          'min' => 1,
+          'max' => 50,
+          'step' => 1,
+        ],
+        'em' => [
+          'min' => 1,
+          'max' => 20,
+          'step' => 0.1,
+        ],
+      ],
+      'default' => '30px',
+      'description' => esc_html__( 'Slider adjusts font size via CSS.', 'bricks' ),
+    ];
+  }
+
+  // Render element HTML
+  public function render() {
+    echo '<h3>' . get_bloginfo( 'name' ) . '</h3>';
+  }
+}
+```
+
+### Resources
+
+- [https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range)
 
 ---
 

@@ -257,7 +257,7 @@ Theme style controls for the "colors" section. Default CSS selector: :where(:roo
 | `colorLight` | color | Light color | `color` on `.bricks-color-light`, `background-color` on `.bricks-background-light` |
 | `colorDark` | color | Dark color | `color` on `.bricks-color-dark`, `background-color` on `.bricks-background-dark` |
 | `colorMuted` | color | Muted color | `color` on `.bricks-color-muted`, `background-color` on `.bricks-background-muted` |
-| `colorBorder` | color | Border color | `border-color` on `*` |
+| `colorBorder` | color | Border color | `border-color` on `*:where(:not(.select2-selection--single .select2-selection__arrow > b))` |
 | `colorInfo` | color | Info color | `color` on `.bricks-color-info`, `background-color` on `.bricks-background-info` |
 | `colorSuccess` | color | Success color | `color` on `.bricks-color-success`, `background-color` on `.bricks-background-success` |
 | `colorWarning` | color | Warning color | `color` on `.bricks-color-warning`, `background-color` on `.bricks-background-warning` |

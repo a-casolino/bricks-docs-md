@@ -6,7 +6,7 @@ Source: https://academy.bricksbuilder.io/developer/schema/
 
 This page explains how Bricks structures its data. Use it alongside the individual element and control schemas to understand or generate valid Bricks content. Each JSON file describes the exact shape of data Bricks reads and writes, so AI coding assistants, build tools, import/export scripts, and custom integrations can generate, validate, or transform Bricks content without the builder UI.
 
-**Schema version:** 2.5
+**Schema version:** 2.5.1
 
 ## Element structure
 
@@ -475,20 +475,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/background/
 
 ---
 
-# Box Shadow Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/box-shadow/
-
-*Value schema for box-shadow control type*
-
-## Properties
-
-| Property | Type | Description |
-|---|---|---|
-| `values` | array | — |
-
----
-
 # Border Control Schema
 
 Source: https://academy.bricksbuilder.io/developer/schema/controls/border/
@@ -503,6 +489,20 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/border/
 | `style` | string | One of: `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` |
 | `color` | any | Color value in various formats |
 | `radius` | object | Spacing value with directional properties |
+
+---
+
+# Box Shadow Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/box-shadow/
+
+*Value schema for box-shadow control type*
+
+## Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `values` | array | — |
 
 ---
 
@@ -640,6 +640,20 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/icon/
 
 ---
 
+# Image Gallery Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/image-gallery/
+
+*Value schema for image-gallery control type*
+
+## Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `images` | array | — |
+
+---
+
 # Image Control Schema
 
 Source: https://academy.bricksbuilder.io/developer/schema/controls/image/
@@ -656,20 +670,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/image/
 | `size` | string | — |
 | `full` | string | — |
 | `useDynamicData` | string | — |
-
----
-
-# Image Gallery Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/image-gallery/
-
-*Value schema for image-gallery control type*
-
-## Properties
-
-| Property | Type | Description |
-|---|---|---|
-| `images` | array | — |
 
 ---
 
@@ -814,6 +814,30 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/spacing/
 
 ---
 
+# Svg Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/svg/
+
+*Value schema for svg control type*
+
+## Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `id` | string \| integer | — |
+| `url` | string | — |
+| `library` | string | — |
+
+---
+
+# Text Align Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/text-align/
+
+*Value schema for text-align control type*
+
+---
+
 # Text Shadow Control Schema
 
 Source: https://academy.bricksbuilder.io/developer/schema/controls/text-shadow/
@@ -834,30 +858,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/text-shadow/
 Source: https://academy.bricksbuilder.io/developer/schema/controls/text/
 
 *Value schema for text control type*
-
----
-
-# Text Align Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/text-align/
-
-*Value schema for text-align control type*
-
----
-
-# Svg Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/svg/
-
-*Value schema for svg control type*
-
-## Properties
-
-| Property | Type | Description |
-|---|---|---|
-| `id` | string \| integer | — |
-| `url` | string | — |
-| `library` | string | — |
 
 ---
 
@@ -1057,6 +1057,24 @@ Source: https://academy.bricksbuilder.io/developer/schema/global/components/
 
 ---
 
+# Global Variables Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/global/global-variables/
+
+*Documentation for Global Variables Schema in Bricks Academy.*
+
+## Item properties
+
+| Property | Type | Description |
+|---|---|---|
+| `id` | string | — |
+| `name` | string | — |
+| `value` | string | — |
+| `category` | string | — |
+| `type` | string | — |
+
+---
+
 # Global Classes Schema
 
 Source: https://academy.bricksbuilder.io/developer/schema/global/global-classes/
@@ -1075,24 +1093,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/global/global-classes/
 | `modified` | integer \| string | — |
 | `user_id` | integer \| string | — |
 | `deletedAt` | integer \| string | — |
-
----
-
-# Global Variables Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/global/global-variables/
-
-*Documentation for Global Variables Schema in Bricks Academy.*
-
-## Item properties
-
-| Property | Type | Description |
-|---|---|---|
-| `id` | string | — |
-| `name` | string | — |
-| `value` | string | — |
-| `category` | string | — |
-| `type` | string | — |
 
 ---
 
