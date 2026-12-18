@@ -1,5 +1,7 @@
 *Browse, import, and manage templates from the Bricks Template Library.*
 
+https://www.youtube.com/watch?v=gbWPw9ebxjQ
+
 In Bricks 2.4, templates are managed inside the Builder Browser. Open it by clicking the folder icon in the builder toolbar.
 
 You can also press `CMD / CTRL + SHIFT + L` to open the Browser on the Templates view if your user has template access.
@@ -13,8 +15,6 @@ All of your own templates are located under the **My Templates** source. You can
 Template Library: My Templates and remote sources
 
 </figcaption>
-
-https://www.youtube.com/watch?v=gbWPw9ebxjQ
 
 ## Template Sources {#interface}
 

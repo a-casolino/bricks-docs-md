@@ -1,3 +1,134 @@
+# Password Protection
+
+Source: https://academy.bricksbuilder.io/builder/features/password-protection/
+
+*Protect Bricks content with password gates, understand how the feature works, and customize the related templates and hooks.*
+
+Bricks 1.11.1 introduces a Bricks-native Password Protection feature, giving you a simple yet powerful way to secure content across your website without needing extra plugins.
+
+Whether you want to lock down individual pages, posts, broader areas like custom post types, or even the entire website, you can create custom templates that control access with ease.
+
+Customize the password entry experience, schedule when protection is active, and manage everything directly within Bricks.
+
+https://youtu.be/PJ5R_XOyfRo
+
+> **Note**
+>
+> Password protection controls Bricks-rendered frontend output. For sensitive data, use stricter security controls such as proper authentication, authorization, and file access rules.
+
+## How to set up password protection
+
+1. Enable this feature under `Bricks > Settings > General > Password Protection` and save. The **Password protection** template type is only available while this setting is on.
+2. **Create a password protection template**
+  - From the WordPress dashboard, navigate to `Bricks > Templates` and create a new template.
+  - Under **Template type**, select **Password protection**.
+  - Bricks fills the empty template with a starting layout: a heading, a line of text, and a form with a password field and an **Unlock** button. The form already uses the **Unlock password protection** action.
+3. **Configure password protection settings**
+  - Click **Edit with Bricks** to customize the template.
+  - To access the password protection settings, go to `Settings > Template settings > Password protection`.
+  - Available settings include:
+    - **Password source:** Select how passwords are managed. Options are **Template password**, **Post password**, or **Template & post password**. See details on each method in the [password source options](#password-source-options) section below.
+    - **Password:** Set the password for template-wide protection. This field is only available if the **Password source** is set to **Template password** or **Template & post password**.
+    - **Disable for logged-in users:** Allow logged-in visitors to bypass the template password.
+    - **Schedule:** Schedule when the template password protection is active.
+      - **Start date:** Set the date and time when protection begins.
+      - **End date:** Set the date and time when protection ends.
+
+The older **Disable header**, **Disable footer**, and **Disable popups** controls are deprecated and should not be treated as ordinary controls for new password-protection templates.
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings.png)
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings-group.png)
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings-1.png)
+
+4. **Set template conditions**
+  - Set [the template conditions](https://academy.bricksbuilder.io/builder/features/template-settings/#template-conditions) under `Settings > Template settings > Conditions` to define where this template applies.
+  - For more dynamic control, use the [`bricks/password_protection/is_active`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-is_active/) filter to customize when the template should be active or bypassed.
+  - Password protection does not restrict direct access to media files, even when the template applies to the entire website. The web server delivers uploaded files without loading WordPress, so anyone with a file URL can open it. Since Bricks 2.4.6, the **Media** post type is no longer offered in password protection template conditions. Existing conditions that already include it are kept.
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-conditions.png)
+
+5. **Add form element for unlocking**
+  - Add a **Form Element** to the password protection template.
+  - Add an **Unlock password protection** form action. This action will allow users to unlock the protected content by entering the correct password.
+  - Add a password field. In the form action settings, choose that password field. If no field is selected, Bricks uses the first password field in the form.
+  - You can customize the form action error message. The default error is `Incorrect password.`
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-form-action.png)
+
+Password protection templates have priority over other matching content templates. When an active password protection template matches the current page, Bricks renders that template as the content template until the visitor unlocks the content or the protection is otherwise bypassed.
+
+With a wrong password, the form shows its error message and the page stays locked. With the correct template password, the form shows its success message, and about a second later the page reloads with the protected content.
+
+## Password source options {#password-source-options}
+
+The behavior of the password protection feature depends on the selected **password source** option. Below are details on how each option works and instructions for setup:
+
+### Template password
+
+Selecting **Template password** applies the password set in the template settings to all pages or posts that meet the template conditions. No further configuration is needed on individual posts. Simply:
+
+- Set the password in `Settings > Template settings > Password protection > Password`.
+- Define the template conditions under `Settings > Template settings > Conditions` to specify where this template will apply.
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-password.png)
+
+For any content matching these conditions, the password form will be automatically rendered, restricting access to those pages.
+
+When a visitor enters the correct template password, Bricks stores a hashed password cookie named `brx_pp_` plus the WordPress cookie hash. The cookie is checked against the template password, so one unlock covers every page the template protects. The cookie is HTTP-only, uses the current SSL state, and expires after 10 days by default. You can customize the expiry with the [`bricks/password_protection/cookie_expires`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/) filter.
+
+### Post password
+
+When **Post password** is selected, this template customizes the default WordPress password protection form but requires individual post-level password settings.
+
+To protect content using the **Post password** method:
+
+1. Enable password protection on each post or page through the WordPress editor.
+2. Set a password directly on the individual post or page (or through quick edit).
+3. The template conditions will control where the custom password form appearance applies, but protection is managed at the post level.
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-wp-editor.png)
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-post-password.png)
+
+For post passwords, Bricks uses the WordPress password-protected post flow. The Bricks form posts to the WordPress `postpass` action, and WordPress decides whether the current post still requires a password. Template password, logged-in bypass, and schedule controls are not used when the source is **Post password**.
+
+### Template & post password
+
+The **Template & post password** option uses the template password by default. However, if an individual post password is set, it will take precedence.
+
+Setup process:
+
+1. Enter a password in **Password protection > Password**.
+2. Define template conditions as needed to apply the password protection across relevant content.
+3. For any posts with an individual password set, that password will override the template password.
+
+![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-and-post-password.png)
+
+This setup provides flexibility by allowing individual content to have unique passwords while maintaining general protection for all content under the template.
+
+## Scheduling and bypass behavior
+
+The schedule applies to template-password protection. If no schedule is enabled, template-password protection is active whenever the template conditions match. If a start date is set, protection starts after that time. If an end date is set, protection stops after that time. The Start date and End date controls are labeled UTC+0, so enter schedule times in UTC+0.
+
+**Disable for logged-in users** bypasses template-password protection for any logged-in visitor. If the matched post is protected with a WordPress post password and this bypass is enabled through a template-password source, Bricks also skips the WordPress password requirement for logged-in users.
+
+If a password protection template has no template password and the source is not **Post password**, Bricks does not render the template as a password gate.
+
+## Template parts and popups
+
+Password protection templates can hide the normal header, footer, and popups through the deprecated **Disable header**, **Disable footer**, and **Disable popups** settings. These controls are kept for backwards compatibility.
+
+For new templates, prefer designing the password protection template itself as the complete gate the visitor should see. If an older template has those settings enabled, Bricks will remove the matching header/footer/popup template parts while the password protection template is active.
+
+### Password protection filters: {#filters}
+
+- [/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/)
+- [/developer/hooks/filters/filter-bricks-password_protection-is_active/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-is_active/)
+
+---
+
 # Remote Components
 
 Source: https://academy.bricksbuilder.io/builder/features/remote-components/
@@ -192,432 +323,6 @@ Allow the nested dependency under **Exclude components**, or remove that nested 
 Save the current component, class, variable, and color changes, then start the import again. If another import changed the saved design system while the review was open, inspect the component again to create a current import plan.
 
 For local component creation, properties, variants, slots, and instance behavior, see [Components](https://academy.bricksbuilder.io/builder/features/components/). For sharing templates between sites, see [Remote Templates](https://academy.bricksbuilder.io/builder/features/remote-templates/).
-
----
-
-# Popup Builder
-
-Source: https://academy.bricksbuilder.io/builder/features/popup-builder/
-
-*Build popups in Bricks with popup templates, template conditions, popup settings, interactions, limits, AJAX rendering, looping context, JavaScript helpers, and popup events.*
-
-The Popup Builder lets you create fully custom popups in Bricks. A popup is a Bricks template with the template type **Popup**. Bricks renders the popup HTML on the front end, keeps it hidden by default, and opens or closes it through [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/) or JavaScript.
-
-Use popups for modals, newsletter forms, exit-intent offers, quick views, map info boxes, and contextual content in query loops.
-
-https://youtu.be/R9isNzCSO_A
-
-## Create a popup template {#create-popup-template}
-
-Create a new template and choose the **Popup** template type.
-
-![](https://academy.bricksbuilder.io/assets/popup-template-type.png)
-
-Save the template, then edit it with Bricks.
-
-Popup templates look different from normal page templates:
-
-- The canvas shows only the popup: the content box in the middle, over the dimmed backdrop.
-- Template Settings includes a **Popup** group next to **Conditions** and **Populate Content**.
-
-![](https://academy.bricksbuilder.io/assets/popup-template-type-screen.png)
-
-Build the popup body like any other Bricks layout: add sections, containers, forms, buttons, icons, images, or dynamic data to the canvas.
-
-## Popup availability and template conditions {#popup-template-conditions}
-
-Template conditions decide where Bricks renders a popup template. Open **Settings > Template Settings > Conditions** and choose the pages where the popup should be available.
-
-![](https://academy.bricksbuilder.io/assets/popup-condition.png)
-
-For example, a newsletter popup that can open from the global footer usually needs a condition such as Entire website. A product quick-view popup may only need to be available on shop or product archive pages.
-
-If a popup is not rendered on the current page, an interaction cannot open it because there is no popup element in the DOM. If a page has **Disable popups** enabled in Page Settings, Bricks does not render page popups.
-
-You can render multiple popup templates on the same page.
-
-## Popup settings {#popup-settings}
-
-Popup-specific settings are under **Settings > Template Settings > Popup**.
-
-![](https://academy.bricksbuilder.io/assets/popup-settings.png)
-
-Theme Styles also have a Popup control group for site-wide defaults. It covers the popup's styling, the backdrop, the content box and the breakpoint display. Behavior settings such as **Close on**, AJAX and the popup limit are only available in the template settings of each popup.
-
-The main popup settings include:
-
-- **Padding**: padding on the popup wrapper.
-- **Align main axis** and **Align cross axis**: position the popup content inside the viewport.
-- **Close on**: by default (placeholder **Backdrop & ESC**), a click on the backdrop and the ESC key both close the popup. Choose **Backdrop (Click)**, **ESC (Key)**, or **None** to change that.
-- **Z-index**: controls popup stacking.
-- **Scroll (body)**: allow the page body to scroll while the popup is open. If disabled, Bricks adds `no-scroll` to the body while the popup is open.
-- **Scroll to top**: scroll popup content to the top when opening.
-- **Disable auto focus**: prevent Bricks from focusing the first focusable element inside the popup.
-- **Disable auto focus on close**: prevent Bricks from moving focus back to the element that was focused before the popup opened.
-- **Info Box (Map)**: use this popup template as the info box of a map element.
-- **Fetch content via AJAX**: render popup content on demand instead of in the initial DOM.
-- **AJAX loader**: choose a loader animation and optional selector, color, and scale for AJAX popups.
-- **Breakpoints**: choose where the popup is allowed to display.
-- **Backdrop**: **Disable backdrop**, the backdrop **Background**, and its **Transition**.
-- **Content**: style the `.brx-popup-content` wrapper.
-- **Popup limit**: restrict how often the popup can open.
-
-On the front end, Bricks traps keyboard focus inside open popups, restores focus after closing, supports ESC/backdrop closing according to the **Close on** setting, and emits popup JavaScript events.
-
-> **Note**
->
-> Clicking outside the popup or pressing ESC only closes the popup if the **Close on** setting includes that behavior. If you set Close on to None, add your own close interaction or JavaScript.
-
-## Popup interactions {#popup-interactions}
-
-Further down the popup settings panel, the **Interactions** group lets the popup react to events. Popup template interactions use the same interaction system as elements, plus two popup-specific triggers:
-
-- **Show popup**: runs after this popup opens.
-- **Hide popup**: runs after this popup closes.
-
-Use these triggers when the popup itself should run follow-up actions, such as starting an animation, setting storage, or updating another element after the popup has opened or closed.
-
-> **Note**
->
-> For **Hide popup**, target a CSS selector rather than the popup directly. The trigger runs after the popup has already closed.
-
-Most popups are opened by an interaction on another element. For example, add a Click interaction to a Button, set **Target** to Popup, select the popup template, and use **Show element**.
-
-A common automatic popup uses **Content loaded**:
-
-![](https://academy.bricksbuilder.io/assets/bricks-popup-builder-interaction-content-loaded-465x1024.png)
-
-If no popup interaction exists on the popup itself and no other element interaction opens the popup, the popup stays hidden.
-
-## Popup open and close lifecycle {#popup-lifecycle}
-
-When Bricks opens a popup, it follows this front-end flow:
-
-1. Resolve the popup element by template ID or element node.
-2. Check popup limits.
-3. Check popup breakpoint rules.
-4. Remove the `hide` class.
-5. Add `no-scroll` to the body unless body scroll is allowed.
-6. Fetch AJAX popup content if the popup is configured for AJAX.
-7. Insert AJAX content into `.brx-popup-content`, if content was fetched.
-8. Emit `bricks/ajax/popup/loaded`, only for AJAX content that was inserted.
-9. Emit `bricks/popup/open`.
-10. Increment the popup counters.
-
-When Bricks closes a popup, it adds the `hide` class, removes `no-scroll` from the body if no other non-body-scroll popup is open, and emits `bricks/popup/close`.
-
-This lifecycle matters for custom code:
-
-- Listen to `bricks/ajax/popup/loaded` when you need newly fetched AJAX popup DOM to exist.
-- Listen to `bricks/popup/open` when you need the popup to be open.
-- Listen to `bricks/popup/close` when you need cleanup after close.
-
-## Popup limit {#limit}
-
-By default, a popup can open every time it is triggered. Use **Settings > Template Settings > Popup > Popup limit** to restrict how often it opens.
-
-Bricks checks limits before opening the popup. Once a limit is reached, the popup does not open and the open event is not emitted.
-
-The limit applies to every way of opening the popup: an automatic trigger, a click on a button, or `bricksOpenPopup()`. Use limits for popups that open on their own. A popup that a visitor opens with a button stops opening once its limit is reached.
-
-There are four popup limit controls:
-
-| Limit type | Browser storage | Description |
-| --- | --- | --- |
-| Per page load | `window.brx_popup_{id}_total` | Resets after the page reloads. |
-| Per session | `sessionStorage.brx_popup_{id}_total` | Resets when the browser session/tab storage is cleared. |
-| Across sessions | `localStorage.brx_popup_{id}_total` | Persists until local storage is cleared. |
-| Show again after .. hours | `localStorage.brx_popup_{id}_lastShown` | Stores the last shown timestamp and waits the configured number of hours before allowing another open. |
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.6-popup-limit.png)
-
-The page-load, session, and across-session counters increment each time the popup is successfully opened. The hour-based setting stores the last shown timestamp when the popup passes its limit check.
-
-## Popup breakpoints {#popup-breakpoints}
-
-Popup breakpoint settings control whether a popup is allowed to display at the current viewport width.
-
-Bricks supports two modes:
-
-- **Start display at breakpoint**: show the popup at or above the selected breakpoint width.
-- **Display on breakpoints**: show the popup only inside the selected breakpoint ranges.
-
-If the current viewport does not match the popup breakpoint rule, Bricks does not open the popup.
-
-## Closing a popup {#closing-popup}
-
-You can close a popup in several ways:
-
-- Use the popup **Close on** setting for backdrop click and/or ESC.
-- Add a close icon or button inside the popup and give it a Hide element interaction targeting the popup.
-- Use a reusable close element that targets `.brx-popup`.
-- Call `bricksClosePopup()` from JavaScript.
-
-### Example: Add popup close icon {#example-close-icon}
-
-Add an Icon element to your popup. Set its cursor to pointer under **Styles > Layout > Misc**.
-
-> **Tip**
->
-> An icon can't be reached with the keyboard. To make the close control keyboard accessible, use a Button element instead and set its **HTML tag** to `button`. Without a link, a Button element renders as a `span` by default.
-
-Open the Icon element's Interactions panel and add:
-
-- Trigger: Click
-- Target: Popup
-- Popup: the current popup
-- Action: Hide element
-
-![](https://academy.bricksbuilder.io/assets/popup-close-icon-interaction.png)
-
-If you want to reuse the same close icon in different popups, create it as a [Component](https://academy.bricksbuilder.io/builder/features/components/). Then use:
-
-- Target: CSS selector
-- CSS selector: `.brx-popup`
-- Action: Hide element
-
-![](https://academy.bricksbuilder.io/assets/popup-global-close-icon-interaction.png)
-
-## JavaScript helper functions and events {#events-functions}
-
-Bricks exposes popup helper functions and custom events on the front end.
-
-### Open or close a popup via JavaScript {#popup-js-functions}
-
-Use `bricksOpenPopup` and `bricksClosePopup` to open or close Bricks popups.
-
-Both functions accept a popup template ID or a popup element node:
-
-```php
-bricksOpenPopup(3321)
-bricksClosePopup(3321)
-```
-
-```php
-const popup = document.querySelector('.brx-popup[data-popup-id="3321"]')
-
-bricksOpenPopup(popup)
-bricksClosePopup(popup)
-```
-
-### Example: Open popup by selector {#open-popup-by-selector}
-
-```php
-document.querySelectorAll('.brxe-heading, .my-custom-selector').forEach((el) => {
-  el.addEventListener('click', () => {
-    bricksOpenPopup(3321)
-  })
-})
-```
-
-### Listen to popup open or close events {#popup-js-events}
-
-Use `bricks/popup/open` and `bricks/popup/close` to run code when a popup opens or closes.
-
-<span id="bricks-popup-open-close-code"></span>
-
-```php
-document.addEventListener('bricks/popup/open', (event) => {
-  const popupId = event.detail.popupId
-  const popupElement = event.detail.popupElement
-
-  if (popupId == 3321) {
-    console.log('3321 popup is opened')
-  }
-})
-
-document.addEventListener('bricks/popup/close', (event) => {
-  const popupId = event.detail.popupId
-  const popupElement = event.detail.popupElement
-
-  if (popupId == 3321) {
-    console.log('3321 popup is closed')
-  }
-})
-```
-
-Use `event.detail.popupId` and `event.detail.popupElement`. The property is `detail`, not `details`.
-
-## Popup inside query loop {#query-loop}
-
-You can add a popup inside a query loop with the **Template** element. Inside the popup template, dynamic data can reference the current loop item.
-
-The example below shows a Quick View button inside a product query loop. The button uses an interaction to show the selected Quick View popup.
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.6-popup-inside-query-loop-1024x403.jpg)
-
-For Bricks 1.7.1 and newer, Bricks can build loop-specific popup HTML for query loop popups. For older versions, do not set the interaction on the Query Loop div itself; set it on an element inside the loop item.
-
-![](https://academy.bricksbuilder.io/assets/query-loop-popup-template-interaction-structure.png)
-
-<figcaption>
-
-Example layout structure to trigger a looping popup for Bricks versions earlier than 1.7.1
-
-</figcaption>
-
-### Example: Open a looping popup by query element ID and loop index {#open-looping-popup-by-query-element-id-and-loop-index}
-
-If a looping popup is already rendered on the page, you can target it by its query element ID and loop index:
-
-```php
-document.addEventListener('DOMContentLoaded', () => {
-  setTimeout(() => {
-    const queryId = 'vfiqrn'
-    const targetPopup = document.querySelector(
-      `.brx-popup[data-popup-loop="${queryId}"][data-popup-loop-index="7"]`
-    )
-
-    bricksOpenPopup(targetPopup)
-  }, 200)
-})
-```
-
-The small delay is useful in custom code elements because it gives Bricks frontend globals and popup markup time to initialize.
-
-## AJAX popup {#ajax}
-
-AJAX popups were introduced in Bricks 1.9.4. Enable **Fetch content via AJAX** when you want Bricks to keep the initial DOM lighter and fetch popup content only when the popup opens.
-
-This is especially useful for popups inside query loops, where rendering every popup's full content on initial page load can be expensive.
-
-![](https://academy.bricksbuilder.io/assets/ajax-popup-controls-in-popup-template.png)
-
-When AJAX is enabled:
-
-- The popup wrapper is rendered on the page.
-- `.brx-popup-content` starts empty outside the builder preview.
-- Bricks fetches the content from the REST endpoint when the popup opens.
-- Returned HTML and dynamic CSS are inserted into `.brx-popup-content`.
-- Additional nested popup HTML can be appended to the body if the AJAX content contains looping AJAX popups.
-
-AJAX popup rendering supports post, term, and user context. Dynamic data that does not have a stable object ID, such as some repeater rows, cannot always be resolved as an AJAX popup context.
-
-### Query loops inside AJAX popups (since 2.5) {#ajax-query-loops}
-
-Query loops inside an AJAX popup support **Load more**, **Infinite scroll** and AJAX pagination. Pagination links point to the page that opened the popup, not to the popup request, and query filters inside the popup keep working. The selected page is restored when the popup is reopened or the page is reloaded.
-
-Each popup query keeps its own post, term, or user context instead of inheriting the context of the page that opened it.
-
-### AJAX popup context settings {#ajax-context-settings}
-
-When an interaction opens a popup, Bricks exposes context controls for AJAX popups:
-
-![](https://academy.bricksbuilder.io/assets/context-controls-in-interactions-ui.png)
-
-Bricks tries to infer the current context automatically. Inside normal post, term, and user loops, this often works. In nested query loops, component instances, custom field repeaters, or more complex dynamic data setups, automatic context can be wrong or unavailable.
-
-Use these fields when dynamic data in the AJAX popup renders empty or from the wrong object:
-
-- **Context type**: Post, Term, or User.
-- **Context ID**: the object ID to render dynamic data against.
-
-You can use dynamic data such as `{post_id}`, `{term_id}`, or a custom field value that resolves to a post, term, or user ID.
-
-![](https://academy.bricksbuilder.io/assets/example-for-woo-product-quick-view-setup.png)
-
-<figcaption>
-
-A looping product quick-view popup structure in Bricks
-
-</figcaption>
-
-> **Note**
->
-> Do not use a repeater row number as popup context. AJAX popup context expects an object Bricks can resolve, such as a post, term, or user.
-
-### Open an AJAX popup with context in JavaScript {#open-ajax-popup}
-
-Since Bricks 1.9.4, `bricksOpenPopup` accepts three parameters:
-
-- `object`: popup ID or popup element node.
-- `timeout`: timeout in milliseconds used by popup animation/counter logic.
-- `additionalParams`: AJAX popup context data.
-
-```php
-bricksOpenPopup(
-  1190,
-  0,
-  {
-    popupContextId: 668,
-    popupContextType: 'post'
-  }
-)
-
-bricksOpenPopup(
-  2350,
-  0,
-  {
-    popupContextId: 39,
-    popupContextType: 'term'
-  }
-)
-```
-
-For users, the Interactions panel usually handles these parameters. Use JavaScript when you are opening popups from custom scripts.
-
-### AJAX popup events {#ajax-events}
-
-AJAX popups emit three AJAX-specific events:
-
-- `bricks/ajax/popup/start`: emitted before the AJAX popup request is made.
-- `bricks/ajax/popup/end`: emitted after the AJAX popup request finishes.
-- `bricks/ajax/popup/loaded`: emitted after fetched popup content is inserted into the DOM.
-
-Each event uses `event.detail.popupId` and `event.detail.popupElement`.
-
-```php
-document.addEventListener('bricks/ajax/popup/loaded', (event) => {
-  const popupId = event.detail.popupId
-  const popupElement = event.detail.popupElement
-
-  if (popupId == 3321) {
-    console.log('3321 AJAX popup content DOM loaded')
-  }
-})
-```
-
-The AJAX popup open sequence is:
-
-1. `bricks/ajax/popup/start`
-2. `bricks/ajax/popup/end`
-3. `bricks/ajax/popup/loaded`
-4. `bricks/popup/open`
-
-`bricks/ajax/popup/loaded` only fires when AJAX content is inserted. Non-AJAX popups emit `bricks/popup/open` directly after opening.
-
-## Popup setup examples {#popup-setup-examples}
-
-### Example: Show popup when the mouse leaves the browser window {#example-mouse-leaves}
-
-After creating the popup template and layout, open **Settings > Template Settings > Popup**, scroll to Interactions, and add a **Mouse leave window** interaction that shows the popup.
-
-![](https://academy.bricksbuilder.io/assets/popup-builder-mouse-leave-open.png)
-
-For a real exit-intent popup, combine this with popup limits or browser storage conditions so the popup does not appear too often.
-
-### Example: Show popup before a date/time {#example-date-time}
-
-Template conditions decide where the popup template is available. Element Conditions can decide whether the popup content renders.
-
-To show a popup only before a specific date, add an [Element Condition](https://academy.bricksbuilder.io/builder/features/element-conditions/) to the outermost popup element.
-
-![](https://academy.bricksbuilder.io/assets/bricks-popup-builder-element-conditions-1536x624.png)
-
-If that condition is not fulfilled, Bricks does not render the popup content and skips the popup HTML. A trigger that targets that popup has no popup element to open on the page.
-
-### Example: Use popup open/close as triggers {#example-popup-open-close-trigger}
-
-Popup template interactions can react after the popup opens or closes.
-
-For example:
-
-1. Open **Settings > Template Settings > Popup > Interactions**.
-2. Add a **Show popup** trigger.
-3. Set the action to Browser storage: Count.
-4. Store a key such as `newsletter_popup_opened`.
-
-You can then use interaction conditions elsewhere to check that key and adjust page behavior.
 
 ---
 
@@ -927,6 +632,22 @@ For file fields, the Form Submissions table can link to files saved in the Media
 
 ---
 
+# Create Your Own Sidebars
+
+Source: https://academy.bricksbuilder.io/builder/features/sidebars/
+
+*Create and register sidebars for Bricks so widget areas can be placed and styled inside templates and layouts.*
+
+Bricks provides you with its own, built-in sidebar generator. Located in your WordPress dashboard under **Bricks > Sidebars** it lets you to create unlimited sidebars (widgetized areas).
+
+All you need to do is give your sidebar a name and description (optional), and click Create new sidebar.
+
+Once your custom sidebar is created go to **Appearance > Widgets** and drag and drop the widgets of your choice into your newly created sidebar.
+
+You can now add this newly created sidebar inside the builder by dragging the **Sidebar** element onto the canvas.
+
+---
+
 # Search Criteria
 
 Source: https://academy.bricksbuilder.io/builder/features/search-criteria/
@@ -1057,22 +778,6 @@ Matched posts:
 **1003**, **1002**, **1001**
 
 Weight scores are integer values with a minimum of 1. Matching scores are added together, so an item that matches multiple low-weight fields can outrank an item that matches one field. Bricks preserves the weighted order by ordering the query by the matched ID list. If a Sort filter is active, that sort order takes precedence.
-
----
-
-# Create Your Own Sidebars
-
-Source: https://academy.bricksbuilder.io/builder/features/sidebars/
-
-*Create and register sidebars for Bricks so widget areas can be placed and styled inside templates and layouts.*
-
-Bricks provides you with its own, built-in sidebar generator. Located in your WordPress dashboard under **Bricks > Sidebars** it lets you to create unlimited sidebars (widgetized areas).
-
-All you need to do is give your sidebar a name and description (optional), and click Create new sidebar.
-
-Once your custom sidebar is created go to **Appearance > Widgets** and drag and drop the widgets of your choice into your newly created sidebar.
-
-You can now add this newly created sidebar inside the builder by dragging the **Sidebar** element onto the canvas.
 
 ---
 
@@ -1377,6 +1082,8 @@ Source: https://academy.bricksbuilder.io/builder/features/template-library/
 
 *Browse, import, and manage templates from the Bricks Template Library.*
 
+https://www.youtube.com/watch?v=gbWPw9ebxjQ
+
 In Bricks 2.4, templates are managed inside the Builder Browser. Open it by clicking the folder icon in the builder toolbar.
 
 You can also press `CMD / CTRL + SHIFT + L` to open the Browser on the Templates view if your user has template access.
@@ -1390,8 +1097,6 @@ All of your own templates are located under the **My Templates** source. You can
 Template Library: My Templates and remote sources
 
 </figcaption>
-
-https://www.youtube.com/watch?v=gbWPw9ebxjQ
 
 ## Template Sources {#interface}
 
@@ -1868,3 +1573,112 @@ The email settings can also be adjusted programmatically:
 - `bricks/user_activation_email/content`
 
 These filters are useful for multilingual sites or projects that need different email text per user or context.
+
+---
+
+# Visual Grid Builder
+
+Source: https://academy.bricksbuilder.io/builder/features/visual-grid-builder/
+
+*Design CSS Grid layouts in Bricks with the Visual Grid Builder instead of hand-writing grid-template values.*
+
+https://youtu.be/V-YTXvwg6Fc
+
+The new **Visual Grid Builder **allows you to visually design and manage your grid layouts. The feature is available for any element with the `display` control set to `grid`, and allows you to:
+
+- **Adjust grid size**: Modify the number of columns and rows to fit your design needs.
+- **Resize and move elements**: Easily adjust the size and position of elements within your grid through simple drag and drop.
+- **Query loop support**: Tweak any query loop item inside your grid.
+- **Breakpoint support**: Create different grid layouts for various breakpoints to ensure responsiveness.
+- **Rename elements**: Organize your layout by renaming elements for better identification.
+- **Edit elements**: Hover over any grid item and click the pencil icon to continue editing it in the element panel.
+- **Reset options**: Reset the entire grid or individual elements on the current breakpoint.
+- **History**: Use history buttons to go back and forth between changes.
+- **Fill grid**: Auto-fill any empty grid cells with one click using Block elements.
+- **ID & class level**: Visually design your grid on the element ID or class-level.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.17.50@2x-1.png)
+
+<figcaption>
+
+Visual Grid Builder modal
+
+</figcaption>
+
+## How it works {#how-it-works}
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.39.14@2x.png)
+
+### Accessing the Visual Grid Builder {#access}
+
+Begin by setting the `display` property of your grid layout element to `grid`. Once activated, the Visual Grid Builder icon appears next to the `grid` value.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.43.02@2x.png)
+
+> **Note**
+>
+> *NOTE: The visual grid builder (icon) is not available when bulk-editing elements.*
+
+### Styling elements
+
+The Visual Grid Builder allows you to style both individual elements and elements that are part of a query loop. The approach to styling depends on whether you are working at the class or ID level. Here’s an overview of how this works:
+
+**Static elements:**
+
+- **ID level**: When you resize or move a static element, the changes are reflected in the `Grid Item` controls, specifically updating the `Grid Column` and `Grid Row` properties. This approach is straightforward and directly modifies the element's grid positioning.
+- **Class level**: If you have defined the grid at the class level, any resizing or movement of the element will save the changes as custom CSS. These custom styles are applied to the `Custom CSS` control of the main element.
+
+**Query loop element:**
+
+- **ID or class level**: When working with elements that are part of a query loop, changes to size or position are saved as custom CSS in the `Custom CSS` control of the main element, regardless of whether you are styling at the ID or class level.
+
+**Important**: It is crucial not to alter the auto-generated CSS styles, as they are essential for maintaining the layout's integrity. These styles are clearly marked with code comments, making them easy to identify and preserve. After moving or resizing an element, the CSS will automatically update to reflect the new values. If you choose to reset an element, the auto-generated custom CSS will be cleared, reverting the element to its original state.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.04.21@2x.png)
+
+## Controls {#controls}
+
+**Grid actions:**
+
+1. **Reset (Grid)**: Resets all grid styles for the currently selected breakpoint.
+2. **Breakpoints**: Toggle between different breakpoints without leaving the editor.
+3. **History**: Undo or redo actions.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.06.50@2x.png)
+
+**Grid controls: **
+
+1. **Columns and rows**: Adjust the number of columns and rows within the grid.
+2. **Gap**: Modify the gap between grid elements using any valid CSS value, including variables.
+3. **Use min/max**: Toggle to set column or row size to `minmax(0, 1fr)` for better flexibility.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.11.56@2x.png)
+
+When you open the Visual Grid Builder, it will automatically detect and adjust the column and row controls to match your existing grid configuration.
+
+**Grid panel controls: **
+
+1. **Individual Columns and rows**: Precisely control the size of columns and rows.
+2. **Elements**: Edit the elements within the grid.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.20.35@2x.png)
+
+Sizes aure automatically calculated from your main element settings. For instance, `repeat(3, 2fr)` is converted to `2fr 2fr 2fr`. You can also customize sizes using values like `1fr`, `300px`, or `minmax(0, 1fr)` or any other valid value, to adjust the design to your needs.
+
+**Single element controls: **
+
+1. **Resize**: Click and drag the borders to resize elements.
+2. **Move**: Click and drag within the element to reposition it.
+3. **Rename**: Click on the element label to rename it.
+4. **Reset**: Reset all styling for the element on the current breakpoint.
+5. **Edit**: Close the Visual Grid Builder and select the element in the structure panel for further editing.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.31.58@2x.png)
+
+You can also view the index of each element, and if an element is part of a query loop, its specific index within the loop will be displayed, starting at 0.
+
+## When columns or rows cannot be reduced {#grid-reduction}
+
+Since Bricks 2.5, the Visual Grid Builder shows a notice when an item’s placement prevents reducing the number of columns or rows. Items causing the issue are highlighted in orange when identified.
+
+Move or resize those items to fit within the desired grid, then reduce the count again.

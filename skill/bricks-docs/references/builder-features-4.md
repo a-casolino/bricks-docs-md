@@ -769,339 +769,6 @@ Then add interactions:
 
 ---
 
-# Menu Builder
-
-Source: https://academy.bricksbuilder.io/builder/features/menu-builder/
-
-*Build fully custom navigation menus in Bricks with template-driven layouts, dynamic menus, and responsive behavior.*
-
-Bricks 1.8 introduced a completely new, fully responsive, accessible, and highly customizable suite of elements to create nav menus/site navigations in Bricks.
-
-https://www.youtube.com/watch?v=1GbJx0JnDDE
-
-The new menu builder consists of 5 new elements (listed below), which you can mix, match, and configure to your liking to design all kinds of desktop & mobile menus.
-
-There are some best practices to be aware of to ensure proper accessibility & styling. So please take the time to go over the information below to get a solid understanding of this new, powerful tool.
-
-### Nav (nestable) {#nav-nestable}
-
-This new nestable element contains both your desktop & mobile menu.
-
-As with any other nestable element, you can now add any element to your menus in Bricks and are no longer limited to the old "flat" Nav menu.
-
-There is a built-in setting for selecting the breakpoint at which you want to show your mobile menu. The mobile menu uses the same markup & elements as the desktop menu. It's just optimized & styled for mobile devices & small screens.
-
-You can also design mobile menus with completely different content/elements by using the new Offcanvas & Toggle elements. Both of which we'll explore later on.
-
-### Text link {#text-link}
-
-A simple, but super handy new element to create simple nav menu text links (plus an icon if needed). This is much better than turning a Basic Text element into a link. You can, of course, use the Text link anywhere else on your site.
-
-### Dropdown (nestable) {#dropdown}
-
-Use the new Dropdown element to create fully accessible sub-menus. Which you can nest as many levels as you want by adding dropdowns within dropdowns. You can also choose when to trigger a dropdown (on hover, click, or both).
-
-The little dropdown arrow next to the dropdown text/link lets you always toggle the Dropdown via the keyboard (on SPACE or ENTER press) for accessibility.
-
-Enable **Mega menu** on a Dropdown to create a nestable mega panel. Use the available page width, set a custom width, or align it to another element on the page.
-
-You can even create multilevel mobile menus where only the active dropdown slides into the view.
-
-We also got settings to easily design custom dropdown carets.
-
-### Toggle {#toggle}
-
-The main purpose of this new, fully-accessible "hamburger" toggle icon/button is to show/hide your mobile menu and/or Offcanvas elements.
-
-You can choose from various animation effects, and even set your own custom toggle icon.
-
-Without a "CSS selector", a Toggle opens the first Offcanvas on the page. Only when the page has no Offcanvas does it toggle the Nav (Nestable) it is placed in. So if a page has an Offcanvas (for example in the header template) and a Nav (Nestable) mobile menu, or several Offcanvas elements, enter the target's "CSS selector" in the Toggle.
-
-You can use it for so much more, though. As it provides settings to toggle any HTML attribute of any element on your page.
-
-Similar triggers can be achieved via [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/). But the Toggle comes with built-in accessibility & menu builder logic that makes the whole toggle process so much faster, easier, and better.
-
-### Offcanvas (nestable) {#offcanvas}
-
-Being nestable, the new Offcanvas element lets you create unique mobile menus with completely different content from your desktop menu. You can populate the Offcanvas with any elements you like, and are not limited to menus, though.
-
-The Offcanvas comes with two effects: slide-in (default) & offset, and can be toggled (open/close) through the "Toggle" element. It's super simple as you can see in the [Offcanvas set up](#mobile-menu-offcanvas) section down below.
-
-Starting at Bricks 1.11, [the new "Toggle Offcanvas" interaction](https://academy.bricksbuilder.io/builder/features/interactions/#toggle-offcanvas), lets you toggle your Offcanvas from any element.
-
-## Default menu structure {#menu-structure}
-
-When adding a **Nav (Nestable)** element to the canvas it is populated with 2 Nav links, 1 Dropdown, and 2 Toggle elements (to show & hide the mobile menu).
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-nestable-default-structure.png)
-
-Being a nestable element, you can add any Bricks element inside your menu.
-
-The "Nav items" Block is a special element that can't be deleted individually as it holds all top-level menu items, and serves as the mobile menu wrapper. The same goes for the "Content" Div inside the Dropdown element, which contains all dropdown content.
-
-All top-level menu items are automatically wrapped in a `li` HTML tag for accessibility. The "Nav items" uses an `ul` tag. The same goes for the "Dropdown structure.
-
-## Default mobile menu structure {#mobile-menu}
-
-By default, the mobile menu becomes visible at the "Mobile landscape" breakpoint. Meaning instead of displaying the top-level menu items, a (hamburger) Toggle becomes visible that opens the mobile menu when you click on it. You can, of course, select any other breakpoint to start showing your mobile menu when editing your Nav nestable element.
-
-> **Note**
->
-> **IMPORTANT**: Make sure you are editing the "Mobile menu" and "Nav items" element settings on the breakpoint at which the mobile menu starts to display at (default: Mobile landscape).
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-nestable-mobile-menu-toggle.png)
-
-The Toggle element labeled "Toggle (Open: Mobile)" opens the mobile menu (highlighted in the screenshot above).
-
-You can choose from various animations that are performed on the Toggle when clicked.
-
-The "Toggle (Close: Mobile)" element is located inside the "Nav items" (the mobile menu wrapper).
-
-## Mega menus {#mega-menu}
-
-Creating mega menus with Bricks couldn't be easier. Just "Enable" the mega menu setting when editing the "Dropdown" element of your choice.
-
-By default, the Dropdown Content covers the entire available (viewport) width like this:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-dropdown-mega-menu.png)
-
-You can also define a "CSS selector" whose width & horizontal position the mega menu will adjust to. The following screenshot uses the element `id` of its outer Container:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-dropdown-mega-menu-css-selector.png)
-
-### Set a custom mega menu width {#mega-menu-width}
-
-Since Bricks 2.5, open the Dropdown's **Mega menu** group and set **Width** directly, for example to `900px`, `80%`, or `clamp(20rem, 80%, 60rem)`. You do not need an extra element just to define a width. These settings are also available in the **Nav Menu** element's **Mega menu** group.
-
-**Width** uses the horizontal reference area:
-
-- Leave **CSS selector (Horizontal)** empty to use the page body.
-- Enter a selector, such as `#site-header-container`, to use that element's width and horizontal position.
-- Percentage widths use the reference area's width. For example, `80%` of a 1000px reference area is 800px.
-- Leave **Width** empty to retain the reference area's full width.
-
-When a custom width is set, choose **Alignment > Left**, **Center**, or **Right** to place the panel within that reference area. The default is **Left**. Width and alignment can be adjusted at responsive breakpoints.
-
-For a centered panel occupying most of the page width, leave the horizontal selector empty, set **Width** to `80%`, and choose **Center**. Preview narrower screen widths as well. In a Nav (Nestable) mobile drawer, the panel returns to the drawer layout instead of retaining a fixed desktop width.
-
-<div className="screenshot screenshot--control-panel">
-
-![Dropdown Mega menu enabled with Width set to 80%, Alignment set to Center, and no horizontal reference selector.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mega-menu-panel.webp)
-
-</div>
-
-![An open mega menu panel occupies 80% of the page width with equal space on its left and right.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mega-menu-result.webp)
-
-The Dropdown "Content" is just a Div element. Allowing you to can create any mega menu layout:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-dropdown-mega-menu-three-columns.png)
-
-<figcaption>
-
-A simple three-column mega menu
-
-</figcaption>
-
-### WordPress mega menu {#wp-mega-menu}
-
-You can also add mega menus to your WordPress menu by enabling the "Mega menu" setting of your  "Nav menu" element like this:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-menu-mega-menu.png)
-
-Next, create your mega menu using a new template (template type: section).
-
-Then, go to "Appearance > Menus" and expand the top-level menu item you want to display this mega menu under, and select your mega menu template from the "Mega menu" options:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-wordpress-mega-menu.png)
-
-Your mega menu template now appears when you hover over this menu item on the frontend.
-
-## Multilevel dropdown menus {#multilevel}
-
-Creating multilevel dropdowns is just as easy. Simply enable the "Multilevel" setting on an individual Dropdown or directly on the "Nav nestable" element so it gets applied to all your Dropdowns.
-
-"Multilevel" means that only the active Dropdown Content is visible. This is especially useful for dropdown menus with a lot of items or for dropdowns with multiple nested Dropdowns, as they most likely overflow the viewport. Especially on mobile.
-
-A customizable "back" link can also be set, which is displayed as the first item of every Dropdown level.
-
-As only the active Dropdown is visible, the multilevel dropdown automatically toggles on click, not hover.
-
-You also only have to enable "Multilevel" at the root level of your Dropdown. All sub Dropdowns have multilevel capability out-of-the-box.
-
-### WordPress multilevel menus {#wp-multilevel}
-
-Bricks 1.8 lets you turn your WordPress sub menus into multilevel menus too. Simply enable the "Multilevel" setting of your "Nav menu" element, and then activate the "Multilevel" setting of your WordPress menu items under "Appearance > Menus" like this:
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-wordpress-multilevel-menu.png)
-
-## Static (position) dropdown menus {#dropdown-static}
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-menu-builder-dropdown-position-static.png)
-
-By default, the dropdown content is positioned `absolute`. Taking it out over the document flow. Which is the expected/desired in a desktop menu.
-
-But when, for example, the Dropdown is placed inside an Offcanvas you most likely don't want this behaviour.
-
-Instead you want to show the dropdown content on click and positioned right underneath the dropdown toggle & in the normal document flow.
-
-To accomplish that simply enable the "Position: Static" setting when editing the Dropdown of your choice.
-
-## WordPress dropdown menus {#wordpress-menu}
-
-To use a WordPress menu inside your custom nav nestable, add the "Nav menu" element inside your Dropdown > Content element. Then edit it, and select the WordPress menu you'd like to display inside your dropdown.
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-menu-inside-dropdown.png)
-
-This means every WordPress menu you create for your nav nestable should hold the menu items you want to display inside a specific dropdown.
-
-We have chosen this approach as it lets you take full advantage of the nav nestable customisation options, while still being able to control your menu via WordPress.
-
-You can style this WordPress menu by editing the "Dropdown" it's been places in, or if you wish to style it like the entire menu you can tweak the "Dropdown" settings of your "Nav nestable".
-
-## Unique mobile menus (Offcanvas + Toggle) {#mobile-menu-offcanvas}
-
-Use the new Offcanvas element to create unique mobile menus. Or any other content you want to slide into view via the Toggle element.
-
-Let's start by adding an Offcanvas element to our page.
-
-> **Note**
->
-> Make sure you position the Offcanvas element outside the "Nav (nestable)". Otherwise, the Toggle logic of those two togglable elements can interfere. **We position it AFTER our "Nav nestable". **
-
-As we don't use the default mobile menu view of the Nav nestable, we can delete the "Toggle (Close: Mobile)" element.
-
-We'll use the "Toggle (Open: Mobile)" element to open our Offcanvas element. Simply copy the Offcanvas element ID from the panel, edit the "Toggle (Open: Mobile)" element, and paste it under the "CSS selector" setting.
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-offcanvas-add-element-id-to-toggle-open.png)
-
-<figcaption>
-
-Toggle: "CSS selector" setting containing our Offcanvas element ID
-
-</figcaption>
-
-Save your changes, and head to the front end. A click on the Toggle icon should open your Offcanvas.
-
-As the Offcanvas is a nestable element, you can add any layouts & elements inside of it.
-
-The Offcanvas comes prepopulated with a close Toggle. Clicking outside the Offcanvas (on the backdrop) or pressing Esc also closes it. For focus and keyboard behavior, see [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/#opening-closing-and-keyboard-focus).
-
-When editing the Offcanvas in the builder make sure to enable the "Keep open while styling" setting, so the Offcanvas does not disappear when you edit different elements.
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-offcanvas-element-keep-open-while-styling.png)
-
-<figcaption>
-
-Offcanvas: Enable the "Keep open while styling" setting while editing the Offcanvas content
-
-</figcaption>
-
-## Non-fullscreen mobile menus {#mobile-menu-non-fullscreen}
-
-To show the default mobile menu without it covering the full screen, edit your Nav (nestable) and set the "Height" under "Mobile menu" to `fit-content`.
-
-This way the height of your mobile menu automatically grows or shrinks according to its content.
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.8-menu-builder-mobile-height-fit-content.png)
-
-Then set the "Position" of your "Mobile menu" to your liking, (see screenshot above) so it doesn't cover the Toggle.
-
-As the "Nav items" element serves as the mobile menu wrapper, you can edit it to set your mobile menu padding, background, etc. Make sure you perform those styling changes on the breakpoint at which your mobile menu starts to show, so those styles only apply to the mobile, and not the desktop menu.
-
-Now that the mobile menu no longer covers the entire screen, you can probably remove the "Toggle (Close: Mobile)" element that Bricks adds by default.
-
-Bonus tip: To prevent the mobile menu from covering your Toggle, which might happen on certain screen sizes & positioning, edit the Toggle element and set it's `z-index` under "Style > Layout > Z-index" to a value of `1001` or more.
-
----
-
-# Maintenance Mode
-
-Source: https://academy.bricksbuilder.io/builder/features/maintenance-mode/
-
-*Set up maintenance mode in Bricks, choose what visitors see, and control access while you work on the site.*
-
-Bricks 1.9.4 introduces the **Maintenance Mode** feature. A straightforward way to manage your site's availability during updates or construction.
-
-https://youtu.be/df7nzqiv32s
-
-![](https://academy.bricksbuilder.io/assets/bricks-settings-maintenance-mode-2-0.png)
-
-Maintenance Mode runs on the frontend only. It does not replace the WordPress admin, and it does not block the Bricks builder.
-
-## How to enable Maintenance Mode
-
-1. Log in to the WordPress dashboard.
-2. Navigate to Bricks > Settings > Maintenance mode.
-
-Here, you'll find several settings to configure:
-
-- **Mode selection**: Choose `Disabled`, `Maintenance`, or `Coming soon`. "Maintenance" mode (HTTP status code 503) indicates that your site is temporarily unavailable, signaling search engines to come back later. "Coming soon" mode (HTTP status code 200) indicates that your site is available for search engine indexing.
-- **Template** *(optional)*: Assign a custom single template for your maintenance or coming soon mode.
-  - **Render header** *(optional)*: Enable this setting if you want the active Bricks header to render with the maintenance or coming soon template. This is **disabled by default**.
-  - **Render footer** *(optional)*: Enable this setting if you want the active Bricks footer to render with the maintenance or coming soon template. This is **disabled by default**.
-  - **Render popups** *(optional)*: Enable this setting if you want Bricks popups to be rendered on the maintenance or coming soon template. This is **disabled by default**.
-- **Bypass maintenance**: Customize access settings for different user roles.
-- **Exclude posts/pages** *(since 2.0)*: Select specific pages or posts where Maintenance Mode should **not** be applied.
-
-If no template is selected, or the selected template is not published or has no Bricks data, Bricks renders a simple default page with a `Maintenance` or `Coming soon` heading.
-
-## When maintenance mode applies
-
-Maintenance mode is skipped for:
-
-- WordPress admin requests.
-- Bricks builder requests.
-- The Bricks custom login page, if one is configured.
-- Logged-in users who can bypass maintenance.
-- Posts or pages selected under **Exclude posts/pages**.
-
-If none of those bypasses apply, Bricks serves the maintenance response. In **Maintenance** mode, Bricks sends HTTP status `503`. In **Coming soon** mode, Bricks sends HTTP status `200`.
-
-When maintenance mode is active, Bricks also removes the canonical tag and does not output Bricks Open Graph meta tags for the maintenance response.
-
-## Check what visitors see
-
-Because logged-in users bypass maintenance mode by default, the site looks unchanged while you are logged in. Inside the WordPress admin, the admin bar shows a **Mode: Maintenance** (or **Mode: Coming soon**) label while the mode is active. The label links to the **Maintenance mode** settings tab.
-
-To see what visitors get, open the site in a private browser window where you are not logged in.
-
-To switch maintenance mode off, set **Mode** to `Disabled` and save the settings.
-
-## Custom maintenance templates
-
-The selected maintenance template replaces the requested page content while maintenance mode is applied. The normal search, archive, and error templates are disabled for that response.
-
-Header and footer rendering are off by default and must be enabled with **Render header** and **Render footer**. Popups are also off by default and only load when **Render popups** is enabled, or when the current user can bypass maintenance.
-
-For multilingual sites, Bricks resolves the selected maintenance template through WPML or Polylang when those integrations are active.
-
-## Configuring role-based access
-
-In the "Bypass maintenance" setting:
-
-1. Select from the dropdown menu: `Logged-in users` allows all logged-in users to bypass maintenance mode; `Logged-in users with role` provides a more granular control.
-2. If `Logged-in users with role` is selected, checkboxes will appear to enable or disable maintenance mode bypass for specific roles such as Editor, Author, Contributor, etc.
-
-Administrators can bypass maintenance by default. If no custom role selection is enabled, logged-in users can bypass maintenance mode.
-
-## Individual user access settings
-
-To configure access on an individual user level:
-
-1. From the WordPress dashboard, go to "Users".
-2. Click to edit a specific user's profile.
-3. In the user profile, find and adjust the "Bypass Maintenance" setting.
-
-The individual user setting can explicitly enable or disable maintenance bypass for that user. This takes precedence over the role-based setting and over the default administrator/logged-in behavior.
-
-<span id="filters"></span>
-
-**Filters:**
-
-- [/developer/hooks/filters/filter-bricks-maintenance-should_apply/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-maintenance-should_apply/)
-
----
-
 # Media Browser
 
 Source: https://academy.bricksbuilder.io/builder/features/media-browser/
@@ -1443,6 +1110,251 @@ Users can inspect attachments they are allowed to see even when they cannot edit
 
 ---
 
+# Menu Builder
+
+Source: https://academy.bricksbuilder.io/builder/features/menu-builder/
+
+*Build fully custom navigation menus in Bricks with template-driven layouts, dynamic menus, and responsive behavior.*
+
+Bricks 1.8 introduced a completely new, fully responsive, accessible, and highly customizable suite of elements to create nav menus/site navigations in Bricks.
+
+https://www.youtube.com/watch?v=1GbJx0JnDDE
+
+The new menu builder consists of 5 new elements (listed below), which you can mix, match, and configure to your liking to design all kinds of desktop & mobile menus.
+
+There are some best practices to be aware of to ensure proper accessibility & styling. So please take the time to go over the information below to get a solid understanding of this new, powerful tool.
+
+### Nav (nestable) {#nav-nestable}
+
+This new nestable element contains both your desktop & mobile menu.
+
+As with any other nestable element, you can now add any element to your menus in Bricks and are no longer limited to the old "flat" Nav menu.
+
+There is a built-in setting for selecting the breakpoint at which you want to show your mobile menu. The mobile menu uses the same markup & elements as the desktop menu. It's just optimized & styled for mobile devices & small screens.
+
+You can also design mobile menus with completely different content/elements by using the new Offcanvas & Toggle elements. Both of which we'll explore later on.
+
+### Text link {#text-link}
+
+A simple, but super handy new element to create simple nav menu text links (plus an icon if needed). This is much better than turning a Basic Text element into a link. You can, of course, use the Text link anywhere else on your site.
+
+### Dropdown (nestable) {#dropdown}
+
+Use the new Dropdown element to create fully accessible sub-menus. Which you can nest as many levels as you want by adding dropdowns within dropdowns. You can also choose when to trigger a dropdown (on hover, click, or both).
+
+The little dropdown arrow next to the dropdown text/link lets you always toggle the Dropdown via the keyboard (on SPACE or ENTER press) for accessibility.
+
+Enable **Mega menu** on a Dropdown to create a nestable mega panel. Use the available page width, set a custom width, or align it to another element on the page.
+
+You can even create multilevel mobile menus where only the active dropdown slides into the view.
+
+We also got settings to easily design custom dropdown carets.
+
+### Toggle {#toggle}
+
+The main purpose of this new, fully-accessible "hamburger" toggle icon/button is to show/hide your mobile menu and/or Offcanvas elements.
+
+You can choose from various animation effects, and even set your own custom toggle icon.
+
+Without a "CSS selector", a Toggle opens the first Offcanvas on the page. Only when the page has no Offcanvas does it toggle the Nav (Nestable) it is placed in. So if a page has an Offcanvas (for example in the header template) and a Nav (Nestable) mobile menu, or several Offcanvas elements, enter the target's "CSS selector" in the Toggle.
+
+You can use it for so much more, though. As it provides settings to toggle any HTML attribute of any element on your page.
+
+Similar triggers can be achieved via [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/). But the Toggle comes with built-in accessibility & menu builder logic that makes the whole toggle process so much faster, easier, and better.
+
+### Offcanvas (nestable) {#offcanvas}
+
+Being nestable, the new Offcanvas element lets you create unique mobile menus with completely different content from your desktop menu. You can populate the Offcanvas with any elements you like, and are not limited to menus, though.
+
+The Offcanvas comes with two effects: slide-in (default) & offset, and can be toggled (open/close) through the "Toggle" element. It's super simple as you can see in the [Offcanvas set up](#mobile-menu-offcanvas) section down below.
+
+Starting at Bricks 1.11, [the new "Toggle Offcanvas" interaction](https://academy.bricksbuilder.io/builder/features/interactions/#toggle-offcanvas), lets you toggle your Offcanvas from any element.
+
+## Default menu structure {#menu-structure}
+
+When adding a **Nav (Nestable)** element to the canvas it is populated with 2 Nav links, 1 Dropdown, and 2 Toggle elements (to show & hide the mobile menu).
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-nestable-default-structure.png)
+
+Being a nestable element, you can add any Bricks element inside your menu.
+
+The "Nav items" Block is a special element that can't be deleted individually as it holds all top-level menu items, and serves as the mobile menu wrapper. The same goes for the "Content" Div inside the Dropdown element, which contains all dropdown content.
+
+All top-level menu items are automatically wrapped in a `li` HTML tag for accessibility. The "Nav items" uses an `ul` tag. The same goes for the "Dropdown structure.
+
+## Default mobile menu structure {#mobile-menu}
+
+By default, the mobile menu becomes visible at the "Mobile landscape" breakpoint. Meaning instead of displaying the top-level menu items, a (hamburger) Toggle becomes visible that opens the mobile menu when you click on it. You can, of course, select any other breakpoint to start showing your mobile menu when editing your Nav nestable element.
+
+> **Note**
+>
+> **IMPORTANT**: Make sure you are editing the "Mobile menu" and "Nav items" element settings on the breakpoint at which the mobile menu starts to display at (default: Mobile landscape).
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-nestable-mobile-menu-toggle.png)
+
+The Toggle element labeled "Toggle (Open: Mobile)" opens the mobile menu (highlighted in the screenshot above).
+
+You can choose from various animations that are performed on the Toggle when clicked.
+
+The "Toggle (Close: Mobile)" element is located inside the "Nav items" (the mobile menu wrapper).
+
+## Mega menus {#mega-menu}
+
+Creating mega menus with Bricks couldn't be easier. Just "Enable" the mega menu setting when editing the "Dropdown" element of your choice.
+
+By default, the Dropdown Content covers the entire available (viewport) width like this:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-dropdown-mega-menu.png)
+
+You can also define a "CSS selector" whose width & horizontal position the mega menu will adjust to. The following screenshot uses the element `id` of its outer Container:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-dropdown-mega-menu-css-selector.png)
+
+### Set a custom mega menu width {#mega-menu-width}
+
+Since Bricks 2.5, open the Dropdown's **Mega menu** group and set **Width** directly, for example to `900px`, `80%`, or `clamp(20rem, 80%, 60rem)`. You do not need an extra element just to define a width. These settings are also available in the **Nav Menu** element's **Mega menu** group.
+
+**Width** uses the horizontal reference area:
+
+- Leave **CSS selector (Horizontal)** empty to use the page body.
+- Enter a selector, such as `#site-header-container`, to use that element's width and horizontal position.
+- Percentage widths use the reference area's width. For example, `80%` of a 1000px reference area is 800px.
+- Leave **Width** empty to retain the reference area's full width.
+
+When a custom width is set, choose **Alignment > Left**, **Center**, or **Right** to place the panel within that reference area. The default is **Left**. Width and alignment can be adjusted at responsive breakpoints.
+
+For a centered panel occupying most of the page width, leave the horizontal selector empty, set **Width** to `80%`, and choose **Center**. Preview narrower screen widths as well. In a Nav (Nestable) mobile drawer, the panel returns to the drawer layout instead of retaining a fixed desktop width.
+
+<div className="screenshot screenshot--control-panel">
+
+![Dropdown Mega menu enabled with Width set to 80%, Alignment set to Center, and no horizontal reference selector.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mega-menu-panel.webp)
+
+</div>
+
+![An open mega menu panel occupies 80% of the page width with equal space on its left and right.](https://academy.bricksbuilder.io/assets/builder/release-2.5/mega-menu-result.webp)
+
+The Dropdown "Content" is just a Div element. Allowing you to can create any mega menu layout:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-dropdown-mega-menu-three-columns.png)
+
+<figcaption>
+
+A simple three-column mega menu
+
+</figcaption>
+
+### WordPress mega menu {#wp-mega-menu}
+
+You can also add mega menus to your WordPress menu by enabling the "Mega menu" setting of your  "Nav menu" element like this:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-menu-mega-menu.png)
+
+Next, create your mega menu using a new template (template type: section).
+
+Then, go to "Appearance > Menus" and expand the top-level menu item you want to display this mega menu under, and select your mega menu template from the "Mega menu" options:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-wordpress-mega-menu.png)
+
+Your mega menu template now appears when you hover over this menu item on the frontend.
+
+## Multilevel dropdown menus {#multilevel}
+
+Creating multilevel dropdowns is just as easy. Simply enable the "Multilevel" setting on an individual Dropdown or directly on the "Nav nestable" element so it gets applied to all your Dropdowns.
+
+"Multilevel" means that only the active Dropdown Content is visible. This is especially useful for dropdown menus with a lot of items or for dropdowns with multiple nested Dropdowns, as they most likely overflow the viewport. Especially on mobile.
+
+A customizable "back" link can also be set, which is displayed as the first item of every Dropdown level.
+
+As only the active Dropdown is visible, the multilevel dropdown automatically toggles on click, not hover.
+
+You also only have to enable "Multilevel" at the root level of your Dropdown. All sub Dropdowns have multilevel capability out-of-the-box.
+
+### WordPress multilevel menus {#wp-multilevel}
+
+Bricks 1.8 lets you turn your WordPress sub menus into multilevel menus too. Simply enable the "Multilevel" setting of your "Nav menu" element, and then activate the "Multilevel" setting of your WordPress menu items under "Appearance > Menus" like this:
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-wordpress-multilevel-menu.png)
+
+## Static (position) dropdown menus {#dropdown-static}
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-menu-builder-dropdown-position-static.png)
+
+By default, the dropdown content is positioned `absolute`. Taking it out over the document flow. Which is the expected/desired in a desktop menu.
+
+But when, for example, the Dropdown is placed inside an Offcanvas you most likely don't want this behaviour.
+
+Instead you want to show the dropdown content on click and positioned right underneath the dropdown toggle & in the normal document flow.
+
+To accomplish that simply enable the "Position: Static" setting when editing the Dropdown of your choice.
+
+## WordPress dropdown menus {#wordpress-menu}
+
+To use a WordPress menu inside your custom nav nestable, add the "Nav menu" element inside your Dropdown > Content element. Then edit it, and select the WordPress menu you'd like to display inside your dropdown.
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-nav-menu-inside-dropdown.png)
+
+This means every WordPress menu you create for your nav nestable should hold the menu items you want to display inside a specific dropdown.
+
+We have chosen this approach as it lets you take full advantage of the nav nestable customisation options, while still being able to control your menu via WordPress.
+
+You can style this WordPress menu by editing the "Dropdown" it's been places in, or if you wish to style it like the entire menu you can tweak the "Dropdown" settings of your "Nav nestable".
+
+## Unique mobile menus (Offcanvas + Toggle) {#mobile-menu-offcanvas}
+
+Use the new Offcanvas element to create unique mobile menus. Or any other content you want to slide into view via the Toggle element.
+
+Let's start by adding an Offcanvas element to our page.
+
+> **Note**
+>
+> Make sure you position the Offcanvas element outside the "Nav (nestable)". Otherwise, the Toggle logic of those two togglable elements can interfere. **We position it AFTER our "Nav nestable". **
+
+As we don't use the default mobile menu view of the Nav nestable, we can delete the "Toggle (Close: Mobile)" element.
+
+We'll use the "Toggle (Open: Mobile)" element to open our Offcanvas element. Simply copy the Offcanvas element ID from the panel, edit the "Toggle (Open: Mobile)" element, and paste it under the "CSS selector" setting.
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-offcanvas-add-element-id-to-toggle-open.png)
+
+<figcaption>
+
+Toggle: "CSS selector" setting containing our Offcanvas element ID
+
+</figcaption>
+
+Save your changes, and head to the front end. A click on the Toggle icon should open your Offcanvas.
+
+As the Offcanvas is a nestable element, you can add any layouts & elements inside of it.
+
+The Offcanvas comes prepopulated with a close Toggle. Clicking outside the Offcanvas (on the backdrop) or pressing Esc also closes it. For focus and keyboard behavior, see [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/#opening-closing-and-keyboard-focus).
+
+When editing the Offcanvas in the builder make sure to enable the "Keep open while styling" setting, so the Offcanvas does not disappear when you edit different elements.
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-offcanvas-element-keep-open-while-styling.png)
+
+<figcaption>
+
+Offcanvas: Enable the "Keep open while styling" setting while editing the Offcanvas content
+
+</figcaption>
+
+## Non-fullscreen mobile menus {#mobile-menu-non-fullscreen}
+
+To show the default mobile menu without it covering the full screen, edit your Nav (nestable) and set the "Height" under "Mobile menu" to `fit-content`.
+
+This way the height of your mobile menu automatically grows or shrinks according to its content.
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.8-menu-builder-mobile-height-fit-content.png)
+
+Then set the "Position" of your "Mobile menu" to your liking, (see screenshot above) so it doesn't cover the Toggle.
+
+As the "Nav items" element serves as the mobile menu wrapper, you can edit it to set your mobile menu padding, background, etc. Make sure you perform those styling changes on the breakpoint at which your mobile menu starts to show, so those styles only apply to the mobile, and not the desktop menu.
+
+Now that the mobile menu no longer covers the entire screen, you can probably remove the "Toggle (Close: Mobile)" element that Bricks adds by default.
+
+Bonus tip: To prevent the mobile menu from covering your Toggle, which might happen on certain screen sizes & positioning, edit the Toggle element and set it's `z-index` under "Style > Layout > Z-index" to a value of `1001` or more.
+
+---
+
 # Nestable Slider: Customization via JavaScript
 
 Source: https://academy.bricksbuilder.io/builder/features/nestable-slider-instance/
@@ -1533,131 +1445,426 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
 ---
 
-# Password Protection
+# Popup Builder
 
-Source: https://academy.bricksbuilder.io/builder/features/password-protection/
+Source: https://academy.bricksbuilder.io/builder/features/popup-builder/
 
-*Protect Bricks content with password gates, understand how the feature works, and customize the related templates and hooks.*
+*Build popups in Bricks with popup templates, template conditions, popup settings, interactions, limits, AJAX rendering, looping context, JavaScript helpers, and popup events.*
 
-Bricks 1.11.1 introduces a Bricks-native Password Protection feature, giving you a simple yet powerful way to secure content across your website without needing extra plugins.
+The Popup Builder lets you create fully custom popups in Bricks. A popup is a Bricks template with the template type **Popup**. Bricks renders the popup HTML on the front end, keeps it hidden by default, and opens or closes it through [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/) or JavaScript.
 
-Whether you want to lock down individual pages, posts, broader areas like custom post types, or even the entire website, you can create custom templates that control access with ease.
+Use popups for modals, newsletter forms, exit-intent offers, quick views, map info boxes, and contextual content in query loops.
 
-Customize the password entry experience, schedule when protection is active, and manage everything directly within Bricks.
+https://youtu.be/R9isNzCSO_A
 
-https://youtu.be/PJ5R_XOyfRo
+## Create a popup template {#create-popup-template}
+
+Create a new template and choose the **Popup** template type.
+
+![](https://academy.bricksbuilder.io/assets/popup-template-type.png)
+
+Save the template, then edit it with Bricks.
+
+Popup templates look different from normal page templates:
+
+- The canvas shows only the popup: the content box in the middle, over the dimmed backdrop.
+- Template Settings includes a **Popup** group next to **Conditions** and **Populate Content**.
+
+![](https://academy.bricksbuilder.io/assets/popup-template-type-screen.png)
+
+Build the popup body like any other Bricks layout: add sections, containers, forms, buttons, icons, images, or dynamic data to the canvas.
+
+## Popup availability and template conditions {#popup-template-conditions}
+
+Template conditions decide where Bricks renders a popup template. Open **Settings > Template Settings > Conditions** and choose the pages where the popup should be available.
+
+![](https://academy.bricksbuilder.io/assets/popup-condition.png)
+
+For example, a newsletter popup that can open from the global footer usually needs a condition such as Entire website. A product quick-view popup may only need to be available on shop or product archive pages.
+
+If a popup is not rendered on the current page, an interaction cannot open it because there is no popup element in the DOM. If a page has **Disable popups** enabled in Page Settings, Bricks does not render page popups.
+
+You can render multiple popup templates on the same page.
+
+## Popup settings {#popup-settings}
+
+Popup-specific settings are under **Settings > Template Settings > Popup**.
+
+![](https://academy.bricksbuilder.io/assets/popup-settings.png)
+
+Theme Styles also have a Popup control group for site-wide defaults. It covers the popup's styling, the backdrop, the content box and the breakpoint display. Behavior settings such as **Close on**, AJAX and the popup limit are only available in the template settings of each popup.
+
+The main popup settings include:
+
+- **Padding**: padding on the popup wrapper.
+- **Align main axis** and **Align cross axis**: position the popup content inside the viewport.
+- **Close on**: by default (placeholder **Backdrop & ESC**), a click on the backdrop and the ESC key both close the popup. Choose **Backdrop (Click)**, **ESC (Key)**, or **None** to change that.
+- **Z-index**: controls popup stacking.
+- **Scroll (body)**: allow the page body to scroll while the popup is open. If disabled, Bricks adds `no-scroll` to the body while the popup is open.
+- **Scroll to top**: scroll popup content to the top when opening.
+- **Disable auto focus**: prevent Bricks from focusing the first focusable element inside the popup.
+- **Disable auto focus on close**: prevent Bricks from moving focus back to the element that was focused before the popup opened.
+- **Info Box (Map)**: use this popup template as the info box of a map element.
+- **Fetch content via AJAX**: render popup content on demand instead of in the initial DOM.
+- **AJAX loader**: choose a loader animation and optional selector, color, and scale for AJAX popups.
+- **Breakpoints**: choose where the popup is allowed to display.
+- **Backdrop**: **Disable backdrop**, the backdrop **Background**, and its **Transition**.
+- **Content**: style the `.brx-popup-content` wrapper.
+- **Popup limit**: restrict how often the popup can open.
+
+On the front end, Bricks traps keyboard focus inside open popups, restores focus after closing, supports ESC/backdrop closing according to the **Close on** setting, and emits popup JavaScript events.
 
 > **Note**
 >
-> Password protection controls Bricks-rendered frontend output. For sensitive data, use stricter security controls such as proper authentication, authorization, and file access rules.
+> Clicking outside the popup or pressing ESC only closes the popup if the **Close on** setting includes that behavior. If you set Close on to None, add your own close interaction or JavaScript.
 
-## How to set up password protection
+## Popup interactions {#popup-interactions}
 
-1. Enable this feature under `Bricks > Settings > General > Password Protection` and save. The **Password protection** template type is only available while this setting is on.
-2. **Create a password protection template**
-  - From the WordPress dashboard, navigate to `Bricks > Templates` and create a new template.
-  - Under **Template type**, select **Password protection**.
-  - Bricks fills the empty template with a starting layout: a heading, a line of text, and a form with a password field and an **Unlock** button. The form already uses the **Unlock password protection** action.
-3. **Configure password protection settings**
-  - Click **Edit with Bricks** to customize the template.
-  - To access the password protection settings, go to `Settings > Template settings > Password protection`.
-  - Available settings include:
-    - **Password source:** Select how passwords are managed. Options are **Template password**, **Post password**, or **Template & post password**. See details on each method in the [password source options](#password-source-options) section below.
-    - **Password:** Set the password for template-wide protection. This field is only available if the **Password source** is set to **Template password** or **Template & post password**.
-    - **Disable for logged-in users:** Allow logged-in visitors to bypass the template password.
-    - **Schedule:** Schedule when the template password protection is active.
-      - **Start date:** Set the date and time when protection begins.
-      - **End date:** Set the date and time when protection ends.
+Further down the popup settings panel, the **Interactions** group lets the popup react to events. Popup template interactions use the same interaction system as elements, plus two popup-specific triggers:
 
-The older **Disable header**, **Disable footer**, and **Disable popups** controls are deprecated and should not be treated as ordinary controls for new password-protection templates.
+- **Show popup**: runs after this popup opens.
+- **Hide popup**: runs after this popup closes.
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings.png)
+Use these triggers when the popup itself should run follow-up actions, such as starting an animation, setting storage, or updating another element after the popup has opened or closed.
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings-group.png)
+> **Note**
+>
+> For **Hide popup**, target a CSS selector rather than the popup directly. The trigger runs after the popup has already closed.
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings-1.png)
+Most popups are opened by an interaction on another element. For example, add a Click interaction to a Button, set **Target** to Popup, select the popup template, and use **Show element**.
 
-4. **Set template conditions**
-  - Set [the template conditions](https://academy.bricksbuilder.io/builder/features/template-settings/#template-conditions) under `Settings > Template settings > Conditions` to define where this template applies.
-  - For more dynamic control, use the [`bricks/password_protection/is_active`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-is_active/) filter to customize when the template should be active or bypassed.
-  - Password protection does not restrict direct access to media files, even when the template applies to the entire website. The web server delivers uploaded files without loading WordPress, so anyone with a file URL can open it. Since Bricks 2.4.6, the **Media** post type is no longer offered in password protection template conditions. Existing conditions that already include it are kept.
+A common automatic popup uses **Content loaded**:
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-conditions.png)
+![](https://academy.bricksbuilder.io/assets/bricks-popup-builder-interaction-content-loaded-465x1024.png)
 
-5. **Add form element for unlocking**
-  - Add a **Form Element** to the password protection template.
-  - Add an **Unlock password protection** form action. This action will allow users to unlock the protected content by entering the correct password.
-  - Add a password field. In the form action settings, choose that password field. If no field is selected, Bricks uses the first password field in the form.
-  - You can customize the form action error message. The default error is `Incorrect password.`
+If no popup interaction exists on the popup itself and no other element interaction opens the popup, the popup stays hidden.
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-form-action.png)
+## Popup open and close lifecycle {#popup-lifecycle}
 
-Password protection templates have priority over other matching content templates. When an active password protection template matches the current page, Bricks renders that template as the content template until the visitor unlocks the content or the protection is otherwise bypassed.
+When Bricks opens a popup, it follows this front-end flow:
 
-With a wrong password, the form shows its error message and the page stays locked. With the correct template password, the form shows its success message, and about a second later the page reloads with the protected content.
+1. Resolve the popup element by template ID or element node.
+2. Check popup limits.
+3. Check popup breakpoint rules.
+4. Remove the `hide` class.
+5. Add `no-scroll` to the body unless body scroll is allowed.
+6. Fetch AJAX popup content if the popup is configured for AJAX.
+7. Insert AJAX content into `.brx-popup-content`, if content was fetched.
+8. Emit `bricks/ajax/popup/loaded`, only for AJAX content that was inserted.
+9. Emit `bricks/popup/open`.
+10. Increment the popup counters.
 
-## Password source options {#password-source-options}
+When Bricks closes a popup, it adds the `hide` class, removes `no-scroll` from the body if no other non-body-scroll popup is open, and emits `bricks/popup/close`.
 
-The behavior of the password protection feature depends on the selected **password source** option. Below are details on how each option works and instructions for setup:
+This lifecycle matters for custom code:
 
-### Template password
+- Listen to `bricks/ajax/popup/loaded` when you need newly fetched AJAX popup DOM to exist.
+- Listen to `bricks/popup/open` when you need the popup to be open.
+- Listen to `bricks/popup/close` when you need cleanup after close.
 
-Selecting **Template password** applies the password set in the template settings to all pages or posts that meet the template conditions. No further configuration is needed on individual posts. Simply:
+## Popup limit {#limit}
 
-- Set the password in `Settings > Template settings > Password protection > Password`.
-- Define the template conditions under `Settings > Template settings > Conditions` to specify where this template will apply.
+By default, a popup can open every time it is triggered. Use **Settings > Template Settings > Popup > Popup limit** to restrict how often it opens.
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-password.png)
+Bricks checks limits before opening the popup. Once a limit is reached, the popup does not open and the open event is not emitted.
 
-For any content matching these conditions, the password form will be automatically rendered, restricting access to those pages.
+The limit applies to every way of opening the popup: an automatic trigger, a click on a button, or `bricksOpenPopup()`. Use limits for popups that open on their own. A popup that a visitor opens with a button stops opening once its limit is reached.
 
-When a visitor enters the correct template password, Bricks stores a hashed password cookie named `brx_pp_` plus the WordPress cookie hash. The cookie is checked against the template password, so one unlock covers every page the template protects. The cookie is HTTP-only, uses the current SSL state, and expires after 10 days by default. You can customize the expiry with the [`bricks/password_protection/cookie_expires`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/) filter.
+There are four popup limit controls:
 
-### Post password
+| Limit type | Browser storage | Description |
+| --- | --- | --- |
+| Per page load | `window.brx_popup_{id}_total` | Resets after the page reloads. |
+| Per session | `sessionStorage.brx_popup_{id}_total` | Resets when the browser session/tab storage is cleared. |
+| Across sessions | `localStorage.brx_popup_{id}_total` | Persists until local storage is cleared. |
+| Show again after .. hours | `localStorage.brx_popup_{id}_lastShown` | Stores the last shown timestamp and waits the configured number of hours before allowing another open. |
 
-When **Post password** is selected, this template customizes the default WordPress password protection form but requires individual post-level password settings.
+![](https://academy.bricksbuilder.io/assets/bricks-1.6-popup-limit.png)
 
-To protect content using the **Post password** method:
+The page-load, session, and across-session counters increment each time the popup is successfully opened. The hour-based setting stores the last shown timestamp when the popup passes its limit check.
 
-1. Enable password protection on each post or page through the WordPress editor.
-2. Set a password directly on the individual post or page (or through quick edit).
-3. The template conditions will control where the custom password form appearance applies, but protection is managed at the post level.
+## Popup breakpoints {#popup-breakpoints}
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-wp-editor.png)
+Popup breakpoint settings control whether a popup is allowed to display at the current viewport width.
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-post-password.png)
+Bricks supports two modes:
 
-For post passwords, Bricks uses the WordPress password-protected post flow. The Bricks form posts to the WordPress `postpass` action, and WordPress decides whether the current post still requires a password. Template password, logged-in bypass, and schedule controls are not used when the source is **Post password**.
+- **Start display at breakpoint**: show the popup at or above the selected breakpoint width.
+- **Display on breakpoints**: show the popup only inside the selected breakpoint ranges.
 
-### Template & post password
+If the current viewport does not match the popup breakpoint rule, Bricks does not open the popup.
 
-The **Template & post password** option uses the template password by default. However, if an individual post password is set, it will take precedence.
+## Closing a popup {#closing-popup}
 
-Setup process:
+You can close a popup in several ways:
 
-1. Enter a password in **Password protection > Password**.
-2. Define template conditions as needed to apply the password protection across relevant content.
-3. For any posts with an individual password set, that password will override the template password.
+- Use the popup **Close on** setting for backdrop click and/or ESC.
+- Add a close icon or button inside the popup and give it a Hide element interaction targeting the popup.
+- Use a reusable close element that targets `.brx-popup`.
+- Call `bricksClosePopup()` from JavaScript.
 
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-and-post-password.png)
+### Example: Add popup close icon {#example-close-icon}
 
-This setup provides flexibility by allowing individual content to have unique passwords while maintaining general protection for all content under the template.
+Add an Icon element to your popup. Set its cursor to pointer under **Styles > Layout > Misc**.
 
-## Scheduling and bypass behavior
+> **Tip**
+>
+> An icon can't be reached with the keyboard. To make the close control keyboard accessible, use a Button element instead and set its **HTML tag** to `button`. Without a link, a Button element renders as a `span` by default.
 
-The schedule applies to template-password protection. If no schedule is enabled, template-password protection is active whenever the template conditions match. If a start date is set, protection starts after that time. If an end date is set, protection stops after that time. The Start date and End date controls are labeled UTC+0, so enter schedule times in UTC+0.
+Open the Icon element's Interactions panel and add:
 
-**Disable for logged-in users** bypasses template-password protection for any logged-in visitor. If the matched post is protected with a WordPress post password and this bypass is enabled through a template-password source, Bricks also skips the WordPress password requirement for logged-in users.
+- Trigger: Click
+- Target: Popup
+- Popup: the current popup
+- Action: Hide element
 
-If a password protection template has no template password and the source is not **Post password**, Bricks does not render the template as a password gate.
+![](https://academy.bricksbuilder.io/assets/popup-close-icon-interaction.png)
 
-## Template parts and popups
+If you want to reuse the same close icon in different popups, create it as a [Component](https://academy.bricksbuilder.io/builder/features/components/). Then use:
 
-Password protection templates can hide the normal header, footer, and popups through the deprecated **Disable header**, **Disable footer**, and **Disable popups** settings. These controls are kept for backwards compatibility.
+- Target: CSS selector
+- CSS selector: `.brx-popup`
+- Action: Hide element
 
-For new templates, prefer designing the password protection template itself as the complete gate the visitor should see. If an older template has those settings enabled, Bricks will remove the matching header/footer/popup template parts while the password protection template is active.
+![](https://academy.bricksbuilder.io/assets/popup-global-close-icon-interaction.png)
 
-### Password protection filters: {#filters}
+## JavaScript helper functions and events {#events-functions}
 
-- [/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/)
-- [/developer/hooks/filters/filter-bricks-password_protection-is_active/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-is_active/)
+Bricks exposes popup helper functions and custom events on the front end.
+
+### Open or close a popup via JavaScript {#popup-js-functions}
+
+Use `bricksOpenPopup` and `bricksClosePopup` to open or close Bricks popups.
+
+Both functions accept a popup template ID or a popup element node:
+
+```php
+bricksOpenPopup(3321)
+bricksClosePopup(3321)
+```
+
+```php
+const popup = document.querySelector('.brx-popup[data-popup-id="3321"]')
+
+bricksOpenPopup(popup)
+bricksClosePopup(popup)
+```
+
+### Example: Open popup by selector {#open-popup-by-selector}
+
+```php
+document.querySelectorAll('.brxe-heading, .my-custom-selector').forEach((el) => {
+  el.addEventListener('click', () => {
+    bricksOpenPopup(3321)
+  })
+})
+```
+
+### Listen to popup open or close events {#popup-js-events}
+
+Use `bricks/popup/open` and `bricks/popup/close` to run code when a popup opens or closes.
+
+<span id="bricks-popup-open-close-code"></span>
+
+```php
+document.addEventListener('bricks/popup/open', (event) => {
+  const popupId = event.detail.popupId
+  const popupElement = event.detail.popupElement
+
+  if (popupId == 3321) {
+    console.log('3321 popup is opened')
+  }
+})
+
+document.addEventListener('bricks/popup/close', (event) => {
+  const popupId = event.detail.popupId
+  const popupElement = event.detail.popupElement
+
+  if (popupId == 3321) {
+    console.log('3321 popup is closed')
+  }
+})
+```
+
+Use `event.detail.popupId` and `event.detail.popupElement`. The property is `detail`, not `details`.
+
+## Popup inside query loop {#query-loop}
+
+You can add a popup inside a query loop with the **Template** element. Inside the popup template, dynamic data can reference the current loop item.
+
+The example below shows a Quick View button inside a product query loop. The button uses an interaction to show the selected Quick View popup.
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.6-popup-inside-query-loop-1024x403.jpg)
+
+For Bricks 1.7.1 and newer, Bricks can build loop-specific popup HTML for query loop popups. For older versions, do not set the interaction on the Query Loop div itself; set it on an element inside the loop item.
+
+![](https://academy.bricksbuilder.io/assets/query-loop-popup-template-interaction-structure.png)
+
+<figcaption>
+
+Example layout structure to trigger a looping popup for Bricks versions earlier than 1.7.1
+
+</figcaption>
+
+### Example: Open a looping popup by query element ID and loop index {#open-looping-popup-by-query-element-id-and-loop-index}
+
+If a looping popup is already rendered on the page, you can target it by its query element ID and loop index:
+
+```php
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const queryId = 'vfiqrn'
+    const targetPopup = document.querySelector(
+      `.brx-popup[data-popup-loop="${queryId}"][data-popup-loop-index="7"]`
+    )
+
+    bricksOpenPopup(targetPopup)
+  }, 200)
+})
+```
+
+The small delay is useful in custom code elements because it gives Bricks frontend globals and popup markup time to initialize.
+
+## AJAX popup {#ajax}
+
+AJAX popups were introduced in Bricks 1.9.4. Enable **Fetch content via AJAX** when you want Bricks to keep the initial DOM lighter and fetch popup content only when the popup opens.
+
+This is especially useful for popups inside query loops, where rendering every popup's full content on initial page load can be expensive.
+
+![](https://academy.bricksbuilder.io/assets/ajax-popup-controls-in-popup-template.png)
+
+When AJAX is enabled:
+
+- The popup wrapper is rendered on the page.
+- `.brx-popup-content` starts empty outside the builder preview.
+- Bricks fetches the content from the REST endpoint when the popup opens.
+- Returned HTML and dynamic CSS are inserted into `.brx-popup-content`.
+- Additional nested popup HTML can be appended to the body if the AJAX content contains looping AJAX popups.
+
+AJAX popup rendering supports post, term, and user context. Dynamic data that does not have a stable object ID, such as some repeater rows, cannot always be resolved as an AJAX popup context.
+
+### Query loops inside AJAX popups (since 2.5) {#ajax-query-loops}
+
+Query loops inside an AJAX popup support **Load more**, **Infinite scroll** and AJAX pagination. Pagination links point to the page that opened the popup, not to the popup request, and query filters inside the popup keep working. The selected page is restored when the popup is reopened or the page is reloaded.
+
+Each popup query keeps its own post, term, or user context instead of inheriting the context of the page that opened it.
+
+### AJAX popup context settings {#ajax-context-settings}
+
+When an interaction opens a popup, Bricks exposes context controls for AJAX popups:
+
+![](https://academy.bricksbuilder.io/assets/context-controls-in-interactions-ui.png)
+
+Bricks tries to infer the current context automatically. Inside normal post, term, and user loops, this often works. In nested query loops, component instances, custom field repeaters, or more complex dynamic data setups, automatic context can be wrong or unavailable.
+
+Use these fields when dynamic data in the AJAX popup renders empty or from the wrong object:
+
+- **Context type**: Post, Term, or User.
+- **Context ID**: the object ID to render dynamic data against.
+
+You can use dynamic data such as `{post_id}`, `{term_id}`, or a custom field value that resolves to a post, term, or user ID.
+
+![](https://academy.bricksbuilder.io/assets/example-for-woo-product-quick-view-setup.png)
+
+<figcaption>
+
+A looping product quick-view popup structure in Bricks
+
+</figcaption>
+
+> **Note**
+>
+> Do not use a repeater row number as popup context. AJAX popup context expects an object Bricks can resolve, such as a post, term, or user.
+
+### Open an AJAX popup with context in JavaScript {#open-ajax-popup}
+
+Since Bricks 1.9.4, `bricksOpenPopup` accepts three parameters:
+
+- `object`: popup ID or popup element node.
+- `timeout`: timeout in milliseconds used by popup animation/counter logic.
+- `additionalParams`: AJAX popup context data.
+
+```php
+bricksOpenPopup(
+  1190,
+  0,
+  {
+    popupContextId: 668,
+    popupContextType: 'post'
+  }
+)
+
+bricksOpenPopup(
+  2350,
+  0,
+  {
+    popupContextId: 39,
+    popupContextType: 'term'
+  }
+)
+```
+
+For users, the Interactions panel usually handles these parameters. Use JavaScript when you are opening popups from custom scripts.
+
+### AJAX popup events {#ajax-events}
+
+AJAX popups emit three AJAX-specific events:
+
+- `bricks/ajax/popup/start`: emitted before the AJAX popup request is made.
+- `bricks/ajax/popup/end`: emitted after the AJAX popup request finishes.
+- `bricks/ajax/popup/loaded`: emitted after fetched popup content is inserted into the DOM.
+
+Each event uses `event.detail.popupId` and `event.detail.popupElement`.
+
+```php
+document.addEventListener('bricks/ajax/popup/loaded', (event) => {
+  const popupId = event.detail.popupId
+  const popupElement = event.detail.popupElement
+
+  if (popupId == 3321) {
+    console.log('3321 AJAX popup content DOM loaded')
+  }
+})
+```
+
+The AJAX popup open sequence is:
+
+1. `bricks/ajax/popup/start`
+2. `bricks/ajax/popup/end`
+3. `bricks/ajax/popup/loaded`
+4. `bricks/popup/open`
+
+`bricks/ajax/popup/loaded` only fires when AJAX content is inserted. Non-AJAX popups emit `bricks/popup/open` directly after opening.
+
+## Popup setup examples {#popup-setup-examples}
+
+### Example: Show popup when the mouse leaves the browser window {#example-mouse-leaves}
+
+After creating the popup template and layout, open **Settings > Template Settings > Popup**, scroll to Interactions, and add a **Mouse leave window** interaction that shows the popup.
+
+![](https://academy.bricksbuilder.io/assets/popup-builder-mouse-leave-open.png)
+
+For a real exit-intent popup, combine this with popup limits or browser storage conditions so the popup does not appear too often.
+
+### Example: Show popup before a date/time {#example-date-time}
+
+Template conditions decide where the popup template is available. Element Conditions can decide whether the popup content renders.
+
+To show a popup only before a specific date, add an [Element Condition](https://academy.bricksbuilder.io/builder/features/element-conditions/) to the outermost popup element.
+
+![](https://academy.bricksbuilder.io/assets/bricks-popup-builder-element-conditions-1536x624.png)
+
+If that condition is not fulfilled, Bricks does not render the popup content and skips the popup HTML. A trigger that targets that popup has no popup element to open on the page.
+
+### Example: Use popup open/close as triggers {#example-popup-open-close-trigger}
+
+Popup template interactions can react after the popup opens or closes.
+
+For example:
+
+1. Open **Settings > Template Settings > Popup > Interactions**.
+2. Add a **Show popup** trigger.
+3. Set the action to Browser storage: Count.
+4. Store a key such as `newsletter_popup_opened`.
+
+You can then use interaction conditions elsewhere to check that key and adjust page behavior.

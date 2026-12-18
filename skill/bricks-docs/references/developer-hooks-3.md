@@ -71,31 +71,6 @@ Section hook assignments use a separate condition evaluator from template scorin
 
 ---
 
-# Filter: bricks/support_masonry_element
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-support_masonry_element/
-
-*Filters the list of element names that support the Masonry layout option. By default, this includes section, container, block, and div.*
-
-Filters the list of element names that support the Masonry layout option. By default, this includes `section`, `container`, `block`, and `div`.
-
-## Parameters
-
-- `$element_names` (*array*): Array of element names (slugs) that support Masonry.
-
-## Example usage
-
-```php
-add_filter( 'bricks/support_masonry_element', function( $element_names ) {
-    // Enable Masonry support for a custom element
-    $element_names[] = 'my-custom-grid';
-
-    return $element_names;
-} );
-```
-
----
-
 # Filter: bricks/security_check_before_save/new_elements
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-security_check_before_save-new_elements/
@@ -120,6 +95,31 @@ add_filter( 'bricks/security_check_before_save/new_elements', function( $new_ele
 
     return $new_elements;
 }, 10, 2 );
+```
+
+---
+
+# Filter: bricks/support_masonry_element
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-support_masonry_element/
+
+*Filters the list of element names that support the Masonry layout option. By default, this includes section, container, block, and div.*
+
+Filters the list of element names that support the Masonry layout option. By default, this includes `section`, `container`, `block`, and `div`.
+
+## Parameters
+
+- `$element_names` (*array*): Array of element names (slugs) that support Masonry.
+
+## Example usage
+
+```php
+add_filter( 'bricks/support_masonry_element', function( $element_names ) {
+    // Enable Masonry support for a custom element
+    $element_names[] = 'my-custom-grid';
+
+    return $element_names;
+} );
 ```
 
 ---
@@ -227,30 +227,6 @@ add_filter( 'bricks/template_preview/supported_content_types', function( $types 
 
 ---
 
-# Filter: bricks/theme_style_name
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-theme_style_name/
-
-*Filters the name of the Theme Style used when generating the CSS file name. This allows you to sanitize or modify the name before it is used in the file system.*
-
-Filters the name of the Theme Style used when generating the CSS file name. This allows you to sanitize or modify the name before it is used in the file system.
-
-## Parameters
-
-- `$name` (*string*): The theme style name.
-- `$theme_style` (*array*): The theme style data array.
-
-## Example usage
-
-```php
-add_filter( 'bricks/theme_style_name', function( $name, $theme_style ) {
-    // Example: Prefix theme style file names
-    return 'custom-prefix-' . $name;
-}, 10, 2 );
-```
-
----
-
 # Filter: bricks/theme_styles/control_groups
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-theme_styles-control_groups/
@@ -275,6 +251,59 @@ add_filter( 'bricks/theme_styles/control_groups', function( $control_groups ) {
 
     return $control_groups;
 } );
+```
+
+---
+
+# Filter: bricks/theme_styles
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-theme_styles/
+
+*Filters the array of Theme Styles loaded from the database. This allows you to modify, add, or remove Theme Styles programmatically.*
+
+Filters the array of Theme Styles loaded from the database. This allows you to modify, add, or remove Theme Styles programmatically.
+
+## Parameters
+
+- `$styles` (*array*): Associative array of Theme Styles, where the key is the style name and the value is an array of style data.
+
+## Example usage
+
+```php
+add_filter( 'bricks/theme_styles', function( $styles ) {
+    // Example: Add a default property to all theme styles
+    foreach ( $styles as $key => $style ) {
+        if ( ! isset( $styles[ $key ]['settings']['typography'] ) ) {
+            $styles[ $key ]['settings']['typography'] = [ 'font-size' => '16px' ];
+        }
+    }
+
+    return $styles;
+} );
+```
+
+---
+
+# Filter: bricks/theme_style_name
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-theme_style_name/
+
+*Filters the name of the Theme Style used when generating the CSS file name. This allows you to sanitize or modify the name before it is used in the file system.*
+
+Filters the name of the Theme Style used when generating the CSS file name. This allows you to sanitize or modify the name before it is used in the file system.
+
+## Parameters
+
+- `$name` (*string*): The theme style name.
+- `$theme_style` (*array*): The theme style data array.
+
+## Example usage
+
+```php
+add_filter( 'bricks/theme_style_name', function( $name, $theme_style ) {
+    // Example: Prefix theme style file names
+    return 'custom-prefix-' . $name;
+}, 10, 2 );
 ```
 
 ---
@@ -308,31 +337,25 @@ add_filter( 'bricks/theme_styles/controls', function( $controls ) {
 
 ---
 
-# Filter: bricks/theme_styles
+# Filter: bricks/user_activation_email/content
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-theme_styles/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-user_activation_email-content/
 
-*Filters the array of Theme Styles loaded from the database. This allows you to modify, add, or remove Theme Styles programmatically.*
+*Filters the content for Bricks user activation emails.*
 
-Filters the array of Theme Styles loaded from the database. This allows you to modify, add, or remove Theme Styles programmatically.
+Filters the content for Bricks user activation emails.
 
 ## Parameters
 
-- `$styles` (*array*): Associative array of Theme Styles, where the key is the style name and the value is an array of style data.
+- `$content` (string): The email content.
+- `$user_id` (int): The user ID receiving the activation email.
 
 ## Example usage
 
 ```php
-add_filter( 'bricks/theme_styles', function( $styles ) {
-    // Example: Add a default property to all theme styles
-    foreach ( $styles as $key => $style ) {
-        if ( ! isset( $styles[ $key ]['settings']['typography'] ) ) {
-            $styles[ $key ]['settings']['typography'] = [ 'font-size' => '16px' ];
-        }
-    }
-
-    return $styles;
-} );
+add_filter( 'bricks/user_activation_email/content', function( $content, $user_id ) {
+    return $content;
+}, 10, 2 );
 ```
 
 ---
@@ -378,29 +401,6 @@ Filters the subject for Bricks user activation emails.
 ```php
 add_filter( 'bricks/user_activation_email/subject', function( $subject, $user_id ) {
     return '[Site access] Activate your account';
-}, 10, 2 );
-```
-
----
-
-# Filter: bricks/user_activation_email/content
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-user_activation_email-content/
-
-*Filters the content for Bricks user activation emails.*
-
-Filters the content for Bricks user activation emails.
-
-## Parameters
-
-- `$content` (string): The email content.
-- `$user_id` (int): The user ID receiving the activation email.
-
-## Example usage
-
-```php
-add_filter( 'bricks/user_activation_email/content', function( $content, $user_id ) {
-    return $content;
 }, 10, 2 );
 ```
 
@@ -478,24 +478,26 @@ add_filter( 'bricks/woocommerce/ajax_render_post_id', function( $post_id, $wc_pa
 
 ---
 
-# Filter: bricks/woocommerce/cart_proceed_label
+# Filter: bricks/woocommerce/dynamic_fragments/html
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-woocommerce-cart_proceed_label/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-woocommerce-dynamic_fragments-html/
 
-*Allows you to modify the text of the \"Proceed to checkout\" button in the WooCommerce Cart element.*
+*Filters rendered HTML for a WooCommerce dynamic fragment.*
 
-Allows you to modify the text of the "Proceed to checkout" button in the WooCommerce Cart element.
+Filters rendered HTML for a single WooCommerce dynamic fragment.
 
 ## Parameters
 
-- `$label` (string): The button text. Default is "Proceed to checkout".
+- `$html` (string): Rendered fragment HTML.
+- `$target` (array): The fragment target being rendered.
+- `$render_data` (array): Bricks render data used for the fragment.
 
 ## Example usage
 
 ```php
-add_filter( 'bricks/woocommerce/cart_proceed_label', function( $label ) {
-    return 'Go to Checkout';
-} );
+add_filter( 'bricks/woocommerce/dynamic_fragments/html', function( $html, $target, $render_data ) {
+    return $html;
+}, 10, 3 );
 ```
 
 ---
@@ -519,30 +521,6 @@ Filters WooCommerce dynamic fragments before Bricks returns the AJAX response.
 add_filter( 'bricks/woocommerce/dynamic_fragments/fragments', function( $fragments, $targets ) {
     return $fragments;
 }, 10, 2 );
-```
-
----
-
-# Filter: bricks/woocommerce/dynamic_fragments/html
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-woocommerce-dynamic_fragments-html/
-
-*Filters rendered HTML for a WooCommerce dynamic fragment.*
-
-Filters rendered HTML for a single WooCommerce dynamic fragment.
-
-## Parameters
-
-- `$html` (string): Rendered fragment HTML.
-- `$target` (array): The fragment target being rendered.
-- `$render_data` (array): Bricks render data used for the fragment.
-
-## Example usage
-
-```php
-add_filter( 'bricks/woocommerce/dynamic_fragments/html', function( $html, $target, $render_data ) {
-    return $html;
-}, 10, 3 );
 ```
 
 ---
@@ -589,6 +567,28 @@ Filters a generated WooCommerce predefined element payload before Bricks returns
 add_filter( 'bricks/woocommerce/predefined_elements/generated_payload', function( $response, $preset, $context ) {
     return $response;
 }, 10, 3 );
+```
+
+---
+
+# Filter: bricks/woocommerce/cart_proceed_label
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/bricks-woocommerce-cart_proceed_label/
+
+*Allows you to modify the text of the \"Proceed to checkout\" button in the WooCommerce Cart element.*
+
+Allows you to modify the text of the "Proceed to checkout" button in the WooCommerce Cart element.
+
+## Parameters
+
+- `$label` (string): The button text. Default is "Proceed to checkout".
+
+## Example usage
+
+```php
+add_filter( 'bricks/woocommerce/cart_proceed_label', function( $label ) {
+    return 'Go to Checkout';
+} );
 ```
 
 ---
@@ -1104,6 +1104,32 @@ add_filter( 'bricks/assets/generate_css_from_element', function( $element_names,
 
 ---
 
+# Filter: bricks/auth/custom_lost_password_redirect
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-auth-custom_lost_password_redirect/
+
+*This filter enables the modification of the redirect page ID for the lost password page.*
+
+This filter enables the modification of the redirect page ID for the lost password page.
+
+## Example Usage:
+
+```php
+add_filter( 'bricks/auth/custom_lost_password_redirect', function( $selected_lost_password_page_id ) {
+    return /* New lost password page ID */;
+});
+```
+
+**Parameters:**
+
+- `$selected_lost_password_page_id` (int|false): The ID of the custom lost password page if set, otherwise `false`.
+
+**Return:**
+
+- (int|false): The new custom lost password page ID or `false` to indicate no custom page is set.
+
+---
+
 # Filter: bricks//assets/load_webfonts
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-assets-load_webfonts/
@@ -1128,58 +1154,6 @@ add_filter( 'bricks/assets/load_webfonts', '__return_false' );
 ```
 
 If you use this filter to remove the embed of Google Fonts but you still like to use Google Fonts, just head to the [Google Fonts website](https://fonts.google.com/) and download the fonts you need. Then, add them manually to your website, using the [Custom Fonts](https://academy.bricksbuilder.io/builder/styling/custom-fonts/) screen.
-
----
-
-# Filter: bricks/auth/custom_login_redirect
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-auth-custom_login_redirect/
-
-*This filter allows customization of the redirect page ID for the login page.*
-
-This filter allows customization of the redirect page ID for the login page.
-
-## Example Usage:
-
-```php
-add_filter( 'bricks/auth/custom_login_redirect', function( $selected_login_page_id ) {
-    return /* New login page ID */;
-});
-```
-
-**Parameters:**
-
-- `$selected_login_page_id` (int|false): The ID of the custom login page if set; otherwise, `false`.
-
-**Return:**
-
-- (int|false): The custom page ID for login redirection, or `false` if no custom page is designated.
-
----
-
-# Filter: bricks/auth/custom_lost_password_redirect
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-auth-custom_lost_password_redirect/
-
-*This filter enables the modification of the redirect page ID for the lost password page.*
-
-This filter enables the modification of the redirect page ID for the lost password page.
-
-## Example Usage:
-
-```php
-add_filter( 'bricks/auth/custom_lost_password_redirect', function( $selected_lost_password_page_id ) {
-    return /* New lost password page ID */;
-});
-```
-
-**Parameters:**
-
-- `$selected_lost_password_page_id` (int|false): The ID of the custom lost password page if set, otherwise `false`.
-
-**Return:**
-
-- (int|false): The new custom lost password page ID or `false` to indicate no custom page is set.
 
 ---
 
@@ -1219,29 +1193,29 @@ In this example, the redirection URL changes based on the current URL path, allo
 
 ---
 
-# Filter: bricks/auth/custom_reset_password_redirect
+# Filter: bricks/auth/custom_login_redirect
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-auth-custom_reset_password_redirect/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-auth-custom_login_redirect/
 
-*This filter provides a way to change the redirect page ID for the reset password page.*
+*This filter allows customization of the redirect page ID for the login page.*
 
-This filter provides a way to change the redirect page ID for the reset password page.
+This filter allows customization of the redirect page ID for the login page.
 
 ## Example Usage:
 
 ```php
-add_filter( 'bricks/auth/custom_reset_password_redirect', function( $selected_reset_password_page_id ) {
-    return /* New reset password page ID */;
+add_filter( 'bricks/auth/custom_login_redirect', function( $selected_login_page_id ) {
+    return /* New login page ID */;
 });
 ```
 
 **Parameters:**
 
-- `$selected_reset_password_page_id` (int|false): The ID of the custom reset password page if set; otherwise, `false`.
+- `$selected_login_page_id` (int|false): The ID of the custom login page if set; otherwise, `false`.
 
 **Return:**
 
-- (int|false): The custom page ID for reset password redirection, or `false` if no custom page is specified.
+- (int|false): The custom page ID for login redirection, or `false` if no custom page is designated.
 
 ---
 
@@ -1268,6 +1242,70 @@ add_filter( 'bricks/auth/custom_registration_redirect', function( $selected_regi
 **Return:**
 
 - (int|false): The custom page ID for registration redirection, or `false` if no custom page is set.
+
+---
+
+# Filter: bricks/auth/custom_reset_password_redirect
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-auth-custom_reset_password_redirect/
+
+*This filter provides a way to change the redirect page ID for the reset password page.*
+
+This filter provides a way to change the redirect page ID for the reset password page.
+
+## Example Usage:
+
+```php
+add_filter( 'bricks/auth/custom_reset_password_redirect', function( $selected_reset_password_page_id ) {
+    return /* New reset password page ID */;
+});
+```
+
+**Parameters:**
+
+- `$selected_reset_password_page_id` (int|false): The ID of the custom reset password page if set; otherwise, `false`.
+
+**Return:**
+
+- (int|false): The custom page ID for reset password redirection, or `false` if no custom page is specified.
+
+---
+
+# Filter: bricks/body/attributes
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-body-attributes/
+
+*Filter the HTML attributes Bricks adds to the body tag on the frontend.*
+
+Filter to add HTML attributes to the `body` tag (@since 1.5).
+
+```php
+add_filter( 'bricks/body/attributes', function( $attributes ) {
+  // Add 'data-is-body' HTML attribute to footer with value 'y'
+  $attributes['data-is-body'] = 'y';
+
+  return $attributes;
+} );
+```
+
+---
+
+# Filter: bricks/builder/elements
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-builder-elements/
+
+*Determine which elements to use in Bricks by out-commenting the ones you don't want to use. There is a full example and list of all elements in the Bricks child.*
+
+Determine which elements to use in Bricks by out-commenting the ones you don't want to use. There is a full example and list of all elements in the Bricks child theme that you can customize to your requirements.
+
+```php
+add_filter( 'bricks/builder/elements', function( $elements ) {
+  // See Bricks child theme for a full list of all available elements
+  // var_dump( $elements ); // To see all available elements
+
+  return $elements;
+} );
+```
 
 ---
 
@@ -1311,44 +1349,6 @@ In this example, the filter modifies the default CodeMirror configuration to:
 **Return:**
 
 - *(array)*: The custom configuration array, applied alongside or in place of Bricks' defaults.
-
----
-
-# Filter: bricks/builder/elements
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-builder-elements/
-
-*Determine which elements to use in Bricks by out-commenting the ones you don't want to use. There is a full example and list of all elements in the Bricks child.*
-
-Determine which elements to use in Bricks by out-commenting the ones you don't want to use. There is a full example and list of all elements in the Bricks child theme that you can customize to your requirements.
-
-```php
-add_filter( 'bricks/builder/elements', function( $elements ) {
-  // See Bricks child theme for a full list of all available elements
-  // var_dump( $elements ); // To see all available elements
-
-  return $elements;
-} );
-```
-
----
-
-# Filter: bricks/body/attributes
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-body-attributes/
-
-*Filter the HTML attributes Bricks adds to the body tag on the frontend.*
-
-Filter to add HTML attributes to the `body` tag (@since 1.5).
-
-```php
-add_filter( 'bricks/body/attributes', function( $attributes ) {
-  // Add 'data-is-body' HTML attribute to footer with value 'y'
-  $attributes['data-is-body'] = 'y';
-
-  return $attributes;
-} );
-```
 
 ---
 
@@ -1604,6 +1604,30 @@ add_filter( 'bricks/content/attributes', function( $attributes ) {
 
 ---
 
+# Filter: bricks/content/html_after_begin
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-content-html_after_begin/
+
+*Available since version 1.6, this filter allows you to customize or insert HTML strings after main tag, before rendering bricks data.*
+
+Available since version 1.6, this filter allows you to customize or insert HTML strings after `main` tag, before rendering bricks data.
+
+```php
+add_filter( 'bricks/content/html_after_begin', function( $html_after_begin, $bricks_data, $attributes, $tag ) {
+
+    if ( $tag !== 'main' ) {
+      return $html_after_begin;
+    }
+
+    // Insert custom div after the main tag
+    $my_additional_html = '<div class="my_notification">This is my notification</div>';
+
+    return $html_after_begin . $my_additional_html;
+}, 10, 4 );
+```
+
+---
+
 # Filter: bricks/content/html_before_end
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-content-html_before_end/
@@ -1657,30 +1681,6 @@ add_filter( 'bricks/content/tag', function( $tag ) {
 
 ---
 
-# Filter: bricks/content/html_after_begin
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-content-html_after_begin/
-
-*Available since version 1.6, this filter allows you to customize or insert HTML strings after main tag, before rendering bricks data.*
-
-Available since version 1.6, this filter allows you to customize or insert HTML strings after `main` tag, before rendering bricks data.
-
-```php
-add_filter( 'bricks/content/html_after_begin', function( $html_after_begin, $bricks_data, $attributes, $tag ) {
-
-    if ( $tag !== 'main' ) {
-      return $html_after_begin;
-    }
-
-    // Insert custom div after the main tag
-    $my_additional_html = '<div class="my_notification">This is my notification</div>';
-
-    return $html_after_begin . $my_additional_html;
-}, 10, 4 );
-```
-
----
-
 # Filter: bricks/default_page_title
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-default_page_title/
@@ -1727,22 +1727,6 @@ Adding this code to your child theme will prevent Bricks from replacing these ta
 
 ---
 
-# Filter: bricks/dynamic_data/post_terms_separator
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-dynamic_data-post_terms_separator/
-
-*Programmatically set the post term separator like so:*
-
-Programmatically set the post term separator like so:
-
-```php
-add_filter( 'bricks/dynamic_data/post_terms_separator', function( $sep, $post, $taxonomy ) {
-  return ' : ';
-}, 10, 3 );
-```
-
----
-
 # Filter: bricks/dynamic_data/post_terms_links
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-dynamic_data-post_terms_links/
@@ -1763,6 +1747,22 @@ add_filter( 'bricks/dynamic_data/post_terms_links', function( $has_links, $post,
   // Disable links for my_custom_tax taxonomy
   return $taxonomy !== 'my_custom_tax';
 }, 10, 3);
+```
+
+---
+
+# Filter: bricks/dynamic_data/post_terms_separator
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-dynamic_data-post_terms_separator/
+
+*Programmatically set the post term separator like so:*
+
+Programmatically set the post term separator like so:
+
+```php
+add_filter( 'bricks/dynamic_data/post_terms_separator', function( $sep, $post, $taxonomy ) {
+  return ' : ';
+}, 10, 3 );
 ```
 
 ---
@@ -1985,6 +1985,37 @@ Also, replace `faqs` and `button_text` strings as applicable.
 
 ---
 
+# Filter: bricks/element/render_attributes
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-element-render_attributes/
+
+*Starting with Bricks 1.3.7 you may manipulate the HTML attributes of a given element using the following filter:*
+
+Starting with Bricks 1.3.7 you may manipulate the HTML** **attributes of a given element using the following filter:
+
+```php
+add_filter( 'bricks/element/render_attributes', function( $attributes, $key, $element ) {
+    if ( isset( $element->settings['my_setting'] )
+       && $element->settings['my_setting'] == 'xpto' ) {
+        $attributes[ $key ]['data-xpto'] = 'my data';
+    }
+
+    return $attributes;
+}, 10, 3 );
+```
+
+The filter callback receives 3 arguments:
+
+- `$attributes` - an associative array of the element attributes, grouped by the $key identifier
+- `$key` - the HTML element identifier to render attributes for
+- `$element` - the Bricks element object (since Bricks 1.5)
+
+Since Bricks 1.4, if you need to get access to the `$is_frontend` value (whether the element is rendering in the frontend or in the builder), please use the global function `bricks_is_frontend()`.
+
+Since Bricks 1.5, the `$settings` and `$name` arguments are deprecated. You may use the callback 3rd argument to get those: `$element->settings` and `$element->name`.
+
+---
+
 # Filter: bricks/element/settings
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-element-settings/
@@ -2040,37 +2071,6 @@ add_filter('bricks/element/settings', function( $settings, $element ) {
   return $settings;
 }, 10, 2);
 ```
-
----
-
-# Filter: bricks/element/render_attributes
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-element-render_attributes/
-
-*Starting with Bricks 1.3.7 you may manipulate the HTML attributes of a given element using the following filter:*
-
-Starting with Bricks 1.3.7 you may manipulate the HTML** **attributes of a given element using the following filter:
-
-```php
-add_filter( 'bricks/element/render_attributes', function( $attributes, $key, $element ) {
-    if ( isset( $element->settings['my_setting'] )
-       && $element->settings['my_setting'] == 'xpto' ) {
-        $attributes[ $key ]['data-xpto'] = 'my data';
-    }
-
-    return $attributes;
-}, 10, 3 );
-```
-
-The filter callback receives 3 arguments:
-
-- `$attributes` - an associative array of the element attributes, grouped by the $key identifier
-- `$key` - the HTML element identifier to render attributes for
-- `$element` - the Bricks element object (since Bricks 1.5)
-
-Since Bricks 1.4, if you need to get access to the `$is_frontend` value (whether the element is rendering in the frontend or in the builder), please use the global function `bricks_is_frontend()`.
-
-Since Bricks 1.5, the `$settings` and `$name` arguments are deprecated. You may use the callback 3rd argument to get those: `$element->settings` and `$element->name`.
 
 ---
 
@@ -2471,25 +2471,6 @@ add_filter( 'bricks/header/attributes', function( $attributes ) {
 
 ---
 
-# Filter: bricks/builder/i18n
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-i18n/
-
-*Place and customize the following filter to add translatable string to the builder.*
-
-Place and customize the following filter to add translatable string to the builder.
-
-```php
-add_filter( 'bricks/builder/i18n', function( $i18n ) {
-  // Example: Provide translatable string for element category 'custom'
-  $i18n['custom'] = esc_html__( 'Custom', 'bricks' );
-
-  return $i18n;
-} );
-```
-
----
-
 # Filter: bricks/is_layout_element
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-is_layout_element/
@@ -2532,6 +2513,25 @@ add_filter( 'bricks/link_css_selectors', function( $link_css_selectors ) {
 > **Note**
 >
 > If the theme styles link styles do not apply to your custom selectors, force the regeneration of the theme styles by changing and saving the link color, the padding, or the text decoration, for example. Your new selectors will then be available.
+
+---
+
+# Filter: bricks/builder/i18n
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-i18n/
+
+*Place and customize the following filter to add translatable string to the builder.*
+
+Place and customize the following filter to add translatable string to the builder.
+
+```php
+add_filter( 'bricks/builder/i18n', function( $i18n ) {
+  // Example: Provide translatable string for element category 'custom'
+  $i18n['custom'] = esc_html__( 'Custom', 'bricks' );
+
+  return $i18n;
+} );
+```
 
 ---
 

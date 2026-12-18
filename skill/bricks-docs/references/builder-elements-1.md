@@ -288,74 +288,6 @@ The following settings are only available when the icon is placed inside an Acco
 
 ---
 
-# Text basic
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text-basic/
-
-*The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that.*
-
-The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that doesn't require rich text formatting.
-
-## Settings
-
-- **Text** (textarea) - The text content to display. Select text on canvas to access the formatting toolbar for styling options like bold, italic, and links. Line breaks are rendered as `<br>` tags.
-
-- **HTML tag** (select) - The HTML tag to wrap the text content. Options: `div`, `p`, `span`, `figcaption`, `address`, `figure`, `custom`. Default: `div`.
-
-- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
-
-- **Link to** (link) - Make the entire text element clickable by adding a link.
-
-- **Words limit** (number) - Limit the number of words displayed. Minimum value: 1.
-
-- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
-
-> **Developer reference**
->
-> See the [Basic Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-basic/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Text Link
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text-link/
-
-*The Text Link element creates a clickable text link with optional icon and advanced styling options.*
-
-The Text Link element creates a clickable text link with optional icon and advanced styling options.
-
-## Settings
-
-- **Text** (text) - The link text to display. Default: "Text link".
-
-- **Link to** (link) - Configure the link URL, target, and attributes.
-
-### Icon
-
-- **Icon** (icon) - Add an icon to the link.
-
-- **Size** (number with units) - Icon size. Only available when an icon is selected.
-
-- **Width** (number with units) - Icon container width. Only available when an icon is selected.
-
-- **Height** (number with units) - Icon container height. Only available when an icon is selected.
-
-- **Color** (color) - Icon color (applies to icon font color and SVG fill). Only available when an icon is selected.
-
-- **Background color** (color) - Icon background color. Only available when an icon is selected.
-
-- **Border** (border) - Icon border styling. Only available when an icon is selected.
-
-- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`. Only available when an icon is selected.
-
-- **Gap** (number with units) - Space between the icon and text. Only available when an icon is selected.
-
-> **Developer reference**
->
-> See the [Text Link Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-link/) for the full JSON schema of this element's settings and controls.
-
----
-
 # Image
 
 Source: https://academy.bricksbuilder.io/builder/elements/basic/image/
@@ -523,6 +455,74 @@ Apply a mask to the image for creative shapes and effects:
 > **Developer reference**
 >
 > See the [Image Schema](https://academy.bricksbuilder.io/developer/schema/elements/image/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Text basic
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text-basic/
+
+*The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that.*
+
+The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that doesn't require rich text formatting.
+
+## Settings
+
+- **Text** (textarea) - The text content to display. Select text on canvas to access the formatting toolbar for styling options like bold, italic, and links. Line breaks are rendered as `<br>` tags.
+
+- **HTML tag** (select) - The HTML tag to wrap the text content. Options: `div`, `p`, `span`, `figcaption`, `address`, `figure`, `custom`. Default: `div`.
+
+- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
+
+- **Link to** (link) - Make the entire text element clickable by adding a link.
+
+- **Words limit** (number) - Limit the number of words displayed. Minimum value: 1.
+
+- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
+
+> **Developer reference**
+>
+> See the [Basic Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-basic/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Text Link
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text-link/
+
+*The Text Link element creates a clickable text link with optional icon and advanced styling options.*
+
+The Text Link element creates a clickable text link with optional icon and advanced styling options.
+
+## Settings
+
+- **Text** (text) - The link text to display. Default: "Text link".
+
+- **Link to** (link) - Configure the link URL, target, and attributes.
+
+### Icon
+
+- **Icon** (icon) - Add an icon to the link.
+
+- **Size** (number with units) - Icon size. Only available when an icon is selected.
+
+- **Width** (number with units) - Icon container width. Only available when an icon is selected.
+
+- **Height** (number with units) - Icon container height. Only available when an icon is selected.
+
+- **Color** (color) - Icon color (applies to icon font color and SVG fill). Only available when an icon is selected.
+
+- **Background color** (color) - Icon background color. Only available when an icon is selected.
+
+- **Border** (border) - Icon border styling. Only available when an icon is selected.
+
+- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`. Only available when an icon is selected.
+
+- **Gap** (number with units) - Space between the icon and text. Only available when an icon is selected.
+
+> **Developer reference**
+>
+> See the [Text Link Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-link/) for the full JSON schema of this element's settings and controls.
 
 ---
 

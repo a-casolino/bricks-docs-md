@@ -179,6 +179,8 @@ If you set the TTL to 10 minutes, the query result remains the same for the next
 
 However, do not turn on this option for multiple queries on the same page, as only the first one will be set as the archive main query. `(@since 1.8)`
 
+### Custom post type archive example {#custom-post-type-archive}
+
 Watch this example to build a custom post type archive with a main query loop and pagination:
 
 https://youtu.be/PeemZuvI3Fc
