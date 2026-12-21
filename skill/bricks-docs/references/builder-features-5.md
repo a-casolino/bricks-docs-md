@@ -1,472 +1,3 @@
-# Password Protection
-
-Source: https://academy.bricksbuilder.io/builder/features/password-protection/
-
-*Protect Bricks content with password gates, understand how the feature works, and customize the related templates and hooks.*
-
-Bricks 1.11.1 introduces a Bricks-native Password Protection feature, giving you a simple yet powerful way to secure content across your website without needing extra plugins.
-
-Whether you want to lock down individual pages, posts, broader areas like custom post types, or even the entire website, you can create custom templates that control access with ease.
-
-Customize the password entry experience, schedule when protection is active, and manage everything directly within Bricks.
-
-https://youtu.be/PJ5R_XOyfRo
-
-> **Note**
->
-> Password protection controls Bricks-rendered frontend output. For sensitive data, use stricter security controls such as proper authentication, authorization, and file access rules.
-
-## How to set up password protection
-
-1. Enable this feature under `Bricks > Settings > General > Password Protection` and save. The **Password protection** template type is only available while this setting is on.
-2. **Create a password protection template**
-  - From the WordPress dashboard, navigate to `Bricks > Templates` and create a new template.
-  - Under **Template type**, select **Password protection**.
-  - Bricks fills the empty template with a starting layout: a heading, a line of text, and a form with a password field and an **Unlock** button. The form already uses the **Unlock password protection** action.
-3. **Configure password protection settings**
-  - Click **Edit with Bricks** to customize the template.
-  - To access the password protection settings, go to `Settings > Template settings > Password protection`.
-  - Available settings include:
-    - **Password source:** Select how passwords are managed. Options are **Template password**, **Post password**, or **Template & post password**. See details on each method in the [password source options](#password-source-options) section below.
-    - **Password:** Set the password for template-wide protection. This field is only available if the **Password source** is set to **Template password** or **Template & post password**.
-    - **Disable for logged-in users:** Allow logged-in visitors to bypass the template password.
-    - **Schedule:** Schedule when the template password protection is active.
-      - **Start date:** Set the date and time when protection begins.
-      - **End date:** Set the date and time when protection ends.
-
-The older **Disable header**, **Disable footer**, and **Disable popups** controls are deprecated and should not be treated as ordinary controls for new password-protection templates.
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings.png)
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings-group.png)
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-settings-1.png)
-
-4. **Set template conditions**
-  - Set [the template conditions](https://academy.bricksbuilder.io/builder/features/template-settings/#template-conditions) under `Settings > Template settings > Conditions` to define where this template applies.
-  - For more dynamic control, use the [`bricks/password_protection/is_active`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-is_active/) filter to customize when the template should be active or bypassed.
-  - Password protection does not restrict direct access to media files, even when the template applies to the entire website. The web server delivers uploaded files without loading WordPress, so anyone with a file URL can open it. Since Bricks 2.4.6, the **Media** post type is no longer offered in password protection template conditions. Existing conditions that already include it are kept.
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-conditions.png)
-
-5. **Add form element for unlocking**
-  - Add a **Form Element** to the password protection template.
-  - Add an **Unlock password protection** form action. This action will allow users to unlock the protected content by entering the correct password.
-  - Add a password field. In the form action settings, choose that password field. If no field is selected, Bricks uses the first password field in the form.
-  - You can customize the form action error message. The default error is `Incorrect password.`
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-form-action.png)
-
-Password protection templates have priority over other matching content templates. When an active password protection template matches the current page, Bricks renders that template as the content template until the visitor unlocks the content or the protection is otherwise bypassed.
-
-With a wrong password, the form shows its error message and the page stays locked. With the correct template password, the form shows its success message, and about a second later the page reloads with the protected content.
-
-## Password source options {#password-source-options}
-
-The behavior of the password protection feature depends on the selected **password source** option. Below are details on how each option works and instructions for setup:
-
-### Template password
-
-Selecting **Template password** applies the password set in the template settings to all pages or posts that meet the template conditions. No further configuration is needed on individual posts. Simply:
-
-- Set the password in `Settings > Template settings > Password protection > Password`.
-- Define the template conditions under `Settings > Template settings > Conditions` to specify where this template will apply.
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-password.png)
-
-For any content matching these conditions, the password form will be automatically rendered, restricting access to those pages.
-
-When a visitor enters the correct template password, Bricks stores a hashed password cookie named `brx_pp_` plus the WordPress cookie hash. The cookie is checked against the template password, so one unlock covers every page the template protects. The cookie is HTTP-only, uses the current SSL state, and expires after 10 days by default. You can customize the expiry with the [`bricks/password_protection/cookie_expires`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/) filter.
-
-### Post password
-
-When **Post password** is selected, this template customizes the default WordPress password protection form but requires individual post-level password settings.
-
-To protect content using the **Post password** method:
-
-1. Enable password protection on each post or page through the WordPress editor.
-2. Set a password directly on the individual post or page (or through quick edit).
-3. The template conditions will control where the custom password form appearance applies, but protection is managed at the post level.
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-wp-editor.png)
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-post-password.png)
-
-For post passwords, Bricks uses the WordPress password-protected post flow. The Bricks form posts to the WordPress `postpass` action, and WordPress decides whether the current post still requires a password. Template password, logged-in bypass, and schedule controls are not used when the source is **Post password**.
-
-### Template & post password
-
-The **Template & post password** option uses the template password by default. However, if an individual post password is set, it will take precedence.
-
-Setup process:
-
-1. Enter a password in **Password protection > Password**.
-2. Define template conditions as needed to apply the password protection across relevant content.
-3. For any posts with an individual password set, that password will override the template password.
-
-![](https://academy.bricksbuilder.io/assets/bricks-password-protection-template-and-post-password.png)
-
-This setup provides flexibility by allowing individual content to have unique passwords while maintaining general protection for all content under the template.
-
-## Scheduling and bypass behavior
-
-The schedule applies to template-password protection. If no schedule is enabled, template-password protection is active whenever the template conditions match. If a start date is set, protection starts after that time. If an end date is set, protection stops after that time. The Start date and End date controls are labeled UTC+0, so enter schedule times in UTC+0.
-
-**Disable for logged-in users** bypasses template-password protection for any logged-in visitor. If the matched post is protected with a WordPress post password and this bypass is enabled through a template-password source, Bricks also skips the WordPress password requirement for logged-in users.
-
-If a password protection template has no template password and the source is not **Post password**, Bricks does not render the template as a password gate.
-
-## Template parts and popups
-
-Password protection templates can hide the normal header, footer, and popups through the deprecated **Disable header**, **Disable footer**, and **Disable popups** settings. These controls are kept for backwards compatibility.
-
-For new templates, prefer designing the password protection template itself as the complete gate the visitor should see. If an older template has those settings enabled, Bricks will remove the matching header/footer/popup template parts while the password protection template is active.
-
-### Password protection filters: {#filters}
-
-- [/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/)
-- [/developer/hooks/filters/filter-bricks-password_protection-is_active/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-is_active/)
-
----
-
-# Remote Components
-
-Source: https://academy.bricksbuilder.io/builder/features/remote-components/
-
-*Share Bricks components between sites, review their dependencies, and import updates from the Component Manager.*
-
-Remote Components let one Bricks site expose selected components and another Bricks site import them from the Component Manager. Use this for component libraries that you maintain across client sites, staging sites, or related projects.
-
-Remote Components are available in Bricks 2.4. Both sites need Bricks 2.4 or later for remote component browsing and dependency-complete imports.
-
-A remote import creates a local component. It does not keep a live connection to the source site, but Bricks records where the component came from so a later import can detect and apply source changes.
-
-## Before You Start
-
-You need:
-
-- A **source site** that contains the components you want to share.
-- A **destination site** where you want to import them.
-- A non-Plain WordPress permalink structure on the source site.
-- Permission to configure Bricks settings on both sites.
-- The required [builder permissions](#permissions) for the user importing the component.
-
-## 1. Expose Components on the Source Site
-
-On the source site:
-
-1. Go to **Bricks > Settings > Templates & components**.
-2. Under **My components**, enable **My components access**.
-3. If needed, choose components under **Exclude components**.
-4. Configure the shared **Remote access** controls.
-5. Save the settings.
-
-![Remote component access and shared remote access settings in Bricks](https://academy.bricksbuilder.io/assets/remote-components-source-access-settings.webp)
-
-### Exclude Components
-
-Components selected under **Exclude components** do not appear in the remote catalog.
-
-Bricks also blocks the import of any component that depends on an excluded component. For example, if a Card component contains an excluded Button component, the Card may appear in the catalog, but the destination site cannot import it until the Button is allowed or removed from the Card.
-
-### Restrict Remote Access
-
-The **Remote access** settings apply to both remote templates and remote components:
-
-- **Whitelist URLs** allows only the listed destination sites to connect. Enter one URL per line. Leave it empty to allow requests from any site that meets the other access requirements.
-- **Password protection** requires destination sites to send the same password. Use the password generator or enter your own value.
-
-Enabling **My components access** without a whitelist or password allows other Bricks sites that know the source URL to browse the exposed component catalog.
-
-## 2. Add the Source to the Destination Site
-
-On the destination site:
-
-1. Go to **Bricks > Settings > Templates & components**.
-2. Find **Remote libraries** and click **Add**.
-3. Enter the source site's full **URL**.
-4. Enter a **Name** to control how the source appears in the builder. This is optional.
-5. If the source uses password protection, enter its **Remote access** password.
-6. Save the settings.
-
-The same remote-library entry can provide templates, components, or both, depending on what the source site exposes.
-
-![A configured HappyFiles remote library on the destination Bricks site](https://academy.bricksbuilder.io/assets/remote-components-remote-library-settings.webp)
-
-## 3. Browse the Remote Component Library
-
-Open the builder, click the folder icon to open the [Builder Browser](https://academy.bricksbuilder.io/builder/features/builder-browser/), and select **Components**.
-
-Use the **Source** dropdown to switch from **My components** to a configured remote site. Remote libraries appear only when the current user has **Access remote components** permission.
-
-For a remote source, you can:
-
-- Search by component name.
-- Filter by category.
-- Switch between grid and list view.
-- Click **Refresh** to request the catalog again.
-- Click **Load more** when the catalog has additional pages.
-- View source-provided component thumbnails.
-
-![A HappyFiles remote component library open in the Bricks Builder Browser](https://academy.bricksbuilder.io/assets/remote-components-builder-browser.webp)
-
-If the source cannot be reached or does not support Remote Components, the Component Manager shows the returned source error instead of a component list.
-
-## 4. Review and Import a Component
-
-Click the import icon on a remote component. Bricks first inspects the package and opens a review for the component and any related design-system data.
-
-Save pending component, global class, global variable, and color changes before importing. Bricks blocks the import when these local changes are unsaved so it does not overwrite a newer in-memory design system with an older saved version.
-
-The review can include:
-
-- Nested components.
-- Global classes and their categories.
-- Global variables, their categories, and variables referenced by other variables.
-- Color palettes containing referenced colors.
-
-Matching local dependencies are skipped automatically. You can skip the Global classes, Global variables, or Color palettes step. The skipped group is not added. When you skip global classes, Bricks also removes those class assignments from the imported component. Review the component after using **Skip**.
-
-Referenced images hosted on the configured source site are downloaded to the destination Media Library when the importing user can upload files. Images from other hosts are left unchanged.
-
-![The Global classes step of the remote component import review](https://academy.bricksbuilder.io/assets/remote-components-import-review.webp)
-
-### Name Conflicts
-
-If an unrelated local component already has the same name, Bricks asks for a name for the imported component and suggests one based on the remote-source name. The local component is left unchanged.
-
-Nested components with conflicting names are renamed during the import. Their references are remapped to the imported local copies.
-
-### Previously Imported Components
-
-Bricks tracks each imported component by its remote source and remote component ID.
-
-- If the remote package is unchanged, Bricks reports that the component is already imported.
-- If the remote component or one of its nested components changed, the review marks the existing local copy for replacement.
-- Replacing a previously imported component keeps its local identity, so existing instances use the updated definition.
-
-Local components that merely share the same name are not treated as previous imports. Provenance, not the label, controls repeat-import behavior.
-
-After a successful import, Bricks returns to **My components**, refreshes the affected components and design-system data, and highlights the imported component.
-
-On a multisite installation configured to use main-site components, the import uses that shared component store instead of creating a separate child-site copy.
-
-Bricks validates the package before writing it and prevents concurrent remote imports. If an import fails after changes begin, Bricks restores the saved component and design-system data.
-
-## What Does Not Transfer Automatically
-
-The package includes the component graph and the referenced Bricks design-system data listed above. Some site-specific features need attention on the destination site.
-
-Bricks shows portability warnings when it detects items such as:
-
-- Query or Global Query settings.
-- Icons.
-- Executable code.
-- Dynamic data.
-- Custom fonts.
-- Element types that the destination site does not support.
-
-A warning does not always block the import. It tells you to verify the imported component against the destination site's plugins, content model, fonts, icon sets, queries, and code permissions.
-
-Code signatures from the source are not trusted. Bricks removes source signatures and runs imported code through the destination site's normal signing and code-permission flow. Users without code-execution permission receive redacted code-sensitive settings.
-
-### Missing Global Classes
-
-If a component references a global class ID that no longer exists on the source site, the review shows the missing ID and blocks the normal import.
-
-Fix the source component before trying again:
-
-1. Edit the component on the source site.
-2. Remove or replace the missing class reference.
-3. Save the component and design-system data.
-4. Refresh the remote library on the destination site.
-5. Import the component again.
-
-Skipping the Global classes step skips every class listed in that step, not only the missing class. Bricks removes those class assignments from the imported component.
-
-## Permissions
-
-Remote component operations combine separate [builder permissions](https://academy.bricksbuilder.io/builder/interface/builder-access/#components):
-
-| Task | Required permissions |
-| --- | --- |
-| See configured remote sources and browse their catalogs | **Access remote components** |
-| Import a component from a remote source | **Access remote components** and **Import/export components** |
-| Insert the imported local component onto a page | **Insert components** |
-| Insert a remote template that contains components | **Access remote templates**, **Insert templates**, **Access remote components**, **Import/export components**, and **Insert components** |
-| Save a remote template to My Templates when it contains components | **Access remote templates**, **Import/export templates**, **Access remote components**, and **Import/export components** |
-
-Administrators have full builder access. Other users need a custom builder capability with the permissions required for their workflow.
-
-## Troubleshooting
-
-### A Remote Site Is Missing From the Source Dropdown
-
-- Confirm the remote library is saved under **Bricks > Settings > Templates & components**.
-- Confirm the current user has **Access remote components** permission.
-- Reload the builder after saving the settings.
-
-### The Source Loads, but No Components Appear
-
-- Enable **My components access** on the source site.
-- Check whether the components are selected under **Exclude components**.
-- Confirm the destination URL matches the source whitelist exactly after URL normalization.
-- Confirm the destination has the current **Remote access** password.
-- Confirm both sites run Bricks 2.4 or later.
-
-### An Import Says the Component Depends on an Excluded Component
-
-Allow the nested dependency under **Exclude components**, or remove that nested component from the component you are sharing. Bricks will not create an incomplete component graph.
-
-### Bricks Asks You to Save Changes First
-
-Save the current component, class, variable, and color changes, then start the import again. If another import changed the saved design system while the review was open, inspect the component again to create a current import plan.
-
-For local component creation, properties, variants, slots, and instance behavior, see [Components](https://academy.bricksbuilder.io/builder/features/components/). For sharing templates between sites, see [Remote Templates](https://academy.bricksbuilder.io/builder/features/remote-templates/).
-
----
-
-# Remote Templates
-
-Source: https://academy.bricksbuilder.io/builder/features/remote-templates/
-
-*Connect Bricks sites, browse shared template libraries, and transfer templates with their component dependencies.*
-
-Remote Templates let you browse and insert templates from another Bricks installation without exporting and importing files manually.
-
-The workflow has two sides:
-
-- The **source site** exposes selected templates through its remote library.
-- The **destination site** adds that site under **Remote libraries** and accesses its templates from the Builder Browser.
-
-## 1. Expose Templates on the Source Site
-
-On the site that contains the templates:
-
-1. Go to **Bricks > Settings > Templates & components**.
-2. Under **My templates**, enable **My templates access**.
-3. Use **Exclude templates** to hide any templates that should not be shared.
-4. Configure the shared **Remote access** controls.
-5. Save the settings.
-
-![Bricks Templates and components settings with My templates access enabled and Exclude templates visible](https://academy.bricksbuilder.io/assets/bricks-settings-remote-templates-access.webp)
-
-The **Remote access** settings apply to remote templates and remote components:
-
-- **Whitelist URLs** restricts access to the listed destination sites. Enter one URL per line.
-- **Password protection** requires destination sites to provide the same password.
-
-If both fields are empty, any Bricks site that knows the source URL can request the templates exposed by **My templates access**.
-
-The source site's WordPress permalink structure must not be set to **Plain**.
-
-![](https://academy.bricksbuilder.io/assets/permalink-structure-not-plain-type-for-remote-templates-01.png)
-
-## 2. Add a Remote Site on the Destination Site
-
-On the site where you want to use the templates:
-
-1. Go to **Bricks > Settings > Templates & components**.
-2. Under **Remote libraries**, click **Add**.
-3. Enter the source site's full **URL**.
-4. Optionally enter a **Name**. Bricks shows this instead of the URL in source dropdowns.
-5. Enter the source site's **Remote access** password, if it uses one.
-6. Save the settings.
-
-You can add multiple remote sites. The same entry can provide templates, components, or both.
-
-![Remote libraries settings with Name, URL, and Password fields](https://academy.bricksbuilder.io/assets/bricks-settings-remote-libraries.webp)
-
-## 3. Browse Remote Templates
-
-Open the builder, click the folder icon, and select **Templates** in the [Builder Browser](https://academy.bricksbuilder.io/builder/features/builder-browser/).
-
-Choose the remote site under **Source**. You can search the library, filter its templates, switch between grid and list view, and use **Reload** to request the source again.
-
-The current user needs **Access remote templates** permission to see configured remote sites.
-
-![Builder Browser Templates view with HappyFiles selected as the remote source](https://academy.bricksbuilder.io/assets/bricks-browser-remote-templates.webp)
-
-## Insert a Remote Template
-
-Click **Insert** to add the template to the current canvas. The **Replace content** control decides whether Bricks replaces the current canvas or adds the template to it.
-
-Use **Import images** to download eligible template and component images to the destination Media Library. Leave it disabled to use placeholder images where the normal template import flow supports them.
-
-When the remote template includes related design-system data, Bricks may open additional reviews for theme styles, color palettes, variables, global classes, or Style Manager settings.
-
-Remote code signatures are not trusted. Bricks removes source signatures, and users without code-execution permission do not receive executable Code, SVG, or custom-query settings from the remote template.
-
-### Templates That Use Components
-
-In Bricks 2.4 and later, inserting a remote template also requests the components used by that template. The dependency package includes nested components and their referenced global classes, variable categories and variables, and color palettes.
-
-Bricks remaps the template to the imported local component and design-system IDs before inserting it. Save pending component, class, variable, and color changes before starting the insert.
-
-If a component from this source was imported before and changed remotely, Bricks asks whether to replace the local component before inserting the template. Replacing it updates the existing local component definition and its instances.
-
-If the template depends on a component excluded from remote access on the source site, Bricks blocks the dependency package instead of inserting an incomplete component graph.
-
-## Import to Templates
-
-Click **Import to templates** on a non-local template to save it into **My Templates** instead of inserting it directly onto the current canvas.
-
-For a configured Bricks remote site, Bricks first localizes supported component and design-system dependencies, then passes the template through the regular template import flow. The current user needs **Import/export templates** permission.
-
-## Compatibility With Older Remote Sites
-
-Bricks 2.4 introduces a versioned remote-library package for templates with component dependencies.
-
-When a configured source does not support that package protocol, Bricks falls back to the legacy Remote Templates response. The template can still use the older insertion workflow, but the legacy response does not provide the dependency-complete component package. Update the source site before sharing templates that use components.
-
-## Permissions
-
-Remote template operations use separate builder permissions:
-
-| Task                                                                 | Required permissions                                                                                                     |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| See configured remote sites                                          | **Access remote templates**                                                                                              |
-| Insert a remote template without component dependencies              | **Access remote templates** and **Insert templates**                                                                     |
-| Save a remote template under My Templates                            | **Access remote templates** and **Import/export templates**                                                              |
-| Insert a remote template with component dependencies                 | The insert permissions above, plus **Access remote components**, **Import/export components**, and **Insert components** |
-| Import a remote template with component dependencies to My Templates | The template import permissions above, plus **Access remote components** and **Import/export components**                |
-
-See [Builder Access & Capabilities](https://academy.bricksbuilder.io/builder/interface/builder-access/) for assigning these permissions.
-
-## Fetching and Caching
-
-Bricks keeps fetched template data outside the WordPress database. Remote template data can be cached in the builder browser for up to seven days per source. Use **Reload** when you need the source again before that cache expires.
-
-Remote-library capability checks and component catalogs use shorter server-side caches. In the Component Manager, **Refresh** bypasses those short caches and requests the source again.
-
-## Troubleshooting
-
-### A Remote Site Does Not Appear
-
-- Confirm the remote library row is saved under **Templates & components**.
-- Confirm the current user has **Access remote templates** permission.
-
-### A Remote Site Appears but Does Not Load
-
-Check the source site:
-
-- **My templates access** is enabled.
-- Permalinks are not set to **Plain**.
-- The destination site's URL is included under **Whitelist URLs**, when used.
-- The password saved on the destination matches **Remote access > Password protection**.
-- The expected templates are not selected under **Exclude templates**.
-
-### A Template With Components Cannot Be Inserted
-
-- Save pending component, class, variable, and color changes on the destination.
-- Confirm the user has the required component permissions.
-- Confirm every component dependency is available and not excluded on the source.
-- Update the source to Bricks 2.4 or later if it only supports the legacy template response.
-
-For the template library controls and local template actions, see [Template Library](https://academy.bricksbuilder.io/builder/features/template-library/).
-
----
-
 # Save Form Submissions
 
 Source: https://academy.bricksbuilder.io/builder/features/save-form-submissions/
@@ -632,22 +163,6 @@ For file fields, the Form Submissions table can link to files saved in the Media
 
 ---
 
-# Create Your Own Sidebars
-
-Source: https://academy.bricksbuilder.io/builder/features/sidebars/
-
-*Create and register sidebars for Bricks so widget areas can be placed and styled inside templates and layouts.*
-
-Bricks provides you with its own, built-in sidebar generator. Located in your WordPress dashboard under **Bricks > Sidebars** it lets you to create unlimited sidebars (widgetized areas).
-
-All you need to do is give your sidebar a name and description (optional), and click Create new sidebar.
-
-Once your custom sidebar is created go to **Appearance > Widgets** and drag and drop the widgets of your choice into your newly created sidebar.
-
-You can now add this newly created sidebar inside the builder by dragging the **Sidebar** element onto the canvas.
-
----
-
 # Search Criteria
 
 Source: https://academy.bricksbuilder.io/builder/features/search-criteria/
@@ -781,198 +296,160 @@ Weight scores are integer values with a minimum of 1. Matching scores are added 
 
 ---
 
-# Style Manager
+# Remote Templates
 
-Source: https://academy.bricksbuilder.io/builder/features/style-manager/
+Source: https://academy.bricksbuilder.io/builder/features/remote-templates/
 
-*Use Bricks Style Manager to manage theme styles, classes, variables, colors, spacing, and other design-system primitives in one place.*
+*Connect Bricks sites, browse shared template libraries, and transfer templates with their component dependencies.*
 
-The Style Manager is the central place in Bricks for managing design system primitives and reusable styling tools. It brings together theme styles, classes, variables, colors, scales, and imported CSS into a single interface inside the builder.
+Remote Templates let you browse and insert templates from another Bricks installation without exporting and importing files manually.
 
-Its purpose is to centralize styling decisions so you can change colors, spacing, typography, and layout rules in one place without hunting through different panels.
+The workflow has two sides:
 
-## What the style manager contains
+- The **source site** exposes selected templates through its remote library.
+- The **destination site** adds that site under **Remote libraries** and accesses its templates from the Builder Browser.
 
-The Style Manager is organized into eight tabs:
+## 1. Expose Templates on the Source Site
 
-1. Theme styles
-2. Classes
-3. Variables
-4. Colors
-5. Typography
-6. Spacing
-7. Framework
-8. Settings
+On the site that contains the templates:
+
+1. Go to **Bricks > Settings > Templates & components**.
+2. Under **My templates**, enable **My templates access**.
+3. Use **Exclude templates** to hide any templates that should not be shared.
+4. Configure the shared **Remote access** controls.
+5. Save the settings.
+
+![Bricks Templates and components settings with My templates access enabled and Exclude templates visible](https://academy.bricksbuilder.io/assets/bricks-settings-remote-templates-access.webp)
+
+The **Remote access** settings apply to remote templates and remote components:
+
+- **Whitelist URLs** restricts access to the listed destination sites. Enter one URL per line.
+- **Password protection** requires destination sites to provide the same password.
+
+If both fields are empty, any Bricks site that knows the source URL can request the templates exposed by **My templates access**.
+
+The source site's WordPress permalink structure must not be set to **Plain**.
+
+![](https://academy.bricksbuilder.io/assets/permalink-structure-not-plain-type-for-remote-templates-01.png)
+
+## 2. Add a Remote Site on the Destination Site
+
+On the site where you want to use the templates:
+
+1. Go to **Bricks > Settings > Templates & components**.
+2. Under **Remote libraries**, click **Add**.
+3. Enter the source site's full **URL**.
+4. Optionally enter a **Name**. Bricks shows this instead of the URL in source dropdowns.
+5. Enter the source site's **Remote access** password, if it uses one.
+6. Save the settings.
+
+You can add multiple remote sites. The same entry can provide templates, components, or both.
+
+![Remote libraries settings with Name, URL, and Password fields](https://academy.bricksbuilder.io/assets/bricks-settings-remote-libraries.webp)
+
+## 3. Browse Remote Templates
+
+Open the builder, click the folder icon, and select **Templates** in the [Builder Browser](https://academy.bricksbuilder.io/builder/features/builder-browser/).
+
+Choose the remote site under **Source**. You can search the library, filter its templates, switch between grid and list view, and use **Reload** to request the source again.
+
+The current user needs **Access remote templates** permission to see configured remote sites.
+
+![Builder Browser Templates view with HappyFiles selected as the remote source](https://academy.bricksbuilder.io/assets/bricks-browser-remote-templates.webp)
+
+## Insert a Remote Template
+
+Click **Insert** to add the template to the current canvas. The **Replace content** control decides whether Bricks replaces the current canvas or adds the template to it.
+
+Use **Import images** to download eligible template and component images to the destination Media Library. Leave it disabled to use placeholder images where the normal template import flow supports them.
+
+When the remote template includes related design-system data, Bricks may open additional reviews for theme styles, color palettes, variables, global classes, or Style Manager settings.
+
+Remote code signatures are not trusted. Bricks removes source signatures, and users without code-execution permission do not receive executable Code, SVG, or custom-query settings from the remote template.
+
+### Templates That Use Components
+
+In Bricks 2.4 and later, inserting a remote template also requests the components used by that template. The dependency package includes nested components and their referenced global classes, variable categories and variables, and color palettes.
+
+Bricks remaps the template to the imported local component and design-system IDs before inserting it. Save pending component, class, variable, and color changes before starting the insert.
+
+If a component from this source was imported before and changed remotely, Bricks asks whether to replace the local component before inserting the template. Replacing it updates the existing local component definition and its instances.
+
+If the template depends on a component excluded from remote access on the source site, Bricks blocks the dependency package instead of inserting an incomplete component graph.
+
+## Import to Templates
+
+Click **Import to templates** on a non-local template to save it into **My Templates** instead of inserting it directly onto the current canvas.
+
+For a configured Bricks remote site, Bricks first localizes supported component and design-system dependencies, then passes the template through the regular template import flow. The current user needs **Import/export templates** permission.
+
+## Compatibility With Older Remote Sites
+
+Bricks 2.4 introduces a versioned remote-library package for templates with component dependencies.
+
+When a configured source does not support that package protocol, Bricks falls back to the legacy Remote Templates response. The template can still use the older insertion workflow, but the legacy response does not provide the dependency-complete component package. Update the source site before sharing templates that use components.
+
+## Permissions
+
+Remote template operations use separate builder permissions:
+
+| Task                                                                 | Required permissions                                                                                                     |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| See configured remote sites                                          | **Access remote templates**                                                                                              |
+| Insert a remote template without component dependencies              | **Access remote templates** and **Insert templates**                                                                     |
+| Save a remote template under My Templates                            | **Access remote templates** and **Import/export templates**                                                              |
+| Insert a remote template with component dependencies                 | The insert permissions above, plus **Access remote components**, **Import/export components**, and **Insert components** |
+| Import a remote template with component dependencies to My Templates | The template import permissions above, plus **Access remote components** and **Import/export components**                |
+
+See [Builder Access & Capabilities](https://academy.bricksbuilder.io/builder/interface/builder-access/) for assigning these permissions.
+
+## Fetching and Caching
+
+Bricks keeps fetched template data outside the WordPress database. Remote template data can be cached in the builder browser for up to seven days per source. Use **Reload** when you need the source again before that cache expires.
+
+Remote-library capability checks and component catalogs use shorter server-side caches. In the Component Manager, **Refresh** bypasses those short caches and requests the source again.
+
+## Troubleshooting
+
+### A Remote Site Does Not Appear
+
+- Confirm the remote library row is saved under **Templates & components**.
+- Confirm the current user has **Access remote templates** permission.
+
+### A Remote Site Appears but Does Not Load
+
+Check the source site:
+
+- **My templates access** is enabled.
+- Permalinks are not set to **Plain**.
+- The destination site's URL is included under **Whitelist URLs**, when used.
+- The password saved on the destination matches **Remote access > Password protection**.
+- The expected templates are not selected under **Exclude templates**.
+
+### A Template With Components Cannot Be Inserted
+
+- Save pending component, class, variable, and color changes on the destination.
+- Confirm the user has the required component permissions.
+- Confirm every component dependency is available and not excluded on the source.
+- Update the source to Bricks 2.4 or later if it only supports the legacy template response.
+
+For the template library controls and local template actions, see [Template Library](https://academy.bricksbuilder.io/builder/features/template-library/).
 
 ---
 
-## Theme styles
+# Create Your Own Sidebars
 
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-canvas-preview-fullscreen-scaled.png)
+Source: https://academy.bricksbuilder.io/builder/features/sidebars/
 
-Theme Styles define global default styles for HTML elements and Bricks elements.
+*Create and register sidebars for Bricks so widget areas can be placed and styled inside templates and layouts.*
 
-Typical use cases include:
+Bricks provides you with its own, built-in sidebar generator. Located in your WordPress dashboard under **Bricks > Sidebars** it lets you to create unlimited sidebars (widgetized areas).
 
-- Base typography for headings and body text
-- Default button and form styles
-- Global colors and spacing
-- Responsive defaults
-- Global hover and focus states
+All you need to do is give your sidebar a name and description (optional), and click Create new sidebar.
 
-Theme Styles are condition-based. You can apply them to the entire site, specific templates, or specific pages. They support breakpoints and pseudo-classes, which makes them suitable for defining interaction behavior centrally.
+Once your custom sidebar is created go to **Appearance > Widgets** and drag and drop the widgets of your choice into your newly created sidebar.
 
-For more: [/builder/styling/theme-styles/](https://academy.bricksbuilder.io/builder/styling/theme-styles/)
-
-## Classes
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-class-manager-scaled.png)
-
-The Class Manager is used to create reusable CSS classes that can be applied to any element.
-
-Use classes when:
-
-- A style is reused across multiple elements
-- The style is not a global default
-- You want consistent reuse instead of copying values
-
-Classes can be organized into categories, locked, and filtered by usage and status.
-
-Theme Styles define defaults. Classes opt elements into specific behavior.
-
-For more: [/builder/styling/global-class-manager/](https://academy.bricksbuilder.io/builder/styling/global-class-manager/)
-
-## Variables
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-variable-manager-scaled.png)
-
-The Variable Manager is where you define CSS custom properties that act as design tokens.
-
-Variables are commonly used for:
-
-- Colors
-- Spacing values
-- Font sizes
-- Layout dimensions
-- Reusable numeric values
-
-Instead of repeating numbers, you reference variables using `var(--variable-name)`. Updating a variable updates every place where it is used.
-
-Variables can be imported from CSS or JSON, grouped into categories, and renamed.
-
-For more: [/builder/styling/global-variables-manager/](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/)
-
-## Colors
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-color-manager-scaled.png)
-
-The Color Manager builds structured color systems on top of CSS variables.
-
-Each color is stored as a variable and can optionally:
-
-- Have light and dark mode values
-- Generate shade and transparency variants
-- Generate utility classes
-
-For more: [/builder/features/color-manager/](https://academy.bricksbuilder.io/builder/features/color-manager/)
-
-## Typography
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-typography-scales-scaled.png)
-
-The Typography tab generates fluid type scales using CSS variables and `clamp()`.
-
-Instead of manually setting font sizes, you define:
-
-- A base size
-- A scale ratio
-- Minimum and maximum viewport widths
-
-From this, Bricks generates a set of variables that scale smoothly between mobile and desktop.
-
-Typography scales are useful when you want:
-
-- Consistent hierarchy
-- Responsive sizing without manual breakpoints
-- Fewer arbitrary font-size decisions
-
-You can use t-shirt sizing, numeric steps, or custom names. Since Bricks 2.5, **Numeric (reverse)** generates descending names such as `--h6` through `--h1`. In automatic mode with ratios greater than 1, smaller numbers correspond to larger generated sizes. Generated variables can be used directly or via utility classes.
-
-Manual mode allows overriding calculated values when precise control is required.
-
-For all scale controls and how to use the variables in a theme style, see [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/).
-
-## Spacing
-
-![Style Manager Spacing tab with a scale named Spacing: prefix space-, scale type T-shirt, baseline step m, minimum and maximum settings, and steps from space-2xs to space-4xl with their minimum and maximum values.](https://academy.bricksbuilder.io/assets/bricks-style-manager-spacing-scale.webp)
-
-The Spacing tab generates fluid spacing values for margins, padding, and gaps using the same scale-based system as typography.
-
-Each value is a CSS variable with a `clamp()` value that grows smoothly between small and large screens, so one variable can replace a padding value and its breakpoint overrides. Set the variables once in a theme style, for example on every section, to keep the spacing consistent across pages.
-
-You can generate utility classes such as `gap-m` or `p-l`, but only generate what you actually use.
-
-For creating a scale, adding steps and using the variables in a theme style, see [Fluid Spacing](https://academy.bricksbuilder.io/builder/styling/fluid-spacing/).
-
-## Framework
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-framework-importer-scaled.png)
-
-The Framework tab imports external CSS and converts it into Bricks classes & variables.
-
-It can:
-
-- Parse class rules
-- Extract variables from `:root`
-- Categorize styles by intent
-- Apply prefixes to avoid conflicts
-
-This is mainly useful for:
-
-- Migrating or importing CSS frameworks
-- Importing existing custom CSS stylesheets
-
-All imports can be manually reviewed before being added.
-
-## Settings
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-settings-scaled.png)
-
-The Settings tab controls how typography and spacing scales are generated, and which color mode is used by default.
-
-### Color mode
-
-- Light: always start in light mode
-- Dark: always start in dark mode
-- Auto: follow system preference
-
-### Scale configuration
-
-These settings affect typography and spacing:
-
-- HTML font-size for rem calculations
-- Minimum and maximum viewport widths
-
----
-
-## Interface controls and preview
-
-The Style Manager header includes a full-screen button and a toggle to show or hide the canvas preview per tab.
-
-The canvas preview shows the currently edited page and updates in real time as you make changes. It responds to breakpoint switching and can be resized.
-
----
-
-## Keyboard shortcuts
-
-You can switch between Style Manager tabs using number keys based on their position.
-
-The default shortcut to open or close Style Manager is:
-
-`CMD + .` (macOS)
-`CTRL + .` (Windows/Linux)
-
-In Bricks 2.5, change this combination under **Manage → Keyboard shortcuts**. Number-key tab navigation remains fixed. See [Keyboard Shortcuts](https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/).
+You can now add this newly created sidebar inside the builder by dragging the **Sidebar** element onto the canvas.
 
 ---
 
@@ -1183,6 +660,201 @@ Now select **Export** from the **Bulk Actions** dropdown, and click **Apply**:
 A ZIP file of your selected templates will be generated and downloaded onto your computer.
 
 This ZIP file contains all templates as individual JSON files. Either unzip it to import individual templates or import the entire ZIP file to bulk import all templates at once.
+
+---
+
+# Style Manager
+
+Source: https://academy.bricksbuilder.io/builder/features/style-manager/
+
+*Use Bricks Style Manager to manage theme styles, classes, variables, colors, spacing, and other design-system primitives in one place.*
+
+The Style Manager is the central place in Bricks for managing design system primitives and reusable styling tools. It brings together theme styles, classes, variables, colors, scales, and imported CSS into a single interface inside the builder.
+
+Its purpose is to centralize styling decisions so you can change colors, spacing, typography, and layout rules in one place without hunting through different panels.
+
+## What the style manager contains
+
+The Style Manager is organized into eight tabs:
+
+1. Theme styles
+2. Classes
+3. Variables
+4. Colors
+5. Typography
+6. Spacing
+7. Framework
+8. Settings
+
+---
+
+## Theme styles
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-canvas-preview-fullscreen-scaled.png)
+
+Theme Styles define global default styles for HTML elements and Bricks elements.
+
+Typical use cases include:
+
+- Base typography for headings and body text
+- Default button and form styles
+- Global colors and spacing
+- Responsive defaults
+- Global hover and focus states
+
+Theme Styles are condition-based. You can apply them to the entire site, specific templates, or specific pages. They support breakpoints and pseudo-classes, which makes them suitable for defining interaction behavior centrally.
+
+For more: [/builder/styling/theme-styles/](https://academy.bricksbuilder.io/builder/styling/theme-styles/)
+
+## Classes
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-class-manager-scaled.png)
+
+The Class Manager is used to create reusable CSS classes that can be applied to any element.
+
+Use classes when:
+
+- A style is reused across multiple elements
+- The style is not a global default
+- You want consistent reuse instead of copying values
+
+Classes can be organized into categories, locked, and filtered by usage and status.
+
+Theme Styles define defaults. Classes opt elements into specific behavior.
+
+For more: [/builder/styling/global-class-manager/](https://academy.bricksbuilder.io/builder/styling/global-class-manager/)
+
+## Variables
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-variable-manager-scaled.png)
+
+The Variable Manager is where you define CSS custom properties that act as design tokens.
+
+Variables are commonly used for:
+
+- Colors
+- Spacing values
+- Font sizes
+- Layout dimensions
+- Reusable numeric values
+
+Instead of repeating numbers, you reference variables using `var(--variable-name)`. Updating a variable updates every place where it is used.
+
+Variables can be imported from CSS or JSON, grouped into categories, and renamed.
+
+For more: [/builder/styling/global-variables-manager/](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/)
+
+## Colors
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-color-manager-scaled.png)
+
+The Color Manager builds structured color systems on top of CSS variables.
+
+Each color is stored as a variable and can optionally:
+
+- Have light and dark mode values
+- Generate shade and transparency variants
+- Generate utility classes
+
+For more: [/builder/features/color-manager/](https://academy.bricksbuilder.io/builder/features/color-manager/)
+
+## Typography
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-typography-scales-scaled.png)
+
+The Typography tab generates fluid type scales using CSS variables and `clamp()`.
+
+Instead of manually setting font sizes, you define:
+
+- A base size
+- A scale ratio
+- Minimum and maximum viewport widths
+
+From this, Bricks generates a set of variables that scale smoothly between mobile and desktop.
+
+Typography scales are useful when you want:
+
+- Consistent hierarchy
+- Responsive sizing without manual breakpoints
+- Fewer arbitrary font-size decisions
+
+You can use t-shirt sizing, numeric steps, or custom names. Since Bricks 2.5, **Numeric (reverse)** generates descending names such as `--h6` through `--h1`. In automatic mode with ratios greater than 1, smaller numbers correspond to larger generated sizes. Generated variables can be used directly or via utility classes.
+
+Manual mode allows overriding calculated values when precise control is required.
+
+For all scale controls and how to use the variables in a theme style, see [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/).
+
+## Spacing
+
+![Style Manager Spacing tab with a scale named Spacing: prefix space-, scale type T-shirt, baseline step m, minimum and maximum settings, and steps from space-2xs to space-4xl with their minimum and maximum values.](https://academy.bricksbuilder.io/assets/bricks-style-manager-spacing-scale.webp)
+
+The Spacing tab generates fluid spacing values for margins, padding, and gaps using the same scale-based system as typography.
+
+Each value is a CSS variable with a `clamp()` value that grows smoothly between small and large screens, so one variable can replace a padding value and its breakpoint overrides. Set the variables once in a theme style, for example on every section, to keep the spacing consistent across pages.
+
+You can generate utility classes such as `gap-m` or `p-l`, but only generate what you actually use.
+
+For creating a scale, adding steps and using the variables in a theme style, see [Fluid Spacing](https://academy.bricksbuilder.io/builder/styling/fluid-spacing/).
+
+## Framework
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-framework-importer-scaled.png)
+
+The Framework tab imports external CSS and converts it into Bricks classes & variables.
+
+It can:
+
+- Parse class rules
+- Extract variables from `:root`
+- Categorize styles by intent
+- Apply prefixes to avoid conflicts
+
+This is mainly useful for:
+
+- Migrating or importing CSS frameworks
+- Importing existing custom CSS stylesheets
+
+All imports can be manually reviewed before being added.
+
+## Settings
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-settings-scaled.png)
+
+The Settings tab controls how typography and spacing scales are generated, and which color mode is used by default.
+
+### Color mode
+
+- Light: always start in light mode
+- Dark: always start in dark mode
+- Auto: follow system preference
+
+### Scale configuration
+
+These settings affect typography and spacing:
+
+- HTML font-size for rem calculations
+- Minimum and maximum viewport widths
+
+---
+
+## Interface controls and preview
+
+The Style Manager header includes a full-screen button and a toggle to show or hide the canvas preview per tab.
+
+The canvas preview shows the currently edited page and updates in real time as you make changes. It responds to breakpoint switching and can be resized.
+
+---
+
+## Keyboard shortcuts
+
+You can switch between Style Manager tabs using number keys based on their position.
+
+The default shortcut to open or close Style Manager is:
+
+`CMD + .` (macOS)
+`CTRL + .` (Windows/Linux)
+
+In Bricks 2.5, change this combination under **Manage → Keyboard shortcuts**. Number-key tab navigation remains fixed. See [Keyboard Shortcuts](https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/).
 
 ---
 
@@ -1682,3 +1354,368 @@ You can also view the index of each element, and if an element is part of a quer
 Since Bricks 2.5, the Visual Grid Builder shows a notice when an item’s placement prevents reducing the number of columns or rows. Items causing the issue are highlighted in orange when identified.
 
 Move or resize those items to fit within the desired grid, then reduce the count again.
+
+---
+
+# Wireframe Templates
+
+Source: https://academy.bricksbuilder.io/builder/features/wireframe-templates/
+
+*Start from Bricks wireframe templates to speed up structure planning before you commit to final styling and content.*
+
+https://youtu.be/B53_o8GfpvQ
+
+## What are Wireframes
+
+Wireframes are premade layouts that allow you to build your templates and pages quickly and effortlessly.
+
+Focusing on structure, layout, and functionality. They contain minimal styling, use placeholder texts, and only represent the overall structure of a specific area on your website such as a section, grid, or card.
+
+Get an overview of all currently available wireframe templates: [https://templates.bricksbuilder.io/wireframes/](https://templates.bricksbuilder.io/wireframes/)
+
+Primarily intended for building new pages, but can also be used in existing websites.
+
+![](https://academy.bricksbuilder.io/assets/Wireframes-Sample-Page-Builder_4.jpg)
+
+Bricks wireframes are based on classes and variables to keep them as flexible, maintainable, and extensible as possible.
+
+In other words, most don't contain styles on the element ID (see [Styling: Classes, IDs and CSS variables](#styling-classes-ids-variables)), but almost every element is assigned a class.
+
+If you have never worked with classes or variables before, we recommend the following free courses and articles:
+
+- [https://www.youtube.com/watch?v=NtRmIp4eMjs](https://www.youtube.com/watch?v=NtRmIp4eMjs)
+- [https://www.youtube.com/playlist?list=PL4-IK0AVhVjOT2KBB5TSbD77OmfHvtqUi](https://www.youtube.com/playlist?list=PL4-IK0AVhVjOT2KBB5TSbD77OmfHvtqUi)
+- [https://css-tricks.com/a-complete-guide-to-custom-properties/](https://css-tricks.com/a-complete-guide-to-custom-properties/)
+- [https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties)
+
+- [/builder/styling/global-class-manager/](https://academy.bricksbuilder.io/builder/styling/global-class-manager/)
+- [/builder/styling/global-variables-manager/](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/)
+
+## Prerequisites
+
+Please enable the necessary settings to use the wireframes to their full extent.
+
+### Required settings
+
+**Bricks > Settings > General:**
+
+1. SVG Uploads (Administrator) must be activated
+2. Class Manager & Variable Manager not deactivated
+
+### Optional settings
+
+**Bricks > Settings > Performance:**
+
+1. Disable chaining element & global class
+
+**Bricks > Settings > WooCommerce:**
+
+1. Miscellaneous: Enable Bricks WooCommerce "Notice" element
+2. Products: Set Product badge "Sale" to percentage or text
+3. Ajax Add to cart: Enable AJAX add to cart
+
+## Types of wireframes
+
+By default, the wireframe templates are organised through **Template bundle**, **Template type**, and **Template tags**.
+
+Use these filters to find the most suitable wireframe template quickly.
+
+![](https://academy.bricksbuilder.io/assets/Wireframes-Sample-Page-Builder_5.jpg)
+
+### Template bundles
+
+Template bundles categorize templates by theme/topic.
+
+The **Blog** bundle, for instance, includes Article/Post layouts along with individual Article Cards, Article Sections, and Article Grids. Similarly, the **FAQs** bundle features individual (FAQ) accordions and FAQ sections.
+
+| **Bundle** |
+| --- |
+| 404 |
+| Avatars |
+| Blog |
+| Contact |
+| Content |
+| CTAs |
+| FAQs |
+| Features |
+| … |
+
+### Template Types
+
+A template type is assigned to each wireframe template. The template types are comparable to the [WordPress Template Hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/) and let WordPress know what kind of template it is (e.g., a single template for single posts, an archive, a WooCommerce cart, ...).
+
+Using [Template Conditions](https://academy.bricksbuilder.io/builder/features/template-settings/#template-conditions), you can specify in detail where and when most template types are displayed. Section templates are inserted manually unless you assign them to a hook; hook-injected Section templates can still use conditions.
+
+| **Type** |
+| --- |
+| Header |
+| Footer |
+| Single |
+| Section |
+| Archive |
+| Popup |
+| WooCommerce - Single Product |
+| WooCommerce - Account - Orders |
+| … |
+
+Additional information: [/builder/features/an-intro-to-templates/#template-types](https://academy.bricksbuilder.io/builder/features/an-intro-to-templates/#template-types)
+
+### Template Tags
+
+Template tags organize the templates according to their function.
+
+| **Tag** | **Tag Description** |
+| --- | --- |
+| Single | A single element or a small group of elements, such as a custom list, feature card, image/media groups, forms, intros, etc., that can be used anywhere. |
+| Grid | A layout grid, usually with CSS grid or flexbox, grouping single templates, e.g., feature cards. |
+| Section | A section usually contains one or more grid templates or individual layouts. |
+| Template | A fully functional template (see template types) such as a single post/product, archive, header, footer, 404, … |
+| Popup | A popup layout is, strictly speaking, a template, too, but it has its tag, so it’s easier to find |
+
+## Template structure and layout
+
+Most Bricks Wireframe templates have a modular structure, i.e., several templates are combined into one template. Imagine a section that contains a grid with various cards. This results in a total of three templates:
+
+1. A card template (tag "Single")
+2. A grid template (tag "Grid"), which contains the cards
+3. The section template (tag "Section"), which contains the grid template including cards
+
+Each of these templates is available as an individual template.
+
+For example, you can use the card in a different context or place the grid template with cards in a different section ("mix and match").
+
+### Example: "Feature Section 01"
+
+![](https://academy.bricksbuilder.io/assets/Wireframes-Sample-Page-Builder_3.jpg)
+
+"Feature Section 01" contains a total of three templates:
+
+1. Intro 01 (template tag "Single")
+2. Feature Grid 01 (template tag "Grid")
+3. Feature Card 01 (template tag "Single")
+
+In this case, all templates have the same index (01) because they were created within the same context. You may also see templates with different or no indexes, which is perfectly fine and doesn’t affect how you can use them.
+
+### Example: "Feature Section 04"
+
+If we take a closer look at "Feature Section 04", we can see that the "Content Wrapper" block has no index - "Media Group 04", on the other hand, does.
+
+This means that the content wrapper only applies to this template (Feature Section 04) and does not exist as a separate template. "Media Group 04", on the other hand, exists as a separate template and can, therefore, also be used in different places.
+
+![](https://academy.bricksbuilder.io/assets/Wireframes-Sample-Page-Builder_2.jpg)
+
+### When do I use a section template, and when do I use a grid?
+
+Each page of your website should be divided into sections.
+
+Sections represent, semantically speaking, a new topic. For example, your homepage could contain the following sections: Hero Section, Feature Section, About Us Section, and a CTA or Contact Section.
+
+Make sure to not place sections within sections.
+
+Grid templates are placed within sections. If they belong together thematically, you can put several grids in a section.
+
+A negative example is adding a blog post grid and a product grid to the same section. Both grids should be placed in a separate section because they make no semantic sense together.
+
+### Can I customize the templates and add additional elements or delete elements that are not needed?
+
+Of course, you can customize the templates and add or delete elements you don't need.
+
+It is best to save the customized template in your custom templates so that you can reuse it. If you import the template from the Template Library again, it will not contain the structural changes you have made. However, changes to imported classes or variables will persist across the site unless you delete or override them by re-importing the original class (more on that later).
+
+Remember that the templates are only a starting point and are by no means finished, complete, or 100% suitable for every project. You are welcome to add your own sections, grids, and single templates to adapt them to your project.
+
+## Styling: Theme Styles / CSS Variables / Color Palette Import
+
+When importing a wireframe, you will be asked whether you want to import the associated CSS variables, theme style, and color palette.
+
+### CSS Variables
+
+Since CSS variables are used almost exclusively, importing the variables is strongly recommended for the intended styling. When Bricks asks whether to import the associated variables, choose **Yes** for wireframes unless you intentionally want to map or recreate the variables yourself. You can choose **No** and continue the import, but the wireframe may not look as intended until those variables exist on your site.
+
+### Theme Style
+
+The theme style contains basic settings like responsive font sizes using the default 62.5% HTML font size, section padding, container width, gaps, and others. If you already use a custom theme style, transfer the settings to your theme style (if necessary) and leave the brxwireframes theme style as a reference without a condition. This way, you can always fall back on it in case of doubt. If you are not yet using a custom theme style, don't forget to assign a condition “entire website” to the wireframes theme style.
+
+### Color Palette
+
+In some templates it is necessary to use colors (e.g. for overlays, border-, background- or text-colors). For this purpose, we created 12 neutral color variables (--brxw-color-neutral-xxx), which are also available in a "Bricks Wireframes" color palette. We recommend importing the color palette, as this gives you a visual reference of the [existing variables](#styling-colors) and allows you to quickly assign the colors to other elements.
+
+## Styling: Classes, IDs and CSS variables {#styling-classes-ids-variables}
+
+As mentioned in the introduction, the Bricks wireframes are class- and variable-based to keep them as flexible, maintainable, and extendable as possible.
+
+All classes and CSS variables use `**brxw-**` as a prefix to prevent overlaps with existing classes and variables.
+
+Almost every element within a template is assigned at least one class whose naming convention is based on the [BEM ("Block Element Modifier") methodology](https://getbem.com/).
+
+**Blocks **are independent parent elements. An example could be a card, a menu, or a grid. Block classes only contain hyphens. *Example:* .brxw-article-card-01
+
+**Elements** are the child elements within a block. They are connected to the block by two underscores. *Example:* .brxw-article-card-01__title
+
+**Modifiers** are variants of a block or element that change the status or appearance. Modifiers are connected to the block or element by two hyphens.
+*Example:* .brxw-article-card-01--dark.
+
+Block, element, and modifier classes can be easily distinguished based on the spelling alone. However, it may be confusing that BEM uses the terms "block" and "element" just like Bricks. If you need clarification, just remember this: BEM Block classes can be used on all Bricks parent elements - it doesn't matter if the parent element is a Bricks block, div, section, container, nav menu, or icon list.
+
+BEM element classes are applied to Bricks elements within a BEM block, regardless of which Bricks elements you use.
+
+### Example: Article Card 01
+
+| **Block Class** | **Element Classes** |
+| --- | --- |
+| .brxw-article-card-01 | .brxw-article-card-01__body |
+|  | .brxw-article-card-01__title |
+|  | .brxw-article-card-01__taxonomy |
+|  | .brxw-article-card-01__text |
+|  | .brxw-article-card-01__footer |
+|  | .brxw-article-card-01__date |
+|  | .brxw-article-card-01__author |
+|  | .brxw-article-card-01__media-wrapper |
+|  | .brxw-article-card-01__media |
+
+### Important to know:
+
+- **Not all blocks must have children - they can exist independently**
+- **Blocks can have other blocks as children**
+*Example:* The section element in the “Article section 04 template” is an independent block (.brxw-article-section-04) and contains two different blocks: .brxw-intro-02 and .brxw-article-grid-04, which in turn have children.
+- **Elements cannot exist without a parent block.**
+*Example:* .brxw-intro-02__title cannot exist without its parent block .brxw-intro-02
+
+#### When do I style on the existing brxw-classes, when on custom classes, and when on the ID?
+
+You should consider carefully where and how often you want to insert the relevant template. There are different possibilities depending on this.
+
+For templates that are used multiple times (e.g., a section placed various times, cards in a loop, etc.), styling on classes (brxw- or custom) is preferable to ID styling, as the CSS ID must be unique and may, therefore, only occur once per page.
+
+##### Existing brxw-classes
+
+Styling on the existing brxw-classes is the standard method for giving the elements the desired styling. You can also adjust the values, such as the number of grid columns within the templates, to your needs - they are not set in stone.
+
+If you import the same template again from the Template Library elsewhere, it will automatically receive the same styling and the exact customizations that you have applied to the brxw-class.
+
+##### Custom classes
+
+In addition to the brxw-classes, you can add custom classes containing your custom styles. In most cases, this also makes it possible to overwrite the existing values of the brxw-classes.
+
+However, if you insert the same template elsewhere from the Template Library, you must add your custom classes manually, if desired. Alternatively, you can save the customized template including the custom classes in your templates to reuse it later.
+
+##### IDs
+
+Sometimes, you can use the ID to style your elements or to overwrite class styles.
+
+Imagine you place the same section template twice on your homepage. You select the section class and assign it a background color that applies to both sections accordingly. To "exceptionally" give the second section a different background color, you can style on the section ID to overwrite the class.
+
+**Remember:** IDs always have a higher specificity than classes. Accordingly, it is impossible to overwrite an ID style with a class but the other way around. If you re-import the same template from the Template Library, the section will not contain any ID styles but will include the changed class styles.
+
+#### Can I rename the existing classes?
+
+You can rename the `brxw-` classes if you wish. However, remember to do this for the block and contained element classes of the child elements, if available ([Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/)).
+
+If you import the same template again, it will use your class names and style changes. However, this also means you cannot re-import the original template unchanged.
+
+Suppose you want to retain the option of re-importing the original template **without** changes to the class name or styles. In that case, it is not enough to rename the classes, as they still have the same ID in the database, i.e., the same unique identifier. In this case, you would have to duplicate the classes ([Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/)) so that they each have a new, unique identifier, reassign them to the elements, and remove the "old" classes from the elements.
+
+#### I have accidentally deleted a brxw-class. Can I restore it?
+
+Yes. In the first step, look in the Class Manager’s trash (top right), and if the class is still there, you can restore it directly.
+
+If you have emptied the trash, you can simply re-import the template.
+
+In both cases, remember to reassign the class to the elements on which it is missing, as it will be removed from the elements as soon as it is deleted.
+
+### CSS variables
+
+If values are assigned to a `brxw-` class (or theme style settings), the values are defined as CSS variables, with few exceptions. You can find the variables and values in the [Global Variables Manager](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/).
+
+![](https://academy.bricksbuilder.io/assets/Variable-Manager.png)
+
+CSS variables offer the advantage of reusability, flexibility, and easy maintenance of styles, as they define central values that all elements in the CSS can use. For example, if you want to increase or decrease the gap of your grids, you only need to adjust the value of the variable `–brxw-grid-gap`. The change now affects every grid in which the variable is used.
+
+#### Variable categories
+
+The available variables cover essential areas such as CSS grids, font sizes, spacing, gaps, border radius, and others, which are sufficient for the "start" of a project. If you need additional categories or variables, you can create them as per your requirements in the variable manager.
+
+| **Variable Category** | **Examples** | **Purpose** |
+| --- | --- | --- |
+| Grids | –brxw-grid-1, –brxw-grid-2, …, –brxw-grid-12 | Used within CSS Grids to set the number of columns |
+| Spacing | –brxw-space-xs, –brxw-space-2xl, … | Used within margins, paddings, widths, heights, gaps, … |
+| Typography | –brxw-text-xs, –brxw-text-m, –brxw-text-2xl | 9 (fluid) font sizes from xs to 5xl |
+| … |  |  |
+
+#### Variable values
+
+The brxw-variables use [CSS clamp functions](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) for font sizes, spacing, and border-radius, which calculate the value based on a minimum, preferred, and maximum value depending on the viewport (minimum/maximum width). This has the advantage that you do not manually adjust the font size or padding in the mobile breakpoint, for example, as it is automatically adjusted (reduced or enlarged).
+
+As a basis for this calculation, the wireframe templates assume a minimum viewport of 320px, and a maximum viewport of 1440px, which should be a good starting point for typical websites.
+
+#### I already use a framework and CSS variables (e.g., ACSS, Frames, or CoreFramework). Can I continue to use my variables?
+
+Of course, you can continue to use your existing variables. However, remember that the values of your variables will probably differ from those of the brxw-variables.
+
+As there is a lot of overlap with other frameworks, you can use your existing variables as the brxw-variable value. This allows you to adapt the wireframe templates to your existing layout and spacing without editing each template.
+
+##### Example ACSS
+
+| **ACSS Variable** | **brxw-Variable** | **Extended brxw-variable** |
+| --- | --- | --- |
+| --container-gap: var(--space-xl) | --brxw-container-gap: var(--brxw-space-2xl) | –brxw-container-gap: var(--container-gap) |
+| --grid-gap: var(--space-l) | --brxw-grid-gap: var(--brxw-space-l) | –brxw-grid-gap: var(--grid-gap) |
+| –space-m: clamp(2rem, calc(1.09375vw + 1.65rem), 3.4rem) | –brxw-space-m: clamp(1.6rem, calc(0.36vw + 1.49rem), 2rem) | –brxw-space-m: var(--space-m) |
+| –h2: clamp(2.592rem, calc(1.725vw + 2.04rem), 4.8rem) | –brxw-text-fluid-3xl: clamp(2.56rem, calc(1.04vw + 2.23rem), 3.73rem) | –brxw-text-3xl: var(--h2) |
+| … |  |  |
+
+##### Example Core Framework
+
+| **Core Framework Variable** | **brxw-Variable** | **Extended brxw-Variable** |
+| --- | --- | --- |
+| --space-m:clamp(1.6rem, calc(1.11vw + 1.24rem), 2.8rem) | --brxw-space-m: clamp(1.6rem, calc(0.36vw + 1.49rem), 2rem) | –brxw-space-m: var(--space-m) |
+| --radius-m: clamp(1rem, calc(-0.19vw + 1.26rem), 1.2rem) | –brxw-radius-m: clamp(1rem, calc(-0.18vw + 1.26rem), 1.2rem) | –brxw-radius-m: var(--radius-m) |
+| … |  |  |
+
+##### Custom responsive variable values (clamp)
+
+If you want to use other viewport sizes (instead of 320px min, 1440px max), all variable values that use clamp /Fluid Typography, Spacing, Radius) must/should be customized/regenerated.
+
+We do not recommend doing this manually (unless you are a math genius). Instead, you can use the built-in **Fluid Typography Scale Generator** located in the Variable Manager to create new text or spacing variables. The radius variables were created with CoreFramework (free) because they are not based on a base value but should have individual min and max values.
+
+![](https://academy.bricksbuilder.io/assets/Fluid-Variables.png)
+
+Alternatively, you can use generators that provide you with the ready-made clamp functions. Depending on which generator you use, you can adjust the variable name/prefix directly in the generator, or you have to do this later in a code editor of your choice.
+
+All generators mentioned are currently (September 2025) free of charge and are not affiliated or connected with Bricks:
+
+1. [fluid-type-scale.com](https://www.fluid-type-scale.com/calculate?minFontSize=16&minWidth=320&minRatio=1.25&maxFontSize=18&maxWidth=1440&maxRatio=1.333&steps=xs,s,m,l,xl,2xl,3xl,4xl,5xl&baseStep=m&prefix=brxw-text&useContainerWidth=false&includeFallbacks=false&useRems=true&remValue=10&decimals=2&previewFont=Inter&previewText=Almost+before+we+knew+it,+we+had+left+the+ground&previewWidth=1280)
+2. [utopia.fyi](https://utopia.fyi/type/calculator/?c=320,16,1.25,1440,18,1.333,4,2,&s=0.75%7C0.5%7C0.25,1.5%7C2%7C3%7C4%7C6,s-l&g=s,l,xl,12)
+3. [coreframework.com](https://coreframework.com)
+
+## Styling: Color Palettes {#styling-colors}
+
+Most wireframes do not contain any colors unless absolutely necessary or beneficial (e.g., overlays, borders, backgrounds, text-colors). For this purpose, we have created a neutral color palette (shades of grey) with 12 color-steps from light to dark, which can be imported during template import.
+
+The colors are defined in CSS variables, located in the Variable Manager (--brxw-color-neutral-25, --brxw-color-neutral-50, --brxw-color-neutral-100, ..., --brxw-color-neutral-950) and can be adjusted there. If you don't want to use any predefined colors at all, delete the color variables from the variable manager.
+
+There are various free generators for creating custom color palettes (to add primary or secondary colors, or change the existing neutral color values). We have had good experiences with these generators, for example:
+
+- [https://components.ai/color-scale/rnjyBVIn24NiNNH0ob2W](https://components.ai/color-scale/rnjyBVIn24NiNNH0ob2W)
+- [https://uicolors.app/create](https://uicolors.app/create)
+
+## Custom CSS / JS / Code
+
+### Custom CSS
+
+We try to avoid custom CSS. However, some layouts or customizations would not be possible without it.
+
+### Custom JS / Code
+
+Custom JS or PHP is only used if the use case requires it. We've commented the code used in as much detail as possible. When using a template with a Code element, remember to enable code execution and sign the code.
+
+## Frequently asked questions
+
+- **Why are there no wireframes for Category X or Y?**
+  - Bricks is designed to give you the flexibility to create exactly what you need. New wireframes may be added over time, but you can also create your own wireframes for any category or design.
+- **Can I request new wireframes?**
+  - Of course! We’re always open to hearing your ideas. While we can't guarantee every suggestion will be implemented, your input helps us better understand what’s important to the community. Feel free to contact us by email (subject: "Wireframes") or share your suggestions in the forum under the Feature Requests/Improvements category (prefix your title with "Wireframes").
+- **Who can I contact if I have found a potential bug?**
+  - Please contact us by email (subject "Wireframes") or create a new report in the forums bugs category (title prefix: "Wireframes"). Please tell us the name of the template and the issue in as much detail as possible.
+
+Happy wireframing!

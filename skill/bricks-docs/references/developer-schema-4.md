@@ -247,15 +247,15 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Filter - Datepicker Schema
+# Filter - Checkbox Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-datepicker/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-checkbox/
 
-*Schema for Bricks Filter - Datepicker element*
+*Schema for Bricks Filter - Checkbox element*
 
 | Property | Value |
 |---|---|
-| `name` | filter-datepicker |
+| `name` | filter-checkbox |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -273,32 +273,67 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-datepi
 | `fieldProvider` | select | Provider | — |
 | `customFieldKey` | text | Meta key | — |
 | `fieldCompareOperator` | select | Compare | — |
+| `fieldCompareType` | select | Compare type | — |
 | `wpPostField` | select | Field | — |
 | `wpUserField` | select | Field | — |
 | `wpTermField` | select | Field | — |
+| `filterTaxonomy` | select | Taxonomy | — |
 | `filterTaxonomyOrderBy` | select | Order by | — |
 | `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
 | `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
 | `filterTermInclude` | select | filterTermInclude | — |
 | `filterTermExclude` | select | filterTermExclude | — |
 | `filterTermTopLevel` | checkbox | Top level terms only | — |
+| `filterIncludeChildrenCount` | checkbox | Count | — |
+| `filterHierarchical` | checkbox | Hierarchical | — |
+| `filterAutoCheckChildren` | checkbox | Auto toggle child terms | — |
+| `filterHierarchyCollapsible` | checkbox | Enable expand/collapse | — |
+| `filterHierarchyShowExpanded` | checkbox | Show expanded | — |
+| `filterHierarchyExpandIcon` | icon | Expand icon | — |
+| `filterHierarchyCollapseIcon` | icon | Collapse icon | — |
+| `filterHierarchyIconTypography` | typography | Icon typography | `font` on `.brx-hierarchy-toggle, .brx-hierarchy-toggle-spacer` |
+| `filterHierarchyIconGap` | number | Icon gap | `--brx-hierarchy-toggle-gap` |
+| `filterChildIndentation` | text | Indent | — |
+| `filterChildIndentationGap` | number | Indent | `margin-inline-start` on `[class*="depth-"]:not([class*="depth-0"])` |
+| `filterMultiLogic` | select | Multiple options | — |
+| `filterGroupLabel` | text | Group label | — |
+| `filterHideEmpty` | checkbox | Hide empty | — |
+| `filterHideCount` | checkbox | Hide count | — |
+| `filterCountNoBracket` | checkbox | Hide count bracket | — |
+| `labelMapping` | select | Label | — |
+| `customLabelMapping` | repeater | Label | — |
+| `populatedOptionsOrderBy` | select | Order by | — |
+| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
+| `displayMode` | select | Mode | — |
+| `optionsGap` | number | Option | `--brx-options-gap` |
+| `buttonOptionsGap` | number | Option | `--brx-btn-options-gap` |
+| `optionsTypography` | typography | Option | `font` on `.brx-option-text` |
+| `countAlignEnd` | checkbox | Count | — |
+| `countTypography` | typography | Count | `font` on `.brx-option-count` |
+| `buttonSize` | select | Size | — |
+| `buttonStyle` | select | Style | — |
+| `buttonCircle` | checkbox | Circle | — |
+| `buttonOutline` | checkbox | Outline | — |
+| `buttonBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button` |
+| `buttonBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button` |
+| `buttonTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button` |
+| `buttonActiveBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `buttonActiveBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `buttonActiveTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button.brx-option-active` |
 | `filterActivePrefix` | text | Prefix | — |
 | `filterActiveSuffix` | text | Suffix | — |
 | `filterActiveTitle` | text | Title | — |
+| `limitOptions` | number | Visible options limit | — |
+| `showMoreText` | text | Show more | — |
+| `showLessText` | text | Show less | — |
+| `showMoreButtonSize` | select | Size | — |
+| `showMoreButtonStyle` | select | Style | — |
+| `showMoreButtonCircle` | checkbox | Circle | — |
+| `showMoreButtonOutline` | checkbox | Outline | — |
+| `showMoreButtonBackgroundColor` | color | Background color | `background-color` on `.brx-show-more-less-button` |
+| `showMoreButtonBorder` | border | Border | `border-color` on `.brx-show-more-less-button` |
+| `showMoreButtonTypography` | typography | Typography | `font` on `.bricks-button.brx-show-more-less-button` |
 | `filterDefaultValue` | text | Default value | — |
-| `filterDefaultMin` | text | Start date | — |
-| `filterDefaultMax` | text | End date | — |
-| `enableTime` | checkbox | Enable time | — |
-| `isDateRange` | checkbox | Date range | — |
-| `customFieldEndKey` | text | End date meta key | — |
-| `useMinMax` | checkbox | Min/max date | — |
-| `placeholder` | text | Placeholder | — |
-| `placeholderTypography` | typography | Placeholder typography | `font` on `input::placeholder` |
-| `l10n` | text | Language | — |
-| `dateFormat` | text | Datepicker format | — |
-| `icon` | icon | Icon | — |
-| `iconColor` | color | Icon color | `color` on `.icon` |
-| `iconSize` | number | Icon size | `font-size` on `.icon` |
 
 ## Inherited CSS controls
 
@@ -388,15 +423,15 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Filter - Checkbox Schema
+# Filter - Datepicker Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-checkbox/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-datepicker/
 
-*Schema for Bricks Filter - Checkbox element*
+*Schema for Bricks Filter - Datepicker element*
 
 | Property | Value |
 |---|---|
-| `name` | filter-checkbox |
+| `name` | filter-datepicker |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -414,67 +449,32 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-checkb
 | `fieldProvider` | select | Provider | — |
 | `customFieldKey` | text | Meta key | — |
 | `fieldCompareOperator` | select | Compare | — |
-| `fieldCompareType` | select | Compare type | — |
 | `wpPostField` | select | Field | — |
 | `wpUserField` | select | Field | — |
 | `wpTermField` | select | Field | — |
-| `filterTaxonomy` | select | Taxonomy | — |
 | `filterTaxonomyOrderBy` | select | Order by | — |
 | `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
 | `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
 | `filterTermInclude` | select | filterTermInclude | — |
 | `filterTermExclude` | select | filterTermExclude | — |
 | `filterTermTopLevel` | checkbox | Top level terms only | — |
-| `filterIncludeChildrenCount` | checkbox | Count | — |
-| `filterHierarchical` | checkbox | Hierarchical | — |
-| `filterAutoCheckChildren` | checkbox | Auto toggle child terms | — |
-| `filterHierarchyCollapsible` | checkbox | Enable expand/collapse | — |
-| `filterHierarchyShowExpanded` | checkbox | Show expanded | — |
-| `filterHierarchyExpandIcon` | icon | Expand icon | — |
-| `filterHierarchyCollapseIcon` | icon | Collapse icon | — |
-| `filterHierarchyIconTypography` | typography | Icon typography | `font` on `.brx-hierarchy-toggle, .brx-hierarchy-toggle-spacer` |
-| `filterHierarchyIconGap` | number | Icon gap | `--brx-hierarchy-toggle-gap` |
-| `filterChildIndentation` | text | Indent | — |
-| `filterChildIndentationGap` | number | Indent | `margin-inline-start` on `[class*="depth-"]:not([class*="depth-0"])` |
-| `filterMultiLogic` | select | Multiple options | — |
-| `filterGroupLabel` | text | Group label | — |
-| `filterHideEmpty` | checkbox | Hide empty | — |
-| `filterHideCount` | checkbox | Hide count | — |
-| `filterCountNoBracket` | checkbox | Hide count bracket | — |
-| `labelMapping` | select | Label | — |
-| `customLabelMapping` | repeater | Label | — |
-| `populatedOptionsOrderBy` | select | Order by | — |
-| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
-| `displayMode` | select | Mode | — |
-| `optionsGap` | number | Option | `--brx-options-gap` |
-| `buttonOptionsGap` | number | Option | `--brx-btn-options-gap` |
-| `optionsTypography` | typography | Option | `font` on `.brx-option-text` |
-| `countAlignEnd` | checkbox | Count | — |
-| `countTypography` | typography | Count | `font` on `.brx-option-count` |
-| `buttonSize` | select | Size | — |
-| `buttonStyle` | select | Style | — |
-| `buttonCircle` | checkbox | Circle | — |
-| `buttonOutline` | checkbox | Outline | — |
-| `buttonBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button` |
-| `buttonBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button` |
-| `buttonTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button` |
-| `buttonActiveBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
-| `buttonActiveBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
-| `buttonActiveTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button.brx-option-active` |
 | `filterActivePrefix` | text | Prefix | — |
 | `filterActiveSuffix` | text | Suffix | — |
 | `filterActiveTitle` | text | Title | — |
-| `limitOptions` | number | Visible options limit | — |
-| `showMoreText` | text | Show more | — |
-| `showLessText` | text | Show less | — |
-| `showMoreButtonSize` | select | Size | — |
-| `showMoreButtonStyle` | select | Style | — |
-| `showMoreButtonCircle` | checkbox | Circle | — |
-| `showMoreButtonOutline` | checkbox | Outline | — |
-| `showMoreButtonBackgroundColor` | color | Background color | `background-color` on `.brx-show-more-less-button` |
-| `showMoreButtonBorder` | border | Border | `border-color` on `.brx-show-more-less-button` |
-| `showMoreButtonTypography` | typography | Typography | `font` on `.bricks-button.brx-show-more-less-button` |
 | `filterDefaultValue` | text | Default value | — |
+| `filterDefaultMin` | text | Start date | — |
+| `filterDefaultMax` | text | End date | — |
+| `enableTime` | checkbox | Enable time | — |
+| `isDateRange` | checkbox | Date range | — |
+| `customFieldEndKey` | text | End date meta key | — |
+| `useMinMax` | checkbox | Min/max date | — |
+| `placeholder` | text | Placeholder | — |
+| `placeholderTypography` | typography | Placeholder typography | `font` on `input::placeholder` |
+| `l10n` | text | Language | — |
+| `dateFormat` | text | Datepicker format | — |
+| `icon` | icon | Icon | — |
+| `iconColor` | color | Icon color | `color` on `.icon` |
+| `iconSize` | number | Icon size | `font-size` on `.icon` |
 
 ## Inherited CSS controls
 
@@ -1264,15 +1264,15 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Filter - Select Schema
+# Filter - Submit / Reset Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-select/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-submit/
 
-*Schema for Bricks Filter - Select element*
+*Schema for Bricks Filter - Submit / Reset element*
 
 | Property | Value |
 |---|---|
-| `name` | filter-select |
+| `name` | filter-submit |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -1283,73 +1283,32 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-select
 |---|---|---|---|
 | `filterQueryId` | query-list | Target query | — |
 | `filterDefinitionId` | filter-definition-manager | Global filter | — |
-| `filterNiceName` | text | URL parameter | — |
-| `filterApplyOn` | select | Apply on | — |
-| `filterAction` | select | Action | — |
-| `filterSource` | select | Source | — |
-| `sourceFieldType` | select | Field type | — |
-| `fieldProvider` | select | Provider | — |
-| `customFieldKey` | text | Meta key | — |
-| `fieldCompareOperator` | select | Compare | — |
-| `fieldCompareType` | select | Compare type | — |
-| `wpPostField` | select | Field | — |
-| `wpUserField` | select | Field | — |
-| `wpTermField` | select | Field | — |
-| `filterTaxonomy` | select | Taxonomy | — |
-| `filterTaxonomyOrderBy` | select | Order by | — |
-| `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
-| `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
-| `filterTermInclude` | select | filterTermInclude | — |
-| `filterTermExclude` | select | filterTermExclude | — |
-| `filterTermTopLevel` | checkbox | Top level terms only | — |
-| `filterIncludeChildrenCount` | checkbox | Count | — |
-| `filterHierarchical` | checkbox | Hierarchical | — |
-| `filterChildIndentation` | text | Indent | — |
-| `filterMultiLogic` | select | Multiple options | — |
-| `filterHideEmpty` | checkbox | Hide empty | — |
-| `filterHideCount` | checkbox | Hide count | — |
-| `filterLabelAll` | text | Label | — |
-| `labelMapping` | select | Label | — |
-| `customLabelMapping` | repeater | Label | — |
-| `populatedOptionsOrderBy` | select | Order by | — |
-| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
-| `sortOptions` | repeater | Sort options | — |
-| `perPageOptions` | text | Options | — |
 | `filterActivePrefix` | text | Prefix | — |
 | `filterActiveSuffix` | text | Suffix | — |
 | `filterActiveTitle` | text | Title | — |
-| `filterDefaultValue` | text | Default value | — |
-| `placeholder` | text | Selection placeholder | — |
-| `choicesJs` | checkbox | Enhanced select | — |
-| `choicesPosition` | select | Dropdown position | — |
-| `choicesSearch` | checkbox | Enable search | — |
-| `choicesSearchBackground` | color | Background color | `background-color` on `input[type="search"]` |
-| `choicesSearchPlaceholder` | text | Search placeholder | — |
-| `choicesSearchInputTypography` | typography | Input | `font` on `.bricks-choices__input` |
-| `choicesSearchInputPadding` | text | Input | `--choices-brx-search-input-padding` |
-| `choicesNoResultsText` | text | No results | — |
-| `choicesNoChoicesText` | text | No choices | — |
-| `enableMultiple` | checkbox | Multiple options | — |
-| `choicesPillGap` | number | Pill | `--choices-multiple-item-margin` |
-| `choicesPillBackground` | color | Pill | `--choices-primary-color` |
-| `choicesPillBorder` | border | Pill | `border` on `.bricks-choices__list--multiple .bricks-choices__item` |
-| `choicesPillTypography` | typography | Pill | `font` on `.bricks-choices__list--multiple .bricks-choices__item` |
-| `choicesPadding` | text | Padding | `--choices-inner-padding` |
-| `choicesBackgroundColor` | color | Background | `--choices-bg-color` |
-| `choicesBorderBase` | text | Border (Base) | `--choices-base-border` |
-| `choicesBorderColor` | color | Border color | `--choices-keyline-color`, `border-color` on `.bricks-choices__inner, .bricks-choices__list--dropdown`, `border-color` on `.bricks-choices.is-focused .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__list--dropdown` |
-| `choicesBorderRadius` | number | Border radius | `--choices-border-radius` |
-| `choicesFontSize` | number | Font size | `--choices-font-size` |
-| `choicesTextColor` | color | Text color | `--choices-brx-text-color` |
-| `choicesArrowColor` | color | Arrow color | `--choices-text-color` |
-| `choicesItemPadding` | text | Padding | `--choices-dropdown-item-padding` |
-| `choicesDropdownBackground` | color | Background | `--choices-bg-color-dropdown` |
-| `choicesHighlightBackground` | color | Highlight: Background | `--choices-highlighted-color` |
-| `choicesHighlightTextColor` | color | Highlight: Text color | `--choices-brx-highlighted-text-color` |
-| `choicesDisabledBackground` | color | Disabled: Background | `--choices-brx-bg-color-disabled` |
-| `choicesDisabledTextColor` | color | Disabled: Text color | `--choices-brx-text-color-disabled` |
-| `choicesSearchTypography` | typography | Placeholder: Typography | `font` on `.bricks-choices__placeholder`, `font` on `.bricks-choices__input::placeholder` |
-| `choicesPlaceholderOpacity` | number | Placeholder: Opacity | `--choices-placeholder-opacity` |
+| `filterButtonType` | select | Action | — |
+| `excludeIds` | text | Exclude filter IDs | — |
+| `redirectTo` | text | Redirect to | — |
+| `newTab` | checkbox | Open in new tab | — |
+| `hideOnNoFilter` | checkbox | Hide if no active filter | — |
+| `text` | text | Text | — |
+| `size` | select | Size | — |
+| `style` | select | Style | — |
+| `circle` | checkbox | Circle | — |
+| `outline` | checkbox | Outline | — |
+| `icon` | icon | Icon | — |
+| `iconColor` | color | Icon color | `color` on `.icon`, `fill` on `.icon` |
+| `iconSize` | number | Icon size | `font-size` on `.icon` |
+| `gap` | number | Gap | `gap` |
+| `direction` | direction | Direction | `flex-direction` |
+
+## Bricks 2.4 reset exclusions
+
+The `excludeIds` query-filter setting is a comma-separated string of Bricks filter element IDs, for example `"q1w2e3,mn9456"`. It is available with a target query (`filterQueryId`) and the Reset action (`filterButtonType: "reset"`).
+
+Reset preserves these filters' values. With `hideOnNoFilter: true`, excluded filters are ignored when deciding whether the reset button should remain visible. This setting is independent of the Active Filters element's display exclusions.
+
+See [Filter Submit / Reset](https://academy.bricksbuilder.io/builder/elements/filter/filter-submit/#preserve-a-search-while-resetting-refinements) for a search-and-refinements example.
 
 ## Inherited CSS controls
 
@@ -1439,15 +1398,15 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Filter - Submit / Reset Schema
+# Filter - Select Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-submit/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-select/
 
-*Schema for Bricks Filter - Submit / Reset element*
+*Schema for Bricks Filter - Select element*
 
 | Property | Value |
 |---|---|
-| `name` | filter-submit |
+| `name` | filter-select |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -1458,32 +1417,73 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-submit
 |---|---|---|---|
 | `filterQueryId` | query-list | Target query | — |
 | `filterDefinitionId` | filter-definition-manager | Global filter | — |
+| `filterNiceName` | text | URL parameter | — |
+| `filterApplyOn` | select | Apply on | — |
+| `filterAction` | select | Action | — |
+| `filterSource` | select | Source | — |
+| `sourceFieldType` | select | Field type | — |
+| `fieldProvider` | select | Provider | — |
+| `customFieldKey` | text | Meta key | — |
+| `fieldCompareOperator` | select | Compare | — |
+| `fieldCompareType` | select | Compare type | — |
+| `wpPostField` | select | Field | — |
+| `wpUserField` | select | Field | — |
+| `wpTermField` | select | Field | — |
+| `filterTaxonomy` | select | Taxonomy | — |
+| `filterTaxonomyOrderBy` | select | Order by | — |
+| `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
+| `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
+| `filterTermInclude` | select | filterTermInclude | — |
+| `filterTermExclude` | select | filterTermExclude | — |
+| `filterTermTopLevel` | checkbox | Top level terms only | — |
+| `filterIncludeChildrenCount` | checkbox | Count | — |
+| `filterHierarchical` | checkbox | Hierarchical | — |
+| `filterChildIndentation` | text | Indent | — |
+| `filterMultiLogic` | select | Multiple options | — |
+| `filterHideEmpty` | checkbox | Hide empty | — |
+| `filterHideCount` | checkbox | Hide count | — |
+| `filterLabelAll` | text | Label | — |
+| `labelMapping` | select | Label | — |
+| `customLabelMapping` | repeater | Label | — |
+| `populatedOptionsOrderBy` | select | Order by | — |
+| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
+| `sortOptions` | repeater | Sort options | — |
+| `perPageOptions` | text | Options | — |
 | `filterActivePrefix` | text | Prefix | — |
 | `filterActiveSuffix` | text | Suffix | — |
 | `filterActiveTitle` | text | Title | — |
-| `filterButtonType` | select | Action | — |
-| `excludeIds` | text | Exclude filter IDs | — |
-| `redirectTo` | text | Redirect to | — |
-| `newTab` | checkbox | Open in new tab | — |
-| `hideOnNoFilter` | checkbox | Hide if no active filter | — |
-| `text` | text | Text | — |
-| `size` | select | Size | — |
-| `style` | select | Style | — |
-| `circle` | checkbox | Circle | — |
-| `outline` | checkbox | Outline | — |
-| `icon` | icon | Icon | — |
-| `iconColor` | color | Icon color | `color` on `.icon`, `fill` on `.icon` |
-| `iconSize` | number | Icon size | `font-size` on `.icon` |
-| `gap` | number | Gap | `gap` |
-| `direction` | direction | Direction | `flex-direction` |
-
-## Bricks 2.4 reset exclusions
-
-The `excludeIds` query-filter setting is a comma-separated string of Bricks filter element IDs, for example `"q1w2e3,mn9456"`. It is available with a target query (`filterQueryId`) and the Reset action (`filterButtonType: "reset"`).
-
-Reset preserves these filters' values. With `hideOnNoFilter: true`, excluded filters are ignored when deciding whether the reset button should remain visible. This setting is independent of the Active Filters element's display exclusions.
-
-See [Filter Submit / Reset](https://academy.bricksbuilder.io/builder/elements/filter/filter-submit/#preserve-a-search-while-resetting-refinements) for a search-and-refinements example.
+| `filterDefaultValue` | text | Default value | — |
+| `placeholder` | text | Selection placeholder | — |
+| `choicesJs` | checkbox | Enhanced select | — |
+| `choicesPosition` | select | Dropdown position | — |
+| `choicesSearch` | checkbox | Enable search | — |
+| `choicesSearchBackground` | color | Background color | `background-color` on `input[type="search"]` |
+| `choicesSearchPlaceholder` | text | Search placeholder | — |
+| `choicesSearchInputTypography` | typography | Input | `font` on `.bricks-choices__input` |
+| `choicesSearchInputPadding` | text | Input | `--choices-brx-search-input-padding` |
+| `choicesNoResultsText` | text | No results | — |
+| `choicesNoChoicesText` | text | No choices | — |
+| `enableMultiple` | checkbox | Multiple options | — |
+| `choicesPillGap` | number | Pill | `--choices-multiple-item-margin` |
+| `choicesPillBackground` | color | Pill | `--choices-primary-color` |
+| `choicesPillBorder` | border | Pill | `border` on `.bricks-choices__list--multiple .bricks-choices__item` |
+| `choicesPillTypography` | typography | Pill | `font` on `.bricks-choices__list--multiple .bricks-choices__item` |
+| `choicesPadding` | text | Padding | `--choices-inner-padding` |
+| `choicesBackgroundColor` | color | Background | `--choices-bg-color` |
+| `choicesBorderBase` | text | Border (Base) | `--choices-base-border` |
+| `choicesBorderColor` | color | Border color | `--choices-keyline-color`, `border-color` on `.bricks-choices__inner, .bricks-choices__list--dropdown`, `border-color` on `.bricks-choices.is-focused .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__list--dropdown` |
+| `choicesBorderRadius` | number | Border radius | `--choices-border-radius` |
+| `choicesFontSize` | number | Font size | `--choices-font-size` |
+| `choicesTextColor` | color | Text color | `--choices-brx-text-color` |
+| `choicesArrowColor` | color | Arrow color | `--choices-text-color` |
+| `choicesItemPadding` | text | Padding | `--choices-dropdown-item-padding` |
+| `choicesDropdownBackground` | color | Background | `--choices-bg-color-dropdown` |
+| `choicesHighlightBackground` | color | Highlight: Background | `--choices-highlighted-color` |
+| `choicesHighlightTextColor` | color | Highlight: Text color | `--choices-brx-highlighted-text-color` |
+| `choicesDisabledBackground` | color | Disabled: Background | `--choices-brx-bg-color-disabled` |
+| `choicesDisabledTextColor` | color | Disabled: Text color | `--choices-brx-text-color-disabled` |
+| `choicesSearchTypography` | typography | Placeholder: Typography | `font` on `.bricks-choices__placeholder`, `font` on `.bricks-choices__input::placeholder` |
+| `choicesPlaceholderOpacity` | number | Placeholder: Opacity | `--choices-placeholder-opacity` |
 
 ## Inherited CSS controls
 

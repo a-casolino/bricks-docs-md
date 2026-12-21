@@ -54,6 +54,7 @@ Bricks classifies sites matching the following URL patterns as local, staging, o
 - `127.0.0.1`
 - `localhost` (includes)
 - `.local` (top-level domain)
+- `ddev.site` and its subdomains (e.g. `shop.ddev.site`)
 - `.test` (top-level domain)
 - `.wip` (top-level domain)
 
@@ -67,7 +68,7 @@ Bricks classifies sites matching the following URL patterns as local, staging, o
   - `test.yoursite.com`
 - BlogVault: `.wpstage.net`
 - Cloudways: `.cloudwaysapps.com` & `.cloudwayssites.com`
-- DreamHost / DreamPress: `.stage.site` & `.dream.press`
+- DreamHost / DreamPress: `.stage.site`, `.dream.press`, and subdomains of `dreamhosters.com`
 - Flywheel: `.mysites.io` & `.flywheelsites.com`
 - GoDaddy: `.myftpupload.com`
 - Hostinger: `.hostingersite.com`

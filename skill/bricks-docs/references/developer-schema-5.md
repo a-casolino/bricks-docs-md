@@ -240,125 +240,6 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Heading Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/heading/
-
-*Schema for Bricks Heading element*
-
-| Property | Value |
-|---|---|
-| `name` | heading |
-| `category` | basic |
-| `tag` | h3 |
-| `nestable` | false |
-
-## Controls
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `text` | text | text | — |
-| `tag` | select | HTML tag | — |
-| `customTag` | text | Custom tag | — |
-| `type` | select | Type | — |
-| `style` | select | Style | — |
-| `link` | link | Link to | — |
-| `separator` | select | Separator | — |
-| `separatorWidth` | number | Width | `width` on `.separator`, `flex-grow` on `.separator`, `width` |
-| `separatorHeight` | number | Height | `border-top-width` on `.separator`, `height` on `.separator` |
-| `separatorSpacing` | number | Spacing | `gap` on `&.has-separator` |
-| `separatorStyle` | select | Style | `border-top-style` on `.separator` |
-| `separatorAlignItems` | align-items | Align | `align-items` on `&.has-separator` |
-| `separatorColor` | color | Color | `border-top-color` on `.separator` |
-
-## Inherited CSS controls
-
-Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `_content` | text | Content | `content` |
-| `_margin` | spacing | Margin | `margin` |
-| `_padding` | spacing | Padding | `padding` |
-| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
-| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
-| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
-| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
-| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
-| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
-| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
-| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
-| `_width` | number | Width | `width` |
-| `_widthMin` | number | Min. width | `min-width` |
-| `_widthMax` | number | Max. width | `max-width` |
-| `_height` | number | Height | `height` |
-| `_heightMin` | number | Min. height | `min-height` |
-| `_heightMax` | number | Max. height | `max-height` |
-| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
-| `_position` | select | Position | `position` |
-| `_top` | number | _top | `top` |
-| `_right` | number | Right | `right` |
-| `_bottom` | number | Bottom | `bottom` |
-| `_left` | number | Left | `left` |
-| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
-| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
-| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
-| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
-| `_zIndex` | number | Z-index | `z-index` |
-| `_order` | number | _order | `order` |
-| `_display` | select | Display | `display`, `align-items` |
-| `_columns` | text | Columns | `columns` |
-| `_columnGap` | number | Column gap | `column-gap` |
-| `_visibility` | select | Visibility | `visibility` |
-| `_overflow` | text | Overflow | `overflow` |
-| `_opacity` | number | Opacity | `opacity` |
-| `_cursor` | select | Cursor | `cursor` |
-| `_isolation` | select | Isolation | `isolation` |
-| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
-| `_pointerEvents` | text | Pointer events | `pointer-events` |
-| `_perspective` | number | Perspective | `perspective` |
-| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
-| `_flexDirection` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
-| `_gap` | number | Gap | `gap` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
-| `_useMasonry` | checkbox | %s layout | — |
-| `_masonryColumn` | number | Columns | `--columns` |
-| `_masonryGutter` | number | Spacing | `--gutter` |
-| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
-| `_masonryTransitionDuration` | number | Transition | — |
-| `_masonryTransitionMode` | select | Reveal animation | — |
-| `_typography` | typography | _typography | `font` |
-| `_background` | background | _background | `background` |
-| `_shapeDividers` | repeater | Custom shape | — |
-| `_gradient` | gradient | _gradient | `background-image` |
-| `_border` | border | Border | `border` |
-| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
-| `_transform` | transform | Transform | `transform` |
-| `_transformOrigin` | text | Transform origin | `transform-origin` |
-| `_motionElementParallax` | checkbox | Element parallax | — |
-| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
-| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
-| `_motionBackgroundParallax` | checkbox | Background parallax | — |
-| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
-| `_motionStartVisiblePercent` | number | Parallax start point | — |
-| `_cssCustom` | code | Custom CSS | — |
-| `_cssClasses` | text | CSS classes | — |
-| `_cssId` | text | CSS ID | — |
-| `_cssFilters` | filters | CSS Filters | `filter` |
-| `_cssTransition` | text | Transition | `transition` |
-| `_attributes` | repeater | Name | — |
-| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
-
----
-
 # HTML Schema
 
 Source: https://academy.bricksbuilder.io/developer/schema/elements/html/
@@ -466,46 +347,36 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Icon Box Schema
+# Heading Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/icon-box/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/heading/
 
-*Schema for Bricks Icon Box element*
+*Schema for Bricks Heading element*
 
 | Property | Value |
 |---|---|
-| `name` | icon-box |
-| `category` | general |
-| `tag` | div |
+| `name` | heading |
+| `category` | basic |
+| `tag` | h3 |
 | `nestable` | false |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `direction` | direction | Direction | `flex-direction` |
-| `gap` | number | Spacing | `gap` |
-| `icon` | icon | Icon | — |
-| `verticalAlign` | align-items | Align | `align-self` on `.icon` |
-| `link` | link | Link | — |
-| `iconMargin` | spacing | Margin | `margin` on `.icon` |
-| `iconPadding` | spacing | Padding | `padding` on `.icon` |
-| `iconSize` | number | Size | `font-size` on `.icon i` |
-| `iconHeight` | number | Height | `height` on `.icon`, `line-height` on `.icon` |
-| `iconWidth` | number | Width | `min-width` on `.icon` |
-| `iconColor` | color | Color | `color` on `.icon`, `color` on `.icon a` |
-| `iconBackgroundColor` | color | Background color | `background-color` on `.icon` |
-| `iconBorder` | border | Border | `border` on `.icon` |
-| `iconBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.icon` |
-| `content` | editor | content | — |
-| `contentMargin` | spacing | Margin | `margin` on `.content` |
-| `contentPadding` | spacing | Padding | `padding` on `.content` |
-| `contentAlign` | align-items | Align | `align-self` on `.content` |
-| `typographyHeading` | typography | Heading typography | `font` on `h1`, `font` on `h2`, `font` on `h3`, `font` on `h4`, `font` on `h5`, `font` on `h6` |
-| `typographyBody` | typography | Body typography | `font` on `.content` |
-| `contentBackgroundColor` | color | Background | `background-color` on `.content` |
-| `contentBorder` | border | Border | `border` on `.content` |
-| `contentBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.content` |
+| `text` | text | text | — |
+| `tag` | select | HTML tag | — |
+| `customTag` | text | Custom tag | — |
+| `type` | select | Type | — |
+| `style` | select | Style | — |
+| `link` | link | Link to | — |
+| `separator` | select | Separator | — |
+| `separatorWidth` | number | Width | `width` on `.separator`, `flex-grow` on `.separator`, `width` |
+| `separatorHeight` | number | Height | `border-top-width` on `.separator`, `height` on `.separator` |
+| `separatorSpacing` | number | Spacing | `gap` on `&.has-separator` |
+| `separatorStyle` | select | Style | `border-top-style` on `.separator` |
+| `separatorAlignItems` | align-items | Align | `align-items` on `&.has-separator` |
+| `separatorColor` | color | Color | `border-top-color` on `.separator` |
 
 ## Inherited CSS controls
 
@@ -657,6 +528,135 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
 | `_zIndex` | number | Z-index | `z-index` |
 | `_order` | number | _order | `order` |
+| `_columns` | text | Columns | `columns` |
+| `_columnGap` | number | Column gap | `column-gap` |
+| `_visibility` | select | Visibility | `visibility` |
+| `_overflow` | text | Overflow | `overflow` |
+| `_opacity` | number | Opacity | `opacity` |
+| `_cursor` | select | Cursor | `cursor` |
+| `_isolation` | select | Isolation | `isolation` |
+| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
+| `_pointerEvents` | text | Pointer events | `pointer-events` |
+| `_perspective` | number | Perspective | `perspective` |
+| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
+| `_flexDirection` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
+| `_gap` | number | Gap | `gap` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
+| `_useMasonry` | checkbox | %s layout | — |
+| `_masonryColumn` | number | Columns | `--columns` |
+| `_masonryGutter` | number | Spacing | `--gutter` |
+| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
+| `_masonryTransitionDuration` | number | Transition | — |
+| `_masonryTransitionMode` | select | Reveal animation | — |
+| `_typography` | typography | _typography | `font` |
+| `_background` | background | _background | `background` |
+| `_shapeDividers` | repeater | Custom shape | — |
+| `_gradient` | gradient | _gradient | `background-image` |
+| `_border` | border | Border | `border` |
+| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
+| `_transform` | transform | Transform | `transform` |
+| `_transformOrigin` | text | Transform origin | `transform-origin` |
+| `_motionElementParallax` | checkbox | Element parallax | — |
+| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
+| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
+| `_motionBackgroundParallax` | checkbox | Background parallax | — |
+| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
+| `_motionStartVisiblePercent` | number | Parallax start point | — |
+| `_cssCustom` | code | Custom CSS | — |
+| `_cssClasses` | text | CSS classes | — |
+| `_cssId` | text | CSS ID | — |
+| `_cssFilters` | filters | CSS Filters | `filter` |
+| `_cssTransition` | text | Transition | `transition` |
+| `_attributes` | repeater | Name | — |
+| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
+
+---
+
+# Icon Box Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/icon-box/
+
+*Schema for Bricks Icon Box element*
+
+| Property | Value |
+|---|---|
+| `name` | icon-box |
+| `category` | general |
+| `tag` | div |
+| `nestable` | false |
+
+## Controls
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `direction` | direction | Direction | `flex-direction` |
+| `gap` | number | Spacing | `gap` |
+| `icon` | icon | Icon | — |
+| `verticalAlign` | align-items | Align | `align-self` on `.icon` |
+| `link` | link | Link | — |
+| `iconMargin` | spacing | Margin | `margin` on `.icon` |
+| `iconPadding` | spacing | Padding | `padding` on `.icon` |
+| `iconSize` | number | Size | `font-size` on `.icon i` |
+| `iconHeight` | number | Height | `height` on `.icon`, `line-height` on `.icon` |
+| `iconWidth` | number | Width | `min-width` on `.icon` |
+| `iconColor` | color | Color | `color` on `.icon`, `color` on `.icon a` |
+| `iconBackgroundColor` | color | Background color | `background-color` on `.icon` |
+| `iconBorder` | border | Border | `border` on `.icon` |
+| `iconBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.icon` |
+| `content` | editor | content | — |
+| `contentMargin` | spacing | Margin | `margin` on `.content` |
+| `contentPadding` | spacing | Padding | `padding` on `.content` |
+| `contentAlign` | align-items | Align | `align-self` on `.content` |
+| `typographyHeading` | typography | Heading typography | `font` on `h1`, `font` on `h2`, `font` on `h3`, `font` on `h4`, `font` on `h5`, `font` on `h6` |
+| `typographyBody` | typography | Body typography | `font` on `.content` |
+| `contentBackgroundColor` | color | Background | `background-color` on `.content` |
+| `contentBorder` | border | Border | `border` on `.content` |
+| `contentBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.content` |
+
+## Inherited CSS controls
+
+Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `_content` | text | Content | `content` |
+| `_margin` | spacing | Margin | `margin` |
+| `_padding` | spacing | Padding | `padding` |
+| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
+| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
+| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
+| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
+| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
+| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
+| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
+| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
+| `_width` | number | Width | `width` |
+| `_widthMin` | number | Min. width | `min-width` |
+| `_widthMax` | number | Max. width | `max-width` |
+| `_height` | number | Height | `height` |
+| `_heightMin` | number | Min. height | `min-height` |
+| `_heightMax` | number | Max. height | `max-height` |
+| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
+| `_position` | select | Position | `position` |
+| `_top` | number | _top | `top` |
+| `_right` | number | Right | `right` |
+| `_bottom` | number | Bottom | `bottom` |
+| `_left` | number | Left | `left` |
+| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
+| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
+| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
+| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
+| `_zIndex` | number | Z-index | `z-index` |
+| `_order` | number | _order | `order` |
+| `_display` | select | Display | `display`, `align-items` |
 | `_columns` | text | Columns | `columns` |
 | `_columnGap` | number | Column gap | `column-gap` |
 | `_visibility` | select | Visibility | `visibility` |
@@ -1264,16 +1264,16 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Logo Schema
+# Lottie Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/logo/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/lottie/
 
-*Schema for Bricks Logo element*
+*Schema for Bricks Lottie element*
 
 | Property | Value |
 |---|---|
-| `name` | logo |
-| `category` | general |
+| `name` | lottie |
+| `category` | media |
 | `tag` | div |
 | `nestable` | false |
 
@@ -1281,14 +1281,33 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/logo/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `logo` | image | Logo | — |
-| `logoInverse` | image | Logo inverse | — |
-| `logoDark` | image | Logo dark mode | — |
-| `logoHeight` | number | Height | `height` on `.bricks-site-logo` |
-| `logoWidth` | number | Width | `width` on `.bricks-site-logo` |
-| `logoText` | text | Text | — |
-| `logoLoading` | select | Loading | — |
-| `logoUrl` | link | Link to | — |
+| `source` | select | Source | — |
+| `file` | file | Lottie file | — |
+| `external` | text | URL | — |
+| `useDynamicData` | text | Dynamic data | — |
+| `animationId` | text | Animation ID | — |
+| `width` | number | Width | `width` |
+| `height` | number | Height | `height` |
+| `trigger` | select | Play | — |
+| `viewportExit` | select | On leaving viewport | — |
+| `playOnce` | checkbox | Play once | — |
+| `triggerElement` | select | Trigger element | — |
+| `triggerSelector` | text | CSS selector | — |
+| `hoverOut` | select | On mouse leave | — |
+| `clickAction` | select | On click | — |
+| `scrollStart` | number | Start | — |
+| `scrollEnd` | number | End | — |
+| `delay` | number | Delay | — |
+| `loop` | checkbox | Loop | — |
+| `loopCount` | number | Loop count | — |
+| `loopDelay` | number | Delay between loops | — |
+| `speed` | number | Speed | — |
+| `direction` | select | Direction | — |
+| `startFrame` | number | Start frame | — |
+| `endFrame` | number | End frame | — |
+| `idleFrame` | select | Frame when stopped | — |
+| `lazyLoad` | checkbox | Lazy load | — |
+| `description` | text | Text alternative | — |
 
 ## Inherited CSS controls
 
@@ -1378,16 +1397,16 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Lottie Schema
+# Logo Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/lottie/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/logo/
 
-*Schema for Bricks Lottie element*
+*Schema for Bricks Logo element*
 
 | Property | Value |
 |---|---|
-| `name` | lottie |
-| `category` | media |
+| `name` | logo |
+| `category` | general |
 | `tag` | div |
 | `nestable` | false |
 
@@ -1395,33 +1414,14 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/lottie/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `source` | select | Source | — |
-| `file` | file | Lottie file | — |
-| `external` | text | URL | — |
-| `useDynamicData` | text | Dynamic data | — |
-| `animationId` | text | Animation ID | — |
-| `width` | number | Width | `width` |
-| `height` | number | Height | `height` |
-| `trigger` | select | Play | — |
-| `viewportExit` | select | On leaving viewport | — |
-| `playOnce` | checkbox | Play once | — |
-| `triggerElement` | select | Trigger element | — |
-| `triggerSelector` | text | CSS selector | — |
-| `hoverOut` | select | On mouse leave | — |
-| `clickAction` | select | On click | — |
-| `scrollStart` | number | Start | — |
-| `scrollEnd` | number | End | — |
-| `delay` | number | Delay | — |
-| `loop` | checkbox | Loop | — |
-| `loopCount` | number | Loop count | — |
-| `loopDelay` | number | Delay between loops | — |
-| `speed` | number | Speed | — |
-| `direction` | select | Direction | — |
-| `startFrame` | number | Start frame | — |
-| `endFrame` | number | End frame | — |
-| `idleFrame` | select | Frame when stopped | — |
-| `lazyLoad` | checkbox | Lazy load | — |
-| `description` | text | Text alternative | — |
+| `logo` | image | Logo | — |
+| `logoInverse` | image | Logo inverse | — |
+| `logoDark` | image | Logo dark mode | — |
+| `logoHeight` | number | Height | `height` on `.bricks-site-logo` |
+| `logoWidth` | number | Width | `width` on `.bricks-site-logo` |
+| `logoText` | text | Text | — |
+| `logoLoading` | select | Loading | — |
+| `logoUrl` | link | Link to | — |
 
 ## Inherited CSS controls
 

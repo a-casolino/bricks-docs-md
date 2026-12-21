@@ -221,32 +221,36 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Taxonomy Schema
+# Post Title Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/post-taxonomy/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/post-title/
 
-*Schema for Bricks Taxonomy element*
+*Schema for Bricks Post title element*
 
 | Property | Value |
 |---|---|
-| `name` | post-taxonomy |
+| `name` | post-title |
 | `category` | single |
-| `tag` | div |
+| `tag` | h3 |
 | `nestable` | false |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `taxonomy` | select | Taxonomy | — |
-| `linkDisable` | checkbox | Disable link | — |
-| `separator` | text | Separator | — |
-| `orderby` | select | Order by | — |
-| `order` | select | order | — |
-| `size` | select | Size | — |
+| `tag` | select | HTML tag | — |
+| `type` | select | Type | — |
 | `style` | select | Style | — |
-| `gap` | number | Spacing | `gap` |
-| `icon` | icon | Icon | — |
+| `linkToPost` | checkbox | Link to post | — |
+| `context` | checkbox | Add context | — |
+| `prefix` | text | Prefix | — |
+| `prefixSpacing` | number | Spacing | `margin-inline-end` on `.post-prefix` |
+| `prefixBlock` | checkbox | Block | `display` on `.post-prefix` |
+| `prefixTypography` | typography | Typography | `font` on `.post-prefix` |
+| `suffix` | text | Suffix | — |
+| `suffixSpacing` | number | Spacing | `margin-inline-start` on `.post-suffix` |
+| `suffixBlock` | checkbox | Block | `display` on `.post-suffix` |
+| `suffixTypography` | typography | Typography | `font` on `.post-suffix` |
 
 ## Inherited CSS controls
 
@@ -336,36 +340,32 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Post Title Schema
+# Taxonomy Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/post-title/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/post-taxonomy/
 
-*Schema for Bricks Post title element*
+*Schema for Bricks Taxonomy element*
 
 | Property | Value |
 |---|---|
-| `name` | post-title |
+| `name` | post-taxonomy |
 | `category` | single |
-| `tag` | h3 |
+| `tag` | div |
 | `nestable` | false |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `tag` | select | HTML tag | — |
-| `type` | select | Type | — |
+| `taxonomy` | select | Taxonomy | — |
+| `linkDisable` | checkbox | Disable link | — |
+| `separator` | text | Separator | — |
+| `orderby` | select | Order by | — |
+| `order` | select | order | — |
+| `size` | select | Size | — |
 | `style` | select | Style | — |
-| `linkToPost` | checkbox | Link to post | — |
-| `context` | checkbox | Add context | — |
-| `prefix` | text | Prefix | — |
-| `prefixSpacing` | number | Spacing | `margin-inline-end` on `.post-prefix` |
-| `prefixBlock` | checkbox | Block | `display` on `.post-prefix` |
-| `prefixTypography` | typography | Typography | `font` on `.post-prefix` |
-| `suffix` | text | Suffix | — |
-| `suffixSpacing` | number | Spacing | `margin-inline-start` on `.post-suffix` |
-| `suffixBlock` | checkbox | Block | `display` on `.post-suffix` |
-| `suffixTypography` | typography | Typography | `font` on `.post-suffix` |
+| `gap` | number | Spacing | `gap` |
+| `icon` | icon | Icon | — |
 
 ## Inherited CSS controls
 

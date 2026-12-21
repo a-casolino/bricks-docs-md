@@ -519,160 +519,6 @@ To unify the layout:
 
 ---
 
-# CSS Grid Layout
-
-Source: https://academy.bricksbuilder.io/builder/styling/css-grid-layout/
-
-*Build CSS Grid layouts in Bricks and control columns, rows, placement, and alignment directly from the builder.*
-
-Available since Bricks 1.6.1 CSS grid allows you to create two-dimensional layouts (columns & rows). Whereas CSS flexbox, which Bricks uses as the default layout model, is designed for one-dimensional layouts (either column or row).
-
-## Creating a grid layout
-
-You can turn any layout element (section, container, block, div) into a CSS grid layout by setting the **Display** value to `grid`. This element is your **Grid Container**.
-
-Every direct child element of your Grid container is a **Grid Item**, with additional settings for **Grid column** & **Grid row** to place an item it within the grid.
-
-When editing a grid container in the builder a grid overlay becomes visible indicating the [grid cells](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Cell). Clicking the little four-square element action icon lets to show/hide this overlay.
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid.jpg)
-
-<figcaption>
-
-Grid container (display: grid) with 6 grid items (direct children) and 20px gap
-
-</figcaption>
-
-As you can see in the screenshot above grid items are laid out in rows by default, covering the full width of the grid container. Which in itself doesn't unlock the true power of CSS grid, until you start ...
-
-## Visual Grid Builder {#visual-grid-builder}
-
-When a layout element's **Display** value is set to `grid`, Bricks adds a Visual Grid Builder action to the grid control. Open it to create and adjust columns, rows, and gaps visually instead of writing every `grid-template-columns` or `grid-template-rows` value by hand.
-
-The Visual Grid Builder shows the grid panel, row and column controls, breakpoint controls, undo/redo history, and actions such as filling or resetting the grid. Column, row, and gap values are saved back to the grid controls. Grid item placement is saved to child grid controls where possible; for query loop items, active class styling, non-nestable elements, or component roots, Bricks writes generated placement CSS into the selected grid's custom CSS between Visual Grid Builder markers.
-
-Since Bricks 2.5, a notice explains when placed items prevent reducing the column or row count. Identifiable blocking items are highlighted in the grid panel. Move, resize, or reset those items before trying the reduction again. See [when columns or rows cannot be reduced](https://academy.bricksbuilder.io/builder/features/visual-grid-builder/#grid-reduction).
-
-## Setting up column & row tracks (explicit grid)
-
-Once we've created our grid container it is time to define our grid column & row [tracks](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Tracks).
-
-We can do this explicitly via the **Grid template columns** ([`grid-template-columns`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns)) & **Grid template rows** ([`grid-template-rows`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows)) settings of our grid container.
-
-Let's explore a few examples together ...
-
-`***grid-template-columns: 200px 1fr 2fr***`
-
-Each value of the `grid-template-columns` property creates a column track.
-
-The example above creates a three-column grid layout.
-
-Column 1 has a fixed width of 200px. Column 2 is `1fr` a column 3 is `2fr` wide.
-
-`**fr**` is a new flexible unit, called the fractional unit, which takes up x parts of the available space.
-
-How is `fr` calculated?
-
-Let's say our grid container has a width of 1100px (the container's default width).
-
-We first need to subtract all non-fr values and gaps: So minus the fixed 200px width of column 1 the remaining available width is 900px.
-
-We have 3 fractional units in total (1fr from column 2 plus 2fr from column 3) to allocate the remaining space towards.
-
-Meaning 1fr equals 300px (= 900px / 3). So column 2 is 300px wide (= 1fr x 300px), and column 3 is 600px (= 2fr x 300px) wide.
-
-`***grid-template-rows: 100px 300px***`
-
-Each value of the `grid-template-row`s property creates a row track.
-
-The example above explicitly defines the first two rows. Row 1 is 100px high, and row 2 is 300px high.
-
-As we only explicitly defined the height for the first two rows, the height of any row after row 2 is determined by the height of its content by default. We can change this behaviour by creating an implicit grid ...
-
-### Implicit grid
-
-The grid container automatically generates additional (column & row) tracks for grid items that fall outside of your explicitly defined grid. This is called the implicit grid.
-
-You can define the column & row sizes of this implicit grid via the **Grid auto columns** (`grid-auto-columns`) and **Grid auto rows** (`grid-auto-rows`) settings of your grid container.
-
-### Min & max grid track sizes
-
-The [`minmax`](https://developer.mozilla.org/en-US/docs/Web/CSS/minmax) CSS function lets you set a minimum and maximum track size.
-
-It accepts two arguments. The first one is the minimum value, and the second one is the maximum value of your grid track.
-
-`grid-template-columns: repeat(3, minmax(200px, 1fr))`
-
-Creates an explicit 3-column grid where each grid item has a min. width of 200px, and a max. width of 1fr.
-
-The problem is this sort of explicit grid is that is it not responsive. It overflows when the viewport is less than 600px wide (3 columns of min. 200px), and the number of columns doesn't adjust to different breakpoints out of the box.
-
-### auto-fill & auto-fit keywords
-
-We can use the `auto-fill` or `auto-fit` keywords to address those responsive issues. Allowing us to create responsive grid layouts without media queries.
-
-So instead of setting an explicit 3 column grid, we use the `auto-fill` or `auto-fit` keyword like this:
-
-`grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`
-
-Which keyword to use depends on the desired behavior. `auto-fit` expands grid items to fill the available space. While `auto-fill` does not (it keeps the available space).
-
-### Repeat track sizes
-
-The [repeat](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) CSS function lets you define a repeating track size pattern in a compact format.
-
-It accepts two arguments. The first one is the number of times the track should repeat and the second one is the definition of the tracks.
-
-`grid-template-columns: repeat(3, 1fr)`
-Creates an explicit 3-column grid.
-
-`grid-template-rows: 100px repeat(2, 1fr) 200px`
-Creates an explicit 4-row grid. Where row 1 is 100px high, row 2 & 3 are 1fr each, and row 4 is 200px high.
-
-## Placing grid items (by line number) {#placing-grid-items-by-line-number}
-
-[Grid lines](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Lines) mark the start or end of a column or row track. The count starts at 1.
-
-We can use those line numbers to place a grid item onto the grid.
-
-The example below shows an explicit three column grid layout, whose grid items cover three rows.
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines.jpg)
-
-That means this grid has 4 column lines and 4 row lines.
-
-When inspecting the grid layout of any website by clicking the little blue `grid` button next to the element node in the browser, in this case Chrome, shows you the grid lines as well:
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines-browser-scaled.jpg)
-
-In our example above we positioned **Grid Item 2** via the Grid column ([`grid-column`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column)) and Grid row ([`grid-row`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row)) settings like this, so it takes up two columns and two rows:
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-column-grid-row.jpg)
-
-The **Grid column** & **Grid row** settings are available for all grid items (direct children of the grid container).
-
-Syntax: The first value specifies the starting line number. Followed by a forward slash (`/`). Followed by the second value, which specifies the end line number.
-
-In our example above we've set the Grid column to "2 / 4". Telling the grid we want Grid Item 2 to start at column line 2 and end at column line 4. The Grid row is set to "1 / 3", meaning Grid Item 2 starts at row line 1 and ends at row line 3.
-
-We could have achieved the same layout by setting the grid column & Grid row setting to "`span 2`". `span` is a keyword that tells the grid layout how many columns or rows the item should span.
-
-## Notes
-
-Named grid areas ([`grid-template-areas`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas)) have to be defined via custom CSS.
-
-Placing grid items inside a query loop are best done via `nth-child` custom CSS.
-
-This article is meant to provide an overview of CSS grid, and not a complete reference. We recommend following the resources linked below to learn more about CSS grid.
-
-### Additional resources
-
-- [A Complete Guide to CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) (by CSS tricks)
-- [learncssgrid.com](https://learncssgrid.com/) (comprehensive CSS grid overview)
-- [cssgrid.io](https://cssgrid.io/) (free CSS grid course by Wes Bos)
-
----
-
 # Custom Fonts
 
 Source: https://academy.bricksbuilder.io/builder/styling/custom-fonts/
@@ -854,6 +700,160 @@ Below the list, the spacing scale can generate utility classes such as `gap-m` o
 
 ---
 
+# CSS Grid Layout
+
+Source: https://academy.bricksbuilder.io/builder/styling/css-grid-layout/
+
+*Build CSS Grid layouts in Bricks and control columns, rows, placement, and alignment directly from the builder.*
+
+Available since Bricks 1.6.1 CSS grid allows you to create two-dimensional layouts (columns & rows). Whereas CSS flexbox, which Bricks uses as the default layout model, is designed for one-dimensional layouts (either column or row).
+
+## Creating a grid layout
+
+You can turn any layout element (section, container, block, div) into a CSS grid layout by setting the **Display** value to `grid`. This element is your **Grid Container**.
+
+Every direct child element of your Grid container is a **Grid Item**, with additional settings for **Grid column** & **Grid row** to place an item it within the grid.
+
+When editing a grid container in the builder a grid overlay becomes visible indicating the [grid cells](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Cell). Clicking the little four-square element action icon lets to show/hide this overlay.
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid.jpg)
+
+<figcaption>
+
+Grid container (display: grid) with 6 grid items (direct children) and 20px gap
+
+</figcaption>
+
+As you can see in the screenshot above grid items are laid out in rows by default, covering the full width of the grid container. Which in itself doesn't unlock the true power of CSS grid, until you start ...
+
+## Visual Grid Builder {#visual-grid-builder}
+
+When a layout element's **Display** value is set to `grid`, Bricks adds a Visual Grid Builder action to the grid control. Open it to create and adjust columns, rows, and gaps visually instead of writing every `grid-template-columns` or `grid-template-rows` value by hand.
+
+The Visual Grid Builder shows the grid panel, row and column controls, breakpoint controls, undo/redo history, and actions such as filling or resetting the grid. Column, row, and gap values are saved back to the grid controls. Grid item placement is saved to child grid controls where possible; for query loop items, active class styling, non-nestable elements, or component roots, Bricks writes generated placement CSS into the selected grid's custom CSS between Visual Grid Builder markers.
+
+Since Bricks 2.5, a notice explains when placed items prevent reducing the column or row count. Identifiable blocking items are highlighted in the grid panel. Move, resize, or reset those items before trying the reduction again. See [when columns or rows cannot be reduced](https://academy.bricksbuilder.io/builder/features/visual-grid-builder/#grid-reduction).
+
+## Setting up column & row tracks (explicit grid)
+
+Once we've created our grid container it is time to define our grid column & row [tracks](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Tracks).
+
+We can do this explicitly via the **Grid template columns** ([`grid-template-columns`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns)) & **Grid template rows** ([`grid-template-rows`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows)) settings of our grid container.
+
+Let's explore a few examples together ...
+
+`***grid-template-columns: 200px 1fr 2fr***`
+
+Each value of the `grid-template-columns` property creates a column track.
+
+The example above creates a three-column grid layout.
+
+Column 1 has a fixed width of 200px. Column 2 is `1fr` a column 3 is `2fr` wide.
+
+`**fr**` is a new flexible unit, called the fractional unit, which takes up x parts of the available space.
+
+How is `fr` calculated?
+
+Let's say our grid container has a width of 1100px (the container's default width).
+
+We first need to subtract all non-fr values and gaps: So minus the fixed 200px width of column 1 the remaining available width is 900px.
+
+We have 3 fractional units in total (1fr from column 2 plus 2fr from column 3) to allocate the remaining space towards.
+
+Meaning 1fr equals 300px (= 900px / 3). So column 2 is 300px wide (= 1fr x 300px), and column 3 is 600px (= 2fr x 300px) wide.
+
+`***grid-template-rows: 100px 300px***`
+
+Each value of the `grid-template-row`s property creates a row track.
+
+The example above explicitly defines the first two rows. Row 1 is 100px high, and row 2 is 300px high.
+
+As we only explicitly defined the height for the first two rows, the height of any row after row 2 is determined by the height of its content by default. We can change this behaviour by creating an implicit grid ...
+
+### Implicit grid
+
+The grid container automatically generates additional (column & row) tracks for grid items that fall outside of your explicitly defined grid. This is called the implicit grid.
+
+You can define the column & row sizes of this implicit grid via the **Grid auto columns** (`grid-auto-columns`) and **Grid auto rows** (`grid-auto-rows`) settings of your grid container.
+
+### Min & max grid track sizes
+
+The [`minmax`](https://developer.mozilla.org/en-US/docs/Web/CSS/minmax) CSS function lets you set a minimum and maximum track size.
+
+It accepts two arguments. The first one is the minimum value, and the second one is the maximum value of your grid track.
+
+`grid-template-columns: repeat(3, minmax(200px, 1fr))`
+
+Creates an explicit 3-column grid where each grid item has a min. width of 200px, and a max. width of 1fr.
+
+The problem is this sort of explicit grid is that is it not responsive. It overflows when the viewport is less than 600px wide (3 columns of min. 200px), and the number of columns doesn't adjust to different breakpoints out of the box.
+
+### auto-fill & auto-fit keywords
+
+We can use the `auto-fill` or `auto-fit` keywords to address those responsive issues. Allowing us to create responsive grid layouts without media queries.
+
+So instead of setting an explicit 3 column grid, we use the `auto-fill` or `auto-fit` keyword like this:
+
+`grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`
+
+Which keyword to use depends on the desired behavior. `auto-fit` expands grid items to fill the available space. While `auto-fill` does not (it keeps the available space).
+
+### Repeat track sizes
+
+The [repeat](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) CSS function lets you define a repeating track size pattern in a compact format.
+
+It accepts two arguments. The first one is the number of times the track should repeat and the second one is the definition of the tracks.
+
+`grid-template-columns: repeat(3, 1fr)`
+Creates an explicit 3-column grid.
+
+`grid-template-rows: 100px repeat(2, 1fr) 200px`
+Creates an explicit 4-row grid. Where row 1 is 100px high, row 2 & 3 are 1fr each, and row 4 is 200px high.
+
+## Placing grid items (by line number) {#placing-grid-items-by-line-number}
+
+[Grid lines](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Lines) mark the start or end of a column or row track. The count starts at 1.
+
+We can use those line numbers to place a grid item onto the grid.
+
+The example below shows an explicit three column grid layout, whose grid items cover three rows.
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines.jpg)
+
+That means this grid has 4 column lines and 4 row lines.
+
+When inspecting the grid layout of any website by clicking the little blue `grid` button next to the element node in the browser, in this case Chrome, shows you the grid lines as well:
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines-browser-scaled.jpg)
+
+In our example above we positioned **Grid Item 2** via the Grid column ([`grid-column`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column)) and Grid row ([`grid-row`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row)) settings like this, so it takes up two columns and two rows:
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-column-grid-row.jpg)
+
+The **Grid column** & **Grid row** settings are available for all grid items (direct children of the grid container).
+
+Syntax: The first value specifies the starting line number. Followed by a forward slash (`/`). Followed by the second value, which specifies the end line number.
+
+In our example above we've set the Grid column to "2 / 4". Telling the grid we want Grid Item 2 to start at column line 2 and end at column line 4. The Grid row is set to "1 / 3", meaning Grid Item 2 starts at row line 1 and ends at row line 3.
+
+We could have achieved the same layout by setting the grid column & Grid row setting to "`span 2`". `span` is a keyword that tells the grid layout how many columns or rows the item should span.
+
+## Notes
+
+Named grid areas ([`grid-template-areas`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas)) have to be defined via custom CSS.
+
+Placing grid items inside a query loop are best done via `nth-child` custom CSS.
+
+This article is meant to provide an overview of CSS grid, and not a complete reference. We recommend following the resources linked below to learn more about CSS grid.
+
+### Additional resources
+
+- [A Complete Guide to CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) (by CSS tricks)
+- [learncssgrid.com](https://learncssgrid.com/) (comprehensive CSS grid overview)
+- [cssgrid.io](https://cssgrid.io/) (free CSS grid course by Wes Bos)
+
+---
+
 # Fluid Typography
 
 Source: https://academy.bricksbuilder.io/builder/styling/fluid-typography/
@@ -968,126 +968,6 @@ The list in the center shows every step of the scale with its minimum and maximu
 The `eye` icon in the Style Manager header toggles the canvas preview, so you can see the page next to the Style Manager while you work.
 
 ![Style Manager Typography tab with a Headings scale: prefix heading-, minimum and maximum settings, and steps from heading-2xs to heading-3xl with their minimum and maximum preview.](https://academy.bricksbuilder.io/assets/bricks-fluid-typo-scale-list.webp)
-
----
-
-# Generate Classes
-
-Source: https://academy.bricksbuilder.io/builder/styling/generate-classes/
-
-*Generate global CSS classes from an element structure, review existing names, and choose when to rename or duplicate shared classes.*
-
-Starting in Bricks 2.5, **Generate classes** creates [global CSS classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/) from element labels or types. Use it to name a section and its children consistently, move reusable styles into classes, or review class names after changing your structure.
-
-## Open the class generator
-
-In the **Structure** panel, right-click the parent element and select **Generate classes**. The popup lists that element and its descendants, with their current classes, proposed names, and actions.
-
-Existing classes default to **Keep existing**. Elements without a class default to **Add class**. Opening or cancelling the popup does not change your classes.
-
-![Generate classes showing a Feature section and its Title and Description children, with existing classes kept.](https://academy.bricksbuilder.io/assets/generate-classes-existing.webp)
-
-## Choose the names
-
-The **Base name** starts from the parent element's label. **Name children from** uses either **Element label** or **Element type** for the descendants. Descriptive labels such as `Title`, `Description`, and `Button` make the proposed names easier to recognize.
-
-Choose a **Convention** that matches your existing classes:
-
-| Convention | Parent class | Child labeled Title |
-| --- | --- | --- |
-| BEM | `feature` | `feature__title` |
-| BEMIT | `c-feature` | `c-feature__title` |
-| SUIT CSS | `Feature` | `Feature-title` |
-| SMACSS | `feature` | `feature-title` |
-| Custom | Your chosen format | Your chosen format |
-
-**Custom** exposes **Element separator**, **Block case**, and **Element case**. **Prefix** is available with every convention. Names use the same base throughout the selected structure: a deeply nested Title still becomes `feature__title`, rather than including every parent label.
-
-Edit a **Proposed class** directly to give it a custom name. Custom names survive changes to naming options. Use **Reset name** or **Reset selected names** to return to generated proposals. **Reset block name** restores the base from the parent label and updates generated child names while preserving custom names.
-
-### Repeated labels
-
-**Same label, same class** lets elements with identical labels share a class when adding classes. With type-based naming, the control becomes **Same type, same class**. Turn it off to give repeated names numbered suffixes such as `feature__button-2`.
-
-This option does not merge different existing classes.
-
-## Select elements and actions
-
-Use each row's checkbox to include or skip an element. **Select all** and **Deselect all** control the whole list. The **Element and descendants** checkbox selects a parent and its subtree, including the parent itself.
-
-| Action | What happens |
-| --- | --- |
-| **Keep existing** | Leaves the current class and its assignment unchanged. |
-| **Add class** | Creates and assigns the proposed class, or reuses an existing class with that name. Other assigned classes stay in place. |
-| **Rename globally** | Renames the current class everywhere it is assigned, including outside this structure. Its styles and class ID are preserved. |
-| **Duplicate and replace** | Copies the current class under a new name and replaces its assignment on the selected elements. Other uses keep the original class. |
-
-If an element has several classes and Bricks has no saved generator binding for it, choose the **Current class** you want to work with. With one assigned class, Bricks selects it automatically. Utility classes unrelated to the chosen source remain assigned.
-
-To set several actions together, choose **Set action for selected elements** and click the adjacent **Apply** button. This updates the proposals; the footer's **Apply changes** button applies them to your classes.
-
-### Shared classes and copies
-
-Rows using the same source class can have linked name and action proposals. The popup identifies these connections, including linked rows that are unchecked. Review the highlighted rows when changing a shared proposal.
-
-A global rename affects every assignment even if some rows are unchecked. **Duplicate and replace** changes only the selected assignments. The copy retains the source class's styles, responsive and state styles, custom selectors, and category.
-
-A copy needs a different name from the original, even if the original has only one assignment. It also cannot take another existing class's name. Resolve conflicts or use **Use unique names** before applying. Copies share one new class only when both their source class and proposed name match.
-
-## Move element styles into classes
-
-When adding classes, **Move ID styles into class** controls what happens to styles currently set on the elements:
-
-| Option | Behavior |
-| --- | --- |
-| **Keep styles on elements** | The default. Assigns classes without moving ID styles. |
-| **Move styles to new classes only** | Moves styles only when creating a new class. Existing class styles are preserved. |
-| **Move styles to new and existing classes** | Can also move styles into a reused class. Review changes that affect its other uses. |
-
-Moved styles are removed from the element ID. Content such as text, links, and images stays on the element. If several elements receive the same new class, only their matching style settings move into it; individual differences remain on each element.
-
-For example, two buttons with the same padding but different background colors can share the padding through a generated class while keeping their colors on their element IDs.
-
-Style transfer applies to **Add class**, not to renaming or duplicating a class. Use **New classes in** to select or create a category for newly added classes. Duplicated classes retain their original category.
-
-> **Caution**
->
-> Moving styles into an existing class can change every element that uses it. Choose **Move styles to new classes only** when you want to preserve existing class styles.
-
-## Review and apply
-
-Before changing shared class names or existing class styles, open **Review changes**. Check the old and new names, affected elements, and style changes. Select a class in the overview for its details.
-
-The usage counts describe different sets of assignments:
-
-- **Saved** counts assignments stored across the site, including component definitions.
-- **In editor** counts assignments in the current Builder, including unsaved changes.
-
-The same assignment can appear in both counts, so do not add them together. Click the counts to inspect the locations.
-
-Saved usage does not count repeated rendered instances or literal class references in CSS and JavaScript. The review reports when permissions limit coverage or the location list is truncated. Global renaming requires a successful usage check; a loading or failed check blocks it.
-
-> **Caution**
->
-> A global rename does not rewrite literal CSS or JavaScript references elsewhere on your site. Check custom code that refers to the old class name before renaming it.
-
-Confirm that you reviewed the listed changes, then click **Apply changes**. Changing a proposal or its usage evidence requires a fresh review. Save in the Builder to persist the result. A generator run is grouped into one undo step.
-
-## Revisit a structure
-
-After changing element labels or adding children, open **Generate classes** again on the same parent. Bricks restores the structure's saved naming options and updates label-derived proposals. Deliberate custom names remain intact.
-
-Class names do not automatically follow label changes. Existing classes still default to **Keep existing**, so choose whether to rename globally, duplicate and replace, or leave each class as it is. New children can receive classes in the same run.
-
-For example, if a shared `feature__title` should become `feature__heading` throughout the site, choose **Rename globally** and review its usage. If only this structure needs a differently styled heading, choose **Duplicate and replace**, give the copy a unique name, and edit the copied class afterward.
-
-## Availability and boundaries
-
-The generator respects your permissions to assign, create, and edit global classes. Global renaming also requires access to the [Global Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/), and locked classes cannot be renamed.
-
-Component instances inside the selected structure are included without traversing their shared internal elements. To work on those internal elements, edit the component itself. A component instance cannot be the root used to open the generator.
-
-If **Generate classes** is missing, check **Bricks > Settings > General > Miscellaneous > Disable class generator**, your class permissions, and whether you are selecting a single regular element rather than a component instance or a bulk selection.
 
 ---
 
@@ -1342,40 +1222,416 @@ If a custom font and a Google Font share the same family name, Bricks skips the 
 
 ---
 
-# Global class import manager
+# Generate Classes
 
-Source: https://academy.bricksbuilder.io/builder/styling/global-class-import-manager/
+Source: https://academy.bricksbuilder.io/builder/styling/generate-classes/
 
-*Import global classes into Bricks and control how shared class libraries are brought into a project.*
+*Generate global CSS classes from an element structure, review existing names, and choose when to rename or duplicate shared classes.*
 
-The global class import manager addresses a key challenge in managing imported classes. Previously, conflicting classes were always automatically discarded, and users had no way to prepare or organize classes before importing them.
+Starting in Bricks 2.5, **Generate classes** creates [global CSS classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/) from element labels or types. Use it to name a section and its children consistently, move reusable styles into classes, or review class names after changing your structure.
 
-This feature provides a clear and structured way to handle imported classes, giving users the ability to resolve conflicts, categorize classes, and maintain a clean workflow. To further streamline the process, we’ve included a setting that lets users decide when they’d like to be prompted, ensuring the feature suits their workflow.
+## Open the class generator
 
-![](https://academy.bricksbuilder.io/assets/bricks-class-import-manager.png)
+In the **Structure** panel, right-click the parent element and select **Generate classes**. The popup lists that element and its descendants, with their current classes, proposed names, and actions.
 
-## When does this show up?
+Existing classes default to **Keep existing**. Elements without a class default to **Add class**. Opening or cancelling the popup does not change your classes.
 
-The global class import manager opens whenever global classes are imported into the builder. This includes importing a global classes JSON file, pasting elements, or importing a template. Depending on your settings, it can open for specific situations, such as new classes, conflicting classes, or both.
+![Generate classes showing a Feature section and its Title and Description children, with existing classes kept.](https://academy.bricksbuilder.io/assets/generate-classes-existing.webp)
 
-## Types of classes in the import manager
+## Choose the names
 
-The import manager displays two types of classes:
+The **Base name** starts from the parent element's label. **Name children from** uses either **Element label** or **Element type** for the descendants. Descriptive labels such as `Title`, `Description`, and `Button` make the proposed names easier to recognize.
 
-- **New classes**: These are classes that do not exist in the current site. Users can choose to import and categorize these classes before they are added to the site.
-- **Conflicting classes**: These are classes that either share the same name or the same internal ID as an existing local class, but have different settings. Conflicting classes are highlighted in red, and users must resolve each conflict before completing the import. Conflicts can be resolved by:
-  - **Overriding the local class**: Replace the existing class with the imported one.
-  - **Discarding the conflicting class**: Skip importing the conflicting class.
+Choose a **Convention** that matches your existing classes:
 
-![](https://academy.bricksbuilder.io/assets/bricks-class-import-manager-override-zoomed.png)
+| Convention | Parent class | Child labeled Title |
+| --- | --- | --- |
+| BEM | `feature` | `feature__title` |
+| BEMIT | `c-feature` | `c-feature__title` |
+| SUIT CSS | `Feature` | `Feature-title` |
+| SMACSS | `feature` | `feature-title` |
+| Custom | Your chosen format | Your chosen format |
 
-![](https://academy.bricksbuilder.io/assets/bricks-class-import-manager-import-zoomed.png)
+**Custom** exposes **Element separator**, **Block case**, and **Element case**. **Prefix** is available with every convention. Names use the same base throughout the selected structure: a deeply nested Title still becomes `feature__title`, rather than including every parent label.
 
-## Configuring when the import manager opens
+Edit a **Proposed class** directly to give it a custom name. Custom names survive changes to naming options. Use **Reset name** or **Reset selected names** to return to generated proposals. **Reset block name** restores the base from the parent label and updates generated child names while preserving custom names.
 
-You can control when the global class import manager opens by navigating to **WordPress admin > Bricks Settings > Builder > Global class import manager**. The available options are:
+### Repeated labels
 
-- **Show for class conflicts (default)**: The manager opens only when conflicts are detected. New classes are imported automatically.
-- **Show for new classes**: The manager opens for all new classes, allowing users to review and manage them, while conflicting classes are automatically discarded.
-- **Show for new & conflicting classes**: The manager opens for both new and conflicting classes, providing full control over the import process.
-- **Never**: The manager is disabled. New classes are imported automatically, and conflicting classes are automatically discarded.
+**Same label, same class** lets elements with identical labels share a class when adding classes. With type-based naming, the control becomes **Same type, same class**. Turn it off to give repeated names numbered suffixes such as `feature__button-2`.
+
+This option does not merge different existing classes.
+
+## Select elements and actions
+
+Use each row's checkbox to include or skip an element. **Select all** and **Deselect all** control the whole list. The **Element and descendants** checkbox selects a parent and its subtree, including the parent itself.
+
+| Action | What happens |
+| --- | --- |
+| **Keep existing** | Leaves the current class and its assignment unchanged. |
+| **Add class** | Creates and assigns the proposed class, or reuses an existing class with that name. Other assigned classes stay in place. |
+| **Rename globally** | Renames the current class everywhere it is assigned, including outside this structure. Its styles and class ID are preserved. |
+| **Duplicate and replace** | Copies the current class under a new name and replaces its assignment on the selected elements. Other uses keep the original class. |
+
+If an element has several classes and Bricks has no saved generator binding for it, choose the **Current class** you want to work with. With one assigned class, Bricks selects it automatically. Utility classes unrelated to the chosen source remain assigned.
+
+To set several actions together, choose **Set action for selected elements** and click the adjacent **Apply** button. This updates the proposals; the footer's **Apply changes** button applies them to your classes.
+
+### Shared classes and copies
+
+Rows using the same source class can have linked name and action proposals. The popup identifies these connections, including linked rows that are unchecked. Review the highlighted rows when changing a shared proposal.
+
+A global rename affects every assignment even if some rows are unchecked. **Duplicate and replace** changes only the selected assignments. The copy retains the source class's styles, responsive and state styles, custom selectors, and category.
+
+A copy needs a different name from the original, even if the original has only one assignment. It also cannot take another existing class's name. Resolve conflicts or use **Use unique names** before applying. Copies share one new class only when both their source class and proposed name match.
+
+## Move element styles into classes
+
+When adding classes, **Move ID styles into class** controls what happens to styles currently set on the elements:
+
+| Option | Behavior |
+| --- | --- |
+| **Keep styles on elements** | The default. Assigns classes without moving ID styles. |
+| **Move styles to new classes only** | Moves styles only when creating a new class. Existing class styles are preserved. |
+| **Move styles to new and existing classes** | Can also move styles into a reused class. Review changes that affect its other uses. |
+
+Moved styles are removed from the element ID. Content such as text, links, and images stays on the element. If several elements receive the same new class, only their matching style settings move into it; individual differences remain on each element.
+
+For example, two buttons with the same padding but different background colors can share the padding through a generated class while keeping their colors on their element IDs.
+
+Style transfer applies to **Add class**, not to renaming or duplicating a class. Use **New classes in** to select or create a category for newly added classes. Duplicated classes retain their original category.
+
+> **Caution**
+>
+> Moving styles into an existing class can change every element that uses it. Choose **Move styles to new classes only** when you want to preserve existing class styles.
+
+## Review and apply
+
+Before changing shared class names or existing class styles, open **Review changes**. Check the old and new names, affected elements, and style changes. Select a class in the overview for its details.
+
+The usage counts describe different sets of assignments:
+
+- **Saved** counts assignments stored across the site, including component definitions.
+- **In editor** counts assignments in the current Builder, including unsaved changes.
+
+The same assignment can appear in both counts, so do not add them together. Click the counts to inspect the locations.
+
+Saved usage does not count repeated rendered instances or literal class references in CSS and JavaScript. The review reports when permissions limit coverage or the location list is truncated. Global renaming requires a successful usage check; a loading or failed check blocks it.
+
+> **Caution**
+>
+> A global rename does not rewrite literal CSS or JavaScript references elsewhere on your site. Check custom code that refers to the old class name before renaming it.
+
+Confirm that you reviewed the listed changes, then click **Apply changes**. Changing a proposal or its usage evidence requires a fresh review. Save in the Builder to persist the result. A generator run is grouped into one undo step.
+
+## Revisit a structure
+
+After changing element labels or adding children, open **Generate classes** again on the same parent. Bricks restores the structure's saved naming options and updates label-derived proposals. Deliberate custom names remain intact.
+
+Class names do not automatically follow label changes. Existing classes still default to **Keep existing**, so choose whether to rename globally, duplicate and replace, or leave each class as it is. New children can receive classes in the same run.
+
+For example, if a shared `feature__title` should become `feature__heading` throughout the site, choose **Rename globally** and review its usage. If only this structure needs a differently styled heading, choose **Duplicate and replace**, give the copy a unique name, and edit the copied class afterward.
+
+## Availability and boundaries
+
+The generator respects your permissions to assign, create, and edit global classes. Global renaming also requires access to the [Global Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/), and locked classes cannot be renamed.
+
+Component instances inside the selected structure are included without traversing their shared internal elements. To work on those internal elements, edit the component itself. A component instance cannot be the root used to open the generator.
+
+If **Generate classes** is missing, check **Bricks > Settings > General > Miscellaneous > Disable class generator**, your class permissions, and whether you are selecting a single regular element rather than a component instance or a bulk selection.
+
+---
+
+# Global Class Manager
+
+Source: https://academy.bricksbuilder.io/builder/styling/global-class-manager/
+
+*Create, organize, and maintain CSS classes directly in Bricks with Global Class Manager.*
+
+The Global Class Manager is the central place to maintain your reusable CSS classes in Bricks. It is different from the class selector on an element: the element panel is for assigning and editing classes while you work on a specific element; the Class Manager is for editing custom CSS, organizing, importing, exporting, locking, deleting, and reviewing the whole class library.
+
+Use the Class Manager when your site has more than a few reusable classes or when you maintain a design system across pages, templates, and imported layouts.
+
+For the element-level workflow of assigning and styling classes while editing an element, see [Global CSS Classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/).
+
+## Accessing the class manager
+
+To access the Class Manager, click the **Style Manager** icon in the builder toolbar. Then select the **Classes** tab.
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-class-manager-scaled.png)
+
+The Class Manager can be disabled under `Bricks > Settings > General > Disable global class manager`.
+
+Access is also permission-based. A user may be able to use the builder without having permission to access the Class Manager, create classes, edit classes, delete classes, lock classes, or copy and paste class styles.
+
+## What the Class Manager stores
+
+A global class is a site-level record. It can contain:
+
+- A class ID.
+- A class name.
+- Style settings.
+- Breakpoint-specific custom CSS.
+- Custom selectors and pseudo-state settings.
+- A category.
+
+Bricks also tracks lock state, trash/restore data, and import conflict metadata around those class records so the manager can protect classes and resolve imports safely.
+
+Elements that use a class store a reference to the class. This is why class imports and conflicts matter: a class name is what you see, but Bricks also needs to keep element references mapped correctly.
+
+## Class Manager vs element class selector
+
+Use the element class selector when you want to:
+
+- Add a class to the selected element.
+- Remove a class from the selected element.
+- Select the active class and edit its styles through element controls.
+- Work with element-specific pseudo states and custom selectors.
+
+Use the Class Manager when you want to:
+
+- Create or rename classes without selecting a specific element.
+- Edit custom CSS for one selected class.
+- Organize classes into categories.
+- Bulk rename or duplicate classes.
+- Lock or unlock multiple classes.
+- Move classes to trash, restore them, or delete them permanently.
+- Export and import classes.
+- Review usage, conflicts, and imported classes.
+
+To generate names from element labels or review the classes used by one structure, use [Generate Classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) from the Structure panel's context menu.
+
+## Create and edit classes
+
+In the Class Manager, use the new-class input at the bottom of the class list to create a class.
+
+You can also select one or more classes and use the editor column to:
+
+- Rename one class.
+- Bulk rename multiple classes with find/replace, prefix, or suffix.
+- Duplicate classes with find/replace, prefix, or suffix.
+- Assign selected classes to a category.
+- Lock or unlock selected classes.
+
+If you rename or duplicate a class, Bricks checks for duplicate class names and skips names that would conflict.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager.png)
+
+## Edit custom CSS for a class
+
+Starting in Bricks 2.4, you can edit a class's custom CSS directly in the Class Manager. You do not need to find an element that uses the class first.
+
+Select one class to open its **Custom CSS** editor in the editor column. Use `%root%` to target the selected class:
+
+```css
+%root% {
+  color: firebrick;
+}
+```
+
+The breakpoint navigation above the editor lets you add CSS for each responsive breakpoint. An indicator shows which breakpoints contain a value. Changes appear in the canvas preview while you edit, and the indicator on the Class Manager save button shows that the class has unsaved changes.
+
+![](https://academy.bricksbuilder.io/assets/global-class-manager-custom-css.webp)
+
+Click the Class Manager save button to save the CSS with the class. Since Bricks 2.5, conflict checks for custom CSS and other class changes are always active.
+
+Renaming or duplicating the class preserves its custom CSS. If the stored CSS contains the previous class root selector, Bricks updates that selector for the renamed or duplicated class. CSS written outside Bricks-managed class settings is not changed.
+
+## Categories
+
+Categories help you organize large class libraries. They do not change CSS output by themselves; they are an organizational layer in the builder.
+
+You can:
+
+- Create categories.
+- Rename categories.
+- Reorder categories.
+- Filter the class list by category.
+- Export categories with the classes that belong to them.
+
+If a class has no category, or its stored category no longer exists, Bricks treats it as uncategorized.
+
+## Search, sorting, and filters
+
+Use the Class Manager header to reduce the class list before editing or exporting.
+
+Available filters include:
+
+- Text include/exclude filters.
+- Alphabetical sorting.
+- Used on this site.
+- Unused on this site.
+- Used on this page.
+- Unused on this page.
+- Has styles.
+- Has no styles.
+- Locked.
+- Unlocked.
+
+Usage filters are useful for cleanup, but review results carefully before deleting classes. A class can be unused on the current page and still be used elsewhere.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-subheader.png)
+
+## Lock classes
+
+Locking protects classes from accidental changes. A locked class can still exist in the class library and can still be assigned where permissions allow, but its styles and custom CSS cannot be edited until it is unlocked.
+
+If a selection contains a locked class, Bricks also blocks rename and delete actions for that selection. Unlock the class before renaming it, moving it to trash, or deleting it permanently.
+
+Use locks for foundational design-system classes such as layout wrappers, button bases, typography classes, or generated utility classes that should not be changed casually.
+
+Locking is permission-based. Users without lock/unlock permission cannot change the lock state.
+
+## Trash, restore, and permanent delete
+
+Deleting a class with an ID from the active list moves it to trash. Trashed classes can be restored from the trash view. Classes with a missing ID use the separate [recovery workflow](#classes-with-missing-names-or-ids).
+
+When a class is restored, Bricks attempts to restore it to its previous position. If a class with the same name already exists, Bricks may rename the restored class to avoid the name conflict.
+
+Permanent delete removes the class from the trash. Use permanent delete only after verifying that the class should not be restored.
+
+> **Note**
+>
+> Moving a class to trash is not the same as removing a class from one element. Removing a class from an element only removes that element's assignment. Moving a class to trash removes the class from the active class library.
+
+## Classes with missing names or IDs
+
+A global class needs a name for its CSS selector and an internal ID for Bricks to track it. Imported class data can be missing either value. Starting in Bricks 2.5, affected classes show a **Missing class name** or **Missing class ID** badge in the Class Manager list. Empty values and values containing only whitespace count as missing.
+
+If both values are missing, the class shows **Missing class ID**. These badges identify incomplete class records; they do not validate every possible CSS class name or guarantee that an import will reject invalid data.
+
+### Restore a missing class name
+
+A class with an ID but no name can be renamed without replacing its existing class record.
+
+1. Open **Style Manager > Classes**.
+2. Click the class marked **Missing class name**.
+3. In the editor column, choose **Rename**, enter a name in the **Name** field, and click **Rename**.
+4. Save your class changes with the Class Manager save button.
+
+Until the class has a name, custom CSS editing, categorizing, locking, duplicating, exporting the selection, and drag reordering are unavailable for it. If a selection includes a class with a missing name, the corresponding selection actions are unavailable too.
+
+If you do not need the class, use **Move to trash** in the class-list toolbar instead. Existing locks still block renaming and moving a class to trash.
+
+![Class Manager with a class marked Missing class name selected and the Name field and Rename button visible.](https://academy.bricksbuilder.io/assets/global-class-manager-missing-class-name.webp)
+
+### Remove a class with a missing ID
+
+Click a class marked **Missing class ID** to open its recovery panel. The panel explains why other actions are unavailable and provides a **Remove** button.
+
+Click **Remove**, then save your class changes. This removes the record directly from the active class library. It does not move it to trash, so it cannot be restored from the trash view.
+
+Classes with a missing ID must be selected individually. **Select all** skips them. If you still need the class, create a replacement with a name and assign it to the relevant elements.
+
+## Exporting and importing classes
+
+The Global Class Manager facilitates the exporting and importing of CSS classes, making it easier to maintain a consistent styling framework across various Bricks projects.
+
+### Exporting classes
+
+You have two options for exporting classes:
+
+1. **Export all:** Click the export button at the top of the manager to export the current class library.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-all-1024x682.png)
+
+2. **Export selected:** Select one or more classes and click the export-selected icon in the classes column.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-selected-1024x682.png)
+
+Exports include category metadata for classes that belong to a category.
+
+### Importing classes
+
+In the import popup, drag and drop a JSON file containing exported classes.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-1024x682.png)
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-file.png)
+
+## Import conflicts
+
+When importing classes, Bricks checks for conflicts by class ID and class name.
+
+A conflict can happen when:
+
+- The imported class has the same ID as a local class but different data.
+- The imported class has the same name as a local class.
+- A template or pasted layout references a class that already exists locally.
+
+Depending on the global class import setting, Bricks can:
+
+- Add new classes automatically and show only conflicts for review.
+- Ask you to review new classes.
+- Skip conflicting classes.
+- Ask you to review both new and conflicting classes.
+- Map imported class IDs to existing local class IDs so inserted elements keep a valid class reference.
+
+When reviewing an import, you can accept, reject, rename, duplicate, categorize, lock, or mark conflicting classes to override local classes.
+
+If you're importing global classes and need to handle **conflicts** or organize new classes before they are added to your project, check out the [Global Class Import Manager](https://academy.bricksbuilder.io/builder/styling/global-class-import-manager/). This feature, introduced in Bricks 1.12, provides a structured way to resolve conflicts and categorize imported classes, ensuring a smooth and controlled workflow.
+
+## Template and paste imports
+
+Templates, remote templates, copied elements, and converted layouts can bring global classes with them.
+
+When Bricks inserts content that references imported classes, it must keep the element's class references valid. If the imported class is identical to an existing class, Bricks can map the imported class to the existing one. If the class differs, Bricks can route the class through the import review workflow.
+
+This is why reviewing class imports matters: accepting a class can change the class library, while mapping a class can make the inserted content reuse an existing local class.
+
+## Generated CSS lifecycle
+
+Bricks does not output every class record on every page just because it exists in the Class Manager.
+
+Global class CSS is generated for classes that are used by elements in the current rendered context. Bricks also generates class CSS per element type so element-specific controls can output the correct selectors for that class.
+
+Starting in Bricks 2.4, the **Output global class CSS in Class Manager order** setting under [Bricks settings](https://academy.bricksbuilder.io/builder/setup/settings/#miscellaneous) can make generated global class CSS follow the class order shown in the Class Manager. This affects same-specificity class overrides. It does not make unused classes output CSS.
+
+This has a few practical effects:
+
+- An unused class can exist in the Class Manager without producing frontend CSS on a page.
+- A class with no styles can be assigned but may not output useful CSS.
+- A class can output different generated rules depending on the element types that use it.
+- If a site uses external CSS files, class changes may require Bricks to regenerate CSS files.
+
+## Conflict detection while saving
+
+Since Bricks 2.5, conflict-safe saving is always active. Changes to different classes merge when you save. If two Builder sessions change the same class differently, Bricks asks which version to keep before completing the save. This includes changes to the class's custom CSS and cases where one session deletes or trashes a class while another edits it.
+
+Choose **Use saved version**, **Use my version**, or open **Overview changes** to compare the versions. See [Save & Publish](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) for the full conflict workflow and the different behavior of Force Save.
+
+These save conflicts are separate from conflicts encountered when importing classes.
+
+Resolve the notification before continuing. This protects shared class systems on teams.
+
+## Recover an earlier class
+
+Use [Global data revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) to inspect recorded class changes or recover an earlier value, including after deletion. Select **Revisions** in the class editor, or open **Manage > Global data revisions** and select **Classes**. Restoring a recorded class changes that item, while other classes keep their current values. This is separate from restoring a class out of trash.
+
+## Best practices
+
+- Use clear class names that describe purpose, not only appearance.
+- Keep foundational classes locked once they are stable.
+- Use categories for large systems such as layout, typography, buttons, cards, utilities, and components.
+- Avoid deleting classes based only on the current page's usage filter.
+- Review imports before accepting them on client sites.
+- Keep utility classes small and predictable.
+- Avoid creating several classes that set the same property in conflicting ways.
+
+## Troubleshooting
+
+### A class is in the manager but has no visible effect
+
+Check whether the class is assigned to an element, has styles, and is not overridden by element ID styles or custom CSS.
+
+### I cannot edit a class
+
+The class may be locked, your user role may not have the required permission, or the Class Manager may be disabled.
+
+### I restored a class and its name changed
+
+That can happen when a class with the same name already exists. Rename the restored class if you need a different convention.
+
+### Imported content does not look like the source site
+
+Check whether imported classes were accepted, mapped to local classes, or rejected. Also check whether required variables, color palettes, or theme styles were imported.

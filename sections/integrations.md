@@ -1,40 +1,115 @@
 # Bricks Builder Documentation: Integrations
 
-<!-- content-sha256: b3a1e2118aed096e5110985bb1d42ebc660ce83ecc4b31ef5d8af30ee6edf728 -->
-<!-- content last changed: 2026-12-18 06:37 UTC -->
+<!-- content-sha256: 89b04a587d7677f10934bb89a03511f2b8ecbe6650e0e58dc5ba2e7cd4c36b9f -->
+<!-- content last changed: 2026-12-21 07:15 UTC -->
 
 Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricksbuilder.io/), refreshed daily. Content © Bricks. 28 pages.
 
 ## Table of contents
 
+  - [How to set up your Google Maps API key](#integrations-how-to-set-up-your-google-maps-api-key)
   - [Gutenberg](#integrations-gutenberg)
   - [How to use WPML with Bricks](#integrations-how-to-use-wpml-with-bricks)
-  - [How to set up your Google Maps API key](#integrations-how-to-set-up-your-google-maps-api-key)
 - [Integrations](#integrations)
   - [How to get your Instagram Access Token](#integrations-instagram-access-token)
   - [Map (Leaflet)](#integrations-map-leaflet)
   - [How to use Polylang with Bricks](#integrations-polylang)
   - [Unsplash Integration](#integrations-unsplash)
     - [Bricks components as blocks](#integrations-gutenberg-components-as-blocks)
-    - [WooCommerce advanced modular elements](#integrations-woocommerce-advanced-modular-elements)
     - [Cart (WooCommerce)](#integrations-woocommerce-cart)
+    - [WooCommerce advanced modular elements](#integrations-woocommerce-advanced-modular-elements)
     - [Checkout (WooCommerce)](#integrations-woocommerce-checkout)
     - [Create a custom mini cart with Dynamic fragment](#integrations-woocommerce-create-custom-mini-cart-dynamic-fragment)
     - [Creating dynamic WooCommerce archive pages](#integrations-woocommerce-creating-dynamic-woocommerce-archive-pages)
-    - [Element: Checkout Coupon](#integrations-woocommerce-element-checkout-coupon)
     - [Element: Checkout Login](#integrations-woocommerce-element-checkout-login)
+    - [Element: Checkout Coupon](#integrations-woocommerce-element-checkout-coupon)
     - [How to Create Product Quick View with Bricks](#integrations-woocommerce-how-to-create-product-quick-view-with-bricks)
   - [WooCommerce](#integrations-woocommerce)
-    - [Product Archive (WooCommerce)](#integrations-woocommerce-product-archive-woocommerce)
     - [Checkout v2 multistep checkout](#integrations-woocommerce-multistep-checkout-v2)
-    - [Single Product (WooCommerce)](#integrations-woocommerce-single-product)
+    - [Product Archive (WooCommerce)](#integrations-woocommerce-product-archive-woocommerce)
     - [Product Variation Swatches (WooCommerce)](#integrations-woocommerce-product-variation-swatches)
+    - [Single Product (WooCommerce)](#integrations-woocommerce-single-product)
     - [Woo Setup Wizard](#integrations-woocommerce-woo-setup-wizard)
     - [WooCommerce Account Builder](#integrations-woocommerce-woocommerce-account-builder)
     - [WooCommerce Builder](#integrations-woocommerce-woocommerce-builder)
     - [WooCommerce Notices](#integrations-woocommerce-woocommerce-notices)
     - [WooCommerce Template Hooks](#integrations-woocommerce-woocommerce-template-hooks)
     - [WooCommerce v2 query loops and dynamic tags](#integrations-woocommerce-woocommerce-v2-query-loops-dynamic-tags)
+
+---
+
+<a id="integrations-how-to-set-up-your-google-maps-api-key"></a>
+
+# How to set up your Google Maps API key
+
+Source: https://academy.bricksbuilder.io/integrations/how-to-set-up-your-google-maps-api-key/
+
+*Set up a Google Maps API key for Bricks and enable the services required for map elements and location features.*
+
+Save a Google Maps API key in Bricks to use JavaScript maps and address search. This article covers the required services and restrictions for your website.
+
+> **Note**
+>
+> Since [Bricks 1.10.2](https://bricksbuilder.io/release/bricks-1-10-2/), Google Maps can be used without an API key through the Embed API, which is very limited by Google. It only allows for one address, zoom level, and map type. For more options, you have to use an API key.
+
+## Prerequisites
+
+Before you start using the Maps JavaScript API, Google Cloud requires a project with a **billing account**, plus the **Maps JavaScript API** and **Geocoding API** enabled. Check out the [Google documentation](https://developers.google.com/maps/documentation/javascript/cloud-setup) for the current setup requirements.
+
+As soon as you have completed the setup, you will find your API key under **Keys and Credentials » API Keys**.
+
+![](https://academy.bricksbuilder.io/assets/Keys-and-credentials-%E2%80%93-Google-Maps-Platform-%E2%80%93-Bricks-%E2%80%93-Google-Clo.png)
+
+Copy and paste the key into **Bricks » Settings » API keys » Google Maps: API key** and hit save.
+
+![](https://academy.bricksbuilder.io/assets/Settings-%E2%80%B9-bricksRecent-%E2%80%94-WordPress.jpg)
+
+Now, you can use the "Map" element on any page. If your map doesn’t show properly, inspect the developer console for more information.
+
+## Geolocation address search {#geolocation}
+
+The [Geolocation filter](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element), available in Bricks 2.5, uses the same saved key for address searches, including when the connected map is Leaflet or the listing has no map.
+
+| Feature | Required Google APIs |
+| --- | --- |
+| Search by address using Search or Enter | Maps JavaScript API and Geocoding API |
+| Address autocomplete suggestions | Maps JavaScript API, Geocoding API, and Places API (New) |
+| Device location or map-drag search with Leaflet | No Google APIs required |
+
+Enable **Places API (New)** in the same Google Cloud project when using **Address autocomplete**, and allow it in the key's API restrictions. See Google's [autocomplete prerequisites](https://developers.google.com/maps/documentation/javascript/place-autocomplete-new#prerequisites) and [Geocoding setup](https://developers.google.com/maps/documentation/javascript/geocoding#get-started).
+
+Saving the key in Bricks does not verify API access. Test address search and suggestions on the frontend. If suggestions fail, visitors can still type an address and select Search, provided manual geocoding is available.
+
+## API and application restrictions
+
+Google Cloud lets you restrict where and for which APIs the API key can be used to prevent unauthorized use.
+
+![](https://academy.bricksbuilder.io/assets/Edit-API-key-%E2%80%93-APIs-and-services-%E2%80%93-Bricks-%E2%80%93-Google-Cloud-console-1024x617.jpg)
+
+### Application restrictions
+
+Since you're running a website, configure the key's application restriction for websites. Select "Websites" and add your URL by clicking the "Add" button. Here are some examples of URLs that Google Cloud can allow:
+
+- Any URL in a single domain with no subdomains: https://example.com
+- Any URL in a single subdomain: https://sub.example.com
+- Any subdomain in a single domain, using a wildcard asterisk (*): https://*.example.com
+- A domain and all its subdomains, using a wildcard asterisk (*):
+https://example.com
+https://*.example.com
+
+### API Restrictions
+
+**Restrict key** » Select APIs and allow the **Maps JavaScript API** and **Geocoding API**.
+
+Also allow **Places API (New)** if a Geolocation filter uses address autocomplete.
+
+Save your API key settings.
+
+## Common problems
+
+If the map is not showing, open the developer console. You will receive further information and how to solve your specific issue there. In most cases, no billing account is assigned, the necessary APIs are not activated, or the restrictions are incorrect.
+
+![](https://academy.bricksbuilder.io/assets/Screenshot-2023-12-05-13.33.02.jpg)
 
 ---
 
@@ -293,81 +368,6 @@ Consult the following official WPML documentation for further guidance:
 If you found this post insightful and you're considering giving WPML a try, we encourage you to use [our affiliate link](https://wpml.org/?aid=482001&affiliate_key=S35UDkP4zjiP).
 
 *Note: The link we've provided is an affiliate link. This means we may earn a small commission if you decide to make a purchase through it. This comes at no extra cost to you, and it assists us in further innovating and refining our offerings.*
-
----
-
-<a id="integrations-how-to-set-up-your-google-maps-api-key"></a>
-
-# How to set up your Google Maps API key
-
-Source: https://academy.bricksbuilder.io/integrations/how-to-set-up-your-google-maps-api-key/
-
-*Set up a Google Maps API key for Bricks and enable the services required for map elements and location features.*
-
-Save a Google Maps API key in Bricks to use JavaScript maps and address search. This article covers the required services and restrictions for your website.
-
-> **Note**
->
-> Since [Bricks 1.10.2](https://bricksbuilder.io/release/bricks-1-10-2/), Google Maps can be used without an API key through the Embed API, which is very limited by Google. It only allows for one address, zoom level, and map type. For more options, you have to use an API key.
-
-## Prerequisites
-
-Before you start using the Maps JavaScript API, Google Cloud requires a project with a **billing account**, plus the **Maps JavaScript API** and **Geocoding API** enabled. Check out the [Google documentation](https://developers.google.com/maps/documentation/javascript/cloud-setup) for the current setup requirements.
-
-As soon as you have completed the setup, you will find your API key under **Keys and Credentials » API Keys**.
-
-![](https://academy.bricksbuilder.io/assets/Keys-and-credentials-%E2%80%93-Google-Maps-Platform-%E2%80%93-Bricks-%E2%80%93-Google-Clo.png)
-
-Copy and paste the key into **Bricks » Settings » API keys » Google Maps: API key** and hit save.
-
-![](https://academy.bricksbuilder.io/assets/Settings-%E2%80%B9-bricksRecent-%E2%80%94-WordPress.jpg)
-
-Now, you can use the "Map" element on any page. If your map doesn’t show properly, inspect the developer console for more information.
-
-## Geolocation address search {#geolocation}
-
-The [Geolocation filter](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element), available in Bricks 2.5, uses the same saved key for address searches, including when the connected map is Leaflet or the listing has no map.
-
-| Feature | Required Google APIs |
-| --- | --- |
-| Search by address using Search or Enter | Maps JavaScript API and Geocoding API |
-| Address autocomplete suggestions | Maps JavaScript API, Geocoding API, and Places API (New) |
-| Device location or map-drag search with Leaflet | No Google APIs required |
-
-Enable **Places API (New)** in the same Google Cloud project when using **Address autocomplete**, and allow it in the key's API restrictions. See Google's [autocomplete prerequisites](https://developers.google.com/maps/documentation/javascript/place-autocomplete-new#prerequisites) and [Geocoding setup](https://developers.google.com/maps/documentation/javascript/geocoding#get-started).
-
-Saving the key in Bricks does not verify API access. Test address search and suggestions on the frontend. If suggestions fail, visitors can still type an address and select Search, provided manual geocoding is available.
-
-## API and application restrictions
-
-Google Cloud lets you restrict where and for which APIs the API key can be used to prevent unauthorized use.
-
-![](https://academy.bricksbuilder.io/assets/Edit-API-key-%E2%80%93-APIs-and-services-%E2%80%93-Bricks-%E2%80%93-Google-Cloud-console-1024x617.jpg)
-
-### Application restrictions
-
-Since you're running a website, configure the key's application restriction for websites. Select "Websites" and add your URL by clicking the "Add" button. Here are some examples of URLs that Google Cloud can allow:
-
-- Any URL in a single domain with no subdomains: https://example.com
-- Any URL in a single subdomain: https://sub.example.com
-- Any subdomain in a single domain, using a wildcard asterisk (*): https://*.example.com
-- A domain and all its subdomains, using a wildcard asterisk (*):
-https://example.com
-https://*.example.com
-
-### API Restrictions
-
-**Restrict key** » Select APIs and allow the **Maps JavaScript API** and **Geocoding API**.
-
-Also allow **Places API (New)** if a Geolocation filter uses address autocomplete.
-
-Save your API key settings.
-
-## Common problems
-
-If the map is not showing, open the developer console. You will receive further information and how to solve your specific issue there. In most cases, no billing account is assigned, the necessary APIs are not activated, or the restrictions are incorrect.
-
-![](https://academy.bricksbuilder.io/assets/Screenshot-2023-12-05-13.33.02.jpg)
 
 ---
 
@@ -916,204 +916,6 @@ Report problems with component blocks in the [Bricks forum](https://forum.bricks
 
 ---
 
-<a id="integrations-woocommerce-advanced-modular-elements"></a>
-
-# WooCommerce advanced modular elements
-
-Source: https://academy.bricksbuilder.io/integrations/woocommerce/advanced-modular-elements/
-
-*Set up and customize WooCommerce cart, checkout, account, and cart-dependent content with the Bricks 2.4 advanced modular workflow.*
-
-Starting in Bricks 2.4, the WooCommerce integration includes an advanced modular workflow for the store areas that usually require the most setup: Cart, Checkout, and My Account.
-
-WooCommerce v2 lets you build these system pages from editable Bricks elements, protected state containers, predefined structures, dynamic data, query loops, conditions, and interactions.
-
-In the classic setup, screens such as empty cart, checkout payment, order received, account orders, account downloads, and password reset are handled through separate Bricks templates or WooCommerce endpoints. In the v2 setup, those screens live as states on the assigned WooCommerce page, so you can switch between them in the builder and edit them in one place.
-
-https://youtu.be/IPgWoKkPY1s
-
-![](https://academy.bricksbuilder.io/assets/woo-v2-state-filled-cart.png)
-
-![](https://academy.bricksbuilder.io/assets/woo-v2-state-empty-cart.png)
-
-> **Note**
->
-> Advanced modular elements are experimental. Enable them under **Bricks > Settings > WooCommerce > Enable advanced modular elements**.
->
-> The generated v2 layouts also use the Bricks **Notice**, **Checkout coupon**, and **Checkout login** elements. Enable **Enable Bricks WooCommerce "Notice" element**, **Enable Bricks WooCommerce "Checkout coupon" element**, and **Enable Bricks WooCommerce "Checkout login" element** on the same screen. In Bricks 2.4.3 and 2.4.4, the Woo Setup Wizard does not enable the coupon and login settings for Checkout v2, and the checkout then shows "PHP class does not exist" in place of those forms.
->
-> ![](https://academy.bricksbuilder.io/assets/woo-advanced-modular-setting.png)
-
-## What changes in v2
-
-The v2 workflow is useful when you want more control over WooCommerce system pages without recreating WooCommerce logic from scratch.
-
-- Build Cart, Checkout, and My Account pages with editable Bricks elements.
-- Edit template or endpoint-style views as page states directly on the assigned WooCommerce page.
-- Preview states such as filled/empty cart, checkout/pay/thank-you, and account orders/downloads while editing.
-- Insert predefined complete blocks and smaller section blocks.
-- Keep generated checkout and account address fields aligned with WooCommerce field definitions.
-- Refresh cart-dependent content with the [Dynamic fragment element](https://academy.bricksbuilder.io/builder/elements/woocommerce/dynamic-fragment/).
-- Use new WooCommerce v2 [query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/).
-- Build [multistep checkout flows](https://academy.bricksbuilder.io/integrations/woocommerce/multistep-checkout-v2/) with checkout step elements and interactions.
-
-## When to use this workflow
-
-Use the advanced modular workflow when you want a more guided setup and a single editing place for each WooCommerce page.
-
-| Workflow | Best for |
-| --- | --- |
-| **Standard (v1)** | Existing sites that already use WooCommerce shortcode pages and Bricks WooCommerce templates, or stores that prefer separate templates for each WooCommerce screen. |
-| **Advanced (v2)** | New or redesigned Cart, Checkout, and My Account pages where you want editable page states, generated structures, and v2 dynamic data directly on the assigned page. |
-
-The classic template workflow remains supported. You can keep using the existing Cart, Empty Cart, Checkout, Thank You, Pay, Order Receipt, and Account template types.
-
-For guided setup checks and presets, use the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/). The wizard can set up classic WooCommerce layouts without advanced modular elements enabled. V2 setup types are disabled until advanced modular elements are enabled.
-
-If WooCommerce reports a missing shortcode or block for a v2 page, see [how to check the page in the Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/#missing-shortcode-or-block-warning).
-
-## Predefined structures
-
-Cart, Checkout, and Account Page v2 states can generate complete starter layouts or smaller WooCommerce sections through **Insert a structure**. Select the state element in the Structure panel to see the structures that fit that state. A generated structure is appended to the state's current content and never overwrites it.
-
-![](https://academy.bricksbuilder.io/assets/woo-v2-insert-structure-cart.png)
-
-Generated structures are site-aware where needed. For checkout, checkout account credentials, and account address forms, Bricks reads the WooCommerce field definitions that exist at generation time and turns them into editable Bricks form field elements. After generation, you can style, move, reorder, and place those fields like regular Bricks elements.
-
-> **Note**
->
-> Some WooCommerce v2 support elements are generated-only or context-specific. If you do not see a v2 support element in the regular Elements panel, create it through **Insert a structure** or the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/). After generation, the element appears in the Structure panel and can be edited inside its v2 state.
-
-> **Note**
->
-> Checkout fields can change after a layout is generated. For example, a plugin may add a VAT field, remove a company field, change labels and placeholders, or add an account field. Use field sync after installing, removing, or reconfiguring plugins that modify WooCommerce checkout or account address fields.
-
-Field sync can report valid, missing, invalid, and duplicate generated fields. It can generate missing fields and remove invalid or duplicate generated fields. New elements copy the current WooCommerce label and placeholder; existing elements keep theirs. See [Checkout v2 field maintenance](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/#field-maintenance) for the workflow.
-
-Checkout v2 and several Account v2 form states also include a **Floating label style** option for supported generated fields. Review third-party fields manually because plugin-generated fields can use different markup.
-
-## V2 element groups
-
-The main parent elements are:
-
-- [Cart v2](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-v2/)
-- [Checkout v2](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/)
-- [Account Page v2](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page-v2/)
-
-V2 layouts can also include support elements that only make sense inside their matching WooCommerce state or generated structure.
-
-Bricks 2.4 registers these advanced modular support elements:
-
-| Area | Registered support elements |
-| --- | --- |
-| Cart v2 | Cart form, Cart quantity |
-| Checkout v2 | Checkout steps navigation, Checkout step nav item, Checkout step, Shipping options, Payment options, WooCommerce form field, WooCommerce form submit, Checkout account fields, Checkout billing address, Checkout shipping address, Checkout order summary, Checkout place order |
-| Account Page v2 | WooCommerce login form, Account register form, Account lost password form, Account reset password form, Account orders pagination, Account edit address form, Account edit account form, Account order withdrawal form (when Order Withdrawal is enabled) |
-| Cart-dependent content | Dynamic fragment |
-
-Some support elements are generated-only. Create them through **Insert a structure** or the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/), then edit them from the Structure panel.
-
-## Cart v2
-
-The [Cart v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-v2/) is added to the assigned Cart page. It contains two states:
-
-- **Filled cart** for carts that contain products.
-- **Empty cart** for carts with no products.
-
-Use the **State** control while editing to switch the builder preview between these states. The top of the Structure panel shows the state you are editing; its **Switch** button opens the same State control. The Structure panel lists only the elements of the current state.
-
-Each state can contain custom layouts and generated structures, such as the complete cart block or complete empty cart block. Everything inside a state is made of regular Bricks elements, so you can edit, add, or paste elements there like in any other layout. When the store has a free shipping minimum, the complete cart block also shows how much is left until free shipping.
-
-## Checkout v2
-
-The [Checkout v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/) is added to the assigned Checkout page. It contains these states:
-
-- Checkout
-- Login required
-- Pay
-- Thank you
-- Order receipt
-
-Use the **State** control to design each checkout screen from one page. The checkout state can generate complete checkout structures or smaller sections such as billing fields, shipping fields, payment options, additional fields, order summary, and place order.
-
-Checkout v2 also includes checkout field maintenance actions to help compare generated fields with the site's current WooCommerce checkout fields.
-
-Generated billing and complete checkout structures include a **Checkout account fields** wrapper. It follows WooCommerce's guest checkout, account creation, username generation, and password setup settings. See [Checkout v2 account creation](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/#account-creation-during-checkout) for the settings matrix and field sync behavior.
-
-The **Login required** state is used when WooCommerce requires a customer to log in before viewing order-related checkout screens, such as pay, receipt, or thank you flows for a registered customer order.
-
-For multistep layouts, see [Checkout v2 multistep checkout](https://academy.bricksbuilder.io/integrations/woocommerce/multistep-checkout-v2/).
-
-## Account Page v2
-
-The [Account Page v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page-v2/) is added to the assigned My Account page. It keeps the account navigation and endpoint content together.
-
-It includes states for the common My Account endpoints:
-
-- Dashboard
-- Orders
-- View order
-- Downloads
-- Addresses
-- Edit address
-- Edit account
-- Payment methods
-- Add payment method
-- Login
-- Lost password
-- Lost password confirmation
-- Reset password
-- Order withdrawal (WooCommerce 11.1 or later, with Order Withdrawal enabled)
-
-Use the **State** control to switch between endpoint previews while editing. Each state can contain generated starter content that you can customize in the builder.
-
-## Dynamic Fragment
-
-The [Dynamic fragment element](https://academy.bricksbuilder.io/builder/elements/woocommerce/dynamic-fragment/) re-renders itself and its children after WooCommerce cart changes.
-
-![](https://academy.bricksbuilder.io/assets/dynamic-fragment-mini-cart-structure-example.png)
-
-Use it for cart-dependent content outside the main Cart page, such as:
-
-- Custom mini cart content
-- Free shipping progress
-- Cart totals or subtotal displays
-
-The element includes generated structures for **Mini cart** and **Free shipping progress**. For custom mini carts, wrap the mini cart in Dynamic fragment, add a child loop using the `wooCart` query type, and use cart tags such as `{woo_cart_product_name}`, `{woo_cart_quantity:value}`, `{woo_cart_subtotal}`, and `{woo_cart_remove_link:url}` inside the loop.
-
-Keep the Dynamic fragment wrapper outside other query loops. The cart loop should be a child of the fragment.
-
-Dynamic fragment is frontend-only. It can refresh when it is rendered from the header, content, or footer area, but it does not refresh inside query loop instances or component instances.
-
-## Query loops, dynamic tags, conditions, and interactions
-
-WooCommerce v2 adds query loops for applied coupons, fees, taxes, order items, order totals, order downloads, order customer notes, account orders, account order actions, account downloads, and account addresses.
-
-It also adds dynamic tags for cart totals, free shipping progress, WooCommerce URLs, account addresses, order data, order items, order totals, order actions, downloads, and customer notes.
-
-See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the complete reference.
-
-Bricks 2.4 also adds WooCommerce conditions for shipping/order visibility and interactions for Dynamic fragment refreshes and checkout step changes.
-
-## Existing WooCommerce templates
-
-Bricks 2.4 also improves WooCommerce order-related template handling. Logged-out customers can still get Bricks layouts for Thank You, Order Receipt, and Order Pay flows when WooCommerce requires login for a non-guest order.
-
-Classic templates and v2 page states can coexist on the same site, but each WooCommerce area should use one setup approach at a time to avoid confusion.
-
-## Caveats
-
-- Advanced modular elements must be enabled before you can add or edit v2 elements.
-- V2 page rendering still follows WooCommerce page routing. Cart v2 and Checkout v2 render through the assigned WooCommerce cart and checkout pages.
-- WooCommerce block content on assigned WooCommerce pages is not compatible with the v2 setup. The [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) can replace the page content with the matching v2 structure.
-- Protected state elements are required children of their v2 parent elements. Do not remove them manually.
-- Predefined structures are authored with the default Bricks breakpoint keys. Review responsive styling on sites with custom breakpoints.
-- Third-party checkout fields may need manual review after generation or field sync.
-- The builder previews v2 states with sample data. Filled cart, checkout, and account states show sample WooCommerce notices, and loops without data (applied coupons, fees, taxes, or orders of a user without orders) show unresolved dynamic tags such as `{woo_cart_applied_coupon}`. The frontend renders the real cart, order, and account data.
-- In Bricks 2.4.3 and 2.4.4, the generated checkout shows a required terms and conditions checkbox even when no terms page is set under **WooCommerce > Settings > Advanced**. Set a terms page so the checkbox links to your terms.
-
----
-
 <a id="integrations-woocommerce-cart"></a>
 
 # Cart (WooCommerce)
@@ -1324,6 +1126,204 @@ Example Form container
 ![](https://academy.bricksbuilder.io/assets/bricks-cart-form-attributes.png)
 
 To add the update cart button, there's also another dynamic data tag `{woo_cart_update}` that you'll need to add inside of the form container (but outside of the loop). This will generate a button with the proper settings to update the cart.
+
+---
+
+<a id="integrations-woocommerce-advanced-modular-elements"></a>
+
+# WooCommerce advanced modular elements
+
+Source: https://academy.bricksbuilder.io/integrations/woocommerce/advanced-modular-elements/
+
+*Set up and customize WooCommerce cart, checkout, account, and cart-dependent content with the Bricks 2.4 advanced modular workflow.*
+
+Starting in Bricks 2.4, the WooCommerce integration includes an advanced modular workflow for the store areas that usually require the most setup: Cart, Checkout, and My Account.
+
+WooCommerce v2 lets you build these system pages from editable Bricks elements, protected state containers, predefined structures, dynamic data, query loops, conditions, and interactions.
+
+In the classic setup, screens such as empty cart, checkout payment, order received, account orders, account downloads, and password reset are handled through separate Bricks templates or WooCommerce endpoints. In the v2 setup, those screens live as states on the assigned WooCommerce page, so you can switch between them in the builder and edit them in one place.
+
+https://youtu.be/IPgWoKkPY1s
+
+![](https://academy.bricksbuilder.io/assets/woo-v2-state-filled-cart.png)
+
+![](https://academy.bricksbuilder.io/assets/woo-v2-state-empty-cart.png)
+
+> **Note**
+>
+> Advanced modular elements are experimental. Enable them under **Bricks > Settings > WooCommerce > Enable advanced modular elements**.
+>
+> The generated v2 layouts also use the Bricks **Notice**, **Checkout coupon**, and **Checkout login** elements. Enable **Enable Bricks WooCommerce "Notice" element**, **Enable Bricks WooCommerce "Checkout coupon" element**, and **Enable Bricks WooCommerce "Checkout login" element** on the same screen. In Bricks 2.4.3 and 2.4.4, the Woo Setup Wizard does not enable the coupon and login settings for Checkout v2, and the checkout then shows "PHP class does not exist" in place of those forms.
+>
+> ![](https://academy.bricksbuilder.io/assets/woo-advanced-modular-setting.png)
+
+## What changes in v2
+
+The v2 workflow is useful when you want more control over WooCommerce system pages without recreating WooCommerce logic from scratch.
+
+- Build Cart, Checkout, and My Account pages with editable Bricks elements.
+- Edit template or endpoint-style views as page states directly on the assigned WooCommerce page.
+- Preview states such as filled/empty cart, checkout/pay/thank-you, and account orders/downloads while editing.
+- Insert predefined complete blocks and smaller section blocks.
+- Keep generated checkout and account address fields aligned with WooCommerce field definitions.
+- Refresh cart-dependent content with the [Dynamic fragment element](https://academy.bricksbuilder.io/builder/elements/woocommerce/dynamic-fragment/).
+- Use new WooCommerce v2 [query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/).
+- Build [multistep checkout flows](https://academy.bricksbuilder.io/integrations/woocommerce/multistep-checkout-v2/) with checkout step elements and interactions.
+
+## When to use this workflow
+
+Use the advanced modular workflow when you want a more guided setup and a single editing place for each WooCommerce page.
+
+| Workflow | Best for |
+| --- | --- |
+| **Standard (v1)** | Existing sites that already use WooCommerce shortcode pages and Bricks WooCommerce templates, or stores that prefer separate templates for each WooCommerce screen. |
+| **Advanced (v2)** | New or redesigned Cart, Checkout, and My Account pages where you want editable page states, generated structures, and v2 dynamic data directly on the assigned page. |
+
+The classic template workflow remains supported. You can keep using the existing Cart, Empty Cart, Checkout, Thank You, Pay, Order Receipt, and Account template types.
+
+For guided setup checks and presets, use the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/). The wizard can set up classic WooCommerce layouts without advanced modular elements enabled. V2 setup types are disabled until advanced modular elements are enabled.
+
+If WooCommerce reports a missing shortcode or block for a v2 page, see [how to check the page in the Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/#missing-shortcode-or-block-warning).
+
+## Predefined structures
+
+Cart, Checkout, and Account Page v2 states can generate complete starter layouts or smaller WooCommerce sections through **Insert a structure**. Select the state element in the Structure panel to see the structures that fit that state. A generated structure is appended to the state's current content and never overwrites it.
+
+![](https://academy.bricksbuilder.io/assets/woo-v2-insert-structure-cart.png)
+
+Generated structures are site-aware where needed. For checkout, checkout account credentials, and account address forms, Bricks reads the WooCommerce field definitions that exist at generation time and turns them into editable Bricks form field elements. After generation, you can style, move, reorder, and place those fields like regular Bricks elements.
+
+> **Note**
+>
+> Some WooCommerce v2 support elements are generated-only or context-specific. If you do not see a v2 support element in the regular Elements panel, create it through **Insert a structure** or the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/). After generation, the element appears in the Structure panel and can be edited inside its v2 state.
+
+> **Note**
+>
+> Checkout fields can change after a layout is generated. For example, a plugin may add a VAT field, remove a company field, change labels and placeholders, or add an account field. Use field sync after installing, removing, or reconfiguring plugins that modify WooCommerce checkout or account address fields.
+
+Field sync can report valid, missing, invalid, and duplicate generated fields. It can generate missing fields and remove invalid or duplicate generated fields. New elements copy the current WooCommerce label and placeholder; existing elements keep theirs. See [Checkout v2 field maintenance](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/#field-maintenance) for the workflow.
+
+Checkout v2 and several Account v2 form states also include a **Floating label style** option for supported generated fields. Review third-party fields manually because plugin-generated fields can use different markup.
+
+## V2 element groups
+
+The main parent elements are:
+
+- [Cart v2](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-v2/)
+- [Checkout v2](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/)
+- [Account Page v2](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page-v2/)
+
+V2 layouts can also include support elements that only make sense inside their matching WooCommerce state or generated structure.
+
+Bricks 2.4 registers these advanced modular support elements:
+
+| Area | Registered support elements |
+| --- | --- |
+| Cart v2 | Cart form, Cart quantity |
+| Checkout v2 | Checkout steps navigation, Checkout step nav item, Checkout step, Shipping options, Payment options, WooCommerce form field, WooCommerce form submit, Checkout account fields, Checkout billing address, Checkout shipping address, Checkout order summary, Checkout place order |
+| Account Page v2 | WooCommerce login form, Account register form, Account lost password form, Account reset password form, Account orders pagination, Account edit address form, Account edit account form, Account order withdrawal form (when Order Withdrawal is enabled) |
+| Cart-dependent content | Dynamic fragment |
+
+Some support elements are generated-only. Create them through **Insert a structure** or the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/), then edit them from the Structure panel.
+
+## Cart v2
+
+The [Cart v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-v2/) is added to the assigned Cart page. It contains two states:
+
+- **Filled cart** for carts that contain products.
+- **Empty cart** for carts with no products.
+
+Use the **State** control while editing to switch the builder preview between these states. The top of the Structure panel shows the state you are editing; its **Switch** button opens the same State control. The Structure panel lists only the elements of the current state.
+
+Each state can contain custom layouts and generated structures, such as the complete cart block or complete empty cart block. Everything inside a state is made of regular Bricks elements, so you can edit, add, or paste elements there like in any other layout. When the store has a free shipping minimum, the complete cart block also shows how much is left until free shipping.
+
+## Checkout v2
+
+The [Checkout v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/) is added to the assigned Checkout page. It contains these states:
+
+- Checkout
+- Login required
+- Pay
+- Thank you
+- Order receipt
+
+Use the **State** control to design each checkout screen from one page. The checkout state can generate complete checkout structures or smaller sections such as billing fields, shipping fields, payment options, additional fields, order summary, and place order.
+
+Checkout v2 also includes checkout field maintenance actions to help compare generated fields with the site's current WooCommerce checkout fields.
+
+Generated billing and complete checkout structures include a **Checkout account fields** wrapper. It follows WooCommerce's guest checkout, account creation, username generation, and password setup settings. See [Checkout v2 account creation](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/#account-creation-during-checkout) for the settings matrix and field sync behavior.
+
+The **Login required** state is used when WooCommerce requires a customer to log in before viewing order-related checkout screens, such as pay, receipt, or thank you flows for a registered customer order.
+
+For multistep layouts, see [Checkout v2 multistep checkout](https://academy.bricksbuilder.io/integrations/woocommerce/multistep-checkout-v2/).
+
+## Account Page v2
+
+The [Account Page v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page-v2/) is added to the assigned My Account page. It keeps the account navigation and endpoint content together.
+
+It includes states for the common My Account endpoints:
+
+- Dashboard
+- Orders
+- View order
+- Downloads
+- Addresses
+- Edit address
+- Edit account
+- Payment methods
+- Add payment method
+- Login
+- Lost password
+- Lost password confirmation
+- Reset password
+- Order withdrawal (WooCommerce 11.1 or later, with Order Withdrawal enabled)
+
+Use the **State** control to switch between endpoint previews while editing. Each state can contain generated starter content that you can customize in the builder.
+
+## Dynamic Fragment
+
+The [Dynamic fragment element](https://academy.bricksbuilder.io/builder/elements/woocommerce/dynamic-fragment/) re-renders itself and its children after WooCommerce cart changes.
+
+![](https://academy.bricksbuilder.io/assets/dynamic-fragment-mini-cart-structure-example.png)
+
+Use it for cart-dependent content outside the main Cart page, such as:
+
+- Custom mini cart content
+- Free shipping progress
+- Cart totals or subtotal displays
+
+The element includes generated structures for **Mini cart** and **Free shipping progress**. For custom mini carts, wrap the mini cart in Dynamic fragment, add a child loop using the `wooCart` query type, and use cart tags such as `{woo_cart_product_name}`, `{woo_cart_quantity:value}`, `{woo_cart_subtotal}`, and `{woo_cart_remove_link:url}` inside the loop.
+
+Keep the Dynamic fragment wrapper outside other query loops. The cart loop should be a child of the fragment.
+
+Dynamic fragment is frontend-only. It can refresh when it is rendered from the header, content, or footer area, but it does not refresh inside query loop instances or component instances.
+
+## Query loops, dynamic tags, conditions, and interactions
+
+WooCommerce v2 adds query loops for applied coupons, fees, taxes, order items, order totals, order downloads, order customer notes, account orders, account order actions, account downloads, and account addresses.
+
+It also adds dynamic tags for cart totals, free shipping progress, WooCommerce URLs, account addresses, order data, order items, order totals, order actions, downloads, and customer notes.
+
+See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the complete reference.
+
+Bricks 2.4 also adds WooCommerce conditions for shipping/order visibility and interactions for Dynamic fragment refreshes and checkout step changes.
+
+## Existing WooCommerce templates
+
+Bricks 2.4 also improves WooCommerce order-related template handling. Logged-out customers can still get Bricks layouts for Thank You, Order Receipt, and Order Pay flows when WooCommerce requires login for a non-guest order.
+
+Classic templates and v2 page states can coexist on the same site, but each WooCommerce area should use one setup approach at a time to avoid confusion.
+
+## Caveats
+
+- Advanced modular elements must be enabled before you can add or edit v2 elements.
+- V2 page rendering still follows WooCommerce page routing. Cart v2 and Checkout v2 render through the assigned WooCommerce cart and checkout pages.
+- WooCommerce block content on assigned WooCommerce pages is not compatible with the v2 setup. The [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) can replace the page content with the matching v2 structure.
+- Protected state elements are required children of their v2 parent elements. Do not remove them manually.
+- Predefined structures are authored with the default Bricks breakpoint keys. Review responsive styling on sites with custom breakpoints.
+- Third-party checkout fields may need manual review after generation or field sync.
+- The builder previews v2 states with sample data. Filled cart, checkout, and account states show sample WooCommerce notices, and loops without data (applied coupons, fees, taxes, or orders of a user without orders) show unresolved dynamic tags such as `{woo_cart_applied_coupon}`. The frontend renders the real cart, order, and account data.
+- In Bricks 2.4.3 and 2.4.4, the generated checkout shows a required terms and conditions checkbox even when no terms page is set under **WooCommerce > Settings > Advanced**. Set a terms page so the checkbox links to your terms.
 
 ---
 
@@ -1816,45 +1816,6 @@ Custom WooCommerce Archive Template
 
 ---
 
-<a id="integrations-woocommerce-element-checkout-coupon"></a>
-
-# Element: Checkout Coupon
-
-Source: https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-coupon/
-
-*Use the Bricks Checkout Coupon element inside WooCommerce checkout templates to render and style the coupon form.*
-
-This Checkout coupon element, available @since 1.11.1, allows you to display the coupon field in various locations on the checkout page, making it easy for customers to apply discount codes during their purchase.
-
-In previous versions, you couldn’t control the location of the checkout coupon. Additionally, styling options were limited, and adjustments required custom CSS. With this new, dedicated checkout coupon element you now have greater control over placement and design.
-
-To use this element, first enable it under **`Bricks > Settings > WooCommerce`** by turning on **`Enable Bricks WooCommerce "Checkout coupon" element`**.
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-setting.png)
-
-> **Note**
->
-> WooCommerce **`Enable the use of coupon codes`** must also be active under **WooCommerce > Settings > General**. When the Bricks Checkout Coupon element is enabled, the native WooCommerce checkout coupon form is removed, so add this element where you want the coupon form to appear.
-
-> **Note**
->
-> **Note:** This element is specifically designed for the Checkout page and will only work when placed on the **Checkout template** or the Checkout page itself, depending on your design requirements.
-
-**Key Controls**
-
-**Location:**
-
-- By default, the **Checkout Coupon** element will appear where it’s placed in the layout. However, you can choose alternative positions, such as: Before Order Review Heading, After Order Review Heading, Before Payment
-- Custom location settings only apply on the actual frontend (Checkout page). To ensure correct placement, add this element at the top of your Checkout template.
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-element-controls.png)
-
-![](https://academy.bricksbuilder.io/assets/element-location-example.png)
-
-Enable **Toggleable form** to hide the form until its prompt is clicked. For the expanded icon and transition controls added in Bricks 2.5, see the [Checkout Coupon settings](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-coupon/#settings).
-
----
-
 <a id="integrations-woocommerce-element-checkout-login"></a>
 
 # Element: Checkout Login
@@ -1895,6 +1856,45 @@ To use this element, activate it under **`Bricks > Settings > WooCommerce`** by 
 ![](https://academy.bricksbuilder.io/assets/element-location-example.png)
 
 Enable **Toggleable form** to hide the form until its prompt is clicked. For the expanded icon and transition controls added in Bricks 2.5, see the [Checkout Login settings](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-login/#settings).
+
+---
+
+<a id="integrations-woocommerce-element-checkout-coupon"></a>
+
+# Element: Checkout Coupon
+
+Source: https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-coupon/
+
+*Use the Bricks Checkout Coupon element inside WooCommerce checkout templates to render and style the coupon form.*
+
+This Checkout coupon element, available @since 1.11.1, allows you to display the coupon field in various locations on the checkout page, making it easy for customers to apply discount codes during their purchase.
+
+In previous versions, you couldn’t control the location of the checkout coupon. Additionally, styling options were limited, and adjustments required custom CSS. With this new, dedicated checkout coupon element you now have greater control over placement and design.
+
+To use this element, first enable it under **`Bricks > Settings > WooCommerce`** by turning on **`Enable Bricks WooCommerce "Checkout coupon" element`**.
+
+![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-setting.png)
+
+> **Note**
+>
+> WooCommerce **`Enable the use of coupon codes`** must also be active under **WooCommerce > Settings > General**. When the Bricks Checkout Coupon element is enabled, the native WooCommerce checkout coupon form is removed, so add this element where you want the coupon form to appear.
+
+> **Note**
+>
+> **Note:** This element is specifically designed for the Checkout page and will only work when placed on the **Checkout template** or the Checkout page itself, depending on your design requirements.
+
+**Key Controls**
+
+**Location:**
+
+- By default, the **Checkout Coupon** element will appear where it’s placed in the layout. However, you can choose alternative positions, such as: Before Order Review Heading, After Order Review Heading, Before Payment
+- Custom location settings only apply on the actual frontend (Checkout page). To ensure correct placement, add this element at the top of your Checkout template.
+
+![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-element-controls.png)
+
+![](https://academy.bricksbuilder.io/assets/element-location-example.png)
+
+Enable **Toggleable form** to hide the form until its prompt is clicked. For the expanded icon and transition controls added in Bricks 2.5, see the [Checkout Coupon settings](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-coupon/#settings).
 
 ---
 
@@ -1990,90 +1990,6 @@ Bricks includes dedicated WooCommerce elements and template workflows so you can
 - [WooCommerce Account Builder](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-account-builder/) for account templates
 - [WooCommerce Template Hooks](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-template-hooks/) for hook-aware template work
 - [WooCommerce Notices](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-notices/) for notice styling and output
-
----
-
-<a id="integrations-woocommerce-product-archive-woocommerce"></a>
-
-# Product Archive (WooCommerce)
-
-Source: https://academy.bricksbuilder.io/integrations/woocommerce/product-archive-woocommerce/
-
-*Build WooCommerce product archive templates in Bricks for shop, category, tag, and other archive views.*
-
-> **Note**
->
-> The template type "WooCommerce – Product Archive" is only visible if WooCommerce is installed & active.
-
-Create a template of type "WooCommerce – Product Archive" in Bricks to design your product archive pages (product categories, tags, attributes, etc.).
-
-To create this template, go to the Bricks templates screen and add a new template. Then select the template type **"WooCommerce – Product Archive"** from the top-right dropdown:
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-template-type-product-archive.png)
-
-Click "Publish" or "Save Draft". Then "Edit with Bricks" to open the builder.
-
-It is also possible to create/edit this and other templates in the Bricks editor interface by clicking on the Folders icon or pressing CMD / CTRL + SHIFT + L.
-
-> **Note**
->
-> Please remember to add [template hooks](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-template-hooks/#product-archive-template-hooks) if you are using third-party plugins.
-
-## Product Archive Elements {#elements}
-
-![](https://academy.bricksbuilder.io/assets/woocommerc-product-archive-elements-580x1024.png)
-
-### Archive title
-
-There is no specific element to add a heading to the product archive.
-
-To add a heading to this template you could use the Post Title element or add a Heading element with the `{archive_title}` tag.
-
-### Breadcrumbs
-
-Use the breadcrumbs element to output the navigation links from "Home", and higher level categories until the content displayed in the page.
-
-This element uses the WooCommerce breadcrumbs default engine to generate each part of the breadcrumbs path.
-
-### Products archive description
-
-The products archive description will render the product category (or any other product taxonomy term) description.
-
-If used in a template that renders the **Shop** page, it will output the page content (from the Gutenberg/blocks editor).
-
-### Products
-
-This is the main element to list products in a grid. You have controls to customize the style and layout, tweak the query, and select which content (fields) you want to show for each product.
-
-This element interconnects with the **Products Filter**, **Products Pagination**, **Products Orderby** and the **Products Total Results** elements.
-
-This means that the query results will be conditioned by the filters and the orderby conditions and it will also impact the pagination and the total results elements output.
-
-The query used inside the products element to generate the grid of products will merge the query arguments from the element with the default WooCommerce query in the case the page rendered is the product archive or the product taxonomy archive (product category or product tag). This means that if you are seeing a certain product category archive page you only get a list of products from that category.
-
-### Products filter
-
-The products filter element allows you to add query filters to the page so the visitor could search/narrow down the list of products presented.
-
-This element contains three filter types:
-
-- **Taxonomy**: filter the list by one or multiple taxonomy terms.
-- **Product attributes**: filter the list by product attributes like size, color or any other custom attribute used.
-- **Others**: Special set of filters like a product **price dual-range slider**, a** stars rating** filter, a status **stock** filter or a simple **search** input. In this set, you will also find a **Reset filters** option which you would set to add a reset product filters button.
-
-When using the taxonomy or product attributes filters, you may select different filter inputs, like a dropdown, a set of checkboxes, a radio list, a text list, or a box list.
-
-### Products pagination
-
-List of page links that allow the visitor to navigate through the different products' list pages.
-
-### Products orderby
-
-Adds a dropdown to the layout where the visitor could change the order of the products in the presented list. The default sort options are by popularity, by average rating, by latest, and by price (low to high and high to low). This list uses the WooCommerce default list and it can be extended using the WooCommerce hooks or third-party plugins.
-
-### Products total results
-
-Use this element to output the number of results returned by the current products query.
 
 ---
 
@@ -2224,23 +2140,23 @@ After generating the multistep layout:
 
 ---
 
-<a id="integrations-woocommerce-single-product"></a>
+<a id="integrations-woocommerce-product-archive-woocommerce"></a>
 
-# Single Product (WooCommerce)
+# Product Archive (WooCommerce)
 
-Source: https://academy.bricksbuilder.io/integrations/woocommerce/single-product/
+Source: https://academy.bricksbuilder.io/integrations/woocommerce/product-archive-woocommerce/
 
-*Build WooCommerce single product templates in Bricks and customize the main product layout, data, and related elements.*
+*Build WooCommerce product archive templates in Bricks for shop, category, tag, and other archive views.*
 
 > **Note**
 >
-> The template type "WooCommerce - Single Product" is only visible if WooCommerce is installed & active.
+> The template type "WooCommerce – Product Archive" is only visible if WooCommerce is installed & active.
 
-Create a template of type "WooCommerce - Single product" in Bricks to design an individual layout for the single products page.
+Create a template of type "WooCommerce – Product Archive" in Bricks to design your product archive pages (product categories, tags, attributes, etc.).
 
-To create this template, go to the Bricks templates screen and add a new template. Then select the template type **"WooCommerce - Single Product"** from the top-right dropdown:
+To create this template, go to the Bricks templates screen and add a new template. Then select the template type **"WooCommerce – Product Archive"** from the top-right dropdown:
 
-![](https://academy.bricksbuilder.io/assets/WooCommerce-Template-Type-Single-Product.png)
+![](https://academy.bricksbuilder.io/assets/woocommerce-template-type-product-archive.png)
 
 Click "Publish" or "Save Draft". Then "Edit with Bricks" to open the builder.
 
@@ -2248,79 +2164,63 @@ It is also possible to create/edit this and other templates in the Bricks editor
 
 > **Note**
 >
-> Please remember to add [template hooks](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-template-hooks/#single-product-template-hooks) if you are using third-party plugins.
+> Please remember to add [template hooks](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-template-hooks/#product-archive-template-hooks) if you are using third-party plugins.
 
-## Single Product Elements {#elements}
+## Product Archive Elements {#elements}
 
-When editing a "Single Product" template you'll find the "Products" elements at the very top of the elements panel:
+![](https://academy.bricksbuilder.io/assets/woocommerc-product-archive-elements-580x1024.png)
 
-![](https://academy.bricksbuilder.io/assets/woocommerc-single-product-elements-379x1024.png)
+### Archive title
 
-### Product title
+There is no specific element to add a heading to the product archive.
 
-The product title renders the title of the product.
+To add a heading to this template you could use the Post Title element or add a Heading element with the `{archive_title}` tag.
 
-### Product gallery
+### Breadcrumbs
 
-The product gallery element displays the product images defined in the product image and in the product gallery meta boxes.
+Use the breadcrumbs element to output the navigation links from "Home", and higher level categories until the content displayed in the page.
 
-*To disable the image zoom or lightbox, go to "Bricks > Settings > WooCommerce > Single Product".*
+This element uses the WooCommerce breadcrumbs default engine to generate each part of the breadcrumbs path.
 
-### Product short description
+### Products archive description
 
-Renders the content of the Product short description editor.
+The products archive description will render the product category (or any other product taxonomy term) description.
 
-### Product price
+If used in a template that renders the **Shop** page, it will output the page content (from the Gutenberg/blocks editor).
 
-Renders the product price. If the product is on sale, you could hide the regular price.
+### Products
 
-### Product stock
+This is the main element to list products in a grid. You have controls to customize the style and layout, tweak the query, and select which content (fields) you want to show for each product.
 
-Displays the number of products in stock. You can replace the number of products in stock with a custom message for "in", "low", or "out of stock".
+This element interconnects with the **Products Filter**, **Products Pagination**, **Products Orderby** and the **Products Total Results** elements.
 
-### Product meta
+This means that the query results will be conditioned by the filters and the orderby conditions and it will also impact the pagination and the total results elements output.
 
-Use the product meta element to display product data like the SKU, the product categories or tags, or any other WooCommerce metadata. Use [Dynamic Data](https://academy.bricksbuilder.io/builder/dynamic-content/dynamic-data/) to pull the values.
+The query used inside the products element to generate the grid of products will merge the query arguments from the element with the default WooCommerce query in the case the page rendered is the product archive or the product taxonomy archive (product category or product tag). This means that if you are seeing a certain product category archive page you only get a list of products from that category.
 
-### Product rating
+### Products filter
 
-Shows the product's rating on a scale of 1 to 5 stars.
+The products filter element allows you to add query filters to the page so the visitor could search/narrow down the list of products presented.
 
-### Product content
+This element contains three filter types:
 
-Renders the product's main content as written in the WordPress editor.
+- **Taxonomy**: filter the list by one or multiple taxonomy terms.
+- **Product attributes**: filter the list by product attributes like size, color or any other custom attribute used.
+- **Others**: Special set of filters like a product **price dual-range slider**, a** stars rating** filter, a status **stock** filter or a simple **search** input. In this set, you will also find a **Reset filters** option which you would set to add a reset product filters button.
 
-### Add to cart
+When using the taxonomy or product attributes filters, you may select different filter inputs, like a dropdown, a set of checkboxes, a radio list, a text list, or a box list.
 
-This element adds an "Add to cart" button to trigger the addition of this element to the cart. With this element, you may style the product variations inputs, the product stock, the quantity input, and the look & feel of the button itself.
+### Products pagination
 
-### Related products
+List of page links that allow the visitor to navigate through the different products' list pages.
 
-Shows a list of products that have the same product categories and tags of the main product displayed in the page.
+### Products orderby
 
-### Product reviews
+Adds a dropdown to the layout where the visitor could change the order of the products in the presented list. The default sort options are by popularity, by average rating, by latest, and by price (low to high and high to low). This list uses the WooCommerce default list and it can be extended using the WooCommerce hooks or third-party plugins.
 
-Renders the product reviews and review form as a standalone element. Do not use the Product reviews element together with the Product tabs element on the same page, as Product tabs can also output reviews.
+### Products total results
 
-### Product additional information
-
-Renders the list of product attributes. This information will also be part of the product tabs element.
-
-### Product tabs
-
-Renders a section with the default tabs: Description, Additional Information, and Reviews. Other tabs might be added by third-party plugins.
-
-### Product up/cross-sells
-
-The product up/cross-sells element renders linked product recommendations. You can set it to show **Up-sells**, **Cross-sells**, or **Cart Cross-sells** (by default, it lists up-sell products).
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-product-upsells.png)
-
-<figcaption>
-
-WooCommerce product editor screen - Linked Products
-
-</figcaption>
+Use this element to output the number of results returned by the current products query.
 
 ---
 
@@ -2439,6 +2339,106 @@ You can style unavailable swatches with custom CSS:
 There is no separate Bricks setting that forces every out-of-stock option to be hidden or disabled. If a swatch does not receive the disabled state, check the product's stock settings and the exact variation combination in WooCommerce first.
 
 That's it. With variation swatches, you can now turn standard variation dropdowns into polished, interactive product selectors, designed your way, directly in the Bricks builder.
+
+---
+
+<a id="integrations-woocommerce-single-product"></a>
+
+# Single Product (WooCommerce)
+
+Source: https://academy.bricksbuilder.io/integrations/woocommerce/single-product/
+
+*Build WooCommerce single product templates in Bricks and customize the main product layout, data, and related elements.*
+
+> **Note**
+>
+> The template type "WooCommerce - Single Product" is only visible if WooCommerce is installed & active.
+
+Create a template of type "WooCommerce - Single product" in Bricks to design an individual layout for the single products page.
+
+To create this template, go to the Bricks templates screen and add a new template. Then select the template type **"WooCommerce - Single Product"** from the top-right dropdown:
+
+![](https://academy.bricksbuilder.io/assets/WooCommerce-Template-Type-Single-Product.png)
+
+Click "Publish" or "Save Draft". Then "Edit with Bricks" to open the builder.
+
+It is also possible to create/edit this and other templates in the Bricks editor interface by clicking on the Folders icon or pressing CMD / CTRL + SHIFT + L.
+
+> **Note**
+>
+> Please remember to add [template hooks](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-template-hooks/#single-product-template-hooks) if you are using third-party plugins.
+
+## Single Product Elements {#elements}
+
+When editing a "Single Product" template you'll find the "Products" elements at the very top of the elements panel:
+
+![](https://academy.bricksbuilder.io/assets/woocommerc-single-product-elements-379x1024.png)
+
+### Product title
+
+The product title renders the title of the product.
+
+### Product gallery
+
+The product gallery element displays the product images defined in the product image and in the product gallery meta boxes.
+
+*To disable the image zoom or lightbox, go to "Bricks > Settings > WooCommerce > Single Product".*
+
+### Product short description
+
+Renders the content of the Product short description editor.
+
+### Product price
+
+Renders the product price. If the product is on sale, you could hide the regular price.
+
+### Product stock
+
+Displays the number of products in stock. You can replace the number of products in stock with a custom message for "in", "low", or "out of stock".
+
+### Product meta
+
+Use the product meta element to display product data like the SKU, the product categories or tags, or any other WooCommerce metadata. Use [Dynamic Data](https://academy.bricksbuilder.io/builder/dynamic-content/dynamic-data/) to pull the values.
+
+### Product rating
+
+Shows the product's rating on a scale of 1 to 5 stars.
+
+### Product content
+
+Renders the product's main content as written in the WordPress editor.
+
+### Add to cart
+
+This element adds an "Add to cart" button to trigger the addition of this element to the cart. With this element, you may style the product variations inputs, the product stock, the quantity input, and the look & feel of the button itself.
+
+### Related products
+
+Shows a list of products that have the same product categories and tags of the main product displayed in the page.
+
+### Product reviews
+
+Renders the product reviews and review form as a standalone element. Do not use the Product reviews element together with the Product tabs element on the same page, as Product tabs can also output reviews.
+
+### Product additional information
+
+Renders the list of product attributes. This information will also be part of the product tabs element.
+
+### Product tabs
+
+Renders a section with the default tabs: Description, Additional Information, and Reviews. Other tabs might be added by third-party plugins.
+
+### Product up/cross-sells
+
+The product up/cross-sells element renders linked product recommendations. You can set it to show **Up-sells**, **Cross-sells**, or **Cart Cross-sells** (by default, it lists up-sell products).
+
+![](https://academy.bricksbuilder.io/assets/woocommerce-product-upsells.png)
+
+<figcaption>
+
+WooCommerce product editor screen - Linked Products
+
+</figcaption>
 
 ---
 

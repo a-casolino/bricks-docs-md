@@ -1,41 +1,3 @@
-# Filter: bricks/nav_menu/menu
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-nav_menu-menu/
-
-*The bricks/navmenu/menu filter allows you to modify the navigation menu dynamically in Bricks Builder based on your conditions.*
-
-The `bricks/nav_menu/menu` filter allows you to modify the navigation menu dynamically in Bricks Builder based on your conditions.
-
-In the following example, we'll demonstrate how to change the navigation menu if the user is logged in.
-
-This can be useful for displaying different menus to guests and logged-in users without using multiple Nab Menu elements and Bricks conditions.
-
-**Example: **Use "My Account Menu" on the "Nav Menu" element (id: `kybsde`) if the user is logged in.
-
-![](https://academy.bricksbuilder.io/assets/nav_menu-filter.png)
-
-You can retrieve the menu ID via the URL parameter after selecting it.
-
-![](https://academy.bricksbuilder.io/assets/nav_menu-menu-id.png)
-
-```php
-add_filter( 'bricks/nav_menu/menu', function( $menu, $post_id, $element ) {
-  // Only target this nav menu element
-  if( $element['id'] !== 'kdkdge' ) {
-    return $menu;
-  }
-
-  // If logged-in, use the menu ID 4
-  if( is_user_logged_in() ) {
-    $menu = 4;
-  }
-
-  return $menu;
-}, 10, 3 );
-```
-
----
-
 # Filter: bricks/password_protection/cookie_expires
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-password_protection-cookie-expires/
@@ -98,6 +60,44 @@ In this example, any user with the `manage_options` capability (typically admini
 **Return:**
 
 - (bool): `true` to keep the template active, `false` to disable it.
+
+---
+
+# Filter: bricks/nav_menu/menu
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-nav_menu-menu/
+
+*The bricks/navmenu/menu filter allows you to modify the navigation menu dynamically in Bricks Builder based on your conditions.*
+
+The `bricks/nav_menu/menu` filter allows you to modify the navigation menu dynamically in Bricks Builder based on your conditions.
+
+In the following example, we'll demonstrate how to change the navigation menu if the user is logged in.
+
+This can be useful for displaying different menus to guests and logged-in users without using multiple Nab Menu elements and Bricks conditions.
+
+**Example: **Use "My Account Menu" on the "Nav Menu" element (id: `kybsde`) if the user is logged in.
+
+![](https://academy.bricksbuilder.io/assets/nav_menu-filter.png)
+
+You can retrieve the menu ID via the URL parameter after selecting it.
+
+![](https://academy.bricksbuilder.io/assets/nav_menu-menu-id.png)
+
+```php
+add_filter( 'bricks/nav_menu/menu', function( $menu, $post_id, $element ) {
+  // Only target this nav menu element
+  if( $element['id'] !== 'kdkdge' ) {
+    return $menu;
+  }
+
+  // If logged-in, use the menu ID 4
+  if( is_user_logged_in() ) {
+    $menu = 4;
+  }
+
+  return $menu;
+}, 10, 3 );
+```
 
 ---
 
@@ -476,37 +476,6 @@ add_filter( 'bricks/query/init_loop_index', function ( $initial_index, $object_t
 
 ---
 
-# Filter: bricks/query/loop_object_id
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-loop_object_id/
-
-*Bricks will use \\Bricks\\Query::getloopobjectid() to retrieve the looping iteration's object ID.*
-
-Bricks will use `\Bricks\Query::get_loop_object_id()` to retrieve the looping iteration's object ID.
-
-This static function is used in many places. Especially when trying to parse dynamic data.  By default, Bricks uses the looping ID if the looping object is a WP_Post, WP_Term, or WP_User object. This filter allows you to change the ID conditionally.
-
-```php
-// Change the object_id if the current looping query type is myCustomQueryType
-add_filter( 'bricks/query/loop_object_id', function( $object_id, $object, $query_id ) {
-    $query_object_type = \Bricks\Query::get_query_object_type( $query_id );
-    if ( $query_object_type !== 'myCustomQueryType' ) {
-	return $object_id;
-    }
-
-    // Set my loop_object_id
-    $new_id = my_custom_function_to_transform_the_id( $object_id );
-    return $new_id;
-}, 10, 3 );
-```
-
-### Related hooks:
-
-- [bricks/setup/control_options](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-setup-control_options/): To add a custom query type to the Query control
-- [bricks/query/loop_object](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-loop_object/): To manage the object on every loop iteration
-
----
-
 # Filter: bricks/query/loop_object
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-loop_object/
@@ -543,26 +512,34 @@ Related hooks:
 
 ---
 
-# Filter: bricks/query/no_results_content
+# Filter: bricks/query/loop_object_id
 
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-no_results_content/
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-loop_object_id/
 
-*You can programmatically change the query loop \"no results content\" using this filter.*
+*Bricks will use \\Bricks\\Query::getloopobjectid() to retrieve the looping iteration's object ID.*
 
-You can programmatically change the query loop "no results content" using this filter.
+Bricks will use `\Bricks\Query::get_loop_object_id()` to retrieve the looping iteration's object ID.
+
+This static function is used in many places. Especially when trying to parse dynamic data.  By default, Bricks uses the looping ID if the looping object is a WP_Post, WP_Term, or WP_User object. This filter allows you to change the ID conditionally.
 
 ```php
-add_filter( 'bricks/query/no_results_content', function( $content, $settings, $element_id ) {
+// Change the object_id if the current looping query type is myCustomQueryType
+add_filter( 'bricks/query/loop_object_id', function( $object_id, $object, $query_id ) {
+    $query_object_type = \Bricks\Query::get_query_object_type( $query_id );
+    if ( $query_object_type !== 'myCustomQueryType' ) {
+	return $object_id;
+    }
 
-  // Check if the query element id is the one you want
-  if( $element_id !== 'srixvr' ) return $content;
-
-  // Use a bricks section template as the no results content
-  $content = do_shortcode('[bricks_template id="3981"]');
-
-  return $content;
+    // Set my loop_object_id
+    $new_id = my_custom_function_to_transform_the_id( $object_id );
+    return $new_id;
 }, 10, 3 );
 ```
+
+### Related hooks:
+
+- [bricks/setup/control_options](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-setup-control_options/): To add a custom query type to the Query control
+- [bricks/query/loop_object](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-loop_object/): To manage the object on every loop iteration
 
 ---
 
@@ -584,6 +561,29 @@ add_filter( 'bricks/query/loop_object_type', function( $object_type, $object, $q
     }
 
     return 'post';
+}, 10, 3 );
+```
+
+---
+
+# Filter: bricks/query/no_results_content
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-no_results_content/
+
+*You can programmatically change the query loop \"no results content\" using this filter.*
+
+You can programmatically change the query loop "no results content" using this filter.
+
+```php
+add_filter( 'bricks/query/no_results_content', function( $content, $settings, $element_id ) {
+
+  // Check if the query element id is the one you want
+  if( $element_id !== 'srixvr' ) return $content;
+
+  // Use a bricks section template as the no results content
+  $content = do_shortcode('[bricks_template id="3981"]');
+
+  return $content;
 }, 10, 3 );
 ```
 
@@ -808,6 +808,35 @@ In this example, if the `my-custom-param` parameter is detected in the URL, the 
 
 ---
 
+# Filter: bricks/search_form/home_url
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-search_form-home_url/
+
+*The bricks/searchform/homeurl filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the.*
+
+The `bricks/search_form/home_url` filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the flexibility to redirect search queries to a different URL than the default WordPress home URL.
+
+By using this filter, developers can integrate custom search solutions or direct the search form submissions to a specific page, enhancing the search functionality tailored to specific needs.
+
+### Example Usage:
+
+```php
+<code>add_filter( 'bricks/search_form/home_url', function( $home_url ) {</code><code>    // Custom logic to determine the action URL</code><code>    $custom_action_url = 'https://example.com/custom-search-page/'; </code>
+<code>    return $custom_action_url;</code><code>});</code>
+```
+
+In this simple example, the search form action URL is changed to a custom page. This is particularly useful for websites with specialized search requirements or for integrating with external search platforms.
+
+### Parameters:
+
+- `$home_url` (string): The default URL to which the search form points, typically the home URL.
+
+### Return:
+
+- (string): The modified URL for the search form action.
+
+---
+
 # Filter: bricks/screen_conditions/scores
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-screen_conditions-scores/
@@ -856,35 +885,6 @@ add_filter( 'bricks/screen_conditions/scores', function( $scores, $condition, $p
   return $scores;
 }, 10, 4 );
 ```
-
----
-
-# Filter: bricks/search_form/home_url
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-search_form-home_url/
-
-*The bricks/searchform/homeurl filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the.*
-
-The `bricks/search_form/home_url` filter allows developers to customize the action URL of the search form within the Bricks theme. This filter provides the flexibility to redirect search queries to a different URL than the default WordPress home URL.
-
-By using this filter, developers can integrate custom search solutions or direct the search form submissions to a specific page, enhancing the search functionality tailored to specific needs.
-
-### Example Usage:
-
-```php
-<code>add_filter( 'bricks/search_form/home_url', function( $home_url ) {</code><code>    // Custom logic to determine the action URL</code><code>    $custom_action_url = 'https://example.com/custom-search-page/'; </code>
-<code>    return $custom_action_url;</code><code>});</code>
-```
-
-In this simple example, the search form action URL is changed to a custom page. This is particularly useful for websites with specialized search requirements or for integrating with external search platforms.
-
-### Parameters:
-
-- `$home_url` (string): The default URL to which the search form points, typically the home URL.
-
-### Return:
-
-- (string): The modified URL for the search form action.
 
 ---
 
@@ -1011,6 +1011,64 @@ add_filter( 'bricks/terms/query_vars', function( $query_vars, $settings, $elemen
 
 ---
 
+# Filter: builder/settings/{type}/controls_data
+
+Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-builder-settings-type-controls_data/
+
+*Register custom controls for the Bricks Page Settings or Template Settings panels in the builder.*
+
+This filter allows you to add new controls to the Page Settings or Template Settings panels in the builder.
+
+To manage the **Template Settings** controls use the `builder/settings/template/controls_data` hook like so:
+
+```php
+add_filter( 'builder/settings/template/controls_data', function( $data ) {
+  // Do something
+
+  return $data;
+} );
+```
+
+To manage the **Page Settings** controls use the `builder/settings/page/controls_data` hook like so:
+
+```php
+add_filter( 'builder/settings/page/controls_data', function( $data ) {
+  // Do something
+
+  return $data;
+} );
+```
+
+**Example: Add a control to select the user roles in the author archive template type template condition**
+
+```php
+add_filter( 'builder/settings/template/controls_data', function( $data ) {
+  // Get all the site user roles
+  $all_roles = wp_roles()->roles;
+
+  $roles = [];
+
+  foreach ( $all_roles as $role => $role_data ) {
+    $roles[ $role ] = $role_data['name'];
+  }
+
+  // Add control to select the user roles for an author archive template type
+  $data['controls']['templateConditions']['fields']['archiveAuthorRoles'] = [
+    'type'        => 'select',
+    'label'       => esc_html__( 'Author roles', 'bricks' ),
+    'options'     => $roles,
+    'multiple'    => true,
+    'placeholder' => esc_html__( 'Select role', 'bricks' ),
+    'description' => esc_html__( 'Leave empty to apply template to all roles.', 'bricks' ),
+    'required'    => [ 'archiveType', '=', 'author' ],
+  ];
+
+  return $data;
+} );
+```
+
+---
+
 # Filter: bricks/use_duplicate_content
 
 Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-use_duplicate_content/
@@ -1103,64 +1161,6 @@ The filter callback receives three arguments:
 - `$settings` an associative array containing the element settings set in the builder
 - `$element_id` is a string containing the unique element ID
 - `$element_name` is a string containing the element name (`@since 1.11.1`)
-
----
-
-# Filter: builder/settings/{type}/controls_data
-
-Source: https://academy.bricksbuilder.io/developer/hooks/filters/filter-builder-settings-type-controls_data/
-
-*Register custom controls for the Bricks Page Settings or Template Settings panels in the builder.*
-
-This filter allows you to add new controls to the Page Settings or Template Settings panels in the builder.
-
-To manage the **Template Settings** controls use the `builder/settings/template/controls_data` hook like so:
-
-```php
-add_filter( 'builder/settings/template/controls_data', function( $data ) {
-  // Do something
-
-  return $data;
-} );
-```
-
-To manage the **Page Settings** controls use the `builder/settings/page/controls_data` hook like so:
-
-```php
-add_filter( 'builder/settings/page/controls_data', function( $data ) {
-  // Do something
-
-  return $data;
-} );
-```
-
-**Example: Add a control to select the user roles in the author archive template type template condition**
-
-```php
-add_filter( 'builder/settings/template/controls_data', function( $data ) {
-  // Get all the site user roles
-  $all_roles = wp_roles()->roles;
-
-  $roles = [];
-
-  foreach ( $all_roles as $role => $role_data ) {
-    $roles[ $role ] = $role_data['name'];
-  }
-
-  // Add control to select the user roles for an author archive template type
-  $data['controls']['templateConditions']['fields']['archiveAuthorRoles'] = [
-    'type'        => 'select',
-    'label'       => esc_html__( 'Author roles', 'bricks' ),
-    'options'     => $roles,
-    'multiple'    => true,
-    'placeholder' => esc_html__( 'Select role', 'bricks' ),
-    'description' => esc_html__( 'Leave empty to apply template to all roles.', 'bricks' ),
-    'required'    => [ 'archiveType', '=', 'author' ],
-  ];
-
-  return $data;
-} );
-```
 
 ---
 
