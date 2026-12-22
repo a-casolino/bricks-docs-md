@@ -1,3 +1,177 @@
+# Checkout (WooCommerce)
+
+Source: https://academy.bricksbuilder.io/integrations/woocommerce/checkout/
+
+*Build and customize the WooCommerce checkout in Bricks, including the classic template workflow and the Checkout v2 advanced modular workflow.*
+
+## Overview
+
+The Checkout page is a special WooCommerce page, created by default during WooCommerce installation and assigned under **WooCommerce > Settings > Advanced**.
+
+Starting in Bricks 2.4, you can choose between two Checkout building workflows:
+
+- **Checkout v2 workflow**: Build the assigned Checkout page directly with [WooCommerce advanced modular elements](https://academy.bricksbuilder.io/integrations/woocommerce/advanced-modular-elements/) and the [Checkout v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/).
+- **Checkout v1 workflow**: Keep the classic WooCommerce checkout shortcode on the assigned Checkout page and customize the output with separate Bricks Checkout, Thank You, Pay, and Order Receipt templates.
+
+Use Checkout v2 for new builds or redesigns where you want to edit checkout, payment, thank-you, receipt, and login-required states in one place. Use Checkout v1 for existing sites that already rely on the classic shortcode/template setup.
+
+The [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) can check or create either workflow.
+
+## Checkout v2 workflow
+
+With advanced modular elements enabled, Checkout v2 keeps the checkout, pay, thank-you, order receipt, and login-required screens as editable states on the assigned Checkout page.
+
+Use the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) and choose:
+
+- **Advanced (v2)** for a complete one-page checkout structure.
+- **Advanced multistep (v2)** for a ready-made [multistep checkout structure](https://academy.bricksbuilder.io/integrations/woocommerce/multistep-checkout-v2/).
+
+Checkout v2 can generate complete checkout blocks or smaller sections such as billing fields, shipping fields, payment options, order summary, and place order. Generated checkout fields are editable Bricks elements, so you can move, style, and reorder them after generation.
+
+For existing Checkout v2 layouts, check that the payment section wrapper has the `brx-woo-payment-section` class. Add it manually if it is missing so the payment heading and methods hide together for free orders. Keep terms and Place order controls outside that wrapper. See [Checkout v2 payment section for free orders](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/#payment-section-for-free-orders) for the steps.
+
+Use Checkout v2 field sync after installing or reconfiguring plugins that change WooCommerce checkout fields. Field sync can find missing, invalid, and duplicate generated fields, generate missing fields, remove invalid or duplicate fields, and update labels or placeholders from WooCommerce.
+
+Checkout v2 also adds query loops and dynamic tags for applied coupons, fees, taxes, order items, order totals, order downloads, and customer notes. See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the complete reference.
+
+The **Login required** state is used when WooCommerce requires a customer to log in before viewing order-related checkout screens. Bricks 2.4 also improves logged-out Thank you, Order receipt, and Order pay handling for non-guest orders.
+
+## Checkout v1 workflow
+
+The classic Checkout workflow renders the WooCommerce `[woocommerce_checkout]` shortcode on the assigned Checkout page, then uses Bricks WooCommerce template types to customize the checkout-related screens.
+
+> **Note**
+>
+> Remove the Gutenberg Checkout block if it is located within your Checkout Page. Instead, replace it with `[woocommerce_checkout]` or use a Shortcode element if you edit the Checkout page with Bricks.
+
+![](https://academy.bricksbuilder.io/assets/remove-gutenberg-checkout-block.png)
+
+For the Checkout v1 workflow, place the `[woocommerce_checkout]` shortcode directly on the Checkout page, or edit the Checkout page with Bricks and use a Shortcode element with `[woocommerce_checkout]` as its content. Bricks offers four template types to customize the checkout workflow:
+
+- WooCommerce - Checkout
+- WooCommerce - Thank you
+- WooCommerce - Pay
+- WooCommerce - Order receipt
+
+![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-templates.png)
+
+> **Note**
+>
+> The "WooCommerce - Checkout", "WooCommerce - Pay", "WooCommerce - Thank you", and "WooCommerce - Order receipt" template types are only visible if you have the WooCommerce plugin installed and active. These templates are used inside the WooCommerce checkout shortcode logic and **they do not support template conditions (they are automatically rendered on the correct page)**.
+
+## Checkout template {#checkout-template}
+
+The default checkout page consists of a two-columns layout: one column with the billing and shipping details form and another one with the order summary + a button to proceed with the order.
+
+![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-screen.png)
+
+<figcaption>
+
+Bricks default WooCommerce default checkout screen
+
+</figcaption>
+
+Use the **WooCommerce - Checkout** template type to change the appearance of this first checkout screen.
+
+When editing this template with Bricks you’ll see two new elements (specific to this template type):
+
+![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-elements.png)
+
+### Checkout customer details
+
+The checkout customer details element renders the billing and shipping details form.
+
+You'll be able to remove/hide some of the non-required fields (e.g. Company name) and style the form fields.
+
+### Checkout order review
+
+The checkout order review element renders the order summary, the available payment methods, and the button to place the order. Using this element, you'll be able to style its different parts.
+
+### Remove the checkout coupon form {#remove-coupon-form}
+
+If you have enabled the use of coupons in the WooCommerce general settings you'll notice a blue coupon form on the top of the checkout form page. If you want to remove this form from the checkout page you may hide it using custom CSS or adding the following code to your child theme:
+
+```php
+remove_action( 'woocommerce_before_checkout_form', 'woocommerce_checkout_coupon_form', 10 );
+```
+
+### Checkout Coupon & Checkout Login elements {#checkout-coupon-login}
+
+Starting at version 1.11.1 you have greater control over the location and design of the checkout coupon & login by enabling and using the following two checkout elements:
+
+- [Checkout Coupon element](https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-coupon/)
+- [Checkout Login element](https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-login/)
+
+## Thank you template {#thank-you-template}
+
+After placing an order, and depending on the payment workflow, you'll get to the "Thank you" screen.
+
+![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-thank-you.png)
+
+<figcaption>
+
+The Bricks default **Thank You** screen
+
+</figcaption>
+
+To style this screen, you'd create a Bricks template of type **WooCommerce - Thank you**. And insert the **Checkout Thank You** element to customize the thank you message, and modify the styles of the different components of the order details.
+
+### Failed-order messages
+
+The classic Checkout Thank You element supports WooCommerce's `woocommerce_thankyou_order_failed_text` filter. Checkout v2 uses `{woo_order_failed_text}` for the failed-order message in newly generated Thank you blocks.
+
+To use the filtered message in an existing Checkout v2 layout:
+
+1. Open the assigned Checkout page in Bricks and select its **Thank you** state.
+2. Find the message element inside the **Order failed** block.
+3. Replace its text with `{woo_order_failed_text}` and save.
+
+Keep the block's conditions, payment retry link, styling, and hooks. See [Failed-order text](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/#failed-order-text) for filter and preview behavior.
+
+## Pay template {#pay-template}
+
+For the situation where the visitor gets a link to pay for an unpaid order, there's a special checkout screen that contains the order summary, the available payment gateways, and the button to pay for the order.
+
+![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-form-pay-default-471x1024.png)
+
+<figcaption>
+
+Default pay form screen with the representation of the Bricks elements
+
+</figcaption>
+
+If you would like to customize this screen you'd need to add a **WooCommerce - Pay** template type where you'll have access to two new elements: the **Checkout order table** and the **Checkout order payment** both with style controls to customize the look and feel.
+
+## Order receipt {#order-receipt-template}
+
+For the situation where the visitor gets a link to the unpaid order receipt, the checkout workflow triggers the `checkout/order-receipt.php` template, which by default will look like this:
+
+![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-order-receipt-default.png)
+
+If you would like to customize this template you could add the Bricks **WooCommerce - Order receipt **template type and inside the builder, you'll have access to the order-specific Dynamic Data tags such as:
+
+![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-order-dynamic-data-tags.png)
+
+`{woo_order_id}` - Returns the order id
+
+`{woo_order_number}` - Returns the order number
+
+`{woo_order_date}` - Returns the order date
+
+`{woo_order_total}` - Returns the order total
+
+`{woo_order_payment_title}` - Returns the order payment method name
+
+`{woo_order_email}` - Returns the email address registered with the order
+
+> **Note**
+>
+> **NOTE:** These Dynamic Data tags will also work inside the **WooCommerce - Thank you** template type.
+
+Bricks 2.4 adds additional order tags and order-aware query loops for v2 layouts, including order items, totals, downloads, actions, and customer notes. See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/#order-tags).
+
+---
+
 # Cart (WooCommerce)
 
 Source: https://academy.bricksbuilder.io/integrations/woocommerce/cart/
@@ -405,177 +579,186 @@ Classic templates and v2 page states can coexist on the same site, but each WooC
 
 ---
 
-# Checkout (WooCommerce)
+# Creating dynamic WooCommerce archive pages
 
-Source: https://academy.bricksbuilder.io/integrations/woocommerce/checkout/
+Source: https://academy.bricksbuilder.io/integrations/woocommerce/creating-dynamic-woocommerce-archive-pages/
 
-*Build and customize the WooCommerce checkout in Bricks, including the classic template workflow and the Checkout v2 advanced modular workflow.*
+*Create dynamic WooCommerce archive pages in Bricks with product queries, archive templates, and WooCommerce-specific dynamic data.*
 
-## Overview
+By following this tutorial, you will be able to create a custom WooCommerce archive template that can show product categories and products.
 
-The Checkout page is a special WooCommerce page, created by default during WooCommerce installation and assigned under **WooCommerce > Settings > Advanced**.
+At the same time you can also use the **Shop page display** option and **Category page display** option to control when to show categories or products.
 
-Starting in Bricks 2.4, you can choose between two Checkout building workflows:
-
-- **Checkout v2 workflow**: Build the assigned Checkout page directly with [WooCommerce advanced modular elements](https://academy.bricksbuilder.io/integrations/woocommerce/advanced-modular-elements/) and the [Checkout v2 element](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/).
-- **Checkout v1 workflow**: Keep the classic WooCommerce checkout shortcode on the assigned Checkout page and customize the output with separate Bricks Checkout, Thank You, Pay, and Order Receipt templates.
-
-Use Checkout v2 for new builds or redesigns where you want to edit checkout, payment, thank-you, receipt, and login-required states in one place. Use Checkout v1 for existing sites that already rely on the classic shortcode/template setup.
-
-The [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) can check or create either workflow.
-
-## Checkout v2 workflow
-
-With advanced modular elements enabled, Checkout v2 keeps the checkout, pay, thank-you, order receipt, and login-required screens as editable states on the assigned Checkout page.
-
-Use the [Woo Setup Wizard](https://academy.bricksbuilder.io/integrations/woocommerce/woo-setup-wizard/) and choose:
-
-- **Advanced (v2)** for a complete one-page checkout structure.
-- **Advanced multistep (v2)** for a ready-made [multistep checkout structure](https://academy.bricksbuilder.io/integrations/woocommerce/multistep-checkout-v2/).
-
-Checkout v2 can generate complete checkout blocks or smaller sections such as billing fields, shipping fields, payment options, order summary, and place order. Generated checkout fields are editable Bricks elements, so you can move, style, and reorder them after generation.
-
-For existing Checkout v2 layouts, check that the payment section wrapper has the `brx-woo-payment-section` class. Add it manually if it is missing so the payment heading and methods hide together for free orders. Keep terms and Place order controls outside that wrapper. See [Checkout v2 payment section for free orders](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-v2/#payment-section-for-free-orders) for the steps.
-
-Use Checkout v2 field sync after installing or reconfiguring plugins that change WooCommerce checkout fields. Field sync can find missing, invalid, and duplicate generated fields, generate missing fields, remove invalid or duplicate fields, and update labels or placeholders from WooCommerce.
-
-Checkout v2 also adds query loops and dynamic tags for applied coupons, fees, taxes, order items, order totals, order downloads, and customer notes. See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the complete reference.
-
-The **Login required** state is used when WooCommerce requires a customer to log in before viewing order-related checkout screens. Bricks 2.4 also improves logged-out Thank you, Order receipt, and Order pay handling for non-guest orders.
-
-## Checkout v1 workflow
-
-The classic Checkout workflow renders the WooCommerce `[woocommerce_checkout]` shortcode on the assigned Checkout page, then uses Bricks WooCommerce template types to customize the checkout-related screens.
-
-> **Note**
->
-> Remove the Gutenberg Checkout block if it is located within your Checkout Page. Instead, replace it with `[woocommerce_checkout]` or use a Shortcode element if you edit the Checkout page with Bricks.
-
-![](https://academy.bricksbuilder.io/assets/remove-gutenberg-checkout-block.png)
-
-For the Checkout v1 workflow, place the `[woocommerce_checkout]` shortcode directly on the Checkout page, or edit the Checkout page with Bricks and use a Shortcode element with `[woocommerce_checkout]` as its content. Bricks offers four template types to customize the checkout workflow:
-
-- WooCommerce - Checkout
-- WooCommerce - Thank you
-- WooCommerce - Pay
-- WooCommerce - Order receipt
-
-![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-templates.png)
-
-> **Note**
->
-> The "WooCommerce - Checkout", "WooCommerce - Pay", "WooCommerce - Thank you", and "WooCommerce - Order receipt" template types are only visible if you have the WooCommerce plugin installed and active. These templates are used inside the WooCommerce checkout shortcode logic and **they do not support template conditions (they are automatically rendered on the correct page)**.
-
-## Checkout template {#checkout-template}
-
-The default checkout page consists of a two-columns layout: one column with the billing and shipping details form and another one with the order summary + a button to proceed with the order.
-
-![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-screen.png)
+![](https://academy.bricksbuilder.io/assets/woocommerce-product-catalog-options.png)
 
 <figcaption>
 
-Bricks default WooCommerce default checkout screen
+Appearance > Customize > WooCommerce > Product Catalog
 
 </figcaption>
 
-Use the **WooCommerce - Checkout** template type to change the appearance of this first checkout screen.
+![](https://academy.bricksbuilder.io/assets/dynamic-woo-archive-result.gif)
 
-When editing this template with Bricks you’ll see two new elements (specific to this template type):
+<figcaption>
 
-![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-elements.png)
+Example result
 
-### Checkout customer details
+</figcaption>
 
-The checkout customer details element renders the billing and shipping details form.
+## Step 1: Products & Product Categories Preparation
 
-You'll be able to remove/hide some of the non-required fields (e.g. Company name) and style the form fields.
+Ensure your product categories created included subcategories as well. Add some products and assigned them to different product categories. Best if you can add some images for each category, we will output them in the template too.
 
-### Checkout order review
+![](https://academy.bricksbuilder.io/assets/woocommerce-data-prepared-1024x643.png)
 
-The checkout order review element renders the order summary, the available payment methods, and the button to place the order. Using this element, you'll be able to style its different parts.
+## Step 2: Create WooCommerce Archive
 
-### Remove the checkout coupon form {#remove-coupon-form}
+Remember to select the correct template type (**WooCommerce - Product archive**)
+If you are not familiar with the Bricks product archive, you can learn more about them [here](https://academy.bricksbuilder.io/integrations/woocommerce/product-archive-woocommerce/).
 
-If you have enabled the use of coupons in the WooCommerce general settings you'll notice a blue coupon form on the top of the checkout form page. If you want to remove this form from the checkout page you may hide it using custom CSS or adding the following code to your child theme:
+![](https://academy.bricksbuilder.io/assets/woo-archive-template.png)
+
+Set the conditions for the template in Settings > Template Settings > Conditions so it will be applied when browsing the WooCommerce shop page and product categories & tags archive pages.
+
+![](https://academy.bricksbuilder.io/assets/woo-archive-template-conditions.png)
+
+You have to create 2 different query loops and we will use condition to dynamically render them in actual frontend. In below example, 2 sections were created. 1 for the product categories loop, and another 1 for the products loop.
+
+![](https://academy.bricksbuilder.io/assets/2-sections-for-2-loops.png)
+
+## Step 3: Product Categories Section
+
+> **Note**
+>
+> Important: You must enable code execution when using echo dynamic tag. Please also ensure the function names added in the `bricks/code/echo_function_names` hook. Reference: [Code Review](https://academy.bricksbuilder.io/builder/features/code-review/)
+
+To show product categories dynamically, you will need to use `get_queried_object_id()` PHP function on Parent field. Simply use Bricks echo dynamic tag and set `{echo:get_queried_object_id}` on Parent field like below.
+
+![](https://academy.bricksbuilder.io/assets/product-categories-loop-settings.png)
+
+Additionally, we will also use `woocommerce_get_loop_display_mode()` PHP function from WooCommerce to conditionally display this section.
+
+`woocommerce_get_loop_display_mode()` will return either **products**, **subcategories**, or **both** (in string) based on your settings.
+
+![](https://academy.bricksbuilder.io/assets/woocommerce_get_loop_display_mode.png)
+
+Let's set the condition on the categories section like this:
+
+Use `{echo:woocommerce_get_loop_display_mode}` != products
+
+![](https://academy.bricksbuilder.io/assets/product-categories-section-condition-settings.png)
+
+<figcaption>
+
+This section will show if you are not selecting Show products
+
+</figcaption>
+
+Here are the settings for the looping images and text of my example.`{woo_product_cat_image}` to output the category image. `{term_name:link}` to output the category text with link
+
+![](https://academy.bricksbuilder.io/assets/looping-term-settings.png)
+
+## Step 4: Products Section
+
+Query settings for products are pretty straightforward, just control how many posts per page will do.
+
+![](https://academy.bricksbuilder.io/assets/products-loop-settings.png)
+
+Let's set the condition on the products section like this:
+
+Use `{echo:woocommerce_get_loop_display_mode}` != subcategories
+
+![](https://academy.bricksbuilder.io/assets/products-condition-settings-01.png)
+
+<figcaption>
+
+Products section will shows if you are not selecting Show subcategories / Show categories
+
+</figcaption>
+
+Here are the settings for the looping product for your reference. (Only focus on the dynamic tag I used instead of the style)
+
+![](https://academy.bricksbuilder.io/assets/looping-product-settings.png)
+
+![](https://academy.bricksbuilder.io/assets/product-structure.png)
+
+In case your product has multiple product categories checked, but you wish to output the first checked category only so the green box wouldn't be too long, you can use this simple custom function. Just replace the `{post_terms_product_cat}` with `{echo:product_first_category_name}`
 
 ```php
-remove_action( 'woocommerce_before_checkout_form', 'woocommerce_checkout_coupon_form', 10 );
+// Place in your child theme functions.php
+// Returns the first category name of a product
+function product_first_category_name() {
+	global $product;
+	if( $product && is_a( $product, 'WC_Product' ) ) {
+		// Get the product categories
+		$terms = get_the_terms( $product->get_id(), 'product_cat' );
+
+		$cats = [];
+
+		// Loop through the categories, and add them to the $cats array
+		foreach( $terms as $term ) {
+			$cats[] = $term->name;
+		}
+
+		// Return the first category
+		if( ! empty($cats) ) {
+			ob_start();
+			echo $cats[0];
+			return ob_get_clean();
+		}
+	}
+}
+
 ```
 
-### Checkout Coupon & Checkout Login elements {#checkout-coupon-login}
+## Check Result
 
-Starting at version 1.11.1 you have greater control over the location and design of the checkout coupon & login by enabling and using the following two checkout elements:
+Now, your shop page and product category pages should be able to work as expected. You can always control when to display the product categories section and products section via the settings in the WordPress dashboard under **Appearance > Customize > WooCommerce > Product Catalog**
 
-- [Checkout Coupon element](https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-coupon/)
-- [Checkout Login element](https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-login/)
-
-## Thank you template {#thank-you-template}
-
-After placing an order, and depending on the payment workflow, you'll get to the "Thank you" screen.
-
-![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-checkout-thank-you.png)
+![](https://academy.bricksbuilder.io/assets/dynamic-woo-archive-final-result.gif)
 
 <figcaption>
 
-The Bricks default **Thank You** screen
+Custom WooCommerce Archive Template
 
 </figcaption>
 
-To style this screen, you'd create a Bricks template of type **WooCommerce - Thank you**. And insert the **Checkout Thank You** element to customize the thank you message, and modify the styles of the different components of the order details.
+---
 
-### Failed-order messages
+# Element: Checkout Coupon
 
-The classic Checkout Thank You element supports WooCommerce's `woocommerce_thankyou_order_failed_text` filter. Checkout v2 uses `{woo_order_failed_text}` for the failed-order message in newly generated Thank you blocks.
+Source: https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-coupon/
 
-To use the filtered message in an existing Checkout v2 layout:
+*Use the Bricks Checkout Coupon element inside WooCommerce checkout templates to render and style the coupon form.*
 
-1. Open the assigned Checkout page in Bricks and select its **Thank you** state.
-2. Find the message element inside the **Order failed** block.
-3. Replace its text with `{woo_order_failed_text}` and save.
+This Checkout coupon element, available @since 1.11.1, allows you to display the coupon field in various locations on the checkout page, making it easy for customers to apply discount codes during their purchase.
 
-Keep the block's conditions, payment retry link, styling, and hooks. See [Failed-order text](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/#failed-order-text) for filter and preview behavior.
+In previous versions, you couldn’t control the location of the checkout coupon. Additionally, styling options were limited, and adjustments required custom CSS. With this new, dedicated checkout coupon element you now have greater control over placement and design.
 
-## Pay template {#pay-template}
+To use this element, first enable it under **`Bricks > Settings > WooCommerce`** by turning on **`Enable Bricks WooCommerce "Checkout coupon" element`**.
 
-For the situation where the visitor gets a link to pay for an unpaid order, there's a special checkout screen that contains the order summary, the available payment gateways, and the button to pay for the order.
-
-![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-form-pay-default-471x1024.png)
-
-<figcaption>
-
-Default pay form screen with the representation of the Bricks elements
-
-</figcaption>
-
-If you would like to customize this screen you'd need to add a **WooCommerce - Pay** template type where you'll have access to two new elements: the **Checkout order table** and the **Checkout order payment** both with style controls to customize the look and feel.
-
-## Order receipt {#order-receipt-template}
-
-For the situation where the visitor gets a link to the unpaid order receipt, the checkout workflow triggers the `checkout/order-receipt.php` template, which by default will look like this:
-
-![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-order-receipt-default.png)
-
-If you would like to customize this template you could add the Bricks **WooCommerce - Order receipt **template type and inside the builder, you'll have access to the order-specific Dynamic Data tags such as:
-
-![](https://academy.bricksbuilder.io/assets/bricks-woocommerce-order-dynamic-data-tags.png)
-
-`{woo_order_id}` - Returns the order id
-
-`{woo_order_number}` - Returns the order number
-
-`{woo_order_date}` - Returns the order date
-
-`{woo_order_total}` - Returns the order total
-
-`{woo_order_payment_title}` - Returns the order payment method name
-
-`{woo_order_email}` - Returns the email address registered with the order
+![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-setting.png)
 
 > **Note**
 >
-> **NOTE:** These Dynamic Data tags will also work inside the **WooCommerce - Thank you** template type.
+> WooCommerce **`Enable the use of coupon codes`** must also be active under **WooCommerce > Settings > General**. When the Bricks Checkout Coupon element is enabled, the native WooCommerce checkout coupon form is removed, so add this element where you want the coupon form to appear.
 
-Bricks 2.4 adds additional order tags and order-aware query loops for v2 layouts, including order items, totals, downloads, actions, and customer notes. See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/#order-tags).
+> **Note**
+>
+> **Note:** This element is specifically designed for the Checkout page and will only work when placed on the **Checkout template** or the Checkout page itself, depending on your design requirements.
+
+**Key Controls**
+
+**Location:**
+
+- By default, the **Checkout Coupon** element will appear where it’s placed in the layout. However, you can choose alternative positions, such as: Before Order Review Heading, After Order Review Heading, Before Payment
+- Custom location settings only apply on the actual frontend (Checkout page). To ensure correct placement, add this element at the top of your Checkout template.
+
+![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-element-controls.png)
+
+![](https://academy.bricksbuilder.io/assets/element-location-example.png)
+
+Enable **Toggleable form** to hide the form until its prompt is clicked. For the expanded icon and transition controls added in Bricks 2.5, see the [Checkout Coupon settings](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-coupon/#settings).
 
 ---
 
@@ -742,152 +925,6 @@ To test the mini cart:
 
 ---
 
-# Creating dynamic WooCommerce archive pages
-
-Source: https://academy.bricksbuilder.io/integrations/woocommerce/creating-dynamic-woocommerce-archive-pages/
-
-*Create dynamic WooCommerce archive pages in Bricks with product queries, archive templates, and WooCommerce-specific dynamic data.*
-
-By following this tutorial, you will be able to create a custom WooCommerce archive template that can show product categories and products.
-
-At the same time you can also use the **Shop page display** option and **Category page display** option to control when to show categories or products.
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-product-catalog-options.png)
-
-<figcaption>
-
-Appearance > Customize > WooCommerce > Product Catalog
-
-</figcaption>
-
-![](https://academy.bricksbuilder.io/assets/dynamic-woo-archive-result.gif)
-
-<figcaption>
-
-Example result
-
-</figcaption>
-
-## Step 1: Products & Product Categories Preparation
-
-Ensure your product categories created included subcategories as well. Add some products and assigned them to different product categories. Best if you can add some images for each category, we will output them in the template too.
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-data-prepared-1024x643.png)
-
-## Step 2: Create WooCommerce Archive
-
-Remember to select the correct template type (**WooCommerce - Product archive**)
-If you are not familiar with the Bricks product archive, you can learn more about them [here](https://academy.bricksbuilder.io/integrations/woocommerce/product-archive-woocommerce/).
-
-![](https://academy.bricksbuilder.io/assets/woo-archive-template.png)
-
-Set the conditions for the template in Settings > Template Settings > Conditions so it will be applied when browsing the WooCommerce shop page and product categories & tags archive pages.
-
-![](https://academy.bricksbuilder.io/assets/woo-archive-template-conditions.png)
-
-You have to create 2 different query loops and we will use condition to dynamically render them in actual frontend. In below example, 2 sections were created. 1 for the product categories loop, and another 1 for the products loop.
-
-![](https://academy.bricksbuilder.io/assets/2-sections-for-2-loops.png)
-
-## Step 3: Product Categories Section
-
-> **Note**
->
-> Important: You must enable code execution when using echo dynamic tag. Please also ensure the function names added in the `bricks/code/echo_function_names` hook. Reference: [Code Review](https://academy.bricksbuilder.io/builder/features/code-review/)
-
-To show product categories dynamically, you will need to use `get_queried_object_id()` PHP function on Parent field. Simply use Bricks echo dynamic tag and set `{echo:get_queried_object_id}` on Parent field like below.
-
-![](https://academy.bricksbuilder.io/assets/product-categories-loop-settings.png)
-
-Additionally, we will also use `woocommerce_get_loop_display_mode()` PHP function from WooCommerce to conditionally display this section.
-
-`woocommerce_get_loop_display_mode()` will return either **products**, **subcategories**, or **both** (in string) based on your settings.
-
-![](https://academy.bricksbuilder.io/assets/woocommerce_get_loop_display_mode.png)
-
-Let's set the condition on the categories section like this:
-
-Use `{echo:woocommerce_get_loop_display_mode}` != products
-
-![](https://academy.bricksbuilder.io/assets/product-categories-section-condition-settings.png)
-
-<figcaption>
-
-This section will show if you are not selecting Show products
-
-</figcaption>
-
-Here are the settings for the looping images and text of my example.`{woo_product_cat_image}` to output the category image. `{term_name:link}` to output the category text with link
-
-![](https://academy.bricksbuilder.io/assets/looping-term-settings.png)
-
-## Step 4: Products Section
-
-Query settings for products are pretty straightforward, just control how many posts per page will do.
-
-![](https://academy.bricksbuilder.io/assets/products-loop-settings.png)
-
-Let's set the condition on the products section like this:
-
-Use `{echo:woocommerce_get_loop_display_mode}` != subcategories
-
-![](https://academy.bricksbuilder.io/assets/products-condition-settings-01.png)
-
-<figcaption>
-
-Products section will shows if you are not selecting Show subcategories / Show categories
-
-</figcaption>
-
-Here are the settings for the looping product for your reference. (Only focus on the dynamic tag I used instead of the style)
-
-![](https://academy.bricksbuilder.io/assets/looping-product-settings.png)
-
-![](https://academy.bricksbuilder.io/assets/product-structure.png)
-
-In case your product has multiple product categories checked, but you wish to output the first checked category only so the green box wouldn't be too long, you can use this simple custom function. Just replace the `{post_terms_product_cat}` with `{echo:product_first_category_name}`
-
-```php
-// Place in your child theme functions.php
-// Returns the first category name of a product
-function product_first_category_name() {
-	global $product;
-	if( $product && is_a( $product, 'WC_Product' ) ) {
-		// Get the product categories
-		$terms = get_the_terms( $product->get_id(), 'product_cat' );
-
-		$cats = [];
-
-		// Loop through the categories, and add them to the $cats array
-		foreach( $terms as $term ) {
-			$cats[] = $term->name;
-		}
-
-		// Return the first category
-		if( ! empty($cats) ) {
-			ob_start();
-			echo $cats[0];
-			return ob_get_clean();
-		}
-	}
-}
-
-```
-
-## Check Result
-
-Now, your shop page and product category pages should be able to work as expected. You can always control when to display the product categories section and products section via the settings in the WordPress dashboard under **Appearance > Customize > WooCommerce > Product Catalog**
-
-![](https://academy.bricksbuilder.io/assets/dynamic-woo-archive-final-result.gif)
-
-<figcaption>
-
-Custom WooCommerce Archive Template
-
-</figcaption>
-
----
-
 # Element: Checkout Login
 
 Source: https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-login/
@@ -926,43 +963,6 @@ To use this element, activate it under **`Bricks > Settings > WooCommerce`** by 
 ![](https://academy.bricksbuilder.io/assets/element-location-example.png)
 
 Enable **Toggleable form** to hide the form until its prompt is clicked. For the expanded icon and transition controls added in Bricks 2.5, see the [Checkout Login settings](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-login/#settings).
-
----
-
-# Element: Checkout Coupon
-
-Source: https://academy.bricksbuilder.io/integrations/woocommerce/element-checkout-coupon/
-
-*Use the Bricks Checkout Coupon element inside WooCommerce checkout templates to render and style the coupon form.*
-
-This Checkout coupon element, available @since 1.11.1, allows you to display the coupon field in various locations on the checkout page, making it easy for customers to apply discount codes during their purchase.
-
-In previous versions, you couldn’t control the location of the checkout coupon. Additionally, styling options were limited, and adjustments required custom CSS. With this new, dedicated checkout coupon element you now have greater control over placement and design.
-
-To use this element, first enable it under **`Bricks > Settings > WooCommerce`** by turning on **`Enable Bricks WooCommerce "Checkout coupon" element`**.
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-setting.png)
-
-> **Note**
->
-> WooCommerce **`Enable the use of coupon codes`** must also be active under **WooCommerce > Settings > General**. When the Bricks Checkout Coupon element is enabled, the native WooCommerce checkout coupon form is removed, so add this element where you want the coupon form to appear.
-
-> **Note**
->
-> **Note:** This element is specifically designed for the Checkout page and will only work when placed on the **Checkout template** or the Checkout page itself, depending on your design requirements.
-
-**Key Controls**
-
-**Location:**
-
-- By default, the **Checkout Coupon** element will appear where it’s placed in the layout. However, you can choose alternative positions, such as: Before Order Review Heading, After Order Review Heading, Before Payment
-- Custom location settings only apply on the actual frontend (Checkout page). To ensure correct placement, add this element at the top of your Checkout template.
-
-![](https://academy.bricksbuilder.io/assets/woocommerce-checkout-coupon-element-controls.png)
-
-![](https://academy.bricksbuilder.io/assets/element-location-example.png)
-
-Enable **Toggleable form** to hide the form until its prompt is clicked. For the expanded icon and transition controls added in Bricks 2.5, see the [Checkout Coupon settings](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-coupon/#settings).
 
 ---
 

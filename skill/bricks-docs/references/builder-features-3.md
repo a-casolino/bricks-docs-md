@@ -189,6 +189,42 @@ You can use abbreviations to generate your HTML structures much faster via a fam
 
 ---
 
+# Global Elements
+
+Source: https://academy.bricksbuilder.io/builder/features/global-elements/
+
+*Review legacy global elements in Bricks, convert them to components, and understand why new reusable work should use Components instead.*
+
+> **Note**
+>
+> **Global elements are deprecated since Bricks 2.0. Use Components for new reusable builder structures, and convert existing global elements as soon as possible.**
+
+Global elements remain visible for sites that already use them, but they are now a legacy feature. New reusable work should be created as [Components](https://academy.bricksbuilder.io/builder/features/components/), not as global elements.
+
+## Review existing global elements
+
+To find existing global element instances:
+
+1. Go to `Bricks > Settings > General`.
+2. Scroll to **Global elements** under the **Convert** section.
+3. Start the global-elements review to retrieve a list of global element instances.
+
+From there, review the affected pages and templates before converting, unlinking, or deleting anything.
+
+## Convert to components
+
+Use the converter under `Bricks > Settings > General > Convert` to convert global elements to components.
+
+Bricks can convert global elements individually or in bulk. Nestable global elements cannot always be converted directly to components; in those cases, unlink them manually in the builder or use the converter flow that unlinks nestable global elements.
+
+After conversion, delete the remaining global elements from the builder's elements panel.
+
+## When to use templates instead
+
+If you need to reuse a larger section or layout pattern without linked shared editing, save it as a template and insert it where needed. For linked reusable structures, use Components.
+
+---
+
 # Element Conditions
 
 Source: https://academy.bricksbuilder.io/builder/features/element-conditions/
@@ -580,39 +616,154 @@ function run_my_custom_condition( $result, $condition_key, $condition ) {
 
 ---
 
-# Global Elements
+# HTML & CSS to Bricks
 
-Source: https://academy.bricksbuilder.io/builder/features/global-elements/
+Source: https://academy.bricksbuilder.io/builder/features/html-css-to-bricks/
 
-*Review legacy global elements in Bricks, convert them to components, and understand why new reusable work should use Components instead.*
+*Convert existing HTML and CSS into Bricks layouts more efficiently by using the builder structure, classes, and styling tools.*
 
-> **Note**
->
-> **Global elements are deprecated since Bricks 2.0. Use Components for new reusable builder structures, and convert existing global elements as soon as possible.**
+Building a layout in Bricks based on a web layout library or AI-generated layouts usually means building it from scratch, element by element. This feature changes that workflow. You can now paste HTML or CSS directly into the builder to create native elements and styles instantly.
 
-Global elements remain visible for sites that already use them, but they are now a legacy feature. New reusable work should be created as [Components](https://academy.bricksbuilder.io/builder/features/components/), not as global elements.
+https://www.youtube.com/watch?v=Jxib7wc_1SU
 
-## Review existing global elements
+## Configuration
 
-To find existing global element instances:
+You can control how Bricks handles pasted code in the settings.
 
-1. Go to `Bricks > Settings > General`.
-2. Scroll to **Global elements** under the **Convert** section.
-3. Start the global-elements review to retrieve a list of global element instances.
+**Path:** `Bricks > Settings > Builder > HTML & CSS to Bricks`
 
-From there, review the affected pages and templates before converting, unlinking, or deleting anything.
+- **Enabled (confirm on paste):** A dialog appears asking for permission to convert the code on paste.
+- **Enabled (no confirm on paste):** Bricks converts the code automatically on paste.
+- **Disabled**
 
-## Convert to components
+## Paste requirements
 
-Use the converter under `Bricks > Settings > General > Convert` to convert global elements to components.
+HTML & CSS to Bricks reads your clipboard through the browser Clipboard API. Open the builder in a secure context, such as HTTPS or a local origin that your browser recognizes as trustworthy.
 
-Bricks can convert global elements individually or in bulk. Nestable global elements cannot always be converted directly to components; in those cases, unlink them manually in the builder or use the converter flow that unlinks nestable global elements.
+If you use LocalWP or another local domain, enable and trust its SSL certificate, then open the builder over HTTPS before testing the paste action. If pasting has no visible effect, allow clipboard access for the site in your browser settings, reload the builder, and retry with the HTML example below.
 
-After conversion, delete the remaining global elements from the builder's elements panel.
+## How it works
 
-## When to use templates instead
+When you paste HTML or CSS, the builder identifies the content type and initiates a conversion process.
 
-If you need to reuse a larger section or layout pattern without linked shared editing, save it as a template and insert it where needed. For linked reusable structures, use Components.
+### HTML conversion
+
+Bricks parses the HTML and maps standard tags to native elements.
+
+- `<section>` becomes a Section element.
+- `<div>` becomes a Div.
+- `<h1>` through `<h6>` become Headings.
+- `<img>` becomes an Image.
+
+### Global classes & variables
+
+The converter identifies classes in your code and creates corresponding Bricks global classes and global variables.
+
+- **Mapped styles:** Properties like margin, padding, and typography are applied directly to the Bricks UI controls.
+- **Custom CSS:** Properties that do not have a dedicated UI control are added to the element's Custom CSS area.
+- **Variables:** Any variables defined in `:root` are converted into Bricks Global Variables.
+
+### Responsive class styles
+
+When a class uses a simple `@media (max-width: ...)` rule that exactly matches a configured Bricks breakpoint, supported declarations can become native controls at that breakpoint. For example, a `.card` padding rule at the site's mobile breakpoint can appear under that breakpoint's padding controls. Declarations without a matching control remain in Custom CSS. Compound or nested media conditions, unmatched widths, and rules whose source order cannot be represented by Bricks breakpoint order stay in Custom CSS rather than being applied at the wrong breakpoint.
+
+## Example: HTML with a global class
+
+Copy both the HTML and CSS, then paste them into the builder:
+
+```html
+<section class="feature">
+  <h2>Built for client work</h2>
+  <p>Start with a native Bricks structure, then refine it in the builder.</p>
+</section>
+
+<style>
+  :root {
+    --feature-space: 2rem;
+  }
+
+  .feature {
+    padding: var(--feature-space);
+    background-color: #f4f4f4;
+  }
+</style>
+```
+
+Bricks creates native Section, Heading, and text elements. It also creates the `feature` global class and the `--feature-space` global variable. Supported declarations are mapped to builder controls; remaining declarations stay in custom CSS.
+
+## Example: CSS-only paste
+
+Paste CSS by itself when the structure already exists and you only need classes or variables:
+
+```css
+:root {
+  --card-radius: 12px;
+}
+
+.card {
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+}
+```
+
+Bricks creates the variable and global class. Apply the new `card` class to an element from the builder.
+
+## Security
+
+Bricks will not execute JavaScript or load external stylesheets automatically upon pasting until reviewed.
+
+Any detected scripts or external links are placed inside a **Code** element. You must manually review, sign, and save these elements before they are executed.
+
+For example, pasting `<script>console.log('Ready')</script>` creates a Code element. The script remains inactive until a user with permission reviews and signs it.
+
+### Imports through AI abilities
+
+When an AI client imports HTML or CSS through Bricks abilities, Bricks checks the target and the connected user's permissions. Disallowed content is omitted automatically. A one-call import can apply the retained content and returns a prominent partial result with every omitted element and the reason it was omitted. An explicit preview is also available.
+
+If the retained tree is empty or invalid, the import is rejected. A nonempty replacement is also rejected when source content was omitted or invalid, because it could remove existing content incompletely.
+
+HTML and CSS imports do not grant PHP access. Without `unfiltered_html`, HTML is limited to WordPress safe post HTML (KSES). CSS follows the relevant style and resource permissions. JavaScript requires WordPress `unfiltered_html` and permission to edit the target. Code elements keep their existing **Execute code** permission, global code execution setting, and signing requirements. The abilities do not bypass those requirements. PHP in supported Code fields requires the separate PHP abilities opt-in and its signing safeguards. See [AI Abilities and Skills](https://academy.bricksbuilder.io/builder/features/ai-abilities-and-skills/#optional-enable-php-execution).
+
+## Notes
+
+- **Refinement:** The conversion provides a structural foundation. Because your site has existing theme styles and theme or plugin CSS, the output may require further manual adjustments to match the source perfectly.
+- **Permissions:** You must have the [user permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#custom) to "Create global classes" for the converter to generate styles correctly.
+- **CSS-only paste:** If you paste only CSS, Bricks will generate the global classes and variables.
+- **Missing class styles:** Confirm that your role can create global classes. Without that permission, the converter cannot create the class records used by the imported CSS.
+
+---
+
+# Icon Manager
+
+Source: https://academy.bricksbuilder.io/builder/features/icon-manager/
+
+*Manage icon sets in Bricks, add custom packs, and control which icons are available inside the builder.*
+
+Bricks 2.0 introduces the **Icon Manager**, a new feature for uploading and managing your own custom SVG icon sets directly inside the builder. The Icon Manager makes it easy to create and maintain a consistent icon system across your site.
+
+![](https://academy.bricksbuilder.io/assets/bricks-icon-manager.png)
+
+## Accessing the Icon Manager
+
+To open the Icon Manager, go to **Settings > Icon Manager** in the builder toolbar, or click the **gear icon** within any icon control.
+
+This opens a popup where you can manage both built-in and custom icon sets.
+
+Access to the Icon Manager depends on the `Access icon manager` builder permission. Uploading SVG icons also requires SVG upload capability, and uploaded SVG files are sanitized. If an SVG cannot be sanitized, WordPress will reject the upload.
+
+## Core functionalities
+
+### Upload and manage custom icon sets
+
+You can create your own icon sets by uploading a collection of SVG files. Each icon set is organized by name and can include as many icons as needed.
+
+- **Create a new icon set** by entering a new name in the "Create icon set" field and click save
+- **Upload SVG files** individually or in bulk from the WordPress media library
+- Each icon in the set becomes available in all icon controls
+
+#### Enable or disable icon sets
+
+To keep your icon selection streamlined, you can disable any icon set, including built-in ones (i.e. FontAwesome). Disabled sets won't appear in the icon picker, but any icons already used on the page will still display and render as expected.
 
 ---
 
@@ -836,157 +987,6 @@ Check whether the target site has the required global classes, variables, custom
 Use a ZIP package created by Bricks Global Import / Export. The package must contain the expected manifest and data files, and it must fit within the server upload limits for the target site.
 
 If you are importing an older JSON export from an individual manager, upload the original JSON file in the relevant import flow. Bricks supports selected legacy manager JSON formats, but unsupported or edited JSON files are rejected.
-
----
-
-# HTML & CSS to Bricks
-
-Source: https://academy.bricksbuilder.io/builder/features/html-css-to-bricks/
-
-*Convert existing HTML and CSS into Bricks layouts more efficiently by using the builder structure, classes, and styling tools.*
-
-Building a layout in Bricks based on a web layout library or AI-generated layouts usually means building it from scratch, element by element. This feature changes that workflow. You can now paste HTML or CSS directly into the builder to create native elements and styles instantly.
-
-https://www.youtube.com/watch?v=Jxib7wc_1SU
-
-## Configuration
-
-You can control how Bricks handles pasted code in the settings.
-
-**Path:** `Bricks > Settings > Builder > HTML & CSS to Bricks`
-
-- **Enabled (confirm on paste):** A dialog appears asking for permission to convert the code on paste.
-- **Enabled (no confirm on paste):** Bricks converts the code automatically on paste.
-- **Disabled**
-
-## Paste requirements
-
-HTML & CSS to Bricks reads your clipboard through the browser Clipboard API. Open the builder in a secure context, such as HTTPS or a local origin that your browser recognizes as trustworthy.
-
-If you use LocalWP or another local domain, enable and trust its SSL certificate, then open the builder over HTTPS before testing the paste action. If pasting has no visible effect, allow clipboard access for the site in your browser settings, reload the builder, and retry with the HTML example below.
-
-## How it works
-
-When you paste HTML or CSS, the builder identifies the content type and initiates a conversion process.
-
-### HTML conversion
-
-Bricks parses the HTML and maps standard tags to native elements.
-
-- `<section>` becomes a Section element.
-- `<div>` becomes a Div.
-- `<h1>` through `<h6>` become Headings.
-- `<img>` becomes an Image.
-
-### Global classes & variables
-
-The converter identifies classes in your code and creates corresponding Bricks global classes and global variables.
-
-- **Mapped styles:** Properties like margin, padding, and typography are applied directly to the Bricks UI controls.
-- **Custom CSS:** Properties that do not have a dedicated UI control are added to the element's Custom CSS area.
-- **Variables:** Any variables defined in `:root` are converted into Bricks Global Variables.
-
-### Responsive class styles
-
-When a class uses a simple `@media (max-width: ...)` rule that exactly matches a configured Bricks breakpoint, supported declarations can become native controls at that breakpoint. For example, a `.card` padding rule at the site's mobile breakpoint can appear under that breakpoint's padding controls. Declarations without a matching control remain in Custom CSS. Compound or nested media conditions, unmatched widths, and rules whose source order cannot be represented by Bricks breakpoint order stay in Custom CSS rather than being applied at the wrong breakpoint.
-
-## Example: HTML with a global class
-
-Copy both the HTML and CSS, then paste them into the builder:
-
-```html
-<section class="feature">
-  <h2>Built for client work</h2>
-  <p>Start with a native Bricks structure, then refine it in the builder.</p>
-</section>
-
-<style>
-  :root {
-    --feature-space: 2rem;
-  }
-
-  .feature {
-    padding: var(--feature-space);
-    background-color: #f4f4f4;
-  }
-</style>
-```
-
-Bricks creates native Section, Heading, and text elements. It also creates the `feature` global class and the `--feature-space` global variable. Supported declarations are mapped to builder controls; remaining declarations stay in custom CSS.
-
-## Example: CSS-only paste
-
-Paste CSS by itself when the structure already exists and you only need classes or variables:
-
-```css
-:root {
-  --card-radius: 12px;
-}
-
-.card {
-  border-radius: var(--card-radius);
-  padding: 1.5rem;
-}
-```
-
-Bricks creates the variable and global class. Apply the new `card` class to an element from the builder.
-
-## Security
-
-Bricks will not execute JavaScript or load external stylesheets automatically upon pasting until reviewed.
-
-Any detected scripts or external links are placed inside a **Code** element. You must manually review, sign, and save these elements before they are executed.
-
-For example, pasting `<script>console.log('Ready')</script>` creates a Code element. The script remains inactive until a user with permission reviews and signs it.
-
-### Imports through AI abilities
-
-When an AI client imports HTML or CSS through Bricks abilities, Bricks checks the target and the connected user's permissions. Disallowed content is omitted automatically. A one-call import can apply the retained content and returns a prominent partial result with every omitted element and the reason it was omitted. An explicit preview is also available.
-
-If the retained tree is empty or invalid, the import is rejected. A nonempty replacement is also rejected when source content was omitted or invalid, because it could remove existing content incompletely.
-
-HTML and CSS imports do not grant PHP access. Without `unfiltered_html`, HTML is limited to WordPress safe post HTML (KSES). CSS follows the relevant style and resource permissions. JavaScript requires WordPress `unfiltered_html` and permission to edit the target. Code elements keep their existing **Execute code** permission, global code execution setting, and signing requirements. The abilities do not bypass those requirements. PHP in supported Code fields requires the separate PHP abilities opt-in and its signing safeguards. See [AI Abilities and Skills](https://academy.bricksbuilder.io/builder/features/ai-abilities-and-skills/#optional-enable-php-execution).
-
-## Notes
-
-- **Refinement:** The conversion provides a structural foundation. Because your site has existing theme styles and theme or plugin CSS, the output may require further manual adjustments to match the source perfectly.
-- **Permissions:** You must have the [user permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#custom) to "Create global classes" for the converter to generate styles correctly.
-- **CSS-only paste:** If you paste only CSS, Bricks will generate the global classes and variables.
-- **Missing class styles:** Confirm that your role can create global classes. Without that permission, the converter cannot create the class records used by the imported CSS.
-
----
-
-# Icon Manager
-
-Source: https://academy.bricksbuilder.io/builder/features/icon-manager/
-
-*Manage icon sets in Bricks, add custom packs, and control which icons are available inside the builder.*
-
-Bricks 2.0 introduces the **Icon Manager**, a new feature for uploading and managing your own custom SVG icon sets directly inside the builder. The Icon Manager makes it easy to create and maintain a consistent icon system across your site.
-
-![](https://academy.bricksbuilder.io/assets/bricks-icon-manager.png)
-
-## Accessing the Icon Manager
-
-To open the Icon Manager, go to **Settings > Icon Manager** in the builder toolbar, or click the **gear icon** within any icon control.
-
-This opens a popup where you can manage both built-in and custom icon sets.
-
-Access to the Icon Manager depends on the `Access icon manager` builder permission. Uploading SVG icons also requires SVG upload capability, and uploaded SVG files are sanitized. If an SVG cannot be sanitized, WordPress will reject the upload.
-
-## Core functionalities
-
-### Upload and manage custom icon sets
-
-You can create your own icon sets by uploading a collection of SVG files. Each icon set is organized by name and can include as many icons as needed.
-
-- **Create a new icon set** by entering a new name in the "Create icon set" field and click save
-- **Upload SVG files** individually or in bulk from the WordPress media library
-- Each icon in the set becomes available in all icon controls
-
-#### Enable or disable icon sets
-
-To keep your icon selection streamlined, you can disable any icon set, including built-in ones (i.e. FontAwesome). Disabled sets won't appear in the icon picker, but any icons already used on the page will still display and render as expected.
 
 ---
 

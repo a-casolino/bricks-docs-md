@@ -1,175 +1,3 @@
-# Global Filters & Filter Manager
-
-Source: https://academy.bricksbuilder.io/builder/dynamic-content/global-filters-filter-manager/
-
-*Reuse query filter settings across elements, synchronize desktop and mobile filters, and manage global filters in Bricks.*
-
-Starting with **Bricks 2.5**, Global Filters let several filter elements share one saved configuration. Use them for desktop sidebar and mobile Offcanvas filters that should filter the same listing and show the same selections.
-
-The **Filter manager** creates, edits, organizes, imports, and exports global filters. Each linked element keeps its own **Target query**, styling, and presentation.
-
-Enable [Query Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#enable) before setting up filter elements. Creating and editing global filters requires the **Access filter manager** [builder permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#general).
-
-## How Global Filters Work {#behavior}
-
-A global filter stores shared behavior, such as the source, taxonomy, comparison, URL parameter, and when to apply the filter. An element links to that configuration through its **Global filter** control.
-
-| Setup | Behavior |
-| --- | --- |
-| Two elements use the same global filter and target the same query | Selections synchronize, and Bricks applies the filter once to that query. |
-| Two elements use the same global filter and target different queries | Settings are shared. Each query keeps its own selections and results. |
-| Two elements have matching settings but no shared global filter | They remain independent filters. Matching URL parameter names do not link them. |
-
-Global filters are specific to an element type. A Checkbox global filter can be selected by other Checkbox elements, but not by Radio or Select elements.
-
-Supported types are Checkbox, Radio, Select, Range, Search, Datepicker, Geolocation, Submit/Reset, and Active Filters. Pagination is configured separately through its own [Query setting](https://academy.bricksbuilder.io/builder/elements/wordpress/pagination/).
-
-Global Filters do not require a [Global Query](https://academy.bricksbuilder.io/builder/dynamic-content/global-queries-query-manager/). A Global Query shares a loop's query settings. A Global Filter shares a filter's settings. Each filter element still targets the particular loop it should control.
-
-## Create From an Existing Filter {#create-from-element}
-
-1. Select a configured filter element in the builder.
-2. Click the save icon beside **Global filter** to open **Create global filter**.
-3. Enter a name, such as "Product categories".
-4. Optionally add a description and category.
-5. Click **Create**.
-6. Save the builder.
-
-Bricks moves the supported shared settings into the global filter and links the element to it. The element keeps its target query and presentation settings.
-
-<div className="screenshot screenshot--control-panel">
-
-![Create a global filter from a Checkbox element using the Name, Description, and Category fields.](https://academy.bricksbuilder.io/assets/global-filter-create-popover.webp)
-
-</div>
-
-## Create in Filter Manager {#create-in-manager}
-
-Open **Browser** from the builder toolbar and select **Filter manager**. The settings icon beside an element's **Global filter** control opens the manager directly.
-
-1. Enter a name in the new-filter field below the filter list.
-2. Click the save icon or press Enter.
-3. In the editor, choose the **Type**. New filters start as Checkbox filters.
-4. Set the source and other shared behavior.
-5. Optionally assign a category and description.
-6. Save the builder.
-
-Creating a global filter in the manager does not add an element to the page. Add a matching filter element and select the saved global filter to use it.
-
-![Filter manager with Product categories selected, organized under Products, and configured as a Checkbox filter using the product category taxonomy.](https://academy.bricksbuilder.io/assets/global-filter-manager-editor.webp)
-
-## Link and Edit Filter Elements {#link-and-edit}
-
-Select a filter element, choose a compatible entry under **Global filter**, and set **Target query** for that element. The dropdown only lists global filters of the same element type.
-
-On a linked element, settings marked with a globe icon belong to the global filter. Editing them updates the shared configuration for every linked element, including elements on other pages. Use the edit icon beside **Global filter** to open that configuration in Filter manager.
-
-| Shared settings | Settings kept on each element |
-| --- | --- |
-| Source, field mapping, comparison, taxonomy restrictions and ordering | Target query |
-| Hierarchical display, Auto toggle child terms, and Count: Include children | Expand/collapse controls, initial expansion, icons, and indentation |
-| Filter, sort, or results-per-page action and its options | Styling, classes, layout, and button-style display |
-| URL parameter and Apply on | Labels, placeholders, icons, and accessibility group labels |
-| Search criteria, debounce, minimum characters, and Enter behavior | Show more/less limits and presentation |
-| Range and date behavior, including Datepicker's End date meta key | Choices dropdown/search presentation |
-| Default values, range/date endpoints, and Geolocation default location | Geolocation map connection and appearance |
-| Reset exclusions and active-filter prefix, suffix, and title | The element's current selection, scoped to its target query |
-
-The available settings depend on the filter type. The globe icon identifies shared controls on the selected element.
-
-[Default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) belong to the global filter. Linked copies targeting the same query start with one shared selection. Copies targeting different queries resolve their defaults independently in the page context. Clearing a shared default leaves linked elements without that default; an older local default is not used instead.
-
-For a [Datepicker with separate start and end fields](https://academy.bricksbuilder.io/builder/elements/filter/filter-datepicker/#separate-date-fields), the provider, field type, and both field selections belong to the global filter. Native metadata and supported ACF, Meta Box, and JetEngine date fields work on posts, terms, and users. Linked elements share those settings and one index. Source, provider, or field-type changes clear the retained end field; select a compatible replacement. If you link an element to a global filter without an **End date meta key**, it uses one-field behavior. An older local end key is not used, including after unlinking.
-
-For a [hierarchical Checkbox filter](https://academy.bricksbuilder.io/builder/elements/filter/filter-checkbox/#collapsible-hierarchy), linked desktop and mobile copies share selections while keeping their own expanded branches and Show more/less state. For example, enable **Show expanded** on the desktop copy and leave it off on the mobile copy. **Count: Include children** uses the shared index. Edit it on the global filter to update every linked copy. See [taxonomy child counts](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#taxonomy-child-counts) for an example.
-
-When several elements in the current editing context use the same global filter, **Linked filter elements** lists them below the control. Click an entry to select it. Matching rows are highlighted in Structure. This list does not show every use across the site.
-
-<div className="screenshot screenshot--control-panel">
-
-![A Checkbox element linked to Product categories, with Desktop categories and Mobile categories listed as linked elements and globe icons beside shared settings.](https://academy.bricksbuilder.io/assets/global-filter-linked-controls.webp)
-
-</div>
-
-## Example: Desktop and Mobile Product Filters {#desktop-mobile}
-
-1. Create a product Query Loop and a Checkbox filter that targets it.
-2. Set the Checkbox source to **Taxonomy** and choose the product category taxonomy.
-3. Create a global filter from this element named "Product categories".
-4. Add a second Checkbox filter inside an Offcanvas.
-5. Select "Product categories" under **Global filter** and target the same product query.
-6. Style the sidebar and Offcanvas copies separately, then save the builder.
-
-Selecting a category in either copy updates the other copy. Both control one category selection for the product query. Test the selection after an AJAX update and after reloading a filtered URL.
-
-**Apply on** is shared. If it is set to **Submit**, both copies wait for a Submit button targeting that query. A desktop copy using Input and a mobile copy using Submit cannot share one global filter configuration.
-
-## URL Parameters and Separate Queries {#url-parameters}
-
-For one target query, the default parameter uses the global filter ID:
-
-```text
-?brx_glob01=shirts
-```
-
-A custom **URL parameter**, such as `product_category`, uses that name instead. Duplicate controls for one query and reuse on separate pages retain this format.
-
-When the same global filter targets multiple URL-enabled queries on one page, Bricks adds each target query ID to keep their selections separate:
-
-```text
-?brx_glob01_querya=shirts&brx_glob01_queryb=shoes
-```
-
-With a custom parameter:
-
-```text
-?product_category_querya=shirts&product_category_queryb=shoes
-```
-
-These IDs are examples. Component queries use their rendered instance IDs. Array-valued filters retain the `[]` URL format.
-
-Bricks derives the suffixes automatically. Reloads, resets, active-filter removal, submit/search redirects, and browser back/forward use the same query ownership. Existing unscoped links remain supported; an explicit query-scoped value takes precedence for that query.
-
-## Unlink, Delete, or Change Type {#unlink-delete}
-
-Clear **Global filter** on an element to unlink it. Bricks copies the current shared settings into that element, preserving its target query and presentation. Save the builder. Future edits on that element are independent.
-
-Bricks blocks deleting a global filter or changing its type while saved content still references it. Unlink the affected elements and save those changes first. References in saved templates, components, legacy global elements, and trashed posts can also prevent removal.
-
-The manager's linked-element list is local to the current editing context, so an empty list there does not prove the global filter is unused elsewhere.
-
-If a save reports that global filters changed since the builder loaded, preserve any work you need, reload the builder, and reapply the changes against the current configuration. Bricks rejects stale global-filter saves to prevent overwriting another saved edit.
-
-## Import and Export {#import-export}
-
-Filter manager's header exports the global filters and categories as JSON. To export only specific filters, select them and use the export icon in the filter-list toolbar. That export includes categories used by the selected filters.
-
-The manager accepts supported JSON and ZIP imports. Imported filters stay unsaved until you save the builder. An imported filter with an existing ID replaces that definition when its type matches. A same-ID filter with a different type is skipped.
-
-For a ZIP package with item selection and **Keep existing** or **Replace** conflict review, use [Global Import / Export](https://academy.bricksbuilder.io/builder/features/global-import-export/). Global filters appear as **Filters**. This import applies selected changes through the bundle importer.
-
-Global filter definitions can move between sites. Elements that still link to a global filter cannot be transferred through cross-site clipboard or template/component imports. Unlink the elements on the source site and save before copying or exporting them. After import, select the destination site's global filter on each matching element and check its target query. Same-site clipboard reuse can retain the link.
-
-Check that the destination has the required taxonomies, custom fields, and plugin data. Importing a definition does not create that content model or transfer generated filter indexes.
-
-## Indexing {#indexing}
-
-Indexable global filters share one index owned by the global filter ID. Adding another linked element does not create a second copy of that index. Counts still reflect each element's target query.
-
-Checkbox, Datepicker, Radio, Select, and Range global filters using the **Filter** action can own value indexes. Search, Submit/Reset, Active Filters, sorting, and results-per-page behavior do not generate their own value indexes.
-
-Source and behavior changes can queue indexing work. Renaming a global filter, changing its category, or editing only its default selections does not rebuild its index. Default-only edits preserve existing index data and indexing progress. Use the existing [indexing tools](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-index) to regenerate indexes or continue pending jobs.
-
-## Permissions and Compatibility {#compatibility}
-
-- **Access filter manager** controls creation, shared-setting edits, organization, deletion, and definition import/export. Users without it can select an existing compatible global filter and edit local settings.
-- Existing unlinked filter elements stay independent. Bricks does not automatically convert them into global filters.
-- Query Filter elements still cannot be placed inside components. Filters outside a component can target its query loops, including supported slot queries. Select the actual rendered loop instance as the target.
-- WPML and Polylang do not register global filter settings as translatable strings. Use separate definitions for languages that need different shared labels, values, or term restrictions, and link translated elements to the matching definition.
-- On multisite, definitions and categories follow their respective main-site sharing settings. Generated indexes remain separate for each site's content. Shared definition changes synchronize index ownership on each site's next applicable request, rather than immediately rebuilding every site's index.
-
----
-
 # Dynamic Data
 
 Source: https://academy.bricksbuilder.io/builder/dynamic-content/dynamic-data/
@@ -994,471 +822,172 @@ Check the user's builder permissions and enable **Access query manager** only fo
 
 ---
 
-# Query Data from APIs
+# Global Filters & Filter Manager
 
-Source: https://academy.bricksbuilder.io/builder/dynamic-content/query-data-from-apis/
+Source: https://academy.bricksbuilder.io/builder/dynamic-content/global-filters-filter-manager/
 
-*Fetch JSON data from external APIs in Bricks and render the returned array inside a Query Loop.*
+*Reuse query filter settings across elements, synchronize desktop and mobile filters, and manage global filters in Bricks.*
 
-Starting with Bricks 2.1, the Query Loop can fetch JSON from an external API and render the returned array as loop items.
+Starting with **Bricks 2.5**, Global Filters let several filter elements share one saved configuration. Use them for desktop sidebar and mobile Offcanvas filters that should filter the same listing and show the same selections.
 
-https://youtu.be/84jlX9gSz7o
+The **Filter manager** creates, edits, organizes, imports, and exports global filters. Each linked element keeps its own **Target query**, styling, and presentation.
 
-Use an API query loop when the data does not live in WordPress:
+Enable [Query Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#enable) before setting up filter elements. Creating and editing global filters requires the **Access filter manager** [builder permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#general).
 
-- Products from an external inventory system
-- Recipes, books, events, or jobs from a public API
-- Data from another WordPress site's REST API
-- Structured data from a custom backend
-- A spreadsheet or no-code tool that exposes JSON through an endpoint
+## How Global Filters Work {#behavior}
 
-> **Note**
->
-> API query loops are experimental. They do not support Query Filters, live search, or Bricks components.
+A global filter stores shared behavior, such as the source, taxonomy, comparison, URL parameter, and when to apply the filter. An element links to that configuration through its **Global filter** control.
 
-## How API Queries Work {#how-it-works}
-
-An API query loop follows this lifecycle:
-
-1. The loop element is set to Query Type **API**.
-2. You configure the API request in the API Settings popup.
-3. Bricks parses dynamic data in most API settings.
-4. Bricks builds the request URL, headers, authorization, body, and pagination parameters.
-5. Bricks checks the cache if caching is enabled.
-6. Bricks sends the request through WordPress.
-7. Bricks decodes the JSON response.
-8. Bricks extracts the configured response path.
-9. The extracted array becomes the query result.
-10. Each array item is rendered once by the loop.
-
-Only array data can be looped. If the response path resolves to an object, a string, a number, or a missing path, the loop cannot render the intended result set.
-
-## Create An API Query Loop {#create}
-
-1. Add a supported loop element such as a Container, Block, or Div.
-2. Enable **Query Loop**.
-3. Set **Type** to **API**.
-4. Click **API Settings**.
-5. Enter the API URL and request settings.
-6. Click **Fetch** in the preview panel.
-7. Set the response path so it resolves to the array you want to loop.
-8. Save the API settings.
-9. Add child elements inside the loop.
-10. Use `{query_api}` dynamic tags to render fields from each item.
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-loop-type-api.png)
-
-## API Settings Popup {#settings-popup}
-
-The API Settings popup has controls on the left and a response preview on the right.
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-loop-api-settings.png)
-
-Use the preview before building the design. If Bricks cannot fetch or parse the response, fix the request first.
-
-## Request Settings {#request-settings}
-
-### Name
-
-The name is an internal label for the API configuration. It is optional, but useful when a page has more than one API query.
-
-Examples:
-
-- `Books API`
-- `Events endpoint`
-- `Remote WP posts`
-
-### URL
-
-The URL is required. It must point to the endpoint that returns JSON.
-
-Example:
-
-```text
-https://example.com/wp-json/wp/v2/posts
-```
-
-Dynamic data is supported in the URL. The name and response path are not parsed as dynamic data.
-
-### HTTP Method
-
-Supported methods:
-
-- `GET`
-- `POST`
-
-Use `GET` for typical read-only API listings. Use `POST` only when the API requires a body.
-
-### Headers
-
-Bricks sends these default headers:
-
-```text
-Content-Type: application/json
-User-Agent: BricksBuilder/{CURRENT_VERSION}
-```
-
-You can add custom headers or override defaults in the Headers repeater.
-
-### URL Parameters
-
-URL parameters are appended to the endpoint query string.
-
-Example:
-
-| Key | Value |
+| Setup | Behavior |
 | --- | --- |
-| `limit` | `5` |
-| `category` | `news` |
+| Two elements use the same global filter and target the same query | Selections synchronize, and Bricks applies the filter once to that query. |
+| Two elements use the same global filter and target different queries | Settings are shared. Each query keeps its own selections and results. |
+| Two elements have matching settings but no shared global filter | They remain independent filters. Matching URL parameter names do not link them. |
 
-If the URL already contains query parameters, Bricks merges the existing parameters with the configured parameters.
+Global filters are specific to an element type. A Checkbox global filter can be selected by other Checkbox elements, but not by Radio or Select elements.
 
-### Request Body
+Supported types are Checkbox, Radio, Select, Range, Search, Datepicker, Geolocation, Submit/Reset, and Active Filters. Pagination is configured separately through its own [Query setting](https://academy.bricksbuilder.io/builder/elements/wordpress/pagination/).
 
-Request Body settings appear for `POST` requests.
+Global Filters do not require a [Global Query](https://academy.bricksbuilder.io/builder/dynamic-content/global-queries-query-manager/). A Global Query shares a loop's query settings. A Global Filter shares a filter's settings. Each filter element still targets the particular loop it should control.
 
-Supported body types:
+## Create From an Existing Filter {#create-from-element}
 
-- JSON
-- Form Data
-- x-www-form-urlencoded
+1. Select a configured filter element in the builder.
+2. Click the save icon beside **Global filter** to open **Create global filter**.
+3. Enter a name, such as "Product categories".
+4. Optionally add a description and category.
+5. Click **Create**.
+6. Save the builder.
 
-For JSON, enter the raw JSON body. For form modes, use key/value rows.
+Bricks moves the supported shared settings into the global filter and links the element to it. The element keeps its target query and presentation settings.
 
-Pagination parameters can also be added to the body when pagination is configured to use body location.
+<div className="screenshot screenshot--control-panel">
 
-## Authorization {#authorization}
+![Create a global filter from a Checkbox element using the Name, Description, and Category fields.](https://academy.bricksbuilder.io/assets/global-filter-create-popover.webp)
 
-Bricks supports:
+</div>
 
-- API key
-- Bearer token
-- Basic Auth
+## Create in Filter Manager {#create-in-manager}
 
-API keys can be sent in either the request header or URL parameters. Bearer and Basic Auth use the `Authorization` header.
+Open **Browser** from the builder toolbar and select **Filter manager**. The settings icon beside an element's **Global filter** control opens the manager directly.
 
-For sensitive values, enable **Use PHP Constant**. Bricks then reads the secret from a PHP constant instead of storing the value in the builder.
+1. Enter a name in the new-filter field below the filter list.
+2. Click the save icon or press Enter.
+3. In the editor, choose the **Type**. New filters start as Checkbox filters.
+4. Set the source and other shared behavior.
+5. Optionally assign a category and description.
+6. Save the builder.
 
-Constant names are based on the query element ID:
+Creating a global filter in the manager does not add an element to the page. Add a matching filter element and select the saved global filter to use it.
 
-```php
-define( 'BRX_QUERY_API_KEY_ABC123', 'your-api-key' );
-define( 'BRX_QUERY_BEARER_TOKEN_ABC123', 'your-token' );
-define( 'BRX_QUERY_BASIC_AUTH_USERNAME_ABC123', 'username' );
-define( 'BRX_QUERY_BASIC_AUTH_PASSWORD_ABC123', 'password' );
-```
+![Filter manager with Product categories selected, organized under Products, and configured as a Checkbox filter using the product category taxonomy.](https://academy.bricksbuilder.io/assets/global-filter-manager-editor.webp)
 
-Replace `ABC123` with the uppercase query element ID.
+## Link and Edit Filter Elements {#link-and-edit}
 
-Use constants for production credentials. Builder-stored secrets are easier to expose through exports, screenshots, or team access.
+Select a filter element, choose a compatible entry under **Global filter**, and set **Target query** for that element. The dropdown only lists global filters of the same element type.
 
-## Dynamic Data In API Settings {#dynamic-settings}
+On a linked element, settings marked with a globe icon belong to the global filter. Editing them updates the shared configuration for every linked element, including elements on other pages. Use the edit icon beside **Global filter** to open that configuration in Filter manager.
 
-Most string settings in the API configuration can use Bricks dynamic data. This includes URL, headers, parameters, body values, and auth values when they are stored directly in settings.
-
-The following are intentionally not parsed as dynamic data:
-
-- API name
-- Response path
-
-Dynamic API settings are parsed at request time using the current page context. This is useful for endpoints that depend on the current post, user, term, or URL state.
-
-Examples:
-
-```text
-https://example.com/api/events?city={acf_city}
-```
-
-```json
-{
-  "postId": "{post_id}"
-}
-```
-
-## Response Preview {#preview}
-
-Click **Fetch** to preview the response.
-
-The preview can show:
-
-- Full response tree
-- Extracted response path
-- Raw JSON view
-- Last fetch time
-- Error state
-
-If settings changed since the last fetch, Bricks asks you to fetch again before relying on the preview.
-
-Only the first part of large extracted arrays may be shown in the preview, but the saved API query still uses the configured response at render time.
-
-## Response Path {#response-path}
-
-The **Response path** tells Bricks which part of the JSON response should become the loop result.
-
-Leave it empty when the top-level response is already the array you want to loop.
-
-Use dot notation for nested data:
-
-```text
-data.results
-```
-
-Example response:
-
-```json
-{
-  "data": {
-    "results": [
-      {
-        "name": "Recipe A"
-      },
-      {
-        "name": "Recipe B"
-      }
-    ]
-  }
-}
-```
-
-For that response, set:
-
-```text
-data.results
-```
-
-> **Note**
->
-> The response path must resolve to an array. If the path is missing, Bricks falls back to the full decoded response. If that full response is not the intended array, the loop will not render as expected.
-
-## Render API Fields {#render-fields}
-
-Use the `query_api` dynamic data tag inside the API query loop.
-
-Basic field:
-
-```text
-{query_api @key:'name'}
-```
-
-Nested field:
-
-```text
-{query_api @key:'title|rendered'}
-```
-
-The pipe character separates nested keys inside the current array item.
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-loop-api-response.png)
-
-In the API response preview, hover a field to copy a ready-to-use dynamic data tag. You can also create a shortcut that appears in the Dynamic Data picker.
-
-> **Note**
->
-> API dynamic-data shortcuts are saved in your browser localStorage. They are not saved to the database and are not shared with other users.
-
-## Pagination {#pagination}
-
-API query loops support pagination when the API can receive page or offset parameters and the response exposes a page count or item count.
-
-To enable pagination:
-
-1. Enable **Pagination** in API settings.
-2. Add a Pagination element to the page.
-3. Set the Pagination element to target the API query.
-4. Choose the pagination method.
-5. Configure where Bricks should send the pagination parameter.
-6. Configure the total items/pages path.
-
-Supported parameter locations:
-
-- URL parameter
-- Header
-- Request body
-
-### Page Number Pagination
-
-Use page-number pagination when the API expects a page number.
-
-Example:
-
-```text
-page=3
-```
-
-For the WordPress REST API:
-
-| Setting | Example |
+| Shared settings | Settings kept on each element |
 | --- | --- |
-| URL parameter | `page` |
-| Items per page parameter | `per_page=10` |
-| Total path | `header.x-wp-totalpages` |
+| Source, field mapping, comparison, taxonomy restrictions and ordering | Target query |
+| Hierarchical display, Auto toggle child terms, and Count: Include children | Expand/collapse controls, initial expansion, icons, and indentation |
+| Filter, sort, or results-per-page action and its options | Styling, classes, layout, and button-style display |
+| URL parameter and Apply on | Labels, placeholders, icons, and accessibility group labels |
+| Search criteria, debounce, minimum characters, and Enter behavior | Show more/less limits and presentation |
+| Range and date behavior, including Datepicker's End date meta key | Choices dropdown/search presentation |
+| Default values, range/date endpoints, and Geolocation default location | Geolocation map connection and appearance |
+| Reset exclusions and active-filter prefix, suffix, and title | The element's current selection, scoped to its target query |
 
-![](https://academy.bricksbuilder.io/assets/wp-api-pagination-example-new.png)
+The available settings depend on the filter type. The globe icon identifies shared controls on the selected element.
 
-For page-number pagination, Bricks treats the extracted total value as the total number of pages.
+[Default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) belong to the global filter. Linked copies targeting the same query start with one shared selection. Copies targeting different queries resolve their defaults independently in the page context. Clearing a shared default leaves linked elements without that default; an older local default is not used instead.
 
-### Offset Pagination
+For a [Datepicker with separate start and end fields](https://academy.bricksbuilder.io/builder/elements/filter/filter-datepicker/#separate-date-fields), the provider, field type, and both field selections belong to the global filter. Native metadata and supported ACF, Meta Box, and JetEngine date fields work on posts, terms, and users. Linked elements share those settings and one index. Source, provider, or field-type changes clear the retained end field; select a compatible replacement. If you link an element to a global filter without an **End date meta key**, it uses one-field behavior. An older local end key is not used, including after unlinking.
 
-Use offset pagination when the API expects an offset or skip value.
+For a [hierarchical Checkbox filter](https://academy.bricksbuilder.io/builder/elements/filter/filter-checkbox/#collapsible-hierarchy), linked desktop and mobile copies share selections while keeping their own expanded branches and Show more/less state. For example, enable **Show expanded** on the desktop copy and leave it off on the mobile copy. **Count: Include children** uses the shared index. Edit it on the global filter to update every linked copy. See [taxonomy child counts](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#taxonomy-child-counts) for an example.
 
-Example:
+When several elements in the current editing context use the same global filter, **Linked filter elements** lists them below the control. Click an entry to select it. Matching rows are highlighted in Structure. This list does not show every use across the site.
 
-```text
-limit=5&skip=10
-```
+<div className="screenshot screenshot--control-panel">
 
-For offset pagination:
+![A Checkbox element linked to Product categories, with Desktop categories and Mobile categories listed as linked elements and globe icons beside shared settings.](https://academy.bricksbuilder.io/assets/global-filter-linked-controls.webp)
 
-- Configure **Page parameter** as the offset or skip parameter Bricks should update.
-- Configure **Offset key** as the parameter or header that contains the items-per-page value.
-- Keep that items-per-page value in a URL parameter or header so Bricks can calculate page count.
-- Set the total path to a numeric total item count.
+</div>
 
-![](https://academy.bricksbuilder.io/assets/offset-api-pagination-example-new.png)
+## Example: Desktop and Mobile Product Filters {#desktop-mobile}
 
-For offset pagination, Bricks calculates total pages by dividing total items by items per page.
+1. Create a product Query Loop and a Checkbox filter that targets it.
+2. Set the Checkbox source to **Taxonomy** and choose the product category taxonomy.
+3. Create a global filter from this element named "Product categories".
+4. Add a second Checkbox filter inside an Offcanvas.
+5. Select "Product categories" under **Global filter** and target the same product query.
+6. Style the sidebar and Offcanvas copies separately, then save the builder.
 
-## Cache Duration {#cache}
+Selecting a category in either copy updates the other copy. Both control one category selection for the product query. Test the selection after an AJAX update and after reloading a filtered URL.
 
-API responses are cached with WordPress transients when cache duration is greater than `0`.
+**Apply on** is shared. If it is set to **Submit**, both copies wait for a Submit button targeting that query. A desktop copy using Input and a mobile copy using Submit cannot share one global filter configuration.
 
-Default cache duration:
+## URL Parameters and Separate Queries {#url-parameters}
 
-```text
-300 seconds
-```
-
-Set cache duration to:
-
-- `0` to disable caching
-- A short value while developing
-- A longer value for slow or rate-limited APIs
-
-The cache key includes request details such as endpoint, method, headers, URL parameters, and body. Different request parameters create different cache entries.
-
-If an API response does not update as expected, reduce the cache duration, temporarily set it to `0`, or click **Fetch** in the API settings popup to clear that element's API cache.
-
-## Error States {#errors}
-
-Bricks can show or return errors for:
-
-- Missing or invalid API endpoint
-- WordPress request errors
-- HTTP errors such as 401, 403, 404, or 500
-- Empty response body
-- JSON decode errors
-- Invalid pagination setup
-- Missing total path for pagination
-- Response path not resolving to the expected data
-
-Common fixes:
-
-- Test the endpoint in a browser or API client.
-- Confirm the API returns JSON, not HTML.
-- Check authentication values or PHP constants.
-- Check CORS only if custom frontend scripts call the API directly. Bricks server-side requests are made through WordPress.
-- Set the response path to the array, not to a single object.
-- Temporarily set cache duration to `0` while debugging.
-
-## Limitations {#limitations}
-
-API query loops are intentionally narrower than post, term, and user queries.
-
-Current limitations:
-
-- No Query Filters
-- No live search
-- No Bricks components
-- JSON responses only
-- Response data must resolve to an array
-- No built-in schema mapping beyond `query_api` dynamic tags
-- No automatic media import from remote URLs
-- No automatic retry/backoff for rate-limited APIs
-- Secrets should be handled carefully through PHP constants
-
-If you need filtering, searching, sorting, or complex data joins, consider syncing the external data into WordPress or building a custom integration.
-
-## Practical Examples {#examples}
-
-### WordPress REST API posts
-
-URL:
+For one target query, the default parameter uses the global filter ID:
 
 ```text
-https://example.com/wp-json/wp/v2/posts
+?brx_glob01=shirts
 ```
 
-URL parameters:
+A custom **URL parameter**, such as `product_category`, uses that name instead. Duplicate controls for one query and reuse on separate pages retain this format.
 
-| Key | Value |
-| --- | --- |
-| `per_page` | `6` |
-
-Response path:
-
-Leave this empty because the WordPress REST API returns an array at the top level.
-
-Render fields:
+When the same global filter targets multiple URL-enabled queries on one page, Bricks adds each target query ID to keep their selections separate:
 
 ```text
-{query_api @key:'title|rendered'}
-{query_api @key:'excerpt|rendered'}
+?brx_glob01_querya=shirts&brx_glob01_queryb=shoes
 ```
 
-### DummyJSON products
-
-URL:
+With a custom parameter:
 
 ```text
-https://dummyjson.com/products
+?product_category_querya=shirts&product_category_queryb=shoes
 ```
 
-URL parameters:
+These IDs are examples. Component queries use their rendered instance IDs. Array-valued filters retain the `[]` URL format.
 
-| Key | Value |
-| --- | --- |
-| `limit` | `8` |
+Bricks derives the suffixes automatically. Reloads, resets, active-filter removal, submit/search redirects, and browser back/forward use the same query ownership. Existing unscoped links remain supported; an explicit query-scoped value takes precedence for that query.
 
-Response path:
+## Unlink, Delete, or Change Type {#unlink-delete}
 
-```text
-products
-```
+Clear **Global filter** on an element to unlink it. Bricks copies the current shared settings into that element, preserving its target query and presentation. Save the builder. Future edits on that element are independent.
 
-Render fields:
+Bricks blocks deleting a global filter or changing its type while saved content still references it. Unlink the affected elements and save those changes first. References in saved templates, components, legacy global elements, and trashed posts can also prevent removal.
 
-```text
-{query_api @key:'title'}
-{query_api @key:'price'}
-{query_api @key:'thumbnail'}
-```
+The manager's linked-element list is local to the current editing context, so an empty list there does not prove the global filter is unused elsewhere.
 
-## Troubleshooting {#troubleshooting}
+If a save reports that global filters changed since the builder loaded, preserve any work you need, reload the builder, and reapply the changes against the current configuration. Bricks rejects stale global-filter saves to prevent overwriting another saved edit.
 
-### The loop renders nothing
+## Import and Export {#import-export}
 
-Check that the response path resolves to an array. If the API returns an object with an array inside it, set the response path to that nested array.
+Filter manager's header exports the global filters and categories as JSON. To export only specific filters, select them and use the export icon in the filter-list toolbar. That export includes categories used by the selected filters.
 
-### The preview works but frontend output is stale
+The manager accepts supported JSON and ZIP imports. Imported filters stay unsaved until you save the builder. An imported filter with an existing ID replaces that definition when its type matches. A same-ID filter with a different type is skipped.
 
-Check the cache duration. The preview and frontend can reuse cached responses while caching is enabled.
+For a ZIP package with item selection and **Keep existing** or **Replace** conflict review, use [Global Import / Export](https://academy.bricksbuilder.io/builder/features/global-import-export/). Global filters appear as **Filters**. This import applies selected changes through the bundle importer.
 
-### Authentication works for one user but not another
+Global filter definitions can move between sites. Elements that still link to a global filter cannot be transferred through cross-site clipboard or template/component imports. Unlink the elements on the source site and save before copying or exporting them. After import, select the destination site's global filter on each matching element and check its target query. Same-site clipboard reuse can retain the link.
 
-Use PHP constants for credentials instead of storing secrets in builder settings. Confirm the constants use the uppercase query element ID.
+Check that the destination has the required taxonomies, custom fields, and plugin data. Importing a definition does not create that content model or transfer generated filter indexes.
 
-### Pagination always shows one page
+## Indexing {#indexing}
 
-Check **Total items path**. For page-number pagination it should resolve to total pages. For offset pagination it should resolve to total items and Bricks must be able to determine items per page.
+Indexable global filters share one index owned by the global filter ID. Adding another linked element does not create a second copy of that index. Counts still reflect each element's target query.
 
-### Offset pagination returns the wrong page
+Checkbox, Datepicker, Radio, Select, and Range global filters using the **Filter** action can own value indexes. Search, Submit/Reset, Active Filters, sorting, and results-per-page behavior do not generate their own value indexes.
 
-Make sure the offset key is the parameter that should receive the calculated offset. For `limit=5&skip=10`, the offset key is `skip`, while `limit` is the items-per-page value.
+Source and behavior changes can queue indexing work. Renaming a global filter, changing its category, or editing only its default selections does not rebuild its index. Default-only edits preserve existing index data and indexing progress. Use the existing [indexing tools](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-index) to regenerate indexes or continue pending jobs.
 
-### Dynamic tags are missing from another browser
+## Permissions and Compatibility {#compatibility}
 
-Shortcuts created in the API popup are stored in browser localStorage. Recreate the shortcut in that browser, or type the `query_api` tag manually.
-
-### Query Filters do not appear in the API query settings
-
-This is expected. API query loops do not support Query Filters or live search.
+- **Access filter manager** controls creation, shared-setting edits, organization, deletion, and definition import/export. Users without it can select an existing compatible global filter and edit local settings.
+- Existing unlinked filter elements stay independent. Bricks does not automatically convert them into global filters.
+- Query Filter elements still cannot be placed inside components. Filters outside a component can target its query loops, including supported slot queries. Select the actual rendered loop instance as the target.
+- WPML and Polylang do not register global filter settings as translatable strings. Use separate definitions for languages that need different shared labels, values, or term restrictions, and link translated elements to the matching definition.
+- On multisite, definitions and categories follow their respective main-site sharing settings. Generated indexes remain separate for each site's content. Shared definition changes synchronize index ownership on each site's next applicable request, rather than immediately rebuilding every site's index.

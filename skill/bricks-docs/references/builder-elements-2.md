@@ -1,522 +1,152 @@
-# SVG
+# Video
 
-Source: https://academy.bricksbuilder.io/builder/elements/media/svg/
+Source: https://academy.bricksbuilder.io/builder/elements/basic/video/
 
-*The SVG element displays SVG graphics from files, dynamic data, custom code, or icon sets.*
+*The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.*
 
-The SVG element displays SVG graphics from files, dynamic data, custom code, or icon sets.
+The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.
+
+![](https://academy.bricksbuilder.io/assets/bricks-video-element.png)
+
+Source dropdown options:
+
+- YouTube
+- Vimeo
+- Media
+- File URL
+- Dynamic Data
 
 ## Settings
 
-- **Source** (select) - SVG source type. Options: `file` (default), `dynamicData`, `code`, `iconSet`.
+### Source
 
-- **File** (svg upload) - Upload an SVG file from your computer. Available when source is "file".
+- **Source** (select) - The video source type. Options: `youtube`, `vimeo`, `media` (media library), `file` (file URL), `meta` (dynamic data). Default: `youtube`.
 
-- **Icon set** (icon) - Select an SVG from custom icon libraries. Available when source is "iconSet".
+- **Iframe title** (text) - Accessible title for the video iframe. Available for YouTube and Vimeo sources.
 
-- **Dynamic data** (text with dynamic data) - Load SVG from dynamic data. Supported field types: File, Image, SVG code, URL. Available when source is "dynamicData".
+### YouTube Settings
 
-- **Code** (code editor) - Paste SVG code directly. Only available to users with code execution permissions. Ensure SVG code is safe and doesn't contain malicious code. Consider using an SVG cleaner like svgomg.net. Available when source is "code".
+Available when source is set to "youtube":
 
-### Styling
+- **YouTube video ID/URL** (text) - Enter the YouTube video ID or full URL. Default: `5DGo0AYOJ7s`.
 
-- **Height** (number with units) - SVG height.
+- **Autoplay** (checkbox) - Automatically play the video on page load. Not supported on mobile devices. Not available when preview image is enabled.
 
-- **Width** (number with units) - SVG width.
+- **Controls** (checkbox) - Show video player controls. Default: enabled.
 
-- **Stroke width** (number) - Width of SVG stroke lines. Minimum: 1.
+- **Loop** (checkbox) - Loop the video playback.
 
-- **Stroke color** (color) - Color of SVG stroke elements (excludes elements with `stroke="none"`).
+- **Mute** (checkbox) - Mute the video audio.
 
-- **Fill** (color) - Fill color for SVG shapes (excludes elements with `fill="none"`).
+- **Related videos from other channels** (checkbox) - Allow YouTube to show related videos from other channels.
 
-- **Link** (link) - Make the SVG clickable by adding a link.
+- **Do not track** (checkbox) - Use YouTube's privacy-enhanced mode (youtube-nocookie.com).
 
-## Label a linked SVG
+### Vimeo Settings
 
-To give a linked SVG a link label without custom code:
+Available when source is set to "vimeo":
 
-1. Add an SVG element, set **Source** to **File**, and select your SVG file.
-2. Open **Link**, select **Custom URL**, and enter your homepage URL.
-3. In the Link control's **aria-label** field, enter `Site home`.
+- **Vimeo video ID/URL** (text) - Enter the Vimeo video ID or full URL.
 
-Bricks adds `aria-label="Site home"` to the surrounding `<a>` element.
+- **Vimeo privacy hash** (text) - Required for unlisted Vimeo videos.
 
-[Custom attributes](https://academy.bricksbuilder.io/builder/features/custom-attributes/) added under **Style > Attributes** apply to the `<svg>` element, including when it has a link. Use **Link > aria-label** to set the label directly on the link.
+- **Autoplay** (checkbox) - Automatically play the video on page load. Not available when preview image is enabled.
 
-For example, if you also add a custom attribute named `data-icon` with the value `home`, the relevant HTML is:
+- **Loop** (checkbox) - Loop the video playback.
 
-```html
-<a href="https://academy.bricksbuilder.io/" class="bricks-link-wrapper" aria-label="Site home">
-  <svg data-icon="home" viewBox="0 0 24 24">
-    <!-- SVG shapes -->
-  </svg>
-</a>
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Byline** (checkbox) - Show the video byline. Default: enabled.
+
+- **Title** (checkbox) - Show the video title. Default: enabled.
+
+- **User portrait** (checkbox) - Show the user portrait. Default: enabled.
+
+- **Do not track** (checkbox) - Enable Vimeo's Do Not Track feature.
+
+- **Color** (color) - Custom color for Vimeo player controls.
+
+### Preview Image
+
+Available when source is set to "youtube" or "vimeo":
+
+- **Preview image** (select) - Choose preview image source. Options: `default` (API), `custom`. The video iframe is lazy loaded after clicking the preview image.
+
+- **Custom preview image** (image) - Upload/select custom preview image. Only available when preview image is set to "custom".
+
+- **Image size** (select) - YouTube preview image size. Options: `default` (120x90), `medium` (320x180), `high` (480x360), `standard` (640x480), `maximum` (1280x720). Only available for YouTube with default preview image.
+
+### Media/File Settings
+
+Available when source is set to "media", "file", or "meta":
+
+#### Media Source
+
+- **Media** (video) - Upload or select video file from media library. Only available when source is set to "media".
+
+#### File Source
+
+- **Video file URL** (text) - Enter direct URL to video file. Only available when source is set to "file".
+
+#### Dynamic Data Source
+
+- **Dynamic data** (text) - Select dynamic data for video source. Only available when source is set to "meta".
+
+#### Video Controls
+
+- **Preload** (select) - Video preload behavior. Options: `metadata`, `auto`, `none`.
+
+- **Autoplay** (checkbox) - Automatically play the video on page load.
+
+- **Loop** (checkbox) - Loop the video playback.
+
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Play inline** (checkbox) - Play video inline instead of fullscreen on mobile.
+
+- **Controls** (checkbox) - Show video player controls. Default: enabled.
+
+- **Disable download** (checkbox) - Remove download button from controls. Firefox: Not supported.
+
+- **Disable fullscreen** (checkbox) - Remove fullscreen button from controls. Firefox: Not supported.
+
+- **Disable remote playback** (checkbox) - Remove remote playback button from controls. Firefox: Not supported.
+
+- **Poster** (image) - Set poster image for video SEO. Used as preview image for YouTube/Vimeo sources.
+
+### Overlay / Icon
+
+- **Overlay** (background) - Background styling for the video overlay.
+
+- **Icon** (icon) - Select icon to display on the video overlay.
+
+- **aria-label** (text) - Accessibility label for the icon or overlay.
+
+- **Icon typography** (typography) - Typography settings for the icon (size, color).
+
+- **Icon padding** (spacing) - Padding around the icon.
+
+- **Icon background color** (color) - Background color for the icon.
+
+- **Icon border** (border) - Border styling for the icon.
+
+- **Icon box shadow** (box-shadow) - Box shadow for the icon.
+
+## Known Issues
+
+### Perfmatters Plugin Compatibility
+
+Enabling the "YouTube Preview Thumbnails" setting of the Perfmatters plugin might result in an empty space above the YouTube videos. A possible fix is adding the following CSS:
+
+```css
+.brxe-video .perfmatters-lazy-youtube {
+    margin-top: -56.25%;
+}
 ```
 
-This example uses `/` as the homepage URL and omits generated SVG IDs and classes.
-
 > **Developer reference**
 >
-> See the [SVG Schema](https://academy.bricksbuilder.io/developer/schema/elements/svg/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Query results summary
-
-Source: https://academy.bricksbuilder.io/builder/elements/query/query-results-summary/
-
-*Display a query's reported starting position, ending position, and total result count, with updates for pagination, Load More, Infinite Scroll, and Query Filters.*
-
-The Query Results Summary element, introduced in version 1.12.2, allows you to display a dynamic count of results within a query, helping users understand which items they are currently viewing in relation to the total number of results. This is particularly useful for search results, archive pages, and paginated lists where users navigate through multiple pages of content. It can be found in the elements panel under the "Query" category.
-
-**Note:** If a third-party plugin disables Bricks Query history via the [`bricks/query/force_run`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-force_run/) hook, the results summary may display incorrect information.
-
-## Compatibility
-
-The **Query Results Summary** element updates with Bricks' native AJAX actions, including:
-
-- AJAX Pagination
-- Load More
-- Infinite Scroll
-- Query Filters
-
-This ensures that the summary updates dynamically as users interact with query-based elements on the page.
-
-Example:
-
-![](https://academy.bricksbuilder.io/assets/query-results-summary-element-example.png)
-
-## Settings
-
-![](https://academy.bricksbuilder.io/assets/query-results-summary-element-controls.png)
-
-### Query
-
-Select the **target query** for which the summary should be displayed.
-
-For a listing with synced map markers, select the results loop containing [Map Connectors](https://academy.bricksbuilder.io/builder/elements/general/map-connector/). The summary describes that loop's results. See [map queries and interactive listings](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#map-queries).
-
-### Format
-
-Customize the summary text using placeholders:
-
-- `%start%`: The numeric starting position reported by the query.
-- `%end%`: The numeric ending position reported by the query.
-- `%total%`: The total number of results.
-
-Default format: `Results: %start% - %end% of %total% posts`
-
-Example output: Results: 1 - 5 of 14 posts
-
-Native post, term, and user queries normally report one-based positions. A query without a populated range, including a provider-backed ACF loop, can report `0` for the start or end position.
-
-Developers can override the reported positions with [`bricks/query/result_start`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-result_start/) and [`bricks/query/result_end`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-result_end/). These filters change summary metadata only. They do not skip or limit items, change the total count, or fetch another page.
-
-### Text: One Result
-
-Define a custom message when the query returns exactly **one** result to handle singular/plural differences.
-
-Default text: One post found
-
-### Text: No Results
-
-Specify a custom message when the query returns **zero** results.
-
-Default text: No posts found
-
-> **Developer reference**
->
-> See the [Query Results Summary Schema](https://academy.bricksbuilder.io/developer/schema/elements/query-results-summary/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Slider
-
-Source: https://academy.bricksbuilder.io/builder/elements/media/slider/
-
-*The Slider element creates a full-width image slider with customizable slides containing titles, content, and buttons, using the Swiper library.*
-
-The Slider element creates a full-width image slider with customizable slides containing titles, content, and buttons, using the Swiper library.
-
-## Security scanner reports
-
-Bricks 2.4 patches the legacy Swiper build used by the classic Slider element. The bundled asset is a Bricks-patched vendored Swiper 8 legacy build with the CVE-2026-27212 / GHSA-hmx5-qpq5-p643 mitigation backported.
-
-Bricks keeps the Swiper 8 runtime behavior so existing sliders continue to behave as before, including loop configurations that depend on Swiper 8 duplicate slides. The public `bricks-swiper` script version is `bricks-cve-2026-27212-p1`, and the bundled file no longer reports stock `Swiper 8.4.4` in its header.
-
-Some security scanners may still fingerprint the underlying minified Swiper 8 code and flag it. Use this VEX or exception note: `Bricks-patched vendored Swiper 8 legacy build with CVE-2026-27212 backport.`
-
-## Settings
-
-- **Slides** (repeater) - Add slider slides. Each slide has:
-  - **Title** (text) - Slide title.
-  - **Title Tag** (select) - HTML tag for title. Options: `h1`-`h6`. Default: `h3`.
-  - **Content** (rich text) - Slide content.
-  - **Button text** (text) - Call-to-action button text.
-  - **Button style** (select) - Button style. Default: `light`.
-  - **Button size** (select) - Button size.
-  - **Button width** (number with units) - Button width.
-  - **Button link** (link) - Button destination.
-  - **Button background** (color) - Button background color.
-  - **Button border** (border) - Button border styling.
-  - **Button box shadow** (box-shadow) - Button shadow.
-  - **Button typography** (typography) - Button text styling.
-  - **Background** (background) - Slide background (color, image, gradient).
-  - **Overlay** (color) - Overlay color over the background.
-
-- **Slides to show** (number) - Number of slides visible at once. Default: 1.
-
-- **Slides to scroll** (number) - Number of slides to advance per transition. Default: 1.
-
-- **Spacing** (number) - Spacing between slides in pixels. Default: 0.
-
-- **Height** (number with units) - Slider height. Default: 300px.
-
-- **Effect** (select) - Transition effect. Options: `slide`, `fade`, `cube`, `coverflow`, `flip`. Default: `slide`.
-
-- **Loop** (select) - Enable infinite loop. Options: `enable`, `disable`. Default: `enable`.
-
-- **Center mode** (checkbox) - Center the active slide.
-
-- **Disable lazy load** (checkbox) - Load all images immediately.
-
-- **Autoplay** (checkbox) - Enable automatic sliding.
-
-- **Pause on hover** (checkbox) - Pause autoplay on hover.
-
-- **Stop on last slide** (checkbox) - Stop autoplay on the last slide.
-
-- **Autoplay delay in ms** (number) - Delay between slides in milliseconds. Default: 3000.
-
-- **Animation speed in ms** (number) - Transition speed in milliseconds. Default: 300.
-
-### Title
-
-- **Title margin** (spacing) - Margin around slide titles.
-
-- **Title typography** (typography) - Font settings for slide titles.
-
-### Content
-
-- **Content width** (number with units) - Maximum width of slide content.
-
-- **Content background** (color) - Background color for slide content.
-
-- **Content typography** (typography) - Font settings for slide content.
-
-- **Content margin** (spacing) - Margin around slide content.
-
-- **Content padding** (spacing) - Padding inside slide content. Default: 30px top, 60px right, 30px bottom, 60px left.
-
-- **Content align horizontal** (justify-content) - Horizontal alignment of content within slides.
-
-- **Content align vertical** (align-items) - Vertical alignment of content within slides.
-
-- **Content text align** (text-align) - Text alignment within slide content.
-
-### Button
-
-- **Button style** (select) - Global button style. Default: `light`.
-
-- **Button size** (select) - Global button size.
-
-- **Button width** (number with units) - Global button width.
-
-- **Background** (color) - Global button background color.
-
-- **Border** (border) - Global button border styling.
-
-- **Box shadow** (box-shadow) - Global button shadow.
-
-- **Typography** (typography) - Global button text styling.
-
-### Background
-
-- **Top** (number with units) - Background image top position.
-
-- **Right** (number with units) - Background image right position.
-
-- **Bottom** (number with units) - Background image bottom position.
-
-- **Left** (number with units) - Background image left position.
-
-## Arrows
-
-- **Show arrows** (checkbox) - Display navigation arrows. Default: true.
-
-- **Height** (number with units) - Arrow button height. Default: 50px.
-
-- **Width** (number with units) - Arrow button width. Default: 50px.
-
-- **Background** (color) - Arrow button background color.
-
-- **Border** (border) - Arrow button border styling.
-
-- **Typography** (typography) - Arrow button text styling.
-
-### Prev arrow
-
-- **Prev arrow** (icon) - Previous arrow icon. Default: `ion-ios-arrow-back`.
-
-- **Top** (number with units) - Previous arrow top position. Default: 50%.
-
-- **Right** (number with units) - Previous arrow right position.
-
-- **Bottom** (number with units) - Previous arrow bottom position.
-
-- **Left** (number with units) - Previous arrow left position. Default: 50px.
-
-- **Transform** (transform) - Previous arrow transformations.
-
-### Next arrow
-
-- **Next arrow** (icon) - Next arrow icon. Default: `ion-ios-arrow-forward`.
-
-- **Top** (number with units) - Next arrow top position.
-
-- **Right** (number with units) - Next arrow right position.
-
-- **Bottom** (number with units) - Next arrow bottom position.
-
-- **Left** (number with units) - Next arrow left position.
-
-- **Transform** (transform) - Next arrow transformations.
-
-## Dots
-
-- **Show dots** (checkbox) - Display pagination dots.
-
-- **Dynamic dots** (checkbox) - Enable dynamic bullet pagination.
-
-- **Vertical** (checkbox) - Display dots vertically.
-
-- **Height** (number with units) - Dot height.
-
-- **Width** (number with units) - Dot width.
-
-- **Top** (number with units) - Dots container top position.
-
-- **Right** (number with units) - Dots container right position.
-
-- **Bottom** (number with units) - Dots container bottom position.
-
-- **Left** (number with units) - Dots container left position.
-
-- **Border** (border) - Dot border styling.
-
-- **Color** (color) - Inactive dot color.
-
-- **Active color** (color) - Active dot color.
-
-- **Margin** (spacing) - Margin around individual dots.
-
-> **Developer reference**
->
-> See the [Slider Schema](https://academy.bricksbuilder.io/developer/schema/elements/slider/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Slider (nestable)
-
-Source: https://academy.bricksbuilder.io/builder/elements/media/slider-nested/
-
-*Build sliders with nested content, continuous auto scroll, and accessible pause and play controls.*
-
-The Slider (nestable) element lets you build slides from editable Bricks elements. It uses Splide for slide navigation, autoplay, and, since Bricks 2.5, continuous auto scroll.
-
-## Settings
-
-- **Children** (nestable) - Drag and drop elements to create slider slides.
-
-### Options
-
-- **Options type** (select) - Use default settings or provide custom JSON options. Options: `default`, `custom`.
-
-- **Custom options** (code) - A [Splide options](https://splidejs.com/guides/options/) object in JSON format. Shown when Options type is **Custom**. This replaces the options generated by the default controls, so include any autoplay or auto scroll settings you need in that object.
-
-- **Type** (select) - Slider behavior. Options: `loop`, `slide`, `fade`. Default: `loop`.
-
-- **Direction** (select) - Slide direction. Options: `left to right`, `right to left`, `vertical`. Supports breakpoints.
-
-- **Keyboard** (select) - Keyboard navigation. Options: `off`, `focused`, `global`. Default: `global`. Supports breakpoints.
-
-- **Auto height** (checkbox) - Adjust height to content. May cause layout shift. Using "Auto height" might lead to CLS (Cumulative Layout Shift).
-
-- **Height** (number with units) - Fixed slider height. Default: 50vh. Not available when auto height is enabled. Supports breakpoints.
-
-- **Spacing** (number with units) - Gap between slides. Default: 0. Supports breakpoints.
-
-- **Start index** (number) - Initial slide index. Default: 0.
-
-- **Items to show** (number) - Number of slides visible at once. Default: 1. Supports breakpoints. Not available for fade type.
-
-- **Items to scroll** (number) - Number of slides to scroll at once. Default: 1. Supports breakpoints. Not available for fade type.
-
-- **Speed in ms** (number) - Transition speed. Default: 400. Supports breakpoints.
-
-- **Focus** (number) - Determines which slide should be active if the carousel has multiple slides in a page. Number/"center". Supports breakpoints.
-
-#### Autoplay
-
-- **Autoplay** (checkbox) - Enable automatic slide progression.
-
-- **Pause on hover** (checkbox) - Pause autoplay when hovering over slider.
-
-- **Pause on focus** (checkbox) - Pause autoplay when slider is focused.
-
-- **Interval in ms** (number) - Time between slides. Default: 3000.
-
-#### Auto scroll {#auto-scroll}
-
-Auto scroll moves slides continuously. Autoplay advances from one slide to the next after an interval. For a continuous row of reviews or logos, use **Auto scroll** with **Type → Loop** and leave Autoplay disabled.
-
-Auto scroll controls appear under **Options** when **Options type** is **Default**.
-
-| Setting | Behavior | Default |
-| --- | --- | --- |
-| **Auto scroll** | Enable continuous slide movement. | Disabled |
-| **Speed** | Movement speed, adjustable in steps of `0.1`. Positive and negative values move in opposite directions; `0` stops movement. This is separate from **Speed in ms**, which controls slide transitions. | `1` |
-| **Pause on hover** | Pause while the pointer is over the slider. | Disabled |
-| **Pause on focus** | Pause while focus is inside the slider. | Disabled |
-
-<div className="screenshot screenshot--control-panel">
-
-![Auto scroll enabled with speed -0.6 and pause on hover and focus.](https://academy.bricksbuilder.io/assets/builder/release-2.5/slider-auto-scroll-settings.webp)
-
-</div>
-
-The slider's **Direction** setting selects the horizontal or vertical layout. **Fade** does not support auto scroll. The Auto scroll controls apply across screen sizes; they do not have separate breakpoint values. Custom JSON options can define breakpoint-specific behavior.
-
-Autoplay and auto scroll stay off in the Builder so you can select and edit slide content. Save the page and view the frontend to check movement. This also applies when you use Custom options.
-
-Add a [Playback control](#playback-control) so visitors can pause the slider. Pause on hover or focus alone does not provide a pause control for everyone.
-
-#### Rewind
-
-Available when type is not "loop":
-
-- **Rewind** (checkbox) - Enable rewind functionality.
-
-- **Rewind by drag** (checkbox) - Allow rewinding by dragging.
-
-- **Speed in ms** (number) - Rewind transition speed.
-
-### Playback control {#playback-control}
-
-Since Bricks 2.5, **Playback control → Show playback control** adds a native pause/play button for autoplay and auto scroll. It is disabled by default. The button sits outside the moving slides and changes its label between **Pause** and **Play**.
-
-Set your own labels in the **Pause** and **Play** fields. Use the controls in the same group to set typography, background, border, padding, and position.
-
-<div className="screenshot screenshot--control-panel">
-
-![Playback control enabled with Pause reviews and Play reviews labels.](https://academy.bricksbuilder.io/assets/builder/release-2.5/slider-playback-settings.webp)
-
-</div>
-
-![A continuous review slider with its native Pause reviews button outside the cards.](https://academy.bricksbuilder.io/assets/builder/release-2.5/slider-reviews.webp)
-
-With the native control enabled, keyboard focus entering the slider pauses playback until the visitor chooses **Play**. A deliberate pause remains in place after hovering, resizing, or updating the slider. Hover pauses are temporary when **Pause on hover** is enabled.
-
-Bricks stops automatic movement when the visitor requests reduced motion and hides the native button when playback is unavailable. A Play action does not override the reduced-motion preference.
-
-To use your own button, add a [Slider playback interaction](https://academy.bricksbuilder.io/builder/features/interactions/#slider-playback) and target the slider. This can pause, resume, or toggle both autoplay and auto scroll.
-
-### Slide
-
-- **Padding** (spacing) - Padding inside slides.
-
-- **Align horizontal** (align-items) - Horizontal alignment of slide content. Options: `flex-start`, `center`, `flex-end`.
-
-- **Align vertical** (justify-content) - Vertical alignment of slide content. Options: `flex-start`, `center`, `flex-end`, `space-between`, `space-around`.
-
-- **Background** (background) - Background styling for slides.
-
-- **Border** (border) - Border styling for slides.
-
-### Arrows
-
-- **Show** (checkbox) - Display navigation arrows.
-
-- **Height** (number with units) - Arrow button height. Default: 50px.
-
-- **Width** (number with units) - Arrow button width. Default: 50px.
-
-- **Background** (color) - Arrow button background color.
-
-- **Border** (border) - Arrow button border styling.
-
-- **Color** (color) - Arrow icon color.
-
-- **Size** (number with units) - Arrow icon size.
-
-- **Text shadow** (text-shadow) - Text shadow for arrow icons.
-
-#### Disabled
-
-- **Background** (color) - Background color for disabled arrows.
-
-- **Border** (border) - Border styling for disabled arrows.
-
-- **Color** (color) - Icon color for disabled arrows.
-
-- **Opacity** (number) - Opacity for disabled arrows (0-1).
-
-#### Prev arrow
-
-- **Prev arrow** (icon) - Custom icon for previous arrow.
-
-- **Top** (number with units) - Top position. Default: 50%.
-
-- **Right** (number with units) - Right position.
-
-- **Bottom** (number with units) - Bottom position.
-
-- **Left** (number with units) - Left position.
-
-- **Transform** (transform) - CSS transform for previous arrow.
-
-#### Next arrow
-
-- **Next arrow** (icon) - Custom icon for next arrow.
-
-- **Top** (number with units) - Top position. Default: 50%.
-
-- **Right** (number with units) - Right position.
-
-- **Bottom** (number with units) - Bottom position.
-
-- **Left** (number with units) - Left position.
-
-- **Transform** (transform) - CSS transform for next arrow.
-
-### Pagination
-
-- **Show** (checkbox) - Display pagination dots. Default: enabled.
-
-- **Margin** (spacing) - Margin around pagination dots. Default: 5px on all sides.
-
-- **Height** (number with units) - Dot height. Default: 10px.
-
-- **Width** (number with units) - Dot width. Default: 10px.
-
-- **Color** (color) - Dot color and background color.
-
-- **Border** (border) - Border styling for dots.
-
-#### Active
-
-- **Height** (number with units) - Height for active dot.
-
-- **Width** (number with units) - Width for active dot.
-
-- **Color** (color) - Color for active dot.
-
-- **Border** (border) - Border styling for active dot.
-
-> **Developer reference**
->
-> See the [Slider (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/slider-nested/) for the full JSON schema of this element's settings and controls.
+> See the [Video Schema](https://academy.bricksbuilder.io/developer/schema/elements/video/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -658,28 +288,6 @@ The Accordion element creates collapsible content sections with titles and expan
 
 ---
 
-# Alert
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/alert/
-
-*The Alert element displays informational messages with different types and optional dismiss functionality.*
-
-The Alert element displays informational messages with different types and optional dismiss functionality.
-
-## Settings
-
-- **Content** (rich text) - The alert message content. Supports dynamic data and rich text.
-
-- **Type** (select) - The alert style type. Options: `info`, `success`, `warning`, `danger`, `muted`. Default: `info`.
-
-- **Dismissable** (checkbox) - Adds a close button to allow users to dismiss the alert.
-
-> **Developer reference**
->
-> See the [Alert Schema](https://academy.bricksbuilder.io/developer/schema/elements/alert/) for the full JSON schema of this element's settings and controls.
-
----
-
 # Animated typing
 
 Source: https://academy.bricksbuilder.io/builder/elements/general/animated-typing/
@@ -717,6 +325,28 @@ The Animated Typing element creates a typewriter effect that cycles through a li
 > **Developer reference**
 >
 > See the [Anim. Typing Schema](https://academy.bricksbuilder.io/developer/schema/elements/animated-typing/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Alert
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/alert/
+
+*The Alert element displays informational messages with different types and optional dismiss functionality.*
+
+The Alert element displays informational messages with different types and optional dismiss functionality.
+
+## Settings
+
+- **Content** (rich text) - The alert message content. Supports dynamic data and rich text.
+
+- **Type** (select) - The alert style type. Options: `info`, `success`, `warning`, `danger`, `muted`. Default: `info`.
+
+- **Dismissable** (checkbox) - Adds a close button to allow users to dismiss the alert.
+
+> **Developer reference**
+>
+> See the [Alert Schema](https://academy.bricksbuilder.io/developer/schema/elements/alert/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -1198,6 +828,94 @@ The Facebook Page element embeds a Facebook page plugin with customizable displa
 > **Developer reference**
 >
 > See the [Facebook Page Schema](https://academy.bricksbuilder.io/developer/schema/elements/facebook-page/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# HTML
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/html/
+
+*The HTML element outputs raw HTML from a single code field. In the theme it is marked deprecated (deprecated flag): prefer the Code element, blocks, or native.*
+
+The **HTML** element outputs **raw HTML** from a single code field. In the theme it is marked **deprecated** (`deprecated` flag): prefer the [Code](https://academy.bricksbuilder.io/builder/elements/general/code/) element, blocks, or native elements for new layouts so you keep validation, security, and editor consistency.
+
+It exists for **backward compatibility** and for the **Gutenberg** block mapping (`core/html`) when converting content.
+
+## Settings
+
+- **Raw HTML** (code) — HTML source, editor mode `text/html`. Default includes a sample heading and paragraph.
+
+If the field is empty, the element shows a “No HTML markup defined” placeholder on the front end.
+
+> **Developer reference**
+>
+> See the [HTML Schema](https://academy.bricksbuilder.io/developer/schema/elements/html/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Icon box
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/icon-box/
+
+*The Icon Box element combines an icon with content in a flexible layout.*
+
+The Icon Box element combines an icon with content in a flexible layout.
+
+## Settings
+
+- **Direction** (direction) - Layout direction of the icon and content.
+
+- **Spacing** (number with units) - Gap between the icon and content.
+
+### Icon
+
+- **Icon** (icon) - The icon to display. Default: WordPress icon from Themify library.
+
+- **Align** (align-items) - Vertical alignment of the icon.
+
+- **Link** (link) - Make the icon clickable with a link.
+
+- **Margin** (spacing) - Margin around the icon.
+
+- **Padding** (spacing) - Padding inside the icon container.
+
+- **Size** (number with units) - Font size of the icon.
+
+- **Height** (number with units) - Height of the icon container.
+
+- **Width** (number with units) - Minimum width of the icon container.
+
+- **Color** (color) - Color of the icon.
+
+- **Background color** (color) - Background color of the icon container.
+
+- **Border** (border) - Border styling for the icon container.
+
+- **Box shadow** (box-shadow) - Shadow effect for the icon container.
+
+### Content
+
+- **Content** (rich text) - The text content to display alongside the icon. Supports rich text and dynamic data.
+
+- **Align** (align-items) - Vertical alignment of the content.
+
+- **Margin** (spacing) - Margin around the content.
+
+- **Padding** (spacing) - Padding inside the content container.
+
+- **Heading typography** (typography) - Font settings for heading elements (h1-h6) in the content.
+
+- **Body typography** (typography) - Font settings for the content text.
+
+- **Background** (color) - Background color of the content container.
+
+- **Border** (border) - Border styling for the content container.
+
+- **Box shadow** (box-shadow) - Shadow effect for the content container.
+
+> **Developer reference**
+>
+> See the [Icon Box Schema](https://academy.bricksbuilder.io/developer/schema/elements/icon-box/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -2180,3 +1898,69 @@ Lastly, set the "Alignment" to "space-between" to ensure our fields horizontally
 Two-column form layout
 
 </figcaption>
+
+---
+
+# Map Connector
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/map-connector/
+
+*Connect query-loop items to Google or Leaflet map markers using coordinates, per-item marker settings, and Info Box templates.*
+
+The **Map Connector** works with the Google [Map](https://academy.bricksbuilder.io/builder/elements/general/map/) element and, starting with **Bricks 2.5**, [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/) when **Sync with query** is enabled. Place **one Map Connector inside each item** of the query loop that should produce a marker.
+
+It renders an invisible **`<template>`** node that stores latitude, longitude, and/or address plus optional **Info Box** popup template data and **per-item marker overrides**. The Map reads these nodes to build markers when the query updates (pagination, filters, load more, etc.).
+
+See [Google Map: Sync with query](https://academy.bricksbuilder.io/builder/elements/general/map/#3-sync-with-query) or [Leaflet: Sync with query](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#sync-with-query) for setup. External controls target the results loop containing the connectors, rather than the map itself.
+
+Leaflet requires both **Latitude** and **Longitude**. It ignores address-only connectors. Google Maps can geocode an **Address** when coordinates are not supplied.
+
+For [Geolocation filtering](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element), the filter's data source must contain saved coordinates. Geocoding a connector's Address for a Google marker does not create coordinates in the filter index. Use the same location fields for the filter and connector so the radius search and markers agree.
+
+Both map types preview the connected loop's markers in the builder. Test filters and pagination on the frontend.
+
+## Active Marker State {#active-marker-state}
+
+Starting with **Bricks 2.5**, a connector synced to a **Google Map** or **Map (Leaflet)** receives `map-marker-active` when its marker is selected by a click or an **Open address (Map)** interaction. This works without an Info Box. The class is removed when another marker is selected or the marker state is reset.
+
+The connector itself is invisible. To highlight a card, assign a class such as `property-card` to the repeated item and use `.property-card:has(.map-marker-active)` in your CSS. See the [active connected item example](https://academy.bricksbuilder.io/builder/elements/general/map/#active-connected-item).
+
+Both Google Map and Map (Leaflet) support **Scroll active item into view** in Sync mode. Bricks finds the loop item and scroll container automatically. See the [Google Map scroll settings](https://academy.bricksbuilder.io/builder/elements/general/map/#scroll-active-item) or [Leaflet scroll settings](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#scroll-active-item).
+
+The `infobox-opened` class on interaction elements follows the Info Box's open/close state. Use `map-marker-active` on the connector to style the selected result independently of whether it has an Info Box.
+
+## Settings
+
+- **Latitude** (text) - Use dynamic data from the looped post (placeholder shows Berlin-area example).
+
+- **Longitude** (text).
+
+- **Address** (text) - Google Maps only: alternative to coordinates, resolved through geocoding. Leaflet requires latitude and longitude.
+
+An error notice appears when all three fields are empty. For Leaflet, fill in both coordinate fields even if an Address is already set.
+
+### Info Box (Popup)
+
+- **Info Box: Template (Popup)** (select) - Popup template with **Template Settings > Popup > Info Box (Map)** enabled.
+
+- **Info** - Reminds you to enable the Info Box option on the popup template.
+
+### Markers
+
+An **info** control notes that **Marker: Type** (text vs image) is configured on the connected map element, while fields here **override** that map’s defaults for **this** loop item.
+
+Use the connector to set values for each loop item. Set global marker typography and image dimensions on the connected map element.
+
+- **Label** (text) - Screen reader label (`aria-label`) for the marker.
+
+- **Marker: Text** - Text for the default text marker.
+
+- **Marker: Text (Active)** - Text for the active text marker.
+
+- **Marker: Image** - Image for the default image marker.
+
+- **Marker: Image (Active)** - Image for the active image marker.
+
+> **Developer reference**
+>
+> See the [Map Connector Schema](https://academy.bricksbuilder.io/developer/schema/elements/map-connector/) for the full JSON schema of this element's settings and controls.

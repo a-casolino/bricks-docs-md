@@ -1,298 +1,3 @@
-# Global class import manager
-
-Source: https://academy.bricksbuilder.io/builder/styling/global-class-import-manager/
-
-*Import global classes into Bricks and control how shared class libraries are brought into a project.*
-
-The global class import manager addresses a key challenge in managing imported classes. Previously, conflicting classes were always automatically discarded, and users had no way to prepare or organize classes before importing them.
-
-This feature provides a clear and structured way to handle imported classes, giving users the ability to resolve conflicts, categorize classes, and maintain a clean workflow. To further streamline the process, we’ve included a setting that lets users decide when they’d like to be prompted, ensuring the feature suits their workflow.
-
-![](https://academy.bricksbuilder.io/assets/bricks-class-import-manager.png)
-
-## When does this show up?
-
-The global class import manager opens whenever global classes are imported into the builder. This includes importing a global classes JSON file, pasting elements, or importing a template. Depending on your settings, it can open for specific situations, such as new classes, conflicting classes, or both.
-
-## Types of classes in the import manager
-
-The import manager displays two types of classes:
-
-- **New classes**: These are classes that do not exist in the current site. Users can choose to import and categorize these classes before they are added to the site.
-- **Conflicting classes**: These are classes that either share the same name or the same internal ID as an existing local class, but have different settings. Conflicting classes are highlighted in red, and users must resolve each conflict before completing the import. Conflicts can be resolved by:
-  - **Overriding the local class**: Replace the existing class with the imported one.
-  - **Discarding the conflicting class**: Skip importing the conflicting class.
-
-![](https://academy.bricksbuilder.io/assets/bricks-class-import-manager-override-zoomed.png)
-
-![](https://academy.bricksbuilder.io/assets/bricks-class-import-manager-import-zoomed.png)
-
-## Configuring when the import manager opens
-
-You can control when the global class import manager opens by navigating to **WordPress admin > Bricks Settings > Builder > Global class import manager**. The available options are:
-
-- **Show for class conflicts (default)**: The manager opens only when conflicts are detected. New classes are imported automatically.
-- **Show for new classes**: The manager opens for all new classes, allowing users to review and manage them, while conflicting classes are automatically discarded.
-- **Show for new & conflicting classes**: The manager opens for both new and conflicting classes, providing full control over the import process.
-- **Never**: The manager is disabled. New classes are imported automatically, and conflicting classes are automatically discarded.
-
----
-
-# Global CSS Classes
-
-Source: https://academy.bricksbuilder.io/builder/styling/global-css-classes/
-
-*Use global CSS classes in Bricks to apply shared styles across multiple elements and keep designs easier to maintain.*
-
-A global CSS class is a reusable Bricks style target. Instead of styling one element's ID only, you create a class, assign it to one or more elements, and edit the class visually with the same controls you use for element styling.
-
-Use global classes for repeated design decisions: buttons, cards, grids, spacing wrappers, headings, badges, form rows, or any element pattern that should stay consistent across a page or site.
-
-https://youtu.be/V9bzI6poe-Y
-
-## The mental model
-
-Every element in Bricks has an element ID. When no global class is selected, visual style controls apply to that element ID only.
-
-When a global class is selected as the active selector, style controls apply to the class instead. Any element that uses that class can receive the same class styles.
-
-Think of the selector field at the top of the element panel as the current styling target:
-
-- `#my-element`: you are styling only that element.
-- `.card`: you are styling the global class named `card`.
-- `.card:hover`, `.card::before`, or another selector/pseudo state: you are styling that state or selector for the class.
-
-The important part is the active class state. Adding a class to an element and selecting that class are related, but not identical:
-
-- Assigned class: the element uses the class on the frontend.
-- Active class: the builder controls currently write styles to that class.
-
-If you add `.card` to an element, then deselect the class, you are back to styling the element ID. If you select `.card`, your style changes update the class.
-
-## Class styles vs element ID styles
-
-Element ID styles are more specific than global class styles. If the same CSS property is set on both the element ID and a global class, the element ID style usually wins.
-
-Use that on purpose:
-
-- Put shared defaults on the class.
-- Put one-off overrides on the element ID.
-- If a style is meant to be reusable, avoid leaving the same property on the element ID.
-
-> **Note**
->
-> If a class appears not to work, check whether the selected element already has the same property set on its element ID, page settings, or custom CSS.
-
-## How to create a global class
-
-![](https://academy.bricksbuilder.io/assets/adding-global-classes-bricks.png)
-
-1. Select any element by clicking on it in the canvas or via the structure panel.
-2. Click the selector input that shows the element's ID under its name in the left panel.
-3. Type a class name in the class input.
-4. Press `Enter` or click the save icon.
-5. Select the class so it becomes the active selector.
-6. Change style controls as needed.
-
-Bricks accepts class names with or without a leading dot. The builder stores the class name without the dot and displays it as `.class-name`.
-
-You can enter more than one class name separated by spaces or commas when creating classes. Bricks creates the missing classes and reuses existing classes with the same name.
-
-## Generate classes from a structure
-
-Starting in Bricks 2.5, right-click a parent element in the Structure panel and select **Generate classes** to propose class names for it and its descendants. You can add classes, move ID styles into them, or review existing names before choosing a global rename or a copy for the selected elements.
-
-See [Generate Classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) for naming options, style transfer, and shared-class review.
-
-## Assign an existing class to an element
-
-1. Select the element.
-2. Open the selector/class dropdown at the top of the element panel.
-3. Search for the class name.
-4. Click the class to add it to the element.
-
-The class then appears in the element's active class list. Click the class chip to make it active for editing. Click the close icon on the chip to remove it from the element.
-
-Removing a class from an element does not delete the global class. It only removes that class assignment from the selected element.
-
-## Deselect a class before styling the element itself
-
-When a global class is active, the style controls edit the class. To return to the element ID:
-
-1. Click the active selector field.
-2. Choose the element ID entry, or click the clear icon.
-3. Confirm the selector field shows the element ID instead of the class name.
-
-This is the safest way to avoid accidentally changing every element that uses the class.
-
-## Multiple classes on one element
-
-An element can have multiple global classes. This lets you separate responsibilities:
-
-```text
-.button
-.button--primary
-.margin-top-l
-```
-
-A common pattern is:
-
-- One base class for structure and default styling.
-- One modifier class for a variation.
-- One utility class for a single property such as spacing or color.
-
-When two classes set the same property with similar specificity, normal CSS cascade rules decide the final value. Avoid relying on conflicting class definitions as your main workflow. It is clearer to keep each class focused.
-
-Starting in Bricks 2.4, admins can enable **Output global class CSS in Class Manager order** under [Bricks settings](https://academy.bricksbuilder.io/builder/setup/settings/#miscellaneous). When enabled, same-specificity global class rules follow the class order in the Class Manager. When disabled, Bricks uses the previous output order based on how classes are encountered on rendered elements.
-
-## Classes within component variants {#component-variants}
-
-While editing a component, select a variant other than **Base**, then activate a global class. Style changes apply to matching elements within that variant. Base instances and elements outside the variant keep the class's base styles.
-
-These overrides are shared by instances using the same class and variant. See [Style a global class within a variant](https://academy.bricksbuilder.io/builder/features/components/#variant-classes) for the workflow and how duplicated components share these styles.
-
-## Pseudo classes and custom selectors
-
-Global classes can have pseudo-class and custom-selector styles.
-
-Use pseudo classes for states such as:
-
-```text
-:hover
-:focus
-:active
-```
-
-Use custom selectors when you need to style a child or related selector from the class context. For example, you might style an icon inside a card class, or a nested heading inside a reusable wrapper.
-
-When a selector starts with `:`, Bricks attaches it directly to the class selector. Other selectors are treated as nested selectors.
-
-> **Tip**
->
-> Use class selectors for reusable states and child styling. Use element ID selectors only for one-off exceptions.
-
-## Dynamic class styles in query loops {#dynamic-data-in-query-loops}
-
-Since Bricks 2.5, dynamic data in supported global-class style controls resolves for each query-loop item. A shared card class can use `{featured_image}` as its background while each card displays the image belonging to its own post.
-
-For a post-card background:
-
-1. Add a Block or Container and enable **Use Query Loop**. Configure a Posts query with posts that have featured images.
-2. Assign a global class, such as `academy-demo-card`, to the repeated element. Select its class chip so the class is the active styling target.
-3. Open **Style > Background** and choose **Featured image** from the background image's dynamic-data picker.
-4. Give the card a height or padding so the background has visible space. Add a Heading using `{post_title}` if the cards need titles.
-5. Save, reload the Builder, and check the frontend. Each card should show its own post's featured image, with the same shared class settings.
-
-<div className="screenshot screenshot--control-panel">
-
-![The academy-demo-card global class active on a Journal card, with featured_image selected as its background image.](https://academy.bricksbuilder.io/assets/builder/release-2.5/dynamic-class-panel.webp)
-
-</div>
-
-![Coastal notes, Studio materials, and Quiet forms cards showing different featured-image backgrounds through the same global class.](https://academy.bricksbuilder.io/assets/builder/release-2.5/dynamic-class-result.webp)
-
-The value follows the current query context. In a nested loop, it resolves against the inner loop item, rather than the outer item or the page being edited. Reusing the class in another loop does not force both loops to use the same post's data. See [Dynamic data in nested loops](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#dynamic-data-in-nested-loops).
-
-Use the visual style controls, including their responsive and class-selector settings. This support does not make dynamic tags in a class's handwritten **Custom CSS** resolve separately for every loop item. Element-level style overrides still keep their normal priority over class defaults.
-
-Bricks generates additional dynamic CSS for the styled loop items. Keep large loops and classes with many dynamic style values in mind when checking frontend output size. A post without a featured image still needs an intentional fallback or empty-state design.
-
-## Copy, paste, reset, and rename class styles
-
-The class selector actions let you work with styles without manually copying CSS:
-
-- Copy styles from an element ID or class.
-- Paste styles into an element ID or class.
-- Reset styles on an element ID.
-- Reset styles on a class.
-- Rename the element CSS ID or the active class.
-
-When a class is renamed, Bricks updates the class name and also updates custom CSS stored inside that class where the old class root selector is used.
-
-Renaming a class does not rename unrelated CSS that you wrote outside Bricks-managed class settings.
-
-## Locked classes
-
-Locked classes cannot be edited until they are unlocked. This protects shared design-system classes from accidental changes while still allowing them to be assigned where permissions allow.
-
-If a class is locked and you cannot edit it, check whether your user role has permission to lock, unlock, and edit global classes.
-
-## Bulk editing
-
-When multiple elements are selected, the global classes panel shows classes that all selected elements have in common. You can add or remove a class across the selected elements.
-
-Bulk editing is useful for applying a shared utility or layout class to multiple elements. It is not the right place to do detailed per-element cleanup.
-
-## Permissions and disabled interface
-
-Administrators can control access to global class features. Depending on your permissions, you may be able to:
-
-- Create global classes.
-- Edit global classes.
-- Assign or unassign classes.
-- Delete global classes.
-- Lock or unlock classes.
-- Copy and paste global class styles.
-
-Administrators can also disable the Global Class Manager under `Bricks > Settings > General > Disable global class manager`. That hides the manager tab. Element-panel class actions are controlled by the global-class permissions above.
-
-## Classes in drafts
-
-When you edit a class inside [a draft](https://academy.bricksbuilder.io/builder/interface/drafts/#shared-data), changes affecting live content stay held until publication. Classes that do not affect live content are saved to the site's class library immediately, ready to use on other pages and templates.
-
-## Relationship to Class Manager
-
-The element panel is where you apply a class and edit the active class while working on an element.
-
-The Global Class Manager is where you maintain the class library: custom CSS for a selected class, categories, bulk renaming, locks, trash, import/export, usage filters, and conflict review.
-
-You can create and use classes from either workflow, but they serve different jobs:
-
-- Element panel: "Use or edit this class on this element."
-- Class Manager: "Maintain the whole class system."
-
-## Recover class changes
-
-Since Bricks 2.5, [Global data revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) record earlier class values and supports per-item recovery.
-
-## Relationship to utility classes
-
-Some Style Manager features can generate utility classes from colors or variable scales. Those utility classes are stored as global classes too, so they can appear in the class list and be assigned like other classes.
-
-Generated utility classes are best used as small, single-purpose classes. Avoid editing them into large component classes unless that is intentional.
-
-## Troubleshooting
-
-### The class is assigned, but the style does not show
-
-Check these first:
-
-1. Is the class selected as the active selector when you edit it?
-2. Does the element ID already set the same property?
-3. Is the class locked?
-4. Does the class have styles for the current element type?
-5. Is the class output affected by custom CSS with higher specificity?
-
-### I changed a class and many elements changed
-
-A global class shares its styles across elements. For a change to one element, clear the active class and style the element ID, or create a modifier class. Within a [component variant](#component-variants), class overrides apply to matching elements using that variant.
-
-### I cannot create or edit a class
-
-Check your builder permissions and whether the Global Class Manager is disabled in Bricks settings.
-
-### A class from an imported template conflicts with an existing class
-
-Bricks tracks classes by ID and name. If an imported class has the same ID or name as a local class, Bricks may map it to the existing class or ask you to review the conflict, depending on your import settings.
-
-Review conflicts before accepting imports on production sites, especially when classes are part of a design system.
-
-### An imported class has no name or ID
-
-Starting in Bricks 2.5, you can [recover classes with missing names or IDs](https://academy.bricksbuilder.io/builder/styling/global-class-manager/#classes-with-missing-names-or-ids) in the Class Manager. A class with a missing name can be renamed or moved to trash. A class with a missing ID has a separate **Remove** action and cannot be restored from trash.
-
----
-
 # Global Variables Manager
 
 Source: https://academy.bricksbuilder.io/builder/styling/global-variables-manager/
@@ -567,20 +272,6 @@ Check that the variable category is a scale, that utility classes are configured
 
 ---
 
-# Hover Styles
-
-Source: https://academy.bricksbuilder.io/builder/styling/hover-styles/
-
-*Style hover states in Bricks so links, buttons, cards, and other interactive elements respond consistently.*
-
-Bring your site to life and boost visitor engagement by styling the hover state of any interactive element.
-
-In the builder, select the element or class you want to style. Open the pseudo-class menu and choose `:hover`. Any styles you add while `:hover` is active are saved to that hover state instead of the default state.
-
-Use the same pseudo-class workflow for global classes, element ID styles, and other supported states. Learn more in [Styling Element States & Parts](https://academy.bricksbuilder.io/builder/styling/pseudo-classes/).
-
----
-
 # Gradients & Overlays
 
 Source: https://academy.bricksbuilder.io/builder/styling/gradients-overlays/
@@ -657,6 +348,373 @@ linear-gradient(135deg, #152238 0%, #4263eb 100%)
 Enter only the value, without `background-image:` or a trailing semicolon. Bricks uses this value directly instead of building a gradient from the color controls.
 
 **Colors**, **Angle**, **Repeat**, and the radial or conic controls are hidden for **Custom**. Define the angle, stops, and repeating behavior in the value itself. **Apply to** and **CSS selector** remain available, so the same custom gradient can be used for a background, overlay, or text.
+
+---
+
+# Hover Styles
+
+Source: https://academy.bricksbuilder.io/builder/styling/hover-styles/
+
+*Style hover states in Bricks so links, buttons, cards, and other interactive elements respond consistently.*
+
+Bring your site to life and boost visitor engagement by styling the hover state of any interactive element.
+
+In the builder, select the element or class you want to style. Open the pseudo-class menu and choose `:hover`. Any styles you add while `:hover` is active are saved to that hover state instead of the default state.
+
+Use the same pseudo-class workflow for global classes, element ID styles, and other supported states. Learn more in [Styling Element States & Parts](https://academy.bricksbuilder.io/builder/styling/pseudo-classes/).
+
+---
+
+# Global Class Manager
+
+Source: https://academy.bricksbuilder.io/builder/styling/global-class-manager/
+
+*Create, organize, and maintain CSS classes directly in Bricks with Global Class Manager.*
+
+The Global Class Manager is the central place to maintain your reusable CSS classes in Bricks. It is different from the class selector on an element: the element panel is for assigning and editing classes while you work on a specific element; the Class Manager is for editing custom CSS, organizing, importing, exporting, locking, deleting, and reviewing the whole class library.
+
+Use the Class Manager when your site has more than a few reusable classes or when you maintain a design system across pages, templates, and imported layouts.
+
+For the element-level workflow of assigning and styling classes while editing an element, see [Global CSS Classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/).
+
+## Accessing the class manager
+
+To access the Class Manager, click the **Style Manager** icon in the builder toolbar. Then select the **Classes** tab.
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-class-manager-scaled.png)
+
+The Class Manager can be disabled under `Bricks > Settings > General > Disable global class manager`.
+
+Access is also permission-based. A user may be able to use the builder without having permission to access the Class Manager, create classes, edit classes, delete classes, lock classes, or copy and paste class styles.
+
+## What the Class Manager stores
+
+A global class is a site-level record. It can contain:
+
+- A class ID.
+- A class name.
+- Style settings.
+- Breakpoint-specific custom CSS.
+- Custom selectors and pseudo-state settings.
+- A category.
+
+Bricks also tracks lock state, trash/restore data, and import conflict metadata around those class records so the manager can protect classes and resolve imports safely.
+
+Elements that use a class store a reference to the class. This is why class imports and conflicts matter: a class name is what you see, but Bricks also needs to keep element references mapped correctly.
+
+## Class Manager vs element class selector
+
+Use the element class selector when you want to:
+
+- Add a class to the selected element.
+- Remove a class from the selected element.
+- Select the active class and edit its styles through element controls.
+- Work with element-specific pseudo states and custom selectors.
+
+Use the Class Manager when you want to:
+
+- Create or rename classes without selecting a specific element.
+- Edit custom CSS for one selected class.
+- Organize classes into categories.
+- Bulk rename or duplicate classes.
+- Lock or unlock multiple classes.
+- Move classes to trash, restore them, or delete them permanently.
+- Export and import classes.
+- Review usage, conflicts, and imported classes.
+
+To generate names from element labels or review the classes used by one structure, use [Generate Classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) from the Structure panel's context menu.
+
+## Create and edit classes
+
+In the Class Manager, use the new-class input at the bottom of the class list to create a class.
+
+You can also select one or more classes and use the editor column to:
+
+- Rename one class.
+- Bulk rename multiple classes with find/replace, prefix, or suffix.
+- Duplicate classes with find/replace, prefix, or suffix.
+- Assign selected classes to a category.
+- Lock or unlock selected classes.
+
+If you rename or duplicate a class, Bricks checks for duplicate class names and skips names that would conflict.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager.png)
+
+## Edit custom CSS for a class
+
+Starting in Bricks 2.4, you can edit a class's custom CSS directly in the Class Manager. You do not need to find an element that uses the class first.
+
+Select one class to open its **Custom CSS** editor in the editor column. Use `%root%` to target the selected class:
+
+```css
+%root% {
+  color: firebrick;
+}
+```
+
+The breakpoint navigation above the editor lets you add CSS for each responsive breakpoint. An indicator shows which breakpoints contain a value. Changes appear in the canvas preview while you edit, and the indicator on the Class Manager save button shows that the class has unsaved changes.
+
+![](https://academy.bricksbuilder.io/assets/global-class-manager-custom-css.webp)
+
+Click the Class Manager save button to save the CSS with the class. Since Bricks 2.5, conflict checks for custom CSS and other class changes are always active.
+
+Renaming or duplicating the class preserves its custom CSS. If the stored CSS contains the previous class root selector, Bricks updates that selector for the renamed or duplicated class. CSS written outside Bricks-managed class settings is not changed.
+
+## Categories
+
+Categories help you organize large class libraries. They do not change CSS output by themselves; they are an organizational layer in the builder.
+
+You can:
+
+- Create categories.
+- Rename categories.
+- Reorder categories.
+- Filter the class list by category.
+- Export categories with the classes that belong to them.
+
+If a class has no category, or its stored category no longer exists, Bricks treats it as uncategorized.
+
+## Search, sorting, and filters
+
+Use the Class Manager header to reduce the class list before editing or exporting.
+
+Available filters include:
+
+- Text include/exclude filters.
+- Alphabetical sorting.
+- Used on this site.
+- Unused on this site.
+- Used on this page.
+- Unused on this page.
+- Has styles.
+- Has no styles.
+- Locked.
+- Unlocked.
+
+Usage filters are useful for cleanup, but review results carefully before deleting classes. A class can be unused on the current page and still be used elsewhere.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-subheader.png)
+
+## Lock classes
+
+Locking protects classes from accidental changes. A locked class can still exist in the class library and can still be assigned where permissions allow, but its styles and custom CSS cannot be edited until it is unlocked.
+
+If a selection contains a locked class, Bricks also blocks rename and delete actions for that selection. Unlock the class before renaming it, moving it to trash, or deleting it permanently.
+
+Use locks for foundational design-system classes such as layout wrappers, button bases, typography classes, or generated utility classes that should not be changed casually.
+
+Locking is permission-based. Users without lock/unlock permission cannot change the lock state.
+
+## Trash, restore, and permanent delete
+
+Deleting a class with an ID from the active list moves it to trash. Trashed classes can be restored from the trash view. Classes with a missing ID use the separate [recovery workflow](#classes-with-missing-names-or-ids).
+
+When a class is restored, Bricks attempts to restore it to its previous position. If a class with the same name already exists, Bricks may rename the restored class to avoid the name conflict.
+
+Permanent delete removes the class from the trash. Use permanent delete only after verifying that the class should not be restored.
+
+> **Note**
+>
+> Moving a class to trash is not the same as removing a class from one element. Removing a class from an element only removes that element's assignment. Moving a class to trash removes the class from the active class library.
+
+## Classes with missing names or IDs
+
+A global class needs a name for its CSS selector and an internal ID for Bricks to track it. Imported class data can be missing either value. Starting in Bricks 2.5, affected classes show a **Missing class name** or **Missing class ID** badge in the Class Manager list. Empty values and values containing only whitespace count as missing.
+
+If both values are missing, the class shows **Missing class ID**. These badges identify incomplete class records; they do not validate every possible CSS class name or guarantee that an import will reject invalid data.
+
+### Restore a missing class name
+
+A class with an ID but no name can be renamed without replacing its existing class record.
+
+1. Open **Style Manager > Classes**.
+2. Click the class marked **Missing class name**.
+3. In the editor column, choose **Rename**, enter a name in the **Name** field, and click **Rename**.
+4. Save your class changes with the Class Manager save button.
+
+Until the class has a name, custom CSS editing, categorizing, locking, duplicating, exporting the selection, and drag reordering are unavailable for it. If a selection includes a class with a missing name, the corresponding selection actions are unavailable too.
+
+If you do not need the class, use **Move to trash** in the class-list toolbar instead. Existing locks still block renaming and moving a class to trash.
+
+![Class Manager with a class marked Missing class name selected and the Name field and Rename button visible.](https://academy.bricksbuilder.io/assets/global-class-manager-missing-class-name.webp)
+
+### Remove a class with a missing ID
+
+Click a class marked **Missing class ID** to open its recovery panel. The panel explains why other actions are unavailable and provides a **Remove** button.
+
+Click **Remove**, then save your class changes. This removes the record directly from the active class library. It does not move it to trash, so it cannot be restored from the trash view.
+
+Classes with a missing ID must be selected individually. **Select all** skips them. If you still need the class, create a replacement with a name and assign it to the relevant elements.
+
+## Exporting and importing classes
+
+The Global Class Manager facilitates the exporting and importing of CSS classes, making it easier to maintain a consistent styling framework across various Bricks projects.
+
+### Exporting classes
+
+You have two options for exporting classes:
+
+1. **Export all:** Click the export button at the top of the manager to export the current class library.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-all-1024x682.png)
+
+2. **Export selected:** Select one or more classes and click the export-selected icon in the classes column.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-selected-1024x682.png)
+
+Exports include category metadata for classes that belong to a category.
+
+### Importing classes
+
+In the import popup, drag and drop a JSON file containing exported classes.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-1024x682.png)
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-file.png)
+
+## Import conflicts
+
+When importing classes, Bricks checks for conflicts by class ID and class name.
+
+A conflict can happen when:
+
+- The imported class has the same ID as a local class but different data.
+- The imported class has the same name as a local class.
+- A template or pasted layout references a class that already exists locally.
+
+Depending on the global class import setting, Bricks can:
+
+- Add new classes automatically and show only conflicts for review.
+- Ask you to review new classes.
+- Skip conflicting classes.
+- Ask you to review both new and conflicting classes.
+- Map imported class IDs to existing local class IDs so inserted elements keep a valid class reference.
+
+When reviewing an import, you can accept, reject, rename, duplicate, categorize, lock, or mark conflicting classes to override local classes.
+
+If you're importing global classes and need to handle **conflicts** or organize new classes before they are added to your project, check out the [Global Class Import Manager](https://academy.bricksbuilder.io/builder/styling/global-class-import-manager/). This feature, introduced in Bricks 1.12, provides a structured way to resolve conflicts and categorize imported classes, ensuring a smooth and controlled workflow.
+
+## Template and paste imports
+
+Templates, remote templates, copied elements, and converted layouts can bring global classes with them.
+
+When Bricks inserts content that references imported classes, it must keep the element's class references valid. If the imported class is identical to an existing class, Bricks can map the imported class to the existing one. If the class differs, Bricks can route the class through the import review workflow.
+
+This is why reviewing class imports matters: accepting a class can change the class library, while mapping a class can make the inserted content reuse an existing local class.
+
+## Generated CSS lifecycle
+
+Bricks does not output every class record on every page just because it exists in the Class Manager.
+
+Global class CSS is generated for classes that are used by elements in the current rendered context. Bricks also generates class CSS per element type so element-specific controls can output the correct selectors for that class.
+
+Starting in Bricks 2.4, the **Output global class CSS in Class Manager order** setting under [Bricks settings](https://academy.bricksbuilder.io/builder/setup/settings/#miscellaneous) can make generated global class CSS follow the class order shown in the Class Manager. This affects same-specificity class overrides. It does not make unused classes output CSS.
+
+This has a few practical effects:
+
+- An unused class can exist in the Class Manager without producing frontend CSS on a page.
+- A class with no styles can be assigned but may not output useful CSS.
+- A class can output different generated rules depending on the element types that use it.
+- If a site uses external CSS files, class changes may require Bricks to regenerate CSS files.
+
+## Conflict detection while saving
+
+Since Bricks 2.5, conflict-safe saving is always active. Changes to different classes merge when you save. If two Builder sessions change the same class differently, Bricks asks which version to keep before completing the save. This includes changes to the class's custom CSS and cases where one session deletes or trashes a class while another edits it.
+
+Choose **Use saved version**, **Use my version**, or open **Overview changes** to compare the versions. See [Save & Publish](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) for the full conflict workflow and the different behavior of Force Save.
+
+These save conflicts are separate from conflicts encountered when importing classes.
+
+Resolve the notification before continuing. This protects shared class systems on teams.
+
+## Recover an earlier class
+
+Use [Global data revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) to inspect recorded class changes or recover an earlier value, including after deletion. Select **Revisions** in the class editor, or open **Manage > Global data revisions** and select **Classes**. Restoring a recorded class changes that item, while other classes keep their current values. This is separate from restoring a class out of trash.
+
+## Best practices
+
+- Use clear class names that describe purpose, not only appearance.
+- Keep foundational classes locked once they are stable.
+- Use categories for large systems such as layout, typography, buttons, cards, utilities, and components.
+- Avoid deleting classes based only on the current page's usage filter.
+- Review imports before accepting them on client sites.
+- Keep utility classes small and predictable.
+- Avoid creating several classes that set the same property in conflicting ways.
+
+## Troubleshooting
+
+### A class is in the manager but has no visible effect
+
+Check whether the class is assigned to an element, has styles, and is not overridden by element ID styles or custom CSS.
+
+### I cannot edit a class
+
+The class may be locked, your user role may not have the required permission, or the Class Manager may be disabled.
+
+### I restored a class and its name changed
+
+That can happen when a class with the same name already exists. Rename the restored class if you need a different convention.
+
+### Imported content does not look like the source site
+
+Check whether imported classes were accepted, mapped to local classes, or rejected. Also check whether required variables, color palettes, or theme styles were imported.
+
+---
+
+# Masonry Layout
+
+Source: https://academy.bricksbuilder.io/builder/styling/masonry-layout/
+
+*Create masonry-style layouts in Bricks and understand the current options and constraints for staggered grids.*
+
+Starting with version 1.11.1, you can easily apply a masonry layout to any layout element in Bricks.
+
+The new Masonry Layout controls are available under `Style > Layout > Masonry` for all layout elements (Section, Container, Block, Div).
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-controls.png)
+
+Bricks utilizes the [IsotopeJS](https://isotope.metafizzy.co/) library to create the masonry layout, which it also uses for the **Image Gallery** and **Posts** elements, for optimal performance.
+
+## How It Works {#how-it-works}
+
+When the Masonry layout is enabled, all direct child elements become masonry items.
+
+You can customize the number of columns and adjust spacing for different breakpoints to achieve a responsive layout.
+
+> **Note**
+>
+> **Tip:** Ensure that no conflicting CSS styles are applied to the masonry-enabled element, as they may interfere with the masonry layout. It’s best to clear all custom styles for the element to allow the masonry effect to work smoothly.
+
+You can also use the masonry layout to wrap items in a **query loop** for a dynamic grid effect. This is particularly useful for layouts with posts, products, or any repeated content, enabling you to display query items in a visually engaging, staggered grid format.
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-example-query-loop.png)
+
+## Use Bricks Interaction Animation
+
+If you want to apply custom animations using the **Interactions** panel (e.g., setting an **Entry Viewport Trigger** and **Start Animation** for masonry children), you can disable the default masonry animations by setting **Transition: Duration** to `0`.
+
+This prevents any overlap between the default masonry transitions and your custom animations, ensuring a smoother effect.
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-disable-animation.png)
+
+## Troubleshooting {#troubleshoot}
+
+### Custom CSS Conflicts
+
+If the masonry columns don’t align with your settings, inspect the CSS styles applied to the child elements. Styles such as **width**, **flex-basis** or **align-self** within flex layouts can override the masonry column settings. Adjust or remove these styles to ensure the masonry layout functions as expected.
+
+### Dynamic Content Updates via Custom JavaScript/AJAX
+
+If you have custom code/plugins that adds masonry child nodes via JavaScript or AJAX, it’s likely that the masonry layout may not update correctly. To fix this, you can manually refresh the masonry instance by running the following JavaScript.
+
+```php
+bricksUtils.updateIsotopeInstance('BRICKS_ID');
+
+```
+
+Replace `'BRICKS_ID'` with the specific ID of your masonry element. This function will reinitialize the masonry layout to accommodate the new nodes, ensuring the layout remains intact.
+
+![](https://academy.bricksbuilder.io/assets/masonry-copy-bricks-id-2.png)
 
 ---
 
@@ -853,60 +911,33 @@ Starting at Bricks 1.11.1 you can enable the "Masonry layout" for all layout ele
 
 ---
 
-# Masonry Layout
+# Scroll Snap
 
-Source: https://academy.bricksbuilder.io/builder/styling/masonry-layout/
+Source: https://academy.bricksbuilder.io/builder/styling/scroll-snap/
 
-*Create masonry-style layouts in Bricks and understand the current options and constraints for staggered grids.*
+*Use CSS Scroll Snap in Bricks to create scroll-controlled sections, sliders, and other snapping layouts.*
 
-Starting with version 1.11.1, you can easily apply a masonry layout to any layout element in Bricks.
+With the introduction of scroll snapping in Bricks 1.9.3, enhancing your web pages with sophisticated scrolling effects has never been easier.
 
-The new Masonry Layout controls are available under `Style > Layout > Masonry` for all layout elements (Section, Container, Block, Div).
+In our latest video, we provide a step-by-step guide on using scroll snap in Bricks, including how to set it up on a page and fine-tune it for individual elements.
 
-![](https://academy.bricksbuilder.io/assets/masonry-layout-controls.png)
+https://www.youtube.com/watch?v=LoKCda8uDNw
 
-Bricks utilizes the [IsotopeJS](https://isotope.metafizzy.co/) library to create the masonry layout, which it also uses for the **Image Gallery** and **Posts** elements, for optimal performance.
+## Page-level scroll snap
 
-## How It Works {#how-it-works}
+Open the page settings and use the **Scroll snap** controls to set the page scroll snap **Type**. Bricks applies `scroll-snap-type` to `html` and, by default, applies snap alignment to `.brxe-section`.
 
-When the Masonry layout is enabled, all direct child elements become masonry items.
+You can change the **Snapping elements selector** if your snap items are not sections. The **Align**, **Margin**, **Padding**, and **Stop** controls let you fine-tune the snapping behavior.
 
-You can customize the number of columns and adjust spacing for different breakpoints to achieve a responsive layout.
+## Element-level scroll snap
+
+Layout elements also expose scroll snap controls under their layout settings. Use these when a specific element should become its own scroll snap container or when you need element-level snap alignment, margin, or stop behavior.
 
 > **Note**
 >
-> **Tip:** Ensure that no conflicting CSS styles are applied to the masonry-enabled element, as they may interfere with the masonry layout. It’s best to clear all custom styles for the element to allow the masonry effect to work smoothly.
+> Scroll snap is disabled inside the builder preview. Check the page on the frontend to verify the actual snapping behavior.
 
-You can also use the masonry layout to wrap items in a **query loop** for a dynamic grid effect. This is particularly useful for layouts with posts, products, or any repeated content, enabling you to display query items in a visually engaging, staggered grid format.
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-example-query-loop.png)
-
-## Use Bricks Interaction Animation
-
-If you want to apply custom animations using the **Interactions** panel (e.g., setting an **Entry Viewport Trigger** and **Start Animation** for masonry children), you can disable the default masonry animations by setting **Transition: Duration** to `0`.
-
-This prevents any overlap between the default masonry transitions and your custom animations, ensuring a smoother effect.
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-disable-animation.png)
-
-## Troubleshooting {#troubleshoot}
-
-### Custom CSS Conflicts
-
-If the masonry columns don’t align with your settings, inspect the CSS styles applied to the child elements. Styles such as **width**, **flex-basis** or **align-self** within flex layouts can override the masonry column settings. Adjust or remove these styles to ensure the masonry layout functions as expected.
-
-### Dynamic Content Updates via Custom JavaScript/AJAX
-
-If you have custom code/plugins that adds masonry child nodes via JavaScript or AJAX, it’s likely that the masonry layout may not update correctly. To fix this, you can manually refresh the masonry instance by running the following JavaScript.
-
-```php
-bricksUtils.updateIsotopeInstance('BRICKS_ID');
-
-```
-
-Replace `'BRICKS_ID'` with the specific ID of your masonry element. This function will reinitialize the masonry layout to accommodate the new nodes, ensuring the layout remains intact.
-
-![](https://academy.bricksbuilder.io/assets/masonry-copy-bricks-id-2.png)
+For an in-depth look at the CSS properties behind this feature, such as `scroll-snap-align`, `scroll-snap-type`, and more, please visit [https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap)
 
 ---
 
@@ -1006,36 +1037,6 @@ Resources (list of available pseudo keywords):
 [https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 
 [https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
-
----
-
-# Scroll Snap
-
-Source: https://academy.bricksbuilder.io/builder/styling/scroll-snap/
-
-*Use CSS Scroll Snap in Bricks to create scroll-controlled sections, sliders, and other snapping layouts.*
-
-With the introduction of scroll snapping in Bricks 1.9.3, enhancing your web pages with sophisticated scrolling effects has never been easier.
-
-In our latest video, we provide a step-by-step guide on using scroll snap in Bricks, including how to set it up on a page and fine-tune it for individual elements.
-
-https://www.youtube.com/watch?v=LoKCda8uDNw
-
-## Page-level scroll snap
-
-Open the page settings and use the **Scroll snap** controls to set the page scroll snap **Type**. Bricks applies `scroll-snap-type` to `html` and, by default, applies snap alignment to `.brxe-section`.
-
-You can change the **Snapping elements selector** if your snap items are not sections. The **Align**, **Margin**, **Padding**, and **Stop** controls let you fine-tune the snapping behavior.
-
-## Element-level scroll snap
-
-Layout elements also expose scroll snap controls under their layout settings. Use these when a specific element should become its own scroll snap container or when you need element-level snap alignment, margin, or stop behavior.
-
-> **Note**
->
-> Scroll snap is disabled inside the builder preview. Check the page on the frontend to verify the actual snapping behavior.
-
-For an in-depth look at the CSS properties behind this feature, such as `scroll-snap-align`, `scroll-snap-type`, and more, please visit [https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap)
 
 ---
 

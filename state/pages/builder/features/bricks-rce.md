@@ -81,7 +81,7 @@ If you find evidence of compromise, clean from a trusted environment instead of 
   - For premium plugins and themes, download clean copies from the vendor.
   - Remove abandoned or unnecessary plugins.
 4. **Update Bricks**
-  - Update Bricks to the latest available version through `Dashboard > Updates` or your Bricks account workflow.
+  - Update Bricks to the latest available version through `Dashboard > Updates` or download the latest ZIP from [Downloads](https://my.bricksbuilder.io/#/downloads) in your Bricks account.
   - Do not restore an old Bricks version as part of cleanup.
 5. **Rotate secrets and credentials**
   - Change WordPress administrator passwords.

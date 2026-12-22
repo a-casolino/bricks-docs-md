@@ -8,11 +8,13 @@ Before you install, confirm your host meets [Bricks requirements](https://academ
 
 ## Install the Bricks theme
 
-Installing Bricks works exactly like any other WordPress theme. Use one place for everything account-related: [my.bricksbuilder.io](https://my.bricksbuilder.io/) (download the theme ZIP and find your license key there).
+Installing Bricks works exactly like any other WordPress theme.
 
 ### Download Bricks
 
-Log into [my.bricksbuilder.io](https://my.bricksbuilder.io/) and download the latest version as a ZIP file.
+Log in to [my.bricksbuilder.io](https://my.bricksbuilder.io/), open [Downloads](https://my.bricksbuilder.io/#/downloads), and download the latest version of Bricks as a ZIP file. You need an eligible active license to download Bricks.
+
+On the same page, find the child theme under **Additional downloads**. For an older release, select **Download ZIP** next to the version you need under **Previous versions**.
 
 ![](https://academy.bricksbuilder.io/assets/download-bricks.png)
 
@@ -42,7 +44,7 @@ Click **Bricks > License** (or the notification link). This opens the license ac
 
 ### Steps to activate
 
-1. Copy your license key from [my.bricksbuilder.io](https://my.bricksbuilder.io/)
+1. Open [Licenses](https://my.bricksbuilder.io/#/licenses) in your Bricks account and click the copy button next to **License key** on your license card. If the card can’t show the key, use the key from your purchase email.
 2. Paste it into the license field
 3. Click **Activate License**
 
