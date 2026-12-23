@@ -204,7 +204,7 @@ The connection has three parts:
 | Bricks abilities      | Bricks           | Registers Bricks actions with the WordPress Abilities API.                                               |
 | Bricks skills         | AI client        | Adds optional Bricks workflow guidance for clients that support skills, rules, or reusable instructions. |
 
-Bricks generates MCP config that runs `npx -y @automattic/mcp-wordpress-remote@latest` locally. That command connects the AI client to the WordPress MCP endpoint and authenticates with a WordPress application password.
+Your AI client can connect to the WordPress MCP Adapter directly over Streamable HTTP or through a local proxy. Both options use the same endpoint and WordPress application password.
 
 Every request uses the WordPress user behind that application password. Bricks then checks that user's WordPress capabilities, builder access, and builder permissions before abilities can read or write.
 
@@ -323,6 +323,40 @@ For shared local or staging environments, create a dedicated WordPress user for 
 
 ### 4. Connect your AI client
 
+If your client supports Streamable HTTP and can send an `Authorization` header, connect directly. You can skip installing Node.js and npm. You still need the active WordPress MCP Adapter, enabled Bricks abilities, and the credential from step 3.
+
+#### Connect directly with ChatGPT desktop or Codex
+
+The ChatGPT desktop app, Codex CLI, and Codex IDE extension share [MCP settings](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) on the same host. ChatGPT web and remote environments may need separate setup and network access to your WordPress site.
+
+1. Copy the full HTTPS endpoint from `Bricks > AI > Configuration`.
+2. On your computer, Base64-encode the WordPress username and application password together as `username:application-password`. Include the colon and omit any trailing newline. On Windows, run these lines in PowerShell and enter the credentials when prompted.
+
+   ```powershell
+   $credential = Get-Credential -Message "Enter your WordPress username and application password"
+   $pair = $credential.UserName + ":" + $credential.GetNetworkCredential().Password
+   [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pair))
+   ```
+
+3. In ChatGPT desktop, open `Settings > MCP servers > Add server`, enter a name, choose `Streamable HTTP`, and paste the endpoint. Add a header named `Authorization` with the value `Basic YOUR_BASE64_VALUE`. Replace the placeholder with the output from step 2. Keep the space after `Basic`. An empty `Basic` header cannot authenticate.
+4. Save the server and select `Restart`. Type `/mcp` in the composer to check the connection.
+
+If you use the CLI or IDE, or your desktop app has no header field, add the same settings to `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows). Replace the example URL and Base64 value, then restart the client. If the site already has a proxy entry, replace that entire entry, including its `.env` section.
+
+```toml
+[mcp_servers.example-com]
+url = "https://example.com/wp-json/mcp/mcp-adapter-default-server"
+http_headers = { Authorization = "Basic YOUR_BASE64_VALUE" }
+```
+
+Base64 is reversible. Keep the encoded value as private as the application password. Avoid online encoders, shared config files, screenshots, and chat prompts.
+
+For local HTTPS, make sure your client trusts the site's certificate. Once connected, continue to [Test the connection](#5-test-the-connection).
+
+#### Connect through the local proxy
+
+Use the [WordPress MCP proxy](https://github.com/Automattic/mcp-wordpress-remote#when-to-use-this-proxy) if your client only supports stdio, cannot send the required authentication header, or needs a proxy feature such as custom timeouts. This option requires Node.js and `npx`.
+
 Under `Connect AI client to MCP`, choose the client you use. Bricks shows a config block, a command, or a prompt depending on the client.
 
 Use `Paste config` when the client supports config files. It keeps the setup explicit and keeps credentials out of the chat prompt.
@@ -392,9 +426,9 @@ Many clients use a JSON config shape like this:
 
 Use the exact file path and wrapper key shown in `Bricks > AI`, because each client names its MCP config differently.
 
-> **Local HTTPS**
+> **Local HTTPS with the Node.js proxy**
 >
-> For local domains such as `.local`, `.test`, `.localhost`, `.ddev.site`, `localhost`, or `127.0.0.1`, Bricks may add `NODE_TLS_REJECT_UNAUTHORIZED=0` to the generated MCP server environment. Keep that setting scoped to this MCP server only. Do not set it globally.
+> For local domains such as `.local`, `.test`, `.localhost`, `.ddev.site`, `localhost`, or `127.0.0.1`, Bricks may add `NODE_TLS_REJECT_UNAUTHORIZED=0` to the generated MCP server environment. This disables certificate verification for the proxy process. Keep it scoped to that local server only.
 
 ### 5. Test the connection
 
@@ -639,7 +673,7 @@ Recommended defaults:
 | The client only shows `mcp-adapter-*` tools                | Bricks direct tools are not loaded or the ability is outside the fast path | Use `mcp-adapter-discover-abilities`, call long-tail abilities through `mcp-adapter-execute-ability`, and check `bricks-list-ability-status`. |
 | A Bricks ability returns disabled                          | The ability is off in `Bricks > AI > Abilities`                            | Enable the ability or reset abilities to defaults.                                                                                            |
 | `bricks/execute-php` is unavailable                        | `BRICKS_ENABLE_PHP_ABILITIES` is missing, a required permission is missing, code execution is disabled, or code signatures are locked | Open `Bricks > AI > Abilities`, select `View setup` for `bricks/execute-php`, and follow the blocked requirement shown there. |
-| Local HTTPS fails                                          | The local certificate is not trusted by the local `npx` process            | Use the scoped `NODE_TLS_REJECT_UNAUTHORIZED=0` generated by Bricks for local development, or trust the local certificate.                    |
+| Local HTTPS fails                                          | The client or proxy does not trust the local certificate | Trust the local certificate in the client for direct HTTP or in Node.js for the proxy.                    |
 | The AI client keeps asking for approval on every tool call | The client has per-tool approval settings                                  | Approve the Bricks MCP server or adjust that client's MCP approval settings if you trust the workflow.                                        |
 
 ### Upload or conversion exceeds a size limit
@@ -683,6 +717,128 @@ Audit before changing:
 ```text
 Audit the site's global classes, variables, and templates for naming drift or duplicated patterns. Show me the report first. Do not change anything yet.
 ```
+
+---
+
+# Recovering a compromised Bricks or WordPress site
+
+Source: https://academy.bricksbuilder.io/builder/features/bricks-rce/
+
+*Inspect, clean, and recover a Bricks or WordPress site after a suspected compromise.*
+
+This article was originally published after the February 2024 Bricks security incident. That incident has passed, but the recovery workflow below remains useful for any Bricks or WordPress site that may have been compromised.
+
+The specific February 2024 Bricks RCE vulnerability was addressed in **Bricks 1.9.6.1**, released on February 13, 2024. Sites running Bricks 1.9.6.1 or later are not affected by that specific vulnerability. However, updating Bricks does not automatically clean a site that was already compromised before the update.
+
+> **Note**
+>
+> If you suspect a site is compromised, update Bricks, WordPress, plugins, and themes to their latest versions, preserve evidence, and involve your host or a security professional when you are unsure.
+
+## Before you start
+
+These are general recovery steps. The right cleanup path depends on your hosting environment, backups, plugins, custom code, and the type of compromise.
+
+Work from a recent backup or a cloned copy whenever possible. Keep notes of what you find, including suspicious users, files, redirects, cron jobs, changed credentials, and timestamps.
+
+## Immediate containment
+
+1. **Take a fresh backup:** Before changing anything, capture the current files and database so your host or security team can review evidence if needed.
+2. **Restrict public traffic:** If the site appears actively compromised, temporarily restrict access using your host's tools, maintenance mode, firewall rules, or IP allowlisting.
+3. **Update everything:** Update Bricks, WordPress core, plugins, and themes to their latest versions.
+4. **Disable suspicious access:** Remove unknown administrator accounts, revoke unfamiliar API keys, and disable plugins or custom code you do not recognize.
+5. **Contact your host:** Ask your hosting provider to check server logs, malware scans, file changes, outgoing mail, and suspicious processes.
+
+### Restrict public traffic while cleaning {#block-incoming-traffic}
+
+If you must clean the live site instead of a local or staging copy, keep public access restricted until the cleaned site is deployed and checked. Prefer your host's maintenance mode, firewall controls, password protection, or temporary IP allowlist.
+
+On Apache hosts, one possible temporary `.htaccess` restriction is:
+
+```apache
+Order Deny,Allow
+Deny from all
+Allow from YOUR_IP_ADDRESS
+```
+
+Replace `YOUR_IP_ADDRESS` with your public IP address. Remove the rule when the site is clean and ready to reopen. If you are unsure which method fits your host, ask the hosting provider before editing server rules.
+
+## Check for signs of compromise {#check}
+
+Review the site carefully before deciding that it is clean.
+
+1. **Review user accounts**
+  - Go to `Users` in the WordPress dashboard.
+  - Look for accounts you do not recognize, especially users with the `Administrator` role.
+  - Check recent profile changes and reset passwords for all trusted administrators.
+2. **Inspect themes and plugins**
+  - Go to `Appearance > Themes` and `Plugins`.
+  - Remove anything you did not install or no longer need.
+  - Reinstall trusted themes and plugins from clean sources instead of keeping possibly modified files.
+3. **Examine server files**
+  - Use your host's file manager, SFTP, SSH, or a local copy of the site files.
+  - Look for unfamiliar PHP files, random file names, recently modified files, and executable files in upload directories.
+  - On SSH, a command such as `find . -type f -mtime -14` can help list files changed in the last 14 days. Adjust the time window to match the suspected incident.
+4. **Review redirects and server rules**
+  - Check `.htaccess`, web server redirects, CDN redirects, firewall rules, and any redirect plugins.
+  - Look for rules that send visitors to unfamiliar domains or only affect certain user agents.
+5. **Check cron jobs and scheduled tasks**
+  - Review host-level cron jobs in your hosting control panel.
+  - Review WordPress cron events with a trusted tool such as [WP Crontrol](https://wordpress.org/plugins/wp-crontrol/).
+  - Remove unknown recurring tasks.
+6. **Review posts, pages, and templates**
+  - Check posts, pages, custom post types, Bricks templates, reusable content, and custom code areas.
+  - Look for injected scripts, unfamiliar links, hidden content, or changed embeds.
+7. **Review logs and performance anomalies**
+  - Ask your host for access logs, error logs, and malware scan results.
+  - Look for unusual login attempts, unexpected CPU usage, outgoing mail spikes, 500 errors, or repeated requests to suspicious files.
+
+## Clean the site {#fix}
+
+If you find evidence of compromise, clean from a trusted environment instead of editing a live, actively compromised site.
+
+1. **Restore or rebuild from a clean point**
+  - Restore a backup from before the compromise, or rebuild the site from clean WordPress, plugin, theme, and Bricks files.
+  - If you are not sure which backup is clean, restore locally and repeat the checks above before deploying it.
+2. **Reinstall WordPress core**
+  - In the dashboard, use `Dashboard > Updates > Re-install version` where available.
+  - Or reinstall WordPress core files from a clean WordPress download.
+3. **Reinstall plugins and themes**
+  - Update or reinstall every plugin and theme from trusted sources.
+  - For premium plugins and themes, download clean copies from the vendor.
+  - Remove abandoned or unnecessary plugins.
+4. **Update Bricks**
+  - Update Bricks to the latest available version through `Dashboard > Updates` or download the latest ZIP from [Downloads](https://my.bricksbuilder.io/#/downloads) in your Bricks account.
+  - Do not restore an old Bricks version as part of cleanup.
+5. **Rotate secrets and credentials**
+  - Change WordPress administrator passwords.
+  - Change hosting, SFTP, SSH, database, email, SMTP, payment, and API credentials.
+  - Generate new WordPress authentication salts using the [WordPress secret-key generator](https://api.wordpress.org/secret-key/1.1/salt/).
+  - Replace exposed license keys or ask vendors to rotate them when needed.
+6. **Replace `wp-config.php` if needed**
+  - If you suspect file tampering, create a fresh `wp-config.php` from a clean `wp-config-sample.php`.
+  - Re-enter database details and any required custom settings manually.
+7. **Check permissions**
+  - Confirm your file and folder permissions match your host's recommendations.
+  - Common defaults are `755` for directories and `644` for files, but managed hosts may use different settings.
+8. **Deploy the clean site**
+  - Move the cleaned local or staging site back to production.
+  - Keep public access restricted until the cleaned site is live, updated, and checked again.
+
+## After cleanup
+
+Continue monitoring the site after it is back online.
+
+- Run a server-level malware scan through your host.
+- Run an application-level scan with a trusted WordPress security plugin if appropriate.
+- Review new user registrations and administrator accounts.
+- Watch error logs, redirects, outgoing mail, and performance.
+- Keep Bricks, WordPress, plugins, and themes updated.
+- Schedule regular off-site backups.
+- Review the [WordPress Hardening Guide](https://developer.wordpress.org/advanced-administration/security/hardening/) for broader server and WordPress hardening practices.
+
+## Historical note
+
+This page was created after a February 2024 vulnerability affecting Bricks versions before 1.9.6.1. Bricks 1.9.6.1 included the security patch for that vulnerability. For current sites, the guidance is simpler: keep Bricks on the latest available version and follow the recovery checklist above if you suspect compromise.
 
 ---
 
@@ -932,128 +1088,6 @@ For example, Bricks template sources can use **Template Bundles** to group indiv
 **The builder preview looks unrelated to the frontend:** Adjust **Populate Content**. Preview content controls the editing canvas, not the frontend assignment.
 
 **WooCommerce conditions are missing:** Product archive and single product templates can use conditions. Other WooCommerce route templates, such as cart, checkout, thank-you, and account templates, render automatically on the correct WooCommerce page, so Bricks hides normal Conditions and Populate Content controls for those types.
-
----
-
-# Recovering a compromised Bricks or WordPress site
-
-Source: https://academy.bricksbuilder.io/builder/features/bricks-rce/
-
-*Inspect, clean, and recover a Bricks or WordPress site after a suspected compromise.*
-
-This article was originally published after the February 2024 Bricks security incident. That incident has passed, but the recovery workflow below remains useful for any Bricks or WordPress site that may have been compromised.
-
-The specific February 2024 Bricks RCE vulnerability was addressed in **Bricks 1.9.6.1**, released on February 13, 2024. Sites running Bricks 1.9.6.1 or later are not affected by that specific vulnerability. However, updating Bricks does not automatically clean a site that was already compromised before the update.
-
-> **Note**
->
-> If you suspect a site is compromised, update Bricks, WordPress, plugins, and themes to their latest versions, preserve evidence, and involve your host or a security professional when you are unsure.
-
-## Before you start
-
-These are general recovery steps. The right cleanup path depends on your hosting environment, backups, plugins, custom code, and the type of compromise.
-
-Work from a recent backup or a cloned copy whenever possible. Keep notes of what you find, including suspicious users, files, redirects, cron jobs, changed credentials, and timestamps.
-
-## Immediate containment
-
-1. **Take a fresh backup:** Before changing anything, capture the current files and database so your host or security team can review evidence if needed.
-2. **Restrict public traffic:** If the site appears actively compromised, temporarily restrict access using your host's tools, maintenance mode, firewall rules, or IP allowlisting.
-3. **Update everything:** Update Bricks, WordPress core, plugins, and themes to their latest versions.
-4. **Disable suspicious access:** Remove unknown administrator accounts, revoke unfamiliar API keys, and disable plugins or custom code you do not recognize.
-5. **Contact your host:** Ask your hosting provider to check server logs, malware scans, file changes, outgoing mail, and suspicious processes.
-
-### Restrict public traffic while cleaning {#block-incoming-traffic}
-
-If you must clean the live site instead of a local or staging copy, keep public access restricted until the cleaned site is deployed and checked. Prefer your host's maintenance mode, firewall controls, password protection, or temporary IP allowlist.
-
-On Apache hosts, one possible temporary `.htaccess` restriction is:
-
-```apache
-Order Deny,Allow
-Deny from all
-Allow from YOUR_IP_ADDRESS
-```
-
-Replace `YOUR_IP_ADDRESS` with your public IP address. Remove the rule when the site is clean and ready to reopen. If you are unsure which method fits your host, ask the hosting provider before editing server rules.
-
-## Check for signs of compromise {#check}
-
-Review the site carefully before deciding that it is clean.
-
-1. **Review user accounts**
-  - Go to `Users` in the WordPress dashboard.
-  - Look for accounts you do not recognize, especially users with the `Administrator` role.
-  - Check recent profile changes and reset passwords for all trusted administrators.
-2. **Inspect themes and plugins**
-  - Go to `Appearance > Themes` and `Plugins`.
-  - Remove anything you did not install or no longer need.
-  - Reinstall trusted themes and plugins from clean sources instead of keeping possibly modified files.
-3. **Examine server files**
-  - Use your host's file manager, SFTP, SSH, or a local copy of the site files.
-  - Look for unfamiliar PHP files, random file names, recently modified files, and executable files in upload directories.
-  - On SSH, a command such as `find . -type f -mtime -14` can help list files changed in the last 14 days. Adjust the time window to match the suspected incident.
-4. **Review redirects and server rules**
-  - Check `.htaccess`, web server redirects, CDN redirects, firewall rules, and any redirect plugins.
-  - Look for rules that send visitors to unfamiliar domains or only affect certain user agents.
-5. **Check cron jobs and scheduled tasks**
-  - Review host-level cron jobs in your hosting control panel.
-  - Review WordPress cron events with a trusted tool such as [WP Crontrol](https://wordpress.org/plugins/wp-crontrol/).
-  - Remove unknown recurring tasks.
-6. **Review posts, pages, and templates**
-  - Check posts, pages, custom post types, Bricks templates, reusable content, and custom code areas.
-  - Look for injected scripts, unfamiliar links, hidden content, or changed embeds.
-7. **Review logs and performance anomalies**
-  - Ask your host for access logs, error logs, and malware scan results.
-  - Look for unusual login attempts, unexpected CPU usage, outgoing mail spikes, 500 errors, or repeated requests to suspicious files.
-
-## Clean the site {#fix}
-
-If you find evidence of compromise, clean from a trusted environment instead of editing a live, actively compromised site.
-
-1. **Restore or rebuild from a clean point**
-  - Restore a backup from before the compromise, or rebuild the site from clean WordPress, plugin, theme, and Bricks files.
-  - If you are not sure which backup is clean, restore locally and repeat the checks above before deploying it.
-2. **Reinstall WordPress core**
-  - In the dashboard, use `Dashboard > Updates > Re-install version` where available.
-  - Or reinstall WordPress core files from a clean WordPress download.
-3. **Reinstall plugins and themes**
-  - Update or reinstall every plugin and theme from trusted sources.
-  - For premium plugins and themes, download clean copies from the vendor.
-  - Remove abandoned or unnecessary plugins.
-4. **Update Bricks**
-  - Update Bricks to the latest available version through `Dashboard > Updates` or download the latest ZIP from [Downloads](https://my.bricksbuilder.io/#/downloads) in your Bricks account.
-  - Do not restore an old Bricks version as part of cleanup.
-5. **Rotate secrets and credentials**
-  - Change WordPress administrator passwords.
-  - Change hosting, SFTP, SSH, database, email, SMTP, payment, and API credentials.
-  - Generate new WordPress authentication salts using the [WordPress secret-key generator](https://api.wordpress.org/secret-key/1.1/salt/).
-  - Replace exposed license keys or ask vendors to rotate them when needed.
-6. **Replace `wp-config.php` if needed**
-  - If you suspect file tampering, create a fresh `wp-config.php` from a clean `wp-config-sample.php`.
-  - Re-enter database details and any required custom settings manually.
-7. **Check permissions**
-  - Confirm your file and folder permissions match your host's recommendations.
-  - Common defaults are `755` for directories and `644` for files, but managed hosts may use different settings.
-8. **Deploy the clean site**
-  - Move the cleaned local or staging site back to production.
-  - Keep public access restricted until the cleaned site is live, updated, and checked again.
-
-## After cleanup
-
-Continue monitoring the site after it is back online.
-
-- Run a server-level malware scan through your host.
-- Run an application-level scan with a trusted WordPress security plugin if appropriate.
-- Review new user registrations and administrator accounts.
-- Watch error logs, redirects, outgoing mail, and performance.
-- Keep Bricks, WordPress, plugins, and themes updated.
-- Schedule regular off-site backups.
-- Review the [WordPress Hardening Guide](https://developer.wordpress.org/advanced-administration/security/hardening/) for broader server and WordPress hardening practices.
-
-## Historical note
-
-This page was created after a February 2024 vulnerability affecting Bricks versions before 1.9.6.1. Bricks 1.9.6.1 included the security patch for that vulnerability. For current sites, the guidance is simpler: keep Bricks on the latest available version and follow the recovery checklist above if you suspect compromise.
 
 ---
 

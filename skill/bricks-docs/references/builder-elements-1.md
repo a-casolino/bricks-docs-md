@@ -168,6 +168,594 @@ These are the elements that Bricks comes with:
 
 ---
 
+# Button
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/button/
+
+*The Button element creates clickable buttons with customizable styles, sizes, and optional icons.*
+
+The Button element creates clickable buttons with customizable styles, sizes, and optional icons.
+
+## Settings
+
+- **Text** (text) - The button text label. Default: "I am a button".
+
+- **HTML tag** (text) - The HTML tag to use for the button. Default: `span`. Changes to `a` automatically when a link is added.
+
+- **Size** (select) - Predefined button size. Options vary based on theme settings (e.g., `sm`, `md`, `lg`). Default: Default size.
+
+- **Style** (select) - Apply a predefined color style from your theme styles (e.g., `primary`, `secondary`, `success`, `danger`). Default: `primary`.
+
+- **Circle** (checkbox) - Make the button circular (typically used for icon-only buttons).
+
+- **Outline** (checkbox) - Apply an outline style instead of filled background.
+
+### Link
+
+- **Link type** (link) - Configure the button link behavior, URL, and attributes.
+
+### Icon
+
+- **Icon** (icon) - Add an icon to the button from the icon library.
+
+- **Typography** (typography) - Style settings for the icon. Only available when an icon is selected.
+
+- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`.
+
+- **Gap** (number with units) - Space between the icon and text.
+
+- **Space between** (checkbox) - Distribute space between icon and text to push them to opposite ends of the button.
+
+> **Developer reference**
+>
+> See the [Button Schema](https://academy.bricksbuilder.io/developer/schema/elements/button/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Heading
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/heading/
+
+*The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.*
+
+The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.
+
+## Settings
+
+- **Text** (text) - The heading text content.
+
+- **HTML tag** (select) - The heading level to use. Options: `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `custom`. Default: `h3`.
+
+- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
+
+- **Type** (select) - Predefined heading type. Options: `hero`, `lead`. Default: None.
+
+- **Style** (select) - Apply a predefined style from your theme styles. Default: None.
+
+- **Link to** (link) - Make the heading clickable by adding a link.
+
+### Separator
+
+- **Separator** (select) - Add decorative lines beside the heading. Options: `right`, `left`, `both`, `none`. Default: None.
+
+- **Width** (number with units) - The width of the separator lines.
+
+- **Height** (number with units) - The height/thickness of the separator lines.
+
+- **Spacing** (number with units) - Gap between the heading text and separator lines. Default: 20.
+
+- **Style** (select) - The border style for separator lines. Options: `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`.
+
+- **Align** (align-items) - Vertical alignment of the heading and separator lines. Options: `flex-start`, `center`, `flex-end`.
+
+> **Developer reference**
+>
+> See the [Heading Schema](https://academy.bricksbuilder.io/developer/schema/elements/heading/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Icon
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/icon/
+
+*The Icon element displays an icon from various icon libraries or custom SVG icons.*
+
+The Icon element displays an icon from various icon libraries or custom SVG icons.
+
+## Settings
+
+- **Icon** (icon) - Select an icon from the available icon libraries (Themify, Font Awesome, Ionicons, etc.). Default: `ti-star` from Themify library.
+
+- **Color** (color) - The icon color. Applies to both icon font and SVG fill.
+
+- **Size** (number with units) - The icon size using font-size property.
+
+- **Link** (link) - Make the icon clickable by adding a link.
+
+### Accordion integration
+
+The following settings are only available when the icon is placed inside an Accordion (Nestable) element title wrapper:
+
+- **Is Accordion (Nestable) Icon** (checkbox) - Enable accordion-specific behavior for the icon.
+
+- **Show** (select) - Control icon visibility based on accordion state. Options: `collapsed`, `expanded`. Default: Always visible. When set to a specific state, duplicate the icon element and set different states to show different icons.
+
+- **Transform (Expanded)** (transform) - CSS transform properties to apply when the accordion item is expanded. By default, icons rotate 90° when expanded.
+
+> **Developer reference**
+>
+> See the [Icon Schema](https://academy.bricksbuilder.io/developer/schema/elements/icon/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Image
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/image/
+
+*The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.*
+
+The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.
+
+## Settings
+
+### Basic
+
+- **Image** (image) - Select an image from the media library or use dynamic data. Since Bricks 2.5, drop a local image onto the selector or preview to upload and select it. This changes the element's selection without replacing an existing Media Library attachment. See [Media Browser](https://academy.bricksbuilder.io/builder/features/media-browser/#drop-images-directly-onto-a-control).
+
+- **HTML tag** (select) - The HTML tag to wrap the image. Options: `figure`, `picture`, `div`, `custom`. Default: `figure`. When sources are used, Bricks outputs a `<picture>` element around the image sources. If the image has a caption, Bricks keeps the `figure` wrapper and places the `<picture>` element inside it.
+
+- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom" and sources are not used.
+
+- **Sources** (repeater) - Configure different images for different breakpoints using the `<picture>` element. Each source has:
+  - **Breakpoint** (select) - Target breakpoint or custom media query
+  - **Media query** (text) - Custom media query string (only when breakpoint is "Custom")
+  - **Image** (image) - Image to display for this breakpoint
+
+  Order matters because the browser uses the first matching `<source>` inside the generated `<picture>` element. Add sources for breakpoints below the base breakpoint first, from smallest to largest. Then add sources for breakpoints above the base breakpoint, from largest to smallest. Add the base breakpoint source last so it can act as the fallback image.
+
+  Bricks generates `max-width` media queries for breakpoints below the base breakpoint and `min-width` media queries for breakpoints above the base breakpoint. For example, if Desktop is the base breakpoint and you add a Desktop XL breakpoint at `1890px`, the Desktop XL source uses `(min-width: 1890px)`. A Tablet portrait source below the base breakpoint uses its `max-width` condition.
+
+  Choose **Custom** when you need to write the media query manually. Bricks uses the custom media query as entered, so keep it in the correct source order.
+
+- **Aspect ratio** (text) - Set the image aspect ratio (e.g., `16/9`, `4/3`, `1/1`).
+
+- **Object fit** (select) - How the image should fit its container. Options: `fill`, `contain`, `cover`, `none`, `scale-down`.
+
+- **Object position** (text) - Position of the image within its container (e.g., `center center`, `top left`).
+
+### Alt & Caption
+
+- **Custom alt text** (text) - Override the default alt text from the media library.
+
+- **Caption type** (select) - Display a caption below the image. Options: `none`, `attachment` (from media library), `custom`. Default: `attachment`.
+
+- **Custom caption** (text) - Custom caption text. Only available when caption type is set to "custom".
+
+### Display Options
+
+- **Loading** (select) - Image loading behavior. Options: `eager`, `lazy`. Default: `lazy`.
+
+- **Show title** (checkbox) - Display the image title attribute from the media library.
+
+- **Stretch** (checkbox) - Make the image width 100% of its container.
+
+- **Image Overlay** (color) - Add a color overlay on top of the image.
+
+### Link To
+
+- **Link** (select) - Make the image clickable. Options: `lightbox`, `attachment` (attachment page), `media` (media file), `url` (custom URL). Default: None.
+
+#### Lightbox Settings
+
+Available when link is set to "lightbox":
+
+- **Image size** (select) - The image size to display in lightbox. Options based on registered image sizes. Default: Full.
+
+- **Width** (number) - Custom lightbox image width in pixels.
+
+- **Height** (number) - Custom lightbox image height in pixels.
+
+- **Animation** (select) - Lightbox animation type. Options: `zoom`, `fade`, `none`. Default: `zoom`.
+
+- **Caption** (checkbox) - Show image caption in lightbox.
+
+- **ID** (text) - Group multiple images with the same lightbox ID to create a gallery.
+
+- **Cropped** (checkbox) - Enable for smoother transitions if the image is cropped.
+
+- **Padding** (dimensions) - Padding around the lightbox image in pixels.
+
+#### Attachment/Media Settings
+
+Available when link is set to "attachment" or "media":
+
+- **Open in new tab** (checkbox) - Open the link in a new browser tab.
+
+#### URL Settings
+
+Available when link is set to "url":
+
+- **URL** (link) - Configure the custom link URL and attributes.
+
+### Icon
+
+Optional icon overlay displayed when the image has a link:
+
+- **Disable icon** (checkbox) - Hide the icon even if configured in theme styles.
+
+- **Icon** (icon) - Select an icon to display on the image.
+
+- **Icon background color** (color) - Background color for the icon.
+
+- **Icon border** (border) - Border styling for the icon.
+
+- **Icon box shadow** (box-shadow) - Box shadow for the icon.
+
+- **Icon typography** (typography) - Typography settings for the icon (size, color).
+
+- **Icon height** (number) - Height of the icon container.
+
+- **Icon width** (number) - Width of the icon container.
+
+- **Icon transition** (text) - CSS transition for the icon.
+
+### Mask
+
+Apply a mask to the image for creative shapes and effects:
+
+- **Mask** (select) - Choose from predefined mask shapes or use a custom mask image. Options include:
+  - **Custom** - Use a custom mask image
+  - **Boom** - Boom shape mask
+  - **Box** - Box shape mask
+  - **Bubbles** - Bubbles pattern mask
+  - **Circle dots** - Circle dots pattern mask
+  - **Circle line** - Circle line pattern mask
+  - **Circle waves** - Circle waves pattern mask
+  - **Circle** - Circle shape mask
+  - **Drop 2** - Drop 2 shape mask
+  - **Drop** - Drop shape mask
+  - **Fire** - Fire shape mask
+  - **Grid circles** - Grid circles pattern mask
+  - **Grid dots** - Grid dots pattern mask
+  - **Grid filled diagonal** - Grid filled diagonal pattern mask
+  - **Grid lines diagonal** - Grid lines diagonal pattern mask
+  - **Grid** - Grid pattern mask
+  - **Heart** - Heart shape mask
+  - **Hexagon dent** - Hexagon dent shape mask
+  - **Hexagon** - Hexagon shape mask
+  - **Hourglass** - Hourglass shape mask
+  - **Masonry** - Masonry pattern mask
+  - **Ninja star** - Ninja star shape mask
+  - **Octagon dent** - Octagon dent shape mask
+  - **Play** - Play shape mask
+  - **Plus** - Plus shape mask
+  - **Round zig zag** - Round zig zag pattern mask
+  - **Splash** - Splash shape mask
+  - **Square rounded** - Square rounded shape mask
+  - **Squares 3x3** - Squares 3x3 pattern mask
+  - **Squares 4x4** - Squares 4x4 pattern mask
+  - **Squares 4 diagonal rounded** - Squares 4 diagonal rounded pattern mask
+  - **Squares 4 diagonal** - Squares 4 diagonal pattern mask
+  - **Squares diagonal** - Squares diagonal pattern mask
+  - **Squares merged** - Squares merged pattern mask
+  - **Tiles 2** - Tiles 2 pattern mask
+  - **Tiles** - Tiles pattern mask
+  - **Waves** - Waves pattern mask
+
+- **Custom mask** (image) - Upload or select a custom mask image. Only available when mask is set to "Custom".
+
+- **Size** (select) - How the mask should fit. Options: `auto`, `cover`, `contain`, `custom`. Default: `contain`.
+
+- **Custom size** (number) - Custom mask size with units. Only available when size is set to "custom".
+
+- **Position** (select) - Position of the mask. Options: `center center`, `center left`, `center right`, `top center`, `top left`, `top right`, `bottom center`, `bottom left`, `bottom right`. Default: `center center`.
+
+- **Repeat** (select) - How the mask should repeat. Options: `no-repeat`, `repeat`, `repeat-x`, `repeat-y`, `round`, `space`. Default: `no-repeat`.
+
+> **Developer reference**
+>
+> See the [Image Schema](https://academy.bricksbuilder.io/developer/schema/elements/image/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Text Link
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text-link/
+
+*The Text Link element creates a clickable text link with optional icon and advanced styling options.*
+
+The Text Link element creates a clickable text link with optional icon and advanced styling options.
+
+## Settings
+
+- **Text** (text) - The link text to display. Default: "Text link".
+
+- **Link to** (link) - Configure the link URL, target, and attributes.
+
+### Icon
+
+- **Icon** (icon) - Add an icon to the link.
+
+- **Size** (number with units) - Icon size. Only available when an icon is selected.
+
+- **Width** (number with units) - Icon container width. Only available when an icon is selected.
+
+- **Height** (number with units) - Icon container height. Only available when an icon is selected.
+
+- **Color** (color) - Icon color (applies to icon font color and SVG fill). Only available when an icon is selected.
+
+- **Background color** (color) - Icon background color. Only available when an icon is selected.
+
+- **Border** (border) - Icon border styling. Only available when an icon is selected.
+
+- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`. Only available when an icon is selected.
+
+- **Gap** (number with units) - Space between the icon and text. Only available when an icon is selected.
+
+> **Developer reference**
+>
+> See the [Text Link Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-link/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Text basic
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text-basic/
+
+*The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that.*
+
+The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that doesn't require rich text formatting.
+
+## Settings
+
+- **Text** (textarea) - The text content to display. Select text on canvas to access the formatting toolbar for styling options like bold, italic, and links. Line breaks are rendered as `<br>` tags.
+
+- **HTML tag** (select) - The HTML tag to wrap the text content. Options: `div`, `p`, `span`, `figcaption`, `address`, `figure`, `custom`. Default: `div`.
+
+- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
+
+- **Link to** (link) - Make the entire text element clickable by adding a link.
+
+- **Words limit** (number) - Limit the number of words displayed. Minimum value: 1.
+
+- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
+
+> **Developer reference**
+>
+> See the [Basic Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-basic/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Rich text
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text/
+
+*The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.*
+
+The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.
+
+## Settings
+
+- **Text** (WYSIWYG editor) - Full rich text editor with support for headings, paragraphs, lists, links, and text formatting.
+
+- **Type** (select) - Predefined text type. Options: `hero`, `lead`. Default: None.
+
+- **Style** (select) - Apply a predefined color style from your theme styles. Default: None.
+
+- **Words limit** (number) - Limit the number of words displayed. Minimum: 1. Handles HTML tags properly when trimming.
+
+- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
+
+> **Developer reference**
+>
+> See the [Rich Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Video
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/video/
+
+*The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.*
+
+The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.
+
+![](https://academy.bricksbuilder.io/assets/bricks-video-element.png)
+
+Source dropdown options:
+
+- YouTube
+- Vimeo
+- Media
+- File URL
+- Dynamic Data
+
+## Settings
+
+### Source
+
+- **Source** (select) - The video source type. Options: `youtube`, `vimeo`, `media` (media library), `file` (file URL), `meta` (dynamic data). Default: `youtube`.
+
+- **Iframe title** (text) - Accessible title for the video iframe. Available for YouTube and Vimeo sources.
+
+### YouTube Settings
+
+Available when source is set to "youtube":
+
+- **YouTube video ID/URL** (text) - Enter the YouTube video ID or full URL. Default: `5DGo0AYOJ7s`.
+
+- **Autoplay** (checkbox) - Automatically play the video on page load. Not supported on mobile devices. Not available when preview image is enabled.
+
+- **Controls** (checkbox) - Show video player controls. Default: enabled.
+
+- **Loop** (checkbox) - Loop the video playback.
+
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Related videos from other channels** (checkbox) - Allow YouTube to show related videos from other channels.
+
+- **Do not track** (checkbox) - Use YouTube's privacy-enhanced mode (youtube-nocookie.com).
+
+### Vimeo Settings
+
+Available when source is set to "vimeo":
+
+- **Vimeo video ID/URL** (text) - Enter the Vimeo video ID or full URL.
+
+- **Vimeo privacy hash** (text) - Required for unlisted Vimeo videos.
+
+- **Autoplay** (checkbox) - Automatically play the video on page load. Not available when preview image is enabled.
+
+- **Loop** (checkbox) - Loop the video playback.
+
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Byline** (checkbox) - Show the video byline. Default: enabled.
+
+- **Title** (checkbox) - Show the video title. Default: enabled.
+
+- **User portrait** (checkbox) - Show the user portrait. Default: enabled.
+
+- **Do not track** (checkbox) - Enable Vimeo's Do Not Track feature.
+
+- **Color** (color) - Custom color for Vimeo player controls.
+
+### Preview Image
+
+Available when source is set to "youtube" or "vimeo":
+
+- **Preview image** (select) - Choose preview image source. Options: `default` (API), `custom`. The video iframe is lazy loaded after clicking the preview image.
+
+- **Custom preview image** (image) - Upload/select custom preview image. Only available when preview image is set to "custom".
+
+- **Image size** (select) - YouTube preview image size. Options: `default` (120x90), `medium` (320x180), `high` (480x360), `standard` (640x480), `maximum` (1280x720). Only available for YouTube with default preview image.
+
+### Media/File Settings
+
+Available when source is set to "media", "file", or "meta":
+
+#### Media Source
+
+- **Media** (video) - Upload or select video file from media library. Only available when source is set to "media".
+
+#### File Source
+
+- **Video file URL** (text) - Enter direct URL to video file. Only available when source is set to "file".
+
+#### Dynamic Data Source
+
+- **Dynamic data** (text) - Select dynamic data for video source. Only available when source is set to "meta".
+
+#### Video Controls
+
+- **Preload** (select) - Video preload behavior. Options: `metadata`, `auto`, `none`.
+
+- **Autoplay** (checkbox) - Automatically play the video on page load.
+
+- **Loop** (checkbox) - Loop the video playback.
+
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Play inline** (checkbox) - Play video inline instead of fullscreen on mobile.
+
+- **Controls** (checkbox) - Show video player controls. Default: enabled.
+
+- **Disable download** (checkbox) - Remove download button from controls. Firefox: Not supported.
+
+- **Disable fullscreen** (checkbox) - Remove fullscreen button from controls. Firefox: Not supported.
+
+- **Disable remote playback** (checkbox) - Remove remote playback button from controls. Firefox: Not supported.
+
+- **Poster** (image) - Set poster image for video SEO. Used as preview image for YouTube/Vimeo sources.
+
+### Overlay / Icon
+
+- **Overlay** (background) - Background styling for the video overlay.
+
+- **Icon** (icon) - Select icon to display on the video overlay.
+
+- **aria-label** (text) - Accessibility label for the icon or overlay.
+
+- **Icon typography** (typography) - Typography settings for the icon (size, color).
+
+- **Icon padding** (spacing) - Padding around the icon.
+
+- **Icon background color** (color) - Background color for the icon.
+
+- **Icon border** (border) - Border styling for the icon.
+
+- **Icon box shadow** (box-shadow) - Box shadow for the icon.
+
+## Known Issues
+
+### Perfmatters Plugin Compatibility
+
+Enabling the "YouTube Preview Thumbnails" setting of the Perfmatters plugin might result in an empty space above the YouTube videos. A possible fix is adding the following CSS:
+
+```css
+.brxe-video .perfmatters-lazy-youtube {
+    margin-top: -56.25%;
+}
+```
+
+> **Developer reference**
+>
+> See the [Video Schema](https://academy.bricksbuilder.io/developer/schema/elements/video/) for the full JSON schema of this element's settings and controls.
+
+---
+
+# Filter active filters
+
+Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-active-filters/
+
+*Display selected query filters as removable buttons and exclude filters from the active list.*
+
+Displays the currently active or selected filters, allowing users to easily remove a filter with a single click for faster navigation. This element shows all active filters from the connected target query and provides quick access to clear individual filters.
+
+**Tip:** Use this element alongside other filter elements to give users clear visibility of their current filter selections and easy ways to modify their search criteria.
+
+## Settings
+
+- **Target query** (query-list) - Select the query whose active filters should be displayed.
+- **Global filter** (Bricks 2.5) - Reuse the shared behavior of another Active Filters configuration. The target query and styling remain local.
+- **Exclude filter IDs** (text) - Enter filter element IDs, separated by commas, to exclude from the active filters list. From Bricks 2.5, accepts global filter IDs too. A linked element's ID excludes its shared filter for the target query.
+- **Button** - Settings for the remove filter buttons.
+  - **Padding** (spacing) - Padding for filter remove buttons.
+  - **Gap** (number) - Gap between filter buttons.
+  - **Size** (select) - Button size preset. Options: Default, Small, Medium, Large, Extra Large.
+  - **Style** (select) - Button style. Options: None, Primary, Secondary, Success, Info, Warning, Danger, Dark, Light.
+  - **Circle** (checkbox) - Make buttons circular.
+  - **Outline** (checkbox) - Use outline button style.
+  - **Background color** (color) - Custom background color for buttons.
+  - **Border** (border) - Border styling for buttons.
+  - **Typography** (typography) - Typography settings for button text.
+- **Icon** - Settings for filter remove icons.
+  - **Icon** (icon) - Icon to display on filter buttons.
+  - **Color** (color) - Icon color.
+  - **Size** (number) - Icon size.
+  - **Gap** (number) - Gap between icon and text.
+  - **Position** (select) - Icon position. Options: Left, Right. Default: Right.
+- **Active filter** - Settings for active filter display.
+  - **Prefix** (text) - Text to display before filter value.
+  - **Suffix** (text) - Text to display after filter value.
+  - **Title** (text) - Custom title attribute for filter links.
+
+## Default selections
+
+Starting with Bricks 2.5, [configured default values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) appear as active selections on the first page load. Visitors can remove them like other selections. Removing a default does not immediately reapply it; a fresh visit or reload without filter parameters applies it again. Display exclusions still apply.
+
+## Excluding a Global Filter
+
+Starting with Bricks 2.5, use a [global filter](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters) ID or any linked element's ID in **Exclude filter IDs**. For example, exclude a shared results-per-page filter to keep it out of the active-filter list across desktop and mobile copies. This hides the entry without clearing its selection or changing the query.
+
+Copy a definition ID from Filter manager, or use the Bricks ID from a linked element's panel. Do not use a target query ID or URL parameter name. This display exclusion is separate from a Reset button's exclusions, which preserve values when resetting.
+
+> **Developer reference**
+>
+> See the [Filter - Active Filters Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-active-filters/) for the full JSON schema of this element's settings and controls.
+
+---
+
 # Filter checkbox
 
 Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-checkbox/
@@ -267,58 +855,6 @@ The default applies even with **Apply on** set to **Submit**. Filter URL selecti
 > **Developer reference**
 >
 > See the [Filter - Checkbox Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-checkbox/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Filter active filters
-
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-active-filters/
-
-*Display selected query filters as removable buttons and exclude filters from the active list.*
-
-Displays the currently active or selected filters, allowing users to easily remove a filter with a single click for faster navigation. This element shows all active filters from the connected target query and provides quick access to clear individual filters.
-
-**Tip:** Use this element alongside other filter elements to give users clear visibility of their current filter selections and easy ways to modify their search criteria.
-
-## Settings
-
-- **Target query** (query-list) - Select the query whose active filters should be displayed.
-- **Global filter** (Bricks 2.5) - Reuse the shared behavior of another Active Filters configuration. The target query and styling remain local.
-- **Exclude filter IDs** (text) - Enter filter element IDs, separated by commas, to exclude from the active filters list. From Bricks 2.5, accepts global filter IDs too. A linked element's ID excludes its shared filter for the target query.
-- **Button** - Settings for the remove filter buttons.
-  - **Padding** (spacing) - Padding for filter remove buttons.
-  - **Gap** (number) - Gap between filter buttons.
-  - **Size** (select) - Button size preset. Options: Default, Small, Medium, Large, Extra Large.
-  - **Style** (select) - Button style. Options: None, Primary, Secondary, Success, Info, Warning, Danger, Dark, Light.
-  - **Circle** (checkbox) - Make buttons circular.
-  - **Outline** (checkbox) - Use outline button style.
-  - **Background color** (color) - Custom background color for buttons.
-  - **Border** (border) - Border styling for buttons.
-  - **Typography** (typography) - Typography settings for button text.
-- **Icon** - Settings for filter remove icons.
-  - **Icon** (icon) - Icon to display on filter buttons.
-  - **Color** (color) - Icon color.
-  - **Size** (number) - Icon size.
-  - **Gap** (number) - Gap between icon and text.
-  - **Position** (select) - Icon position. Options: Left, Right. Default: Right.
-- **Active filter** - Settings for active filter display.
-  - **Prefix** (text) - Text to display before filter value.
-  - **Suffix** (text) - Text to display after filter value.
-  - **Title** (text) - Custom title attribute for filter links.
-
-## Default selections
-
-Starting with Bricks 2.5, [configured default values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) appear as active selections on the first page load. Visitors can remove them like other selections. Removing a default does not immediately reapply it; a fresh visit or reload without filter parameters applies it again. Display exclusions still apply.
-
-## Excluding a Global Filter
-
-Starting with Bricks 2.5, use a [global filter](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters) ID or any linked element's ID in **Exclude filter IDs**. For example, exclude a shared results-per-page filter to keep it out of the active-filter list across desktop and mobile copies. This hides the entry without clearing its selection or changing the query.
-
-Copy a definition ID from Filter manager, or use the Bricks ID from a linked element's panel. Do not use a target query ID or URL parameter name. This display exclusion is separate from a Reset button's exclusions, which preserve values when resetting.
-
-> **Developer reference**
->
-> See the [Filter - Active Filters Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-active-filters/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -520,117 +1056,6 @@ With this filter set to **Submit** and Geolocation set to **On submit**, a resol
 > **Developer reference**
 >
 > See the [Filter - Radio Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-radio/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Filter range
-
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-range/
-
-*Filter query results by numeric ranges using sliders or input fields, with optional default minimum and maximum values.*
-
-Creates a range slider or input interface for filtering content by numeric ranges. Perfect for price filtering, numeric custom fields, or any data that has minimum and maximum values. Supports both slider and input field display modes.
-
-**Tip:** Essential for e-commerce price filtering or any scenario where users need to filter by numeric ranges.
-
-## Settings
-
-- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
-- **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
-- **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (requires button click). Default: Input.
-- **Source** (select) - Data source for filter options. Currently limited to Custom field.
-- **Field type** (select) - Type of field when using custom field source. Options: Post, Term, User.
-- **Provider** (select) - Custom field provider for integration (ACF, Meta Box, etc.).
-- **Meta key** (text) - Custom field key containing numeric values for range filtering.
-- **Disable auto min/max value** (checkbox) - Manually set min/max values instead of auto-detecting from query results.
-- **Mode** (select) - Display mode for the range filter. Options: Slider (visual slider), Input (text inputs).
-- **Step** (number) - Increment step for range values. Default: 1.
-- **Decimal places** (number) - Number of decimal places to display. Default: 0.
-- **Thousand separator** (checkbox) - Add thousand separators to displayed values.
-- **Separator** (text) - Thousand separator character. Default: ,.
-- **Label** - Settings for range value labels.
-  - **Min** (text) - Label for minimum value.
-  - **Max** (text) - Label for maximum value.
-  - **Direction** (direction) - Layout direction for min/max labels (row/column).
-  - **Gap** (number) - Spacing between min/max labels.
-- **Input** - Settings for input field mode.
-  - **Placeholder** (text) - Placeholder text for input fields.
-  - **Typography** (typography) - Typography for input field text.
-- **Slider** - Settings for slider mode.
-  - **Track color** (color) - Color of the slider track.
-  - **Range color** (color) - Color of the selected range on the slider.
-  - **Handle color** (color) - Color of the slider handles.
-  - **Handle size** (number) - Size of the slider handles.
-  - **Track height** (number) - Height of the slider track.
-- **Active filter** - Settings for active filter display.
-  - **Prefix** (text) - Text to display before filter value.
-  - **Suffix** (text) - Text to display after filter value.
-  - **Title** (text) - Custom title attribute for filter links.
-
-## Default selection {#default-selection}
-
-Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Under **Default value**, enter numeric **Minimum** and **Maximum** values. Leave one endpoint empty to use the original range boundary. Defaults are limited to the original available range and support dynamic data.
-
-The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
-
-> **Developer reference**
->
-> See the [Filter - Range Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-range/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Filter search
-
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-search/
-
-*Search query results without a page reload, configure initial search text, and choose AJAX or redirect behavior for Enter.*
-
-Provides a live AJAX search input for real-time content filtering. Searches through post content, titles, and custom fields without page refresh. Features debouncing, minimum character requirements, and optional clear functionality.
-
-**Tip:** Perfect for creating instant search experiences. Use the debounce setting to control API call frequency, and minimum characters to improve performance.
-
-## Settings
-
-- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
-- **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
-- **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (button click or Enter). Default: Input.
-- **Debounce (ms)** (number) - Delay before triggering search after typing stops. Default: 500ms.
-- **Min. characters** (number) - Minimum characters required to trigger search. Default: 3.
-- **Enter action** (select, Bricks 2.4) - Choose **AJAX search** (default) or **Redirect to URL**. Requires a target query.
-- **Trigger Filter Submit interactions** (checkbox, Bricks 2.4) - Run the target query's Filter Submit start/end interactions when Enter triggers an AJAX search. Disabled by default and available when Enter action is AJAX search.
-- **Redirect to** (text, Bricks 2.4) - Destination URL when Enter action is Redirect to URL. Active filters for the same query are appended as URL parameters.
-- **Open in new tab** (checkbox, Bricks 2.4) - Open the Enter-key redirect in a new tab. Available when a redirect URL is set.
-- **Input** - Settings for the search input field.
-  - **Placeholder** (text) - Placeholder text for the search input. Default: Search.
-  - **Placeholder typography** (typography) - Typography for placeholder text.
-  - **Label** (text) - Optional label text above the input field.
-  - **Label typography** (typography) - Typography for the label text.
-- **Icon (Clear)** - Settings for the clear/reset icon.
-  - **Icon** (icon) - Icon to display for clearing the search.
-  - **Icon color** (color) - Color of the clear icon.
-  - **Icon size** (number) - Size of the clear icon.
-- **Active filter** - Settings for active filter display.
-  - **Prefix** (text) - Text to display before filter value.
-  - **Suffix** (text) - Text to display after filter value.
-  - **Title** (text) - Custom title attribute for filter links.
-
-## Search with Enter
-
-Pressing Enter runs the configured action immediately, including when **Apply on** is set to **Submit**. Enter bypasses the typing debounce and minimum character threshold.
-
-For a search field that takes visitors to another results page, select a **Target query**, set **Enter action** to **Redirect to URL**, and enter the destination under **Redirect to**. Configure the destination's filters to recognize the same URL parameter names. Leave **Open in new tab** off to navigate in the current tab. An empty redirect URL falls back to an AJAX search.
-
-For an AJAX search that should close an Offcanvas after submission, enable **Trigger Filter Submit interactions** and use the [Filter Submit interaction triggers](https://academy.bricksbuilder.io/builder/features/interactions/#filter-submit-triggers). Ordinary typing does not trigger these submit interactions. The redirect action does not run them.
-
-## Default selection {#default-selection}
-
-Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Use **Default value** to set initial search text. The field supports dynamic data and treats commas as part of the search text.
-
-The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
-
-> **Developer reference**
->
-> See the [Filter - Search Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-search/) for the schema snapshot and Bricks 2.4 settings reference.
 
 ---
 
@@ -897,508 +1322,111 @@ Under **Status**, override the pending, loading, success, and error messages. Em
 
 ---
 
-# Filter select
+# Filter range
 
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-select/
+Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-range/
 
-*Use dropdown query filters for single or multiple selections, sorting, and results per page, with optional child-term counts for taxonomy filters.*
+*Filter query results by numeric ranges using sliders or input fields, with optional default minimum and maximum values.*
 
-Creates a dropdown select filter interface for single or multiple selection filtering. Supports taxonomy terms, WordPress fields, and custom fields. Can also function as a sorting or results-per-page control.
+Creates a range slider or input interface for filtering content by numeric ranges. Perfect for price filtering, numeric custom fields, or any data that has minimum and maximum values. Supports both slider and input field display modes.
+
+**Tip:** Essential for e-commerce price filtering or any scenario where users need to filter by numeric ranges.
 
 ## Settings
 
-- **Target query** (query-list) - Select the post, term, or user query this filter should target. Available sources depend on the query type.
+- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
 - **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
 - **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (requires button click). Default: Input.
-- **Action** (select) - Filter behavior. Options: Filter (traditional filtering), Sort (sorting control), Results per page (pagination control).
-- **Source** (select) - Data source for filter options. Options: Taxonomy, WordPress field, Custom field.
-- **Field type** (select) - Type of field when using WordPress field or custom field source. Options: Post, Term, User.
-- **Field** (select) - Specific field to filter/sort by (varies based on field type and action).
-- **Taxonomy** (select) - Taxonomy to use for filtering when source is taxonomy.
-- **Order by** (select) - How to order taxonomy terms. Options: Name, Slug, Term ID, Description, Parent, Count, Include, Menu Order, Meta Value, Meta Value Num.
-- **Order meta key** (text) - Meta key for ordering when using meta value ordering.
-- **Order** (select) - Sort direction. Options: ASC, DESC. Default: ASC.
-- **Terms: Include** (select) - Specific taxonomy terms to include in filter options.
-- **Terms: Exclude** (select) - Specific taxonomy terms to exclude from filter options.
-- **Top level terms only** (checkbox) - Display only top-level terms (parent = 0) when source is taxonomy.
-- **Hide count** (checkbox) - Hide the result count for each option.
-- **Count: Include children** (checkbox, Bricks 2.5) - Include descendant-term posts in parent taxonomy counts. Off by default. Available with Action set to Filter, a target query, and a selected taxonomy.
-- **Hide empty** (checkbox) - Hide options with zero results.
-- **Hierarchical** (checkbox) - Display taxonomy terms in hierarchical structure.
-- **Indent: Prefix** (text) - Prefix text for hierarchical indentation. Default: —.
+- **Source** (select) - Data source for filter options. Currently limited to Custom field.
+- **Field type** (select) - Type of field when using custom field source. Options: Post, Term, User.
 - **Provider** (select) - Custom field provider for integration (ACF, Meta Box, etc.).
-- **Meta key** (text) - Custom field key for filtering.
-- **Compare** (select) - Comparison operator for filtering. Default: Equal.
-- **Input** - Settings for the select dropdown.
-  - **Placeholder** (text) - Placeholder text for the select dropdown.
-- **Sort options** (repeater) - Configure sorting options when Action is set to Sort.
-  - **Source** (select) - Sort field, including **Distance** in Bricks 2.5.
-  - **Label** (text) - Display label for the sort option.
-  - **Order** (select) - Ascending or Descending. For Distance, nearest first or farthest first.
-  - **Meta key** (text) - Meta key for meta-based sorting.
-- **Results per page options** (text) - Comma-separated list of results per page options when Action is set to Results per page. Default: 10, 20, 50, 100.
+- **Meta key** (text) - Custom field key containing numeric values for range filtering.
+- **Disable auto min/max value** (checkbox) - Manually set min/max values instead of auto-detecting from query results.
+- **Mode** (select) - Display mode for the range filter. Options: Slider (visual slider), Input (text inputs).
+- **Step** (number) - Increment step for range values. Default: 1.
+- **Decimal places** (number) - Number of decimal places to display. Default: 0.
+- **Thousand separator** (checkbox) - Add thousand separators to displayed values.
+- **Separator** (text) - Thousand separator character. Default: ,.
+- **Label** - Settings for range value labels.
+  - **Min** (text) - Label for minimum value.
+  - **Max** (text) - Label for maximum value.
+  - **Direction** (direction) - Layout direction for min/max labels (row/column).
+  - **Gap** (number) - Spacing between min/max labels.
+- **Input** - Settings for input field mode.
+  - **Placeholder** (text) - Placeholder text for input fields.
+  - **Typography** (typography) - Typography for input field text.
+- **Slider** - Settings for slider mode.
+  - **Track color** (color) - Color of the slider track.
+  - **Range color** (color) - Color of the selected range on the slider.
+  - **Handle color** (color) - Color of the slider handles.
+  - **Handle size** (number) - Size of the slider handles.
+  - **Track height** (number) - Height of the slider track.
 - **Active filter** - Settings for active filter display.
   - **Prefix** (text) - Text to display before filter value.
   - **Suffix** (text) - Text to display after filter value.
   - **Title** (text) - Custom title attribute for filter links.
 
-## Parent-Term Counts {#parent-term-counts}
-
-Enable **Count: Include children** when a parent option should count posts assigned to its child terms and deeper descendants. Posts assigned to both a parent and a descendant count once for the parent. The setting works independently of **Hierarchical** display and is shared when the element uses a global filter. See [taxonomy child counts](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#taxonomy-child-counts) for setup, indexing, and an example.
-
 ## Default selection {#default-selection}
 
-Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Use **Default value** for one exact option value. With Choices.js and multiple selection enabled, separate values with commas, such as `cotton, wool`, and wrap values containing commas in double quotes. For Sort, enter a configured sort value such as `title_ASC` or `distance_ASC`; for Results per page, enter a configured page size such as `20`. Dynamic data is supported.
-
-A Distance default such as `distance_ASC` also requires a valid location from a Geolocation filter targeting the same query. Without one, Bricks clears the Distance selection and uses the query's normal order.
+Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Under **Default value**, enter numeric **Minimum** and **Maximum** values. Leave one endpoint empty to use the original range boundary. Defaults are limited to the original available range and support dynamic data.
 
 The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
 
-## Distance sorting {#distance-sorting}
-
-Starting with **Bricks 2.5**, set **Action** to **Sort** and add **Distance** as a sort option's **Source**. Set **Order** to **Ascending** for nearest first or **Descending** for farthest first, and give the option a descriptive **Label**.
-
-<div className="screenshot screenshot--control-panel">
-
-![Sort options with Nearest first configured to use Distance in Ascending order, and Farthest first available as a second option.](https://academy.bricksbuilder.io/assets/query-filter-distance-sort-options.webp)
-
-</div>
-
-A [Geolocation filter](https://academy.bricksbuilder.io/builder/elements/filter/filter-geolocation/) must target the same query and provide a valid location, including a default location. Sorting keeps its radius constraint.
-
-Distance options remain visible but disabled without a valid location, in both native and Choices.js dropdowns. A valid location enables them even when no results match. Clearing the location also clears a selected Distance sort and restores the query's normal order. Choosing a sort option never requests device location.
-
-With this filter set to **Submit** and Geolocation set to **On submit**, a resolved pending location enables Distance before submission so visitors can apply both together. See [Distance sorting setup](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#distance-sorting) for apply modes, URL behavior, and failed requests.
-
 > **Developer reference**
 >
-> See the [Filter - Select Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-select/) for the full JSON schema of this element's settings and controls.
+> See the [Filter - Range Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-range/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-# Filter submit
+# Filter search
 
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-submit/
+Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-search/
 
-*Apply or reset query filters, redirect submissions, and preserve selected filters when resetting.*
+*Search query results without a page reload, configure initial search text, and choose AJAX or redirect behavior for Enter.*
 
-Creates submit/reset buttons for filter forms. Provides control over when filters are applied - either as a submit button to apply all filters at once, or as a reset button to clear all active filters. Supports redirection to specific URLs after submission.
+Provides a live AJAX search input for real-time content filtering. Searches through post content, titles, and custom fields without page refresh. Features debouncing, minimum character requirements, and optional clear functionality.
 
-## Settings
-
-- **Target query** (query-list) - Select the query this button should submit or reset.
-- **Global filter** (Bricks 2.5) - Reuse shared Submit/Reset behavior, including reset exclusions. The target query and button presentation remain local.
-- **Action** (select) - Button behavior. Options: Submit (apply filters), Reset (clear filters).
-- **Redirect to** (text) - URL to redirect to after applying filters (Submit action only).
-- **Open in new tab** (checkbox) - Open redirect URL in new tab (Submit action only).
-- **Exclude filter IDs** (text, Bricks 2.4) - Comma-separated filter IDs to preserve when resetting (Reset action only). From Bricks 2.5, accepts global filter IDs as well as Bricks element IDs.
-- **Hide if no active filter** (checkbox) - Hide the reset button when no filters it can reset are active. Excluded filters do not keep the button visible. Adds .brx-no-active-filter class for styling (Reset action only).
-- **Button** - Settings for the submit/reset button.
-  - **Text** (text) - Button text. Default: Filter.
-  - **Size** (select) - Button size preset. Options: Default, Small, Medium, Large, Extra Large.
-  - **Style** (select) - Button style. Options: None, Primary, Secondary, Success, Info, Warning, Danger, Dark, Light. Default: Primary.
-  - **Circle** (checkbox) - Make button circular.
-  - **Outline** (checkbox) - Use outline button style.
-  - **Icon** (icon) - Icon to display on the button.
-  - **Icon color** (color) - Color of the button icon.
-  - **Icon size** (number) - Size of the button icon.
-
-## Preserve a search while resetting refinements
-
-Set **Action** to **Reset**, then enter the Search filter's Bricks element ID in **Exclude filter IDs**. For example, enter `q1w2e3,mn9456` to preserve two filters. Use filter IDs, not the target query ID or URL parameter names.
-
-From Bricks 2.5, enter a [global filter](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters) ID or any element ID linked to it to preserve that shared selection for the target query. Copy the definition ID from Filter manager, or copy the element's Bricks ID from its element panel.
-
-Reset clears the other filters for the target query while keeping the excluded values, such as the visitor's search term. With **Hide if no active filter** enabled, the reset button hides once only excluded filters remain active.
-
-Starting with Bricks 2.5, Reset also clears [configured default selections](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) and their URL parameters, unless excluded. It does not restore the defaults. A fresh visit or reload without filter parameters applies them again.
-
-This setting is separate from the exclusion list on the Active Filters element, which controls which filters appear in that element.
-
-> **Developer reference**
->
-> See the [Filter - Submit / Reset Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-submit/) for the schema snapshot and Bricks 2.4 settings reference.
-
----
-
-# Button
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/button/
-
-*The Button element creates clickable buttons with customizable styles, sizes, and optional icons.*
-
-The Button element creates clickable buttons with customizable styles, sizes, and optional icons.
+**Tip:** Perfect for creating instant search experiences. Use the debounce setting to control API call frequency, and minimum characters to improve performance.
 
 ## Settings
 
-- **Text** (text) - The button text label. Default: "I am a button".
+- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
+- **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
+- **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (button click or Enter). Default: Input.
+- **Debounce (ms)** (number) - Delay before triggering search after typing stops. Default: 500ms.
+- **Min. characters** (number) - Minimum characters required to trigger search. Default: 3.
+- **Enter action** (select, Bricks 2.4) - Choose **AJAX search** (default) or **Redirect to URL**. Requires a target query.
+- **Trigger Filter Submit interactions** (checkbox, Bricks 2.4) - Run the target query's Filter Submit start/end interactions when Enter triggers an AJAX search. Disabled by default and available when Enter action is AJAX search.
+- **Redirect to** (text, Bricks 2.4) - Destination URL when Enter action is Redirect to URL. Active filters for the same query are appended as URL parameters.
+- **Open in new tab** (checkbox, Bricks 2.4) - Open the Enter-key redirect in a new tab. Available when a redirect URL is set.
+- **Input** - Settings for the search input field.
+  - **Placeholder** (text) - Placeholder text for the search input. Default: Search.
+  - **Placeholder typography** (typography) - Typography for placeholder text.
+  - **Label** (text) - Optional label text above the input field.
+  - **Label typography** (typography) - Typography for the label text.
+- **Icon (Clear)** - Settings for the clear/reset icon.
+  - **Icon** (icon) - Icon to display for clearing the search.
+  - **Icon color** (color) - Color of the clear icon.
+  - **Icon size** (number) - Size of the clear icon.
+- **Active filter** - Settings for active filter display.
+  - **Prefix** (text) - Text to display before filter value.
+  - **Suffix** (text) - Text to display after filter value.
+  - **Title** (text) - Custom title attribute for filter links.
 
-- **HTML tag** (text) - The HTML tag to use for the button. Default: `span`. Changes to `a` automatically when a link is added.
+## Search with Enter
 
-- **Size** (select) - Predefined button size. Options vary based on theme settings (e.g., `sm`, `md`, `lg`). Default: Default size.
+Pressing Enter runs the configured action immediately, including when **Apply on** is set to **Submit**. Enter bypasses the typing debounce and minimum character threshold.
 
-- **Style** (select) - Apply a predefined color style from your theme styles (e.g., `primary`, `secondary`, `success`, `danger`). Default: `primary`.
+For a search field that takes visitors to another results page, select a **Target query**, set **Enter action** to **Redirect to URL**, and enter the destination under **Redirect to**. Configure the destination's filters to recognize the same URL parameter names. Leave **Open in new tab** off to navigate in the current tab. An empty redirect URL falls back to an AJAX search.
 
-- **Circle** (checkbox) - Make the button circular (typically used for icon-only buttons).
+For an AJAX search that should close an Offcanvas after submission, enable **Trigger Filter Submit interactions** and use the [Filter Submit interaction triggers](https://academy.bricksbuilder.io/builder/features/interactions/#filter-submit-triggers). Ordinary typing does not trigger these submit interactions. The redirect action does not run them.
 
-- **Outline** (checkbox) - Apply an outline style instead of filled background.
+## Default selection {#default-selection}
 
-### Link
+Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Use **Default value** to set initial search text. The field supports dynamic data and treats commas as part of the search text.
 
-- **Link type** (link) - Configure the button link behavior, URL, and attributes.
-
-### Icon
-
-- **Icon** (icon) - Add an icon to the button from the icon library.
-
-- **Typography** (typography) - Style settings for the icon. Only available when an icon is selected.
-
-- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`.
-
-- **Gap** (number with units) - Space between the icon and text.
-
-- **Space between** (checkbox) - Distribute space between icon and text to push them to opposite ends of the button.
-
-> **Developer reference**
->
-> See the [Button Schema](https://academy.bricksbuilder.io/developer/schema/elements/button/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Heading
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/heading/
-
-*The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.*
-
-The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.
-
-## Settings
-
-- **Text** (text) - The heading text content.
-
-- **HTML tag** (select) - The heading level to use. Options: `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `custom`. Default: `h3`.
-
-- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
-
-- **Type** (select) - Predefined heading type. Options: `hero`, `lead`. Default: None.
-
-- **Style** (select) - Apply a predefined style from your theme styles. Default: None.
-
-- **Link to** (link) - Make the heading clickable by adding a link.
-
-### Separator
-
-- **Separator** (select) - Add decorative lines beside the heading. Options: `right`, `left`, `both`, `none`. Default: None.
-
-- **Width** (number with units) - The width of the separator lines.
-
-- **Height** (number with units) - The height/thickness of the separator lines.
-
-- **Spacing** (number with units) - Gap between the heading text and separator lines. Default: 20.
-
-- **Style** (select) - The border style for separator lines. Options: `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`.
-
-- **Align** (align-items) - Vertical alignment of the heading and separator lines. Options: `flex-start`, `center`, `flex-end`.
+The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
 
 > **Developer reference**
 >
-> See the [Heading Schema](https://academy.bricksbuilder.io/developer/schema/elements/heading/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Icon
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/icon/
-
-*The Icon element displays an icon from various icon libraries or custom SVG icons.*
-
-The Icon element displays an icon from various icon libraries or custom SVG icons.
-
-## Settings
-
-- **Icon** (icon) - Select an icon from the available icon libraries (Themify, Font Awesome, Ionicons, etc.). Default: `ti-star` from Themify library.
-
-- **Color** (color) - The icon color. Applies to both icon font and SVG fill.
-
-- **Size** (number with units) - The icon size using font-size property.
-
-- **Link** (link) - Make the icon clickable by adding a link.
-
-### Accordion integration
-
-The following settings are only available when the icon is placed inside an Accordion (Nestable) element title wrapper:
-
-- **Is Accordion (Nestable) Icon** (checkbox) - Enable accordion-specific behavior for the icon.
-
-- **Show** (select) - Control icon visibility based on accordion state. Options: `collapsed`, `expanded`. Default: Always visible. When set to a specific state, duplicate the icon element and set different states to show different icons.
-
-- **Transform (Expanded)** (transform) - CSS transform properties to apply when the accordion item is expanded. By default, icons rotate 90° when expanded.
-
-> **Developer reference**
->
-> See the [Icon Schema](https://academy.bricksbuilder.io/developer/schema/elements/icon/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Text basic
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text-basic/
-
-*The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that.*
-
-The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that doesn't require rich text formatting.
-
-## Settings
-
-- **Text** (textarea) - The text content to display. Select text on canvas to access the formatting toolbar for styling options like bold, italic, and links. Line breaks are rendered as `<br>` tags.
-
-- **HTML tag** (select) - The HTML tag to wrap the text content. Options: `div`, `p`, `span`, `figcaption`, `address`, `figure`, `custom`. Default: `div`.
-
-- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
-
-- **Link to** (link) - Make the entire text element clickable by adding a link.
-
-- **Words limit** (number) - Limit the number of words displayed. Minimum value: 1.
-
-- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
-
-> **Developer reference**
->
-> See the [Basic Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-basic/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Text Link
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text-link/
-
-*The Text Link element creates a clickable text link with optional icon and advanced styling options.*
-
-The Text Link element creates a clickable text link with optional icon and advanced styling options.
-
-## Settings
-
-- **Text** (text) - The link text to display. Default: "Text link".
-
-- **Link to** (link) - Configure the link URL, target, and attributes.
-
-### Icon
-
-- **Icon** (icon) - Add an icon to the link.
-
-- **Size** (number with units) - Icon size. Only available when an icon is selected.
-
-- **Width** (number with units) - Icon container width. Only available when an icon is selected.
-
-- **Height** (number with units) - Icon container height. Only available when an icon is selected.
-
-- **Color** (color) - Icon color (applies to icon font color and SVG fill). Only available when an icon is selected.
-
-- **Background color** (color) - Icon background color. Only available when an icon is selected.
-
-- **Border** (border) - Icon border styling. Only available when an icon is selected.
-
-- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`. Only available when an icon is selected.
-
-- **Gap** (number with units) - Space between the icon and text. Only available when an icon is selected.
-
-> **Developer reference**
->
-> See the [Text Link Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-link/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Image
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/image/
-
-*The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.*
-
-The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.
-
-## Settings
-
-### Basic
-
-- **Image** (image) - Select an image from the media library or use dynamic data. Since Bricks 2.5, drop a local image onto the selector or preview to upload and select it. This changes the element's selection without replacing an existing Media Library attachment. See [Media Browser](https://academy.bricksbuilder.io/builder/features/media-browser/#drop-images-directly-onto-a-control).
-
-- **HTML tag** (select) - The HTML tag to wrap the image. Options: `figure`, `picture`, `div`, `custom`. Default: `figure`. When sources are used, Bricks outputs a `<picture>` element around the image sources. If the image has a caption, Bricks keeps the `figure` wrapper and places the `<picture>` element inside it.
-
-- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom" and sources are not used.
-
-- **Sources** (repeater) - Configure different images for different breakpoints using the `<picture>` element. Each source has:
-  - **Breakpoint** (select) - Target breakpoint or custom media query
-  - **Media query** (text) - Custom media query string (only when breakpoint is "Custom")
-  - **Image** (image) - Image to display for this breakpoint
-
-  Order matters because the browser uses the first matching `<source>` inside the generated `<picture>` element. Add sources for breakpoints below the base breakpoint first, from smallest to largest. Then add sources for breakpoints above the base breakpoint, from largest to smallest. Add the base breakpoint source last so it can act as the fallback image.
-
-  Bricks generates `max-width` media queries for breakpoints below the base breakpoint and `min-width` media queries for breakpoints above the base breakpoint. For example, if Desktop is the base breakpoint and you add a Desktop XL breakpoint at `1890px`, the Desktop XL source uses `(min-width: 1890px)`. A Tablet portrait source below the base breakpoint uses its `max-width` condition.
-
-  Choose **Custom** when you need to write the media query manually. Bricks uses the custom media query as entered, so keep it in the correct source order.
-
-- **Aspect ratio** (text) - Set the image aspect ratio (e.g., `16/9`, `4/3`, `1/1`).
-
-- **Object fit** (select) - How the image should fit its container. Options: `fill`, `contain`, `cover`, `none`, `scale-down`.
-
-- **Object position** (text) - Position of the image within its container (e.g., `center center`, `top left`).
-
-### Alt & Caption
-
-- **Custom alt text** (text) - Override the default alt text from the media library.
-
-- **Caption type** (select) - Display a caption below the image. Options: `none`, `attachment` (from media library), `custom`. Default: `attachment`.
-
-- **Custom caption** (text) - Custom caption text. Only available when caption type is set to "custom".
-
-### Display Options
-
-- **Loading** (select) - Image loading behavior. Options: `eager`, `lazy`. Default: `lazy`.
-
-- **Show title** (checkbox) - Display the image title attribute from the media library.
-
-- **Stretch** (checkbox) - Make the image width 100% of its container.
-
-- **Image Overlay** (color) - Add a color overlay on top of the image.
-
-### Link To
-
-- **Link** (select) - Make the image clickable. Options: `lightbox`, `attachment` (attachment page), `media` (media file), `url` (custom URL). Default: None.
-
-#### Lightbox Settings
-
-Available when link is set to "lightbox":
-
-- **Image size** (select) - The image size to display in lightbox. Options based on registered image sizes. Default: Full.
-
-- **Width** (number) - Custom lightbox image width in pixels.
-
-- **Height** (number) - Custom lightbox image height in pixels.
-
-- **Animation** (select) - Lightbox animation type. Options: `zoom`, `fade`, `none`. Default: `zoom`.
-
-- **Caption** (checkbox) - Show image caption in lightbox.
-
-- **ID** (text) - Group multiple images with the same lightbox ID to create a gallery.
-
-- **Cropped** (checkbox) - Enable for smoother transitions if the image is cropped.
-
-- **Padding** (dimensions) - Padding around the lightbox image in pixels.
-
-#### Attachment/Media Settings
-
-Available when link is set to "attachment" or "media":
-
-- **Open in new tab** (checkbox) - Open the link in a new browser tab.
-
-#### URL Settings
-
-Available when link is set to "url":
-
-- **URL** (link) - Configure the custom link URL and attributes.
-
-### Icon
-
-Optional icon overlay displayed when the image has a link:
-
-- **Disable icon** (checkbox) - Hide the icon even if configured in theme styles.
-
-- **Icon** (icon) - Select an icon to display on the image.
-
-- **Icon background color** (color) - Background color for the icon.
-
-- **Icon border** (border) - Border styling for the icon.
-
-- **Icon box shadow** (box-shadow) - Box shadow for the icon.
-
-- **Icon typography** (typography) - Typography settings for the icon (size, color).
-
-- **Icon height** (number) - Height of the icon container.
-
-- **Icon width** (number) - Width of the icon container.
-
-- **Icon transition** (text) - CSS transition for the icon.
-
-### Mask
-
-Apply a mask to the image for creative shapes and effects:
-
-- **Mask** (select) - Choose from predefined mask shapes or use a custom mask image. Options include:
-  - **Custom** - Use a custom mask image
-  - **Boom** - Boom shape mask
-  - **Box** - Box shape mask
-  - **Bubbles** - Bubbles pattern mask
-  - **Circle dots** - Circle dots pattern mask
-  - **Circle line** - Circle line pattern mask
-  - **Circle waves** - Circle waves pattern mask
-  - **Circle** - Circle shape mask
-  - **Drop 2** - Drop 2 shape mask
-  - **Drop** - Drop shape mask
-  - **Fire** - Fire shape mask
-  - **Grid circles** - Grid circles pattern mask
-  - **Grid dots** - Grid dots pattern mask
-  - **Grid filled diagonal** - Grid filled diagonal pattern mask
-  - **Grid lines diagonal** - Grid lines diagonal pattern mask
-  - **Grid** - Grid pattern mask
-  - **Heart** - Heart shape mask
-  - **Hexagon dent** - Hexagon dent shape mask
-  - **Hexagon** - Hexagon shape mask
-  - **Hourglass** - Hourglass shape mask
-  - **Masonry** - Masonry pattern mask
-  - **Ninja star** - Ninja star shape mask
-  - **Octagon dent** - Octagon dent shape mask
-  - **Play** - Play shape mask
-  - **Plus** - Plus shape mask
-  - **Round zig zag** - Round zig zag pattern mask
-  - **Splash** - Splash shape mask
-  - **Square rounded** - Square rounded shape mask
-  - **Squares 3x3** - Squares 3x3 pattern mask
-  - **Squares 4x4** - Squares 4x4 pattern mask
-  - **Squares 4 diagonal rounded** - Squares 4 diagonal rounded pattern mask
-  - **Squares 4 diagonal** - Squares 4 diagonal pattern mask
-  - **Squares diagonal** - Squares diagonal pattern mask
-  - **Squares merged** - Squares merged pattern mask
-  - **Tiles 2** - Tiles 2 pattern mask
-  - **Tiles** - Tiles pattern mask
-  - **Waves** - Waves pattern mask
-
-- **Custom mask** (image) - Upload or select a custom mask image. Only available when mask is set to "Custom".
-
-- **Size** (select) - How the mask should fit. Options: `auto`, `cover`, `contain`, `custom`. Default: `contain`.
-
-- **Custom size** (number) - Custom mask size with units. Only available when size is set to "custom".
-
-- **Position** (select) - Position of the mask. Options: `center center`, `center left`, `center right`, `top center`, `top left`, `top right`, `bottom center`, `bottom left`, `bottom right`. Default: `center center`.
-
-- **Repeat** (select) - How the mask should repeat. Options: `no-repeat`, `repeat`, `repeat-x`, `repeat-y`, `round`, `space`. Default: `no-repeat`.
-
-> **Developer reference**
->
-> See the [Image Schema](https://academy.bricksbuilder.io/developer/schema/elements/image/) for the full JSON schema of this element's settings and controls.
-
----
-
-# Rich text
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text/
-
-*The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.*
-
-The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.
-
-## Settings
-
-- **Text** (WYSIWYG editor) - Full rich text editor with support for headings, paragraphs, lists, links, and text formatting.
-
-- **Type** (select) - Predefined text type. Options: `hero`, `lead`. Default: None.
-
-- **Style** (select) - Apply a predefined color style from your theme styles. Default: None.
-
-- **Words limit** (number) - Limit the number of words displayed. Minimum: 1. Handles HTML tags properly when trimming.
-
-- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
-
-> **Developer reference**
->
-> See the [Rich Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text/) for the full JSON schema of this element's settings and controls.
+> See the [Filter - Search Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-search/) for the schema snapshot and Bricks 2.4 settings reference.

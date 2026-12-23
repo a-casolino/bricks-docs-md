@@ -1,158 +1,126 @@
 # Bricks Builder Documentation: Builder
 
-<!-- content-sha256: 304762dc4a20a3b222e880bdf8b59cc6a91d4f5332bf99820267f13a25754bce -->
-<!-- content last changed: 2026-12-22 07:40 UTC -->
+<!-- content-sha256: 24d0fbceffd390cde3eebfd0d7f85c120528e144f0968f1540a4f083037f01f6 -->
+<!-- content last changed: 2026-12-23 07:12 UTC -->
 
 Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricksbuilder.io/), refreshed daily. Content © Bricks. 234 pages.
 
 ## Table of contents
 
 - [Builder](#builder)
-  - [Elements](#builder-elements)
-    - [Dynamic Data](#builder-dynamic-content-dynamic-data)
-    - [Global Queries & Query Manager](#builder-dynamic-content-global-queries-query-manager)
     - [Global Filters & Filter Manager](#builder-dynamic-content-global-filters-filter-manager)
+    - [Global Queries & Query Manager](#builder-dynamic-content-global-queries-query-manager)
+    - [Query Data from APIs](#builder-dynamic-content-query-data-from-apis)
+    - [Dynamic Data](#builder-dynamic-content-dynamic-data)
     - [Query Sort, Filter & Live Search](#builder-dynamic-content-query-filters)
+  - [Elements](#builder-elements)
     - [Query Loop](#builder-dynamic-content-query-loop)
     - [Accessibility](#builder-features-accessibility)
     - [How to add a custom animation in interaction](#builder-features-add-custom-animation-to-interaction)
     - [AI Abilities and Skills](#builder-features-ai-abilities-and-skills)
-    - [An Intro To Templates](#builder-features-an-intro-to-templates)
     - [Recovering a compromised Bricks or WordPress site](#builder-features-bricks-rce)
+    - [An Intro To Templates](#builder-features-an-intro-to-templates)
     - [Builder Browser](#builder-features-builder-browser)
     - [Code review](#builder-features-code-review)
-    - [Query Data from APIs](#builder-dynamic-content-query-data-from-apis)
     - [Code signatures](#builder-features-code-signatures)
     - [Color Manager](#builder-features-color-manager)
+    - [Create & Update Posts on the Frontend](#builder-features-create-update-posts-on-the-frontend)
     - [Creating Your First Template](#builder-features-create-template)
     - [Components](#builder-features-components)
-    - [Create & Update Posts on the Frontend](#builder-features-create-update-posts-on-the-frontend)
     - [Custom Attributes](#builder-features-custom-attributes)
     - [Custom Authentication Pages](#builder-features-custom-authentication-pages)
     - [Custom Code](#builder-features-custom-code)
     - [Global Elements](#builder-features-global-elements)
     - [Element Conditions](#builder-features-element-conditions)
-    - [HTML & CSS to Bricks](#builder-features-html-css-to-bricks)
-    - [Icon Manager](#builder-features-icon-manager)
     - [Global Import / Export](#builder-features-global-import-export)
+    - [HTML & CSS to Bricks](#builder-features-html-css-to-bricks)
   - [Features](#builder-features)
     - [Interactions](#builder-features-interactions)
     - [Lazy Loading](#builder-features-lazy-loading)
+    - [Icon Manager](#builder-features-icon-manager)
     - [Maintenance Mode](#builder-features-maintenance-mode)
-    - [Nestable Slider: Customization via JavaScript](#builder-features-nestable-slider-instance)
     - [Media Browser](#builder-features-media-browser)
     - [Menu Builder](#builder-features-menu-builder)
+    - [Nestable Slider: Customization via JavaScript](#builder-features-nestable-slider-instance)
     - [Password Protection](#builder-features-password-protection)
     - [Popup Builder](#builder-features-popup-builder)
-    - [Remote Components](#builder-features-remote-components)
     - [Remote Templates](#builder-features-remote-templates)
-    - [Save Form Submissions](#builder-features-save-form-submissions)
+    - [Remote Components](#builder-features-remote-components)
     - [Search Criteria](#builder-features-search-criteria)
+    - [Save Form Submissions](#builder-features-save-form-submissions)
     - [Create Your Own Sidebars](#builder-features-sidebars)
-    - [Style Manager](#builder-features-style-manager)
     - [SVG Uploads](#builder-features-svg-uploads)
+    - [Style Manager](#builder-features-style-manager)
     - [Template Library](#builder-features-template-library)
     - [Template Settings](#builder-features-template-settings)
     - [User activation](#builder-features-user-activation)
-    - [Wireframe Templates](#builder-features-wireframe-templates)
     - [Visual Grid Builder](#builder-features-visual-grid-builder)
     - [Builder Access & Capabilities](#builder-interface-builder-access)
+    - [Wireframe Templates](#builder-features-wireframe-templates)
     - [Builder Interface Customiser and Profiles](#builder-interface-builder-interface-customiser-profiles)
     - [Builder Mode (Custom)](#builder-interface-builder-mode)
     - [Command Palette](#builder-interface-command-palette)
     - [Context Menu](#builder-interface-context-menu)
     - [Drafts](#builder-interface-drafts)
-    - [Adding & Editing Elements](#builder-interface-editing-elements)
     - [Start Editing With Bricks](#builder-interface-editing-with-bricks)
-    - [Keyboard Shortcuts](#builder-interface-keyboard-shortcuts)
+    - [Adding & Editing Elements](#builder-interface-editing-elements)
     - [Explore Alternatives and Compare](#builder-interface-explore-alternatives)
     - [Global Data Revisions](#builder-interface-global-data-history)
-    - [Page Settings](#builder-interface-page-settings)
-    - [Review Links](#builder-interface-review-links)
+    - [Keyboard Shortcuts](#builder-interface-keyboard-shortcuts)
     - [Responsive Editing](#builder-interface-responsive-editing)
+    - [Page Settings](#builder-interface-page-settings)
     - [Revisions](#builder-interface-revisions)
+    - [Review Links](#builder-interface-review-links)
     - [Save & Publish](#builder-interface-save-publish)
     - [Site Versions](#builder-interface-site-versions)
-    - [Structure Panel Search and Filters](#builder-interface-structure-panel-search)
     - [Undo, Redo & History](#builder-interface-undo-redo-history)
-    - [License, updates, and your account](#builder-license-license-and-updates)
+    - [Structure Panel Search and Filters](#builder-interface-structure-panel-search)
     - [Restrict License Key Usage](#builder-license-restrict-license-key-usage)
+    - [License, updates, and your account](#builder-license-license-and-updates)
     - [Known issues](#builder-setup-known-issues)
     - [Requirements](#builder-setup-requirements)
-    - [Integration: Adobe Fonts](#builder-styling-adobe-fonts)
     - [Bricks Settings](#builder-setup-settings)
     - [Troubleshooting a Bricks Website](#builder-setup-troubleshooting)
-    - [Build a Design System in Bricks](#builder-styling-build-a-design-system)
+  - [Templates](#builder-templates)
+    - [Integration: Adobe Fonts](#builder-styling-adobe-fonts)
     - [Cascade layer](#builder-styling-cascade-layer)
-    - [CSS Grid Layout](#builder-styling-css-grid-layout)
     - [Contextual Spacing](#builder-styling-contextual-spacing)
-    - [Fluid Spacing](#builder-styling-fluid-spacing)
+    - [CSS Grid Layout](#builder-styling-css-grid-layout)
+    - [Build a Design System in Bricks](#builder-styling-build-a-design-system)
     - [Custom Fonts](#builder-styling-custom-fonts)
     - [Fluid Typography](#builder-styling-fluid-typography)
     - [Font Manager](#builder-styling-font-manager)
     - [Generate Classes](#builder-styling-generate-classes)
+    - [Fluid Spacing](#builder-styling-fluid-spacing)
     - [Global class import manager](#builder-styling-global-class-import-manager)
+    - [Global Class Manager](#builder-styling-global-class-manager)
     - [Global CSS Classes](#builder-styling-global-css-classes)
     - [Global Variables Manager](#builder-styling-global-variables-manager)
     - [Gradients & Overlays](#builder-styling-gradients-overlays)
     - [Hover Styles](#builder-styling-hover-styles)
-    - [Global Class Manager](#builder-styling-global-class-manager)
-    - [Masonry Layout](#builder-styling-masonry-layout)
     - [Understanding The Layout](#builder-styling-layout)
-    - [Scroll Snap](#builder-styling-scroll-snap)
+    - [Masonry Layout](#builder-styling-masonry-layout)
     - [Styling Element States & Parts](#builder-styling-pseudo-classes)
+    - [Scroll Snap](#builder-styling-scroll-snap)
     - [Shape Dividers](#builder-styling-shape-dividers)
     - [Theme Styles](#builder-styling-theme-styles)
-  - [Templates](#builder-templates)
-      - [Filter checkbox](#builder-elements-filter-filter-checkbox)
-      - [Filter active filters](#builder-elements-filter-filter-active-filters)
-      - [Filter datepicker](#builder-elements-filter-filter-datepicker)
-      - [Filter radio](#builder-elements-filter-filter-radio)
-      - [Filter range](#builder-elements-filter-filter-range)
-      - [Filter search](#builder-elements-filter-filter-search)
-      - [Filter Geolocation](#builder-elements-filter-filter-geolocation)
-      - [Filter select](#builder-elements-filter-filter-select)
-      - [Filter submit](#builder-elements-filter-filter-submit)
       - [Button](#builder-elements-basic-button)
       - [Heading](#builder-elements-basic-heading)
       - [Icon](#builder-elements-basic-icon)
-      - [Text basic](#builder-elements-basic-text-basic)
-      - [Text Link](#builder-elements-basic-text-link)
       - [Image](#builder-elements-basic-image)
+      - [Text Link](#builder-elements-basic-text-link)
+      - [Text basic](#builder-elements-basic-text-basic)
       - [Rich text](#builder-elements-basic-text)
       - [Video](#builder-elements-basic-video)
-      - [Accordion (nestable)](#builder-elements-general-accordion-nested)
-      - [Accordion](#builder-elements-general-accordion)
-      - [Animated typing](#builder-elements-general-animated-typing)
-      - [Alert](#builder-elements-general-alert)
-      - [Back to Top](#builder-elements-general-back-to-top)
-      - [Breadcrumbs](#builder-elements-general-breadcrumbs)
-      - [Code](#builder-elements-general-code)
-      - [Countdown](#builder-elements-general-countdown)
-      - [Counter](#builder-elements-general-counter)
-      - [Dropdown](#builder-elements-general-dropdown)
-      - [Facebook page](#builder-elements-general-facebook-page)
-      - [HTML](#builder-elements-general-html)
-      - [Icon box](#builder-elements-general-icon-box)
-      - [Form](#builder-elements-general-form)
-      - [Map Connector](#builder-elements-general-map-connector)
-      - [Map (Leaflet)](#builder-elements-general-map-leaflet)
-      - [Nav (Nestable)](#builder-elements-general-nav-nested)
-      - [Offcanvas](#builder-elements-general-offcanvas)
-      - [Pie chart](#builder-elements-general-pie-chart)
-      - [Map](#builder-elements-general-map)
-      - [Icon list](#builder-elements-general-icon-list)
-      - [Rating](#builder-elements-general-rating)
-      - [Pricing tables](#builder-elements-general-pricing-tables)
-      - [Progress bar](#builder-elements-general-progress-bar)
-      - [Slot](#builder-elements-general-slot)
-      - [Tabs (nestable)](#builder-elements-general-tabs-nested)
-      - [Tabs](#builder-elements-general-tabs)
-      - [Team members](#builder-elements-general-team-members)
-      - [Template](#builder-elements-general-template)
-      - [Testimonials](#builder-elements-general-testimonials)
-      - [Toggle - Mode](#builder-elements-general-toggle-mode)
-      - [Toggle](#builder-elements-general-toggle)
+      - [Filter active filters](#builder-elements-filter-filter-active-filters)
+      - [Filter checkbox](#builder-elements-filter-filter-checkbox)
+      - [Filter datepicker](#builder-elements-filter-filter-datepicker)
+      - [Filter radio](#builder-elements-filter-filter-radio)
+      - [Filter Geolocation](#builder-elements-filter-filter-geolocation)
+      - [Filter range](#builder-elements-filter-filter-range)
+      - [Filter search](#builder-elements-filter-filter-search)
+      - [Filter select](#builder-elements-filter-filter-select)
+      - [Filter submit](#builder-elements-filter-filter-submit)
       - [Block](#builder-elements-layout-block)
       - [Container](#builder-elements-layout-container)
       - [Div](#builder-elements-layout-div)
@@ -165,57 +133,89 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Image gallery](#builder-elements-media-image-gallery)
       - [Instagram feed](#builder-elements-media-instagram-feed)
       - [Logo](#builder-elements-media-logo)
-      - [Lottie](#builder-elements-media-lottie)
       - [Slider (nestable)](#builder-elements-media-slider-nested)
       - [Slider](#builder-elements-media-slider)
-      - [Query results summary](#builder-elements-query-query-results-summary)
-      - [Author](#builder-elements-single-author)
+      - [Lottie](#builder-elements-media-lottie)
       - [SVG](#builder-elements-media-svg)
-      - [Comments](#builder-elements-single-comments)
-      - [Excerpt](#builder-elements-single-excerpt)
-      - [Meta data](#builder-elements-single-meta-data)
-      - [Post content](#builder-elements-single-post-content)
-      - [Post navigation](#builder-elements-single-post-navigation)
-      - [Post reading progress bar](#builder-elements-single-post-reading-progress-bar)
-      - [Post reading time](#builder-elements-single-post-reading-time)
-      - [Post table of contents](#builder-elements-single-post-toc)
-      - [Post title](#builder-elements-single-post-title)
-      - [Related posts](#builder-elements-single-related-posts)
-      - [Social sharing](#builder-elements-single-social-sharing)
-      - [Taxonomy](#builder-elements-single-taxonomy)
+      - [Accordion (nestable)](#builder-elements-general-accordion-nested)
+      - [Accordion](#builder-elements-general-accordion)
+      - [Animated typing](#builder-elements-general-animated-typing)
+      - [Alert](#builder-elements-general-alert)
+      - [Back to Top](#builder-elements-general-back-to-top)
+      - [Breadcrumbs](#builder-elements-general-breadcrumbs)
+      - [Code](#builder-elements-general-code)
+      - [Counter](#builder-elements-general-counter)
+      - [Countdown](#builder-elements-general-countdown)
+      - [Dropdown](#builder-elements-general-dropdown)
+      - [Facebook page](#builder-elements-general-facebook-page)
+      - [Form](#builder-elements-general-form)
+      - [HTML](#builder-elements-general-html)
+      - [Icon box](#builder-elements-general-icon-box)
+      - [Icon list](#builder-elements-general-icon-list)
+      - [Map Connector](#builder-elements-general-map-connector)
+      - [Map (Leaflet)](#builder-elements-general-map-leaflet)
+      - [Offcanvas](#builder-elements-general-offcanvas)
+      - [Map](#builder-elements-general-map)
+      - [Nav (Nestable)](#builder-elements-general-nav-nested)
+      - [Pie chart](#builder-elements-general-pie-chart)
+      - [Pricing tables](#builder-elements-general-pricing-tables)
+      - [Progress bar](#builder-elements-general-progress-bar)
+      - [Rating](#builder-elements-general-rating)
+      - [Slot](#builder-elements-general-slot)
+      - [Tabs (nestable)](#builder-elements-general-tabs-nested)
+      - [Tabs](#builder-elements-general-tabs)
+      - [Team members](#builder-elements-general-team-members)
+      - [Template](#builder-elements-general-template)
+      - [Testimonials](#builder-elements-general-testimonials)
+      - [Toggle - Mode](#builder-elements-general-toggle-mode)
+      - [Toggle](#builder-elements-general-toggle)
       - [Add to cart](#builder-elements-product-product-add-to-cart)
-      - [Product content](#builder-elements-product-product-content)
       - [Product additional information](#builder-elements-product-product-additional-information)
+      - [Product content](#builder-elements-product-product-content)
       - [Product gallery](#builder-elements-product-product-gallery)
-      - [Product price](#builder-elements-product-product-price)
       - [Product meta](#builder-elements-product-product-meta)
-      - [Related products](#builder-elements-product-product-related)
       - [Product rating](#builder-elements-product-product-rating)
+      - [Product price](#builder-elements-product-product-price)
+      - [Related products](#builder-elements-product-product-related)
       - [Product reviews](#builder-elements-product-product-reviews)
       - [Product short description](#builder-elements-product-product-short-description)
       - [Product stock](#builder-elements-product-product-stock)
       - [Product tabs](#builder-elements-product-product-tabs)
       - [Product title](#builder-elements-product-product-title)
       - [Product up/cross-sells](#builder-elements-product-product-upsells)
+      - [Query results summary](#builder-elements-query-query-results-summary)
+      - [Author](#builder-elements-single-author)
+      - [Meta data](#builder-elements-single-meta-data)
+      - [Comments](#builder-elements-single-comments)
+      - [Excerpt](#builder-elements-single-excerpt)
+      - [Post navigation](#builder-elements-single-post-navigation)
+      - [Post reading progress bar](#builder-elements-single-post-reading-progress-bar)
+      - [Post content](#builder-elements-single-post-content)
+      - [Post reading time](#builder-elements-single-post-reading-time)
+      - [Post title](#builder-elements-single-post-title)
+      - [Related posts](#builder-elements-single-related-posts)
+      - [Post table of contents](#builder-elements-single-post-toc)
+      - [Taxonomy](#builder-elements-single-taxonomy)
+      - [Social sharing](#builder-elements-single-social-sharing)
       - [Pagination](#builder-elements-wordpress-pagination)
-      - [Posts](#builder-elements-wordpress-posts)
-      - [Shortcode](#builder-elements-wordpress-shortcode)
-      - [Nav menu](#builder-elements-wordpress-nav-menu)
       - [Search](#builder-elements-wordpress-search)
+      - [Posts](#builder-elements-wordpress-posts)
+      - [Nav menu](#builder-elements-wordpress-nav-menu)
+      - [Shortcode](#builder-elements-wordpress-shortcode)
       - [Sidebar](#builder-elements-wordpress-sidebar)
       - [WordPress](#builder-elements-wordpress-wordpress)
       - [Account - Add payment method](#builder-elements-woocommerce-account-add-payment-method)
       - [Account - Addresses](#builder-elements-woocommerce-account-addresses)
+      - [Account - Downloads](#builder-elements-woocommerce-account-downloads)
       - [Account - Edit account](#builder-elements-woocommerce-account-form-edit-account)
       - [Account - Edit address](#builder-elements-woocommerce-account-form-edit-address)
-      - [Account - Downloads](#builder-elements-woocommerce-account-downloads)
       - [Account - Login form](#builder-elements-woocommerce-account-form-login)
       - [Account - Lost password](#builder-elements-woocommerce-account-form-lost-password)
       - [Account - Register form](#builder-elements-woocommerce-account-form-register)
       - [Account - Reset password](#builder-elements-woocommerce-account-form-reset-password)
       - [Account - Orders](#builder-elements-woocommerce-account-orders)
-      - [Account - Page v2](#builder-elements-woocommerce-account-page-v2)
       - [Account - Page](#builder-elements-woocommerce-account-page)
+      - [Account - Page v2](#builder-elements-woocommerce-account-page-v2)
       - [Account - View order](#builder-elements-woocommerce-account-view-order)
       - [Account - Payment methods](#builder-elements-woocommerce-account-payment-methods)
       - [WooCommerce Breadcrumbs](#builder-elements-woocommerce-breadcrumbs)
@@ -223,23 +223,23 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Cart coupon](#builder-elements-woocommerce-cart-coupon)
       - [Cart items](#builder-elements-woocommerce-cart-items)
       - [Cart v2](#builder-elements-woocommerce-cart-v2)
-      - [Checkout login](#builder-elements-woocommerce-checkout-login)
       - [Checkout coupon](#builder-elements-woocommerce-checkout-coupon)
-      - [Checkout order payment](#builder-elements-woocommerce-checkout-order-payment)
-      - [Checkout order review](#builder-elements-woocommerce-checkout-order-review)
       - [Checkout customer details](#builder-elements-woocommerce-checkout-customer-details)
+      - [Checkout order payment](#builder-elements-woocommerce-checkout-order-payment)
+      - [Checkout login](#builder-elements-woocommerce-checkout-login)
+      - [Checkout order review](#builder-elements-woocommerce-checkout-order-review)
       - [Checkout order table](#builder-elements-woocommerce-checkout-order-table)
       - [Checkout thank you](#builder-elements-woocommerce-checkout-thankyou)
-      - [Dynamic fragment](#builder-elements-woocommerce-dynamic-fragment)
       - [Checkout v2](#builder-elements-woocommerce-checkout-v2)
+      - [Dynamic fragment](#builder-elements-woocommerce-dynamic-fragment)
       - [Mini cart](#builder-elements-woocommerce-mini-cart)
       - [Notice](#builder-elements-woocommerce-notice)
       - [Products archive description](#builder-elements-woocommerce-products-archive-description)
+      - [Products filter](#builder-elements-woocommerce-products-filter)
       - [Products orderby](#builder-elements-woocommerce-products-orderby)
       - [Products pagination](#builder-elements-woocommerce-products-pagination)
       - [Products total results](#builder-elements-woocommerce-products-total-results)
       - [Products](#builder-elements-woocommerce-products)
-      - [Products filter](#builder-elements-woocommerce-products-filter)
       - [WooCommerce Template Hook](#builder-elements-woocommerce-template-hook)
 
 ---
@@ -266,175 +266,903 @@ The Builder section covers the main Bricks workflow: configuring the builder, wo
 
 ---
 
-<a id="builder-elements"></a>
+<a id="builder-dynamic-content-global-filters-filter-manager"></a>
 
-# Elements
+# Global Filters & Filter Manager
 
-Source: https://academy.bricksbuilder.io/builder/elements/
+Source: https://academy.bricksbuilder.io/builder/dynamic-content/global-filters-filter-manager/
 
-*Browse the built-in Bricks elements across layout, content, WordPress, WooCommerce, media, filters, and query-related use cases.*
+*Reuse query filter settings across elements, synchronize desktop and mobile filters, and manage global filters in Bricks.*
 
-These are the elements that Bricks comes with:
+Starting with **Bricks 2.5**, Global Filters let several filter elements share one saved configuration. Use them for desktop sidebar and mobile Offcanvas filters that should filter the same listing and show the same selections.
 
-## Layout
+The **Filter manager** creates, edits, organizes, imports, and exports global filters. Each linked element keeps its own **Target query**, styling, and presentation.
 
-- [Container](https://academy.bricksbuilder.io/builder/elements/layout/container/)
-- [Block](https://academy.bricksbuilder.io/builder/elements/layout/block/)
-- [Section](https://academy.bricksbuilder.io/builder/elements/layout/section/)
-- [Div](https://academy.bricksbuilder.io/builder/elements/layout/div/)
-- [Divider](https://academy.bricksbuilder.io/builder/elements/layout/divider/)
-- [List](https://academy.bricksbuilder.io/builder/elements/layout/list/)
+Enable [Query Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#enable) before setting up filter elements. Creating and editing global filters requires the **Access filter manager** [builder permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#general).
 
-## Basic
+## How Global Filters Work {#behavior}
 
-- [Heading](https://academy.bricksbuilder.io/builder/elements/basic/heading/)
-- [Text Basic](https://academy.bricksbuilder.io/builder/elements/basic/text-basic/)
-- [Rich Text](https://academy.bricksbuilder.io/builder/elements/basic/text/)
-- [Text Link](https://academy.bricksbuilder.io/builder/elements/basic/text-link/)
-- [Button](https://academy.bricksbuilder.io/builder/elements/basic/button/)
-- [Icon](https://academy.bricksbuilder.io/builder/elements/basic/icon/)
-- [Image](https://academy.bricksbuilder.io/builder/elements/basic/image/)
-- [Video](https://academy.bricksbuilder.io/builder/elements/basic/video/)
+A global filter stores shared behavior, such as the source, taxonomy, comparison, URL parameter, and when to apply the filter. An element links to that configuration through its **Global filter** control.
 
-## General
+| Setup | Behavior |
+| --- | --- |
+| Two elements use the same global filter and target the same query | Selections synchronize, and Bricks applies the filter once to that query. |
+| Two elements use the same global filter and target different queries | Settings are shared. Each query keeps its own selections and results. |
+| Two elements have matching settings but no shared global filter | They remain independent filters. Matching URL parameter names do not link them. |
 
-- [Icon Box](https://academy.bricksbuilder.io/builder/elements/general/icon-box/)
-- [Icon List](https://academy.bricksbuilder.io/builder/elements/general/icon-list/)
-- [Accordion](https://academy.bricksbuilder.io/builder/elements/general/accordion/)
-- [Accordion (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/accordion-nested/)
-- [Tabs](https://academy.bricksbuilder.io/builder/elements/general/tabs/)
-- [Tabs (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/tabs-nested/)
-- [Form](https://academy.bricksbuilder.io/builder/elements/general/form/)
-- [Map](https://academy.bricksbuilder.io/builder/elements/general/map/)
-- [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/)
-- [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/)
-- [Alert](https://academy.bricksbuilder.io/builder/elements/general/alert/)
-- [Animated Typing](https://academy.bricksbuilder.io/builder/elements/general/animated-typing/)
-- [Breadcrumbs](https://academy.bricksbuilder.io/builder/elements/general/breadcrumbs/)
-- [Code](https://academy.bricksbuilder.io/builder/elements/general/code/)
-- [HTML](https://academy.bricksbuilder.io/builder/elements/general/html/)
-- [Countdown](https://academy.bricksbuilder.io/builder/elements/general/countdown/)
-- [Counter](https://academy.bricksbuilder.io/builder/elements/general/counter/)
-- [Pricing Tables](https://academy.bricksbuilder.io/builder/elements/general/pricing-tables/)
-- [Progress Bar](https://academy.bricksbuilder.io/builder/elements/general/progress-bar/)
-- [Rating](https://academy.bricksbuilder.io/builder/elements/general/rating/)
-- [Pie Chart](https://academy.bricksbuilder.io/builder/elements/general/pie-chart/)
-- [Team Members](https://academy.bricksbuilder.io/builder/elements/general/team-members/)
-- [Testimonials](https://academy.bricksbuilder.io/builder/elements/general/testimonials/)
-- [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/)
-- [Dropdown](https://academy.bricksbuilder.io/builder/elements/general/dropdown/)
-- [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/)
-- [Toggle](https://academy.bricksbuilder.io/builder/elements/general/toggle/)
-- [Toggle - Mode](https://academy.bricksbuilder.io/builder/elements/general/toggle-mode/)
-- [Back to Top](https://academy.bricksbuilder.io/builder/elements/general/back-to-top/)
-- [Template](https://academy.bricksbuilder.io/builder/elements/general/template/)
-- [Slot](https://academy.bricksbuilder.io/builder/elements/general/slot/)
-- [Facebook Page](https://academy.bricksbuilder.io/builder/elements/general/facebook-page/)
+Global filters are specific to an element type. A Checkbox global filter can be selected by other Checkbox elements, but not by Radio or Select elements.
 
-## Media
+Supported types are Checkbox, Radio, Select, Range, Search, Datepicker, Geolocation, Submit/Reset, and Active Filters. Pagination is configured separately through its own [Query setting](https://academy.bricksbuilder.io/builder/elements/wordpress/pagination/).
 
-- [Image Gallery](https://academy.bricksbuilder.io/builder/elements/media/image-gallery/)
-- [Instagram feed](https://academy.bricksbuilder.io/builder/elements/media/instagram-feed/)
-- [Audio](https://academy.bricksbuilder.io/builder/elements/media/audio/)
-- [Carousel](https://academy.bricksbuilder.io/builder/elements/media/carousel/)
-- [Logo](https://academy.bricksbuilder.io/builder/elements/media/logo/)
-- [Slider](https://academy.bricksbuilder.io/builder/elements/media/slider/)
-- [Slider (Nestable)](https://academy.bricksbuilder.io/builder/elements/media/slider-nested/)
-- [SVG](https://academy.bricksbuilder.io/builder/elements/media/svg/)
+Global Filters do not require a [Global Query](https://academy.bricksbuilder.io/builder/dynamic-content/global-queries-query-manager/). A Global Query shares a loop's query settings. A Global Filter shares a filter's settings. Each filter element still targets the particular loop it should control.
 
-## WordPress
+## Create From an Existing Filter {#create-from-element}
 
-- [WordPress](https://academy.bricksbuilder.io/builder/elements/wordpress/wordpress/)
-- [Posts](https://academy.bricksbuilder.io/builder/elements/wordpress/posts/)
-- [Pagination](https://academy.bricksbuilder.io/builder/elements/wordpress/pagination/)
-- [Nav Menu](https://academy.bricksbuilder.io/builder/elements/wordpress/nav-menu/)
-- [Sidebar](https://academy.bricksbuilder.io/builder/elements/wordpress/sidebar/)
-- [Search](https://academy.bricksbuilder.io/builder/elements/wordpress/search/)
-- [Shortcode](https://academy.bricksbuilder.io/builder/elements/wordpress/shortcode/)
+1. Select a configured filter element in the builder.
+2. Click the save icon beside **Global filter** to open **Create global filter**.
+3. Enter a name, such as "Product categories".
+4. Optionally add a description and category.
+5. Click **Create**.
+6. Save the builder.
 
-## Single
+Bricks moves the supported shared settings into the global filter and links the element to it. The element keeps its target query and presentation settings.
 
-- [Post Title](https://academy.bricksbuilder.io/builder/elements/single/post-title/)
-- [Excerpt](https://academy.bricksbuilder.io/builder/elements/single/excerpt/)
-- [Meta Data](https://academy.bricksbuilder.io/builder/elements/single/meta-data/)
-- [Post Content](https://academy.bricksbuilder.io/builder/elements/single/post-content/)
-- [Social Sharing](https://academy.bricksbuilder.io/builder/elements/single/social-sharing/)
-- [Related Posts](https://academy.bricksbuilder.io/builder/elements/single/related-posts/)
-- [Author](https://academy.bricksbuilder.io/builder/elements/single/author/)
-- [Comments](https://academy.bricksbuilder.io/builder/elements/single/comments/)
-- [Taxonomy](https://academy.bricksbuilder.io/builder/elements/single/taxonomy/)
-- [Post Navigation](https://academy.bricksbuilder.io/builder/elements/single/post-navigation/)
-- [Post Reading Progress Bar](https://academy.bricksbuilder.io/builder/elements/single/post-reading-progress-bar/)
-- [Post Reading Time](https://academy.bricksbuilder.io/builder/elements/single/post-reading-time/)
-- [Post Table of Contents](https://academy.bricksbuilder.io/builder/elements/single/post-toc/)
+<div className="screenshot screenshot--control-panel">
 
-## Query
+![Create a global filter from a Checkbox element using the Name, Description, and Category fields.](https://academy.bricksbuilder.io/assets/global-filter-create-popover.webp)
 
-- [Query Results Summary](https://academy.bricksbuilder.io/builder/elements/query/query-results-summary/)
+</div>
 
-## Filter
+## Create in Filter Manager {#create-in-manager}
 
-- [Filter Active Filters](https://academy.bricksbuilder.io/builder/elements/filter/filter-active-filters/)
-- [Filter Checkbox](https://academy.bricksbuilder.io/builder/elements/filter/filter-checkbox/)
-- [Filter Datepicker](https://academy.bricksbuilder.io/builder/elements/filter/filter-datepicker/)
-- [Filter Radio](https://academy.bricksbuilder.io/builder/elements/filter/filter-radio/)
-- [Filter Range](https://academy.bricksbuilder.io/builder/elements/filter/filter-range/)
-- [Filter Search](https://academy.bricksbuilder.io/builder/elements/filter/filter-search/)
-- [Filter Select](https://academy.bricksbuilder.io/builder/elements/filter/filter-select/)
-- [Filter Submit](https://academy.bricksbuilder.io/builder/elements/filter/filter-submit/)
+Open **Browser** from the builder toolbar and select **Filter manager**. The settings icon beside an element's **Global filter** control opens the manager directly.
 
-## WooCommerce
+1. Enter a name in the new-filter field below the filter list.
+2. Click the save icon or press Enter.
+3. In the editor, choose the **Type**. New filters start as Checkbox filters.
+4. Set the source and other shared behavior.
+5. Optionally assign a category and description.
+6. Save the builder.
 
-- [WooCommerce Breadcrumbs](https://academy.bricksbuilder.io/builder/elements/woocommerce/breadcrumbs/)
-- [Mini Cart](https://academy.bricksbuilder.io/builder/elements/woocommerce/mini-cart/)
-- [Notice](https://academy.bricksbuilder.io/builder/elements/woocommerce/notice/)
-- [Template Hook](https://academy.bricksbuilder.io/builder/elements/woocommerce/template-hook/)
-- [Products](https://academy.bricksbuilder.io/builder/elements/woocommerce/products/)
-- [Products Pagination](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-pagination/)
-- [Products Orderby](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-orderby/)
-- [Products Total Results](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-total-results/)
-- [Products Filter](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-filter/)
-- [Products Archive Description](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-archive-description/)
-- [Cart Items](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-items/)
-- [Cart Coupon](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-coupon/)
-- [Cart Collaterals](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-collaterals/)
-- [Checkout Login](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-login/)
-- [Checkout Coupon](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-coupon/)
-- [Checkout Customer Details](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-customer-details/)
-- [Checkout Order Review](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-review/)
-- [Checkout Order Payment](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-payment/)
-- [Checkout Order Table](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-table/)
-- [Checkout Thankyou](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-thankyou/)
-- [Account Page](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page/)
-- [Account Orders](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-orders/)
-- [Account Downloads](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-downloads/)
-- [Account Addresses](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-addresses/)
-- [Account Payment Methods](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-payment-methods/)
-- [Account Add Payment Method](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-add-payment-method/)
-- [Account View Order](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-view-order/)
-- [Account Form Login](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-login/)
-- [Account Form Register](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-register/)
-- [Account Form Lost Password](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-lost-password/)
-- [Account Form Reset Password](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-reset-password/)
-- [Account Form Edit Account](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-edit-account/)
-- [Account Form Edit Address](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-edit-address/)
+Creating a global filter in the manager does not add an element to the page. Add a matching filter element and select the saved global filter to use it.
 
-## Product
+![Filter manager with Product categories selected, organized under Products, and configured as a Checkbox filter using the product category taxonomy.](https://academy.bricksbuilder.io/assets/global-filter-manager-editor.webp)
 
-- [Product Title](https://academy.bricksbuilder.io/builder/elements/product/product-title/)
-- [Product Gallery](https://academy.bricksbuilder.io/builder/elements/product/product-gallery/)
-- [Product Short Description](https://academy.bricksbuilder.io/builder/elements/product/product-short-description/)
-- [Product Price](https://academy.bricksbuilder.io/builder/elements/product/product-price/)
-- [Product Stock](https://academy.bricksbuilder.io/builder/elements/product/product-stock/)
-- [Product Meta](https://academy.bricksbuilder.io/builder/elements/product/product-meta/)
-- [Product Rating](https://academy.bricksbuilder.io/builder/elements/product/product-rating/)
-- [Product Content](https://academy.bricksbuilder.io/builder/elements/product/product-content/)
-- [Add to Cart](https://academy.bricksbuilder.io/builder/elements/product/product-add-to-cart/)
-- [Related Products](https://academy.bricksbuilder.io/builder/elements/product/product-related/)
-- [Product Additional Information](https://academy.bricksbuilder.io/builder/elements/product/product-additional-information/)
-- [Product Tabs](https://academy.bricksbuilder.io/builder/elements/product/product-tabs/)
-- [Product Reviews](https://academy.bricksbuilder.io/builder/elements/product/product-reviews/)
-- [Product Up/Cross-sells](https://academy.bricksbuilder.io/builder/elements/product/product-upsells/)
+## Link and Edit Filter Elements {#link-and-edit}
+
+Select a filter element, choose a compatible entry under **Global filter**, and set **Target query** for that element. The dropdown only lists global filters of the same element type.
+
+On a linked element, settings marked with a globe icon belong to the global filter. Editing them updates the shared configuration for every linked element, including elements on other pages. Use the edit icon beside **Global filter** to open that configuration in Filter manager.
+
+| Shared settings | Settings kept on each element |
+| --- | --- |
+| Source, field mapping, comparison, taxonomy restrictions and ordering | Target query |
+| Hierarchical display, Auto toggle child terms, and Count: Include children | Expand/collapse controls, initial expansion, icons, and indentation |
+| Filter, sort, or results-per-page action and its options | Styling, classes, layout, and button-style display |
+| URL parameter and Apply on | Labels, placeholders, icons, and accessibility group labels |
+| Search criteria, debounce, minimum characters, and Enter behavior | Show more/less limits and presentation |
+| Range and date behavior, including Datepicker's End date meta key | Choices dropdown/search presentation |
+| Default values, range/date endpoints, and Geolocation default location | Geolocation map connection and appearance |
+| Reset exclusions and active-filter prefix, suffix, and title | The element's current selection, scoped to its target query |
+
+The available settings depend on the filter type. The globe icon identifies shared controls on the selected element.
+
+[Default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) belong to the global filter. Linked copies targeting the same query start with one shared selection. Copies targeting different queries resolve their defaults independently in the page context. Clearing a shared default leaves linked elements without that default; an older local default is not used instead.
+
+For a [Datepicker with separate start and end fields](https://academy.bricksbuilder.io/builder/elements/filter/filter-datepicker/#separate-date-fields), the provider, field type, and both field selections belong to the global filter. Native metadata and supported ACF, Meta Box, and JetEngine date fields work on posts, terms, and users. Linked elements share those settings and one index. Source, provider, or field-type changes clear the retained end field; select a compatible replacement. If you link an element to a global filter without an **End date meta key**, it uses one-field behavior. An older local end key is not used, including after unlinking.
+
+For a [hierarchical Checkbox filter](https://academy.bricksbuilder.io/builder/elements/filter/filter-checkbox/#collapsible-hierarchy), linked desktop and mobile copies share selections while keeping their own expanded branches and Show more/less state. For example, enable **Show expanded** on the desktop copy and leave it off on the mobile copy. **Count: Include children** uses the shared index. Edit it on the global filter to update every linked copy. See [taxonomy child counts](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#taxonomy-child-counts) for an example.
+
+When several elements in the current editing context use the same global filter, **Linked filter elements** lists them below the control. Click an entry to select it. Matching rows are highlighted in Structure. This list does not show every use across the site.
+
+<div className="screenshot screenshot--control-panel">
+
+![A Checkbox element linked to Product categories, with Desktop categories and Mobile categories listed as linked elements and globe icons beside shared settings.](https://academy.bricksbuilder.io/assets/global-filter-linked-controls.webp)
+
+</div>
+
+## Example: Desktop and Mobile Product Filters {#desktop-mobile}
+
+1. Create a product Query Loop and a Checkbox filter that targets it.
+2. Set the Checkbox source to **Taxonomy** and choose the product category taxonomy.
+3. Create a global filter from this element named "Product categories".
+4. Add a second Checkbox filter inside an Offcanvas.
+5. Select "Product categories" under **Global filter** and target the same product query.
+6. Style the sidebar and Offcanvas copies separately, then save the builder.
+
+Selecting a category in either copy updates the other copy. Both control one category selection for the product query. Test the selection after an AJAX update and after reloading a filtered URL.
+
+**Apply on** is shared. If it is set to **Submit**, both copies wait for a Submit button targeting that query. A desktop copy using Input and a mobile copy using Submit cannot share one global filter configuration.
+
+## URL Parameters and Separate Queries {#url-parameters}
+
+For one target query, the default parameter uses the global filter ID:
+
+```text
+?brx_glob01=shirts
+```
+
+A custom **URL parameter**, such as `product_category`, uses that name instead. Duplicate controls for one query and reuse on separate pages retain this format.
+
+When the same global filter targets multiple URL-enabled queries on one page, Bricks adds each target query ID to keep their selections separate:
+
+```text
+?brx_glob01_querya=shirts&brx_glob01_queryb=shoes
+```
+
+With a custom parameter:
+
+```text
+?product_category_querya=shirts&product_category_queryb=shoes
+```
+
+These IDs are examples. Component queries use their rendered instance IDs. Array-valued filters retain the `[]` URL format.
+
+Bricks derives the suffixes automatically. Reloads, resets, active-filter removal, submit/search redirects, and browser back/forward use the same query ownership. Existing unscoped links remain supported; an explicit query-scoped value takes precedence for that query.
+
+## Unlink, Delete, or Change Type {#unlink-delete}
+
+Clear **Global filter** on an element to unlink it. Bricks copies the current shared settings into that element, preserving its target query and presentation. Save the builder. Future edits on that element are independent.
+
+Bricks blocks deleting a global filter or changing its type while saved content still references it. Unlink the affected elements and save those changes first. References in saved templates, components, legacy global elements, and trashed posts can also prevent removal.
+
+The manager's linked-element list is local to the current editing context, so an empty list there does not prove the global filter is unused elsewhere.
+
+If a save reports that global filters changed since the builder loaded, preserve any work you need, reload the builder, and reapply the changes against the current configuration. Bricks rejects stale global-filter saves to prevent overwriting another saved edit.
+
+## Import and Export {#import-export}
+
+Filter manager's header exports the global filters and categories as JSON. To export only specific filters, select them and use the export icon in the filter-list toolbar. That export includes categories used by the selected filters.
+
+The manager accepts supported JSON and ZIP imports. Imported filters stay unsaved until you save the builder. An imported filter with an existing ID replaces that definition when its type matches. A same-ID filter with a different type is skipped.
+
+For a ZIP package with item selection and **Keep existing** or **Replace** conflict review, use [Global Import / Export](https://academy.bricksbuilder.io/builder/features/global-import-export/). Global filters appear as **Filters**. This import applies selected changes through the bundle importer.
+
+Global filter definitions can move between sites. Elements that still link to a global filter cannot be transferred through cross-site clipboard or template/component imports. Unlink the elements on the source site and save before copying or exporting them. After import, select the destination site's global filter on each matching element and check its target query. Same-site clipboard reuse can retain the link.
+
+Check that the destination has the required taxonomies, custom fields, and plugin data. Importing a definition does not create that content model or transfer generated filter indexes.
+
+## Indexing {#indexing}
+
+Indexable global filters share one index owned by the global filter ID. Adding another linked element does not create a second copy of that index. Counts still reflect each element's target query.
+
+Checkbox, Datepicker, Radio, Select, and Range global filters using the **Filter** action can own value indexes. Search, Submit/Reset, Active Filters, sorting, and results-per-page behavior do not generate their own value indexes.
+
+Source and behavior changes can queue indexing work. Renaming a global filter, changing its category, or editing only its default selections does not rebuild its index. Default-only edits preserve existing index data and indexing progress. Use the existing [indexing tools](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-index) to regenerate indexes or continue pending jobs.
+
+## Permissions and Compatibility {#compatibility}
+
+- **Access filter manager** controls creation, shared-setting edits, organization, deletion, and definition import/export. Users without it can select an existing compatible global filter and edit local settings.
+- Existing unlinked filter elements stay independent. Bricks does not automatically convert them into global filters.
+- Query Filter elements still cannot be placed inside components. Filters outside a component can target its query loops, including supported slot queries. Select the actual rendered loop instance as the target.
+- WPML and Polylang do not register global filter settings as translatable strings. Use separate definitions for languages that need different shared labels, values, or term restrictions, and link translated elements to the matching definition.
+- On multisite, definitions and categories follow their respective main-site sharing settings. Generated indexes remain separate for each site's content. Shared definition changes synchronize index ownership on each site's next applicable request, rather than immediately rebuilding every site's index.
+
+---
+
+<a id="builder-dynamic-content-global-queries-query-manager"></a>
+
+# Global Queries & Query Manager
+
+Source: https://academy.bricksbuilder.io/builder/dynamic-content/global-queries-query-manager/
+
+*Create, manage, reuse, import, and export global query definitions in Bricks.*
+
+https://youtu.be/b4nGPJIE5rE
+
+Starting with **Bricks 2.1**, Global Queries let you save a Query Loop configuration once and reuse it across your site. The Query Manager is the builder interface for creating, editing, organizing, importing, and exporting those reusable queries.
+
+Use a Global Query when several loops should use the same query logic:
+
+- "Latest news" cards used on multiple landing pages
+- A consistent product carousel query
+- A reusable team-member query
+- A directory listing query with specific roles, ordering, and pagination
+- A complex PHP Query Editor setup that should stay centralized
+- A shared API query configuration
+
+Global Queries are not required for ordinary one-off loops. Use a local query when the query only belongs to one element.
+
+## Local Query vs Global Query {#local-vs-global}
+
+A **local query** stores all query settings directly on the loop element.
+
+A **global query** stores the full query settings in the site's global Bricks data. The loop element stores only a reference to the global query ID.
+
+When Bricks renders a loop that references a global query, it resolves the global query first and then runs the resolved settings as if they were the loop's query settings.
+
+That means:
+
+- Editing a global query updates every loop that references it.
+- Disconnecting a global query copies its current settings into the local loop.
+- Deleting or missing global query data leaves referencing loops without the saved global settings.
+- Global query settings can include regular query controls, API query settings, and PHP Query Editor settings.
+
+## Create A Global Query From A Loop {#create-from-loop}
+
+<span id="create"></span>
+
+1. Select a supported loop element, such as a Container or Block.
+2. Enable **Query Loop**.
+3. Configure the query as a local query.
+4. In the Query control, click the **Create Global Query** icon.
+5. Enter a name.
+6. Optionally enter a description and category.
+7. Create the query.
+
+![](https://academy.bricksbuilder.io/assets/bricks-global-query-save-button.png)
+
+After creating the global query, Bricks assigns the new global query ID to the loop. The loop now references the global query instead of storing the full local settings.
+
+Use clear names. "Latest Three Properties" is better than "Query 1".
+
+## Create A Global Query In Query Manager {#create-in-manager}
+
+<span id="query-manager"></span>
+
+You can also create a global query directly in Query Manager.
+
+Open Query Manager from:
+
+- Toolbar: **Manage > Query Manager**
+- Command Palette: **Manage Queries**
+- Query control: globe/gear controls
+
+![](https://academy.bricksbuilder.io/assets/bricks-query-manager-scaled.png)
+
+In Query Manager:
+
+1. Create a new query.
+2. Select the query.
+3. Enter a name, category, and description.
+4. Configure the query settings.
+5. Save the builder.
+
+The query is available to any loop that can use Global Queries.
+
+## Use A Global Query {#use}
+
+1. Select a loop element.
+2. Enable **Query Loop**.
+3. Open the Query control.
+4. Click the globe/select control.
+5. Choose a global query.
+
+If no global queries exist, the globe selection control is not shown.
+
+After selection, the loop stores the global query ID. The query settings are read from the global query when the builder renders and when the frontend renders.
+
+## Edit A Global Query {#edit}
+
+You can edit a global query in two places:
+
+- Query Manager
+- The Query control on a loop that references the global query
+
+When editing a global query inline, Bricks indicates that you are editing a shared query. Changes are global. They affect every loop that references that query ID.
+
+Use inline editing for small, obvious adjustments. Use Query Manager when you need to compare names, categories, descriptions, imports, exports, or several saved queries.
+
+## Disconnect A Global Query {#disconnect}
+
+Disconnect converts a global query reference back into a local query.
+
+When you disconnect:
+
+1. Bricks finds the active global query.
+2. It copies the global query settings into the current loop.
+3. It removes the global query ID from the loop.
+4. Future edits on this loop no longer affect the original global query.
+
+Use Disconnect when one instance needs to become a variation. For example, if five pages use "Latest Three Posts" but one page should show six posts, disconnect that one loop first.
+
+## Query Manager Organization {#organization}
+
+Global queries can have:
+
+- **Name**: Required for identifying the query.
+- **Description**: Optional context for teams.
+- **Category**: Optional grouping.
+- **Settings**: The query configuration itself.
+
+Categories help on larger sites where global queries are used for several areas such as blog, products, events, and members.
+
+Avoid creating too many near-duplicates. If two queries differ only by Posts Per Page, decide whether that difference should be local or whether the shared query should be renamed to match its real purpose.
+
+## Import And Export {#import-export}
+
+Query Manager can export selected global queries as JSON.
+
+Exported data includes:
+
+- Selected queries
+- Categories used by those selected queries
+
+Importing adds missing queries and categories to the current site. If an imported query already exists by ID, Bricks treats it as an existing query instead of blindly duplicating it.
+
+Use import/export for:
+
+- Moving reusable query definitions between sites
+- Sharing a starter query library across client projects
+- Backing up global query definitions before major edits
+
+After importing, open each query and verify post types, taxonomies, meta keys, API endpoints, and any dynamic-data assumptions. A query that is valid on one site can still return nothing on another site if the data model differs.
+
+## Permissions {#permissions}
+
+Access to Query Manager is controlled by the builder permission **Access query manager**.
+
+Users without this permission cannot create, edit, disconnect, or manage global queries through the Query Manager controls. They can still select an existing global query when global queries are available. This matters for teams because changing a global query can affect many pages at once.
+
+Give this permission only to users who understand the site-wide effect of shared query edits.
+
+## Multisite Storage {#multisite}
+
+On multisite installations, Bricks can read Global Queries from the main site when the multisite configuration is set to use main-site global queries. Global Query categories have their own main-site configuration.
+
+The normal builder save path stores query and category changes on the current site. If a multisite query appears missing, unexpectedly shared, or unexpectedly local, check both the main-site query configuration and where the latest save was made.
+
+## Global Queries And PHP Query Editor {#query-editor}
+
+A Global Query can include Query Editor PHP.
+
+Important behavior:
+
+- Code execution must be enabled for PHP query editor code to run.
+- Query Editor code is signed.
+- Missing or invalid signatures prevent the code from running.
+- Code Review can include global query Query Editor code.
+- Editing Query Editor code inside a global query can affect every loop using that query.
+
+Use a Global Query for PHP editor code only when centralization is worth the blast radius. For one-off special queries, a local query can be safer.
+
+## Global Queries And API Queries {#api}
+
+Global Queries can store API query settings. This is useful when several loops should read from the same endpoint with the same response path, auth method, cache duration, and pagination settings.
+
+When editing API settings from a loop that references a global query, Bricks can update the global query settings rather than only the local loop. Treat this like any other global edit: every instance may change.
+
+API query shortcuts created in the API popup are stored in browser localStorage. They are not saved as global query data and are not shared with other users.
+
+## Global Queries And Query Filters {#query-filters}
+
+Query Filters target the loop element, not the global query definition.
+
+That means you can reuse one global query in several places and use different filter layouts around each loop. Each filter element still needs the correct target query ID for the loop instance it should control.
+
+If you change the global query's object type or base query settings, all filtered instances may be affected.
+
+Starting with Bricks 2.5, [Global Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters) share a filter's behavior across elements of the same type. They are separate from Global Queries. Two linked filters targeting the same loop synchronize selections. Reusing that filter definition on another loop shares its settings while keeping the second loop's selections independent.
+
+## Template Import And Remote Templates {#templates}
+
+Templates and imported content can include loops that reference global queries or include global query data. After importing templates, verify whether the expected global queries came with the import and whether the local site data supports them.
+
+Common checks after import:
+
+- Does the loop still reference a valid global query?
+- Does the global query use post types that exist on this site?
+- Do taxonomy and meta field names exist?
+- Does API authentication need new constants or credentials?
+- Does Query Editor code need a valid signature?
+
+## Practical Workflow {#workflow}
+
+For a reusable query:
+
+1. Build and test the query locally on one loop.
+2. Confirm the output, pagination, filters, and dynamic data.
+3. Save it as a Global Query.
+4. Name it according to its purpose.
+5. Add a description that explains where it should be used.
+6. Apply it to other loops.
+7. When editing later, check every major place where it is used.
+
+For a one-off variation:
+
+1. Apply the global query.
+2. Disconnect it.
+3. Make local changes.
+4. Rename the local wrapper/section so future editors know it is intentionally different.
+
+## Troubleshooting {#troubleshooting}
+
+### The globe icon is missing
+
+No global queries exist yet, or the current loop already references a global query. Users without **Access query manager** can select existing global queries, but cannot create, edit, disconnect, or manage them.
+
+### A loop changed on several pages
+
+The loop probably uses a Global Query. Open the Query control and check whether it references a global query ID. If only one page should change, disconnect that loop before editing.
+
+### A global query is selected but output is empty
+
+Check the global query settings, then check the local site data. Missing post types, terms, user roles, meta keys, API responses, or query editor signatures can all produce empty output.
+
+### A disconnected loop still seems linked
+
+After disconnecting, save the builder and reopen the Query control. The loop should show local query settings instead of only a global query ID.
+
+### Imported queries are not organized
+
+Imported categories are included only for selected queries that use those categories. Reassign categories in Query Manager if the current site uses a different organization.
+
+### Team members cannot edit queries
+
+Check the user's builder permissions and enable **Access query manager** only for users who should be allowed to make site-wide query changes.
+
+---
+
+<a id="builder-dynamic-content-query-data-from-apis"></a>
+
+# Query Data from APIs
+
+Source: https://academy.bricksbuilder.io/builder/dynamic-content/query-data-from-apis/
+
+*Fetch JSON data from external APIs in Bricks and render the returned array inside a Query Loop.*
+
+Starting with Bricks 2.1, the Query Loop can fetch JSON from an external API and render the returned array as loop items.
+
+https://youtu.be/84jlX9gSz7o
+
+Use an API query loop when the data does not live in WordPress:
+
+- Products from an external inventory system
+- Recipes, books, events, or jobs from a public API
+- Data from another WordPress site's REST API
+- Structured data from a custom backend
+- A spreadsheet or no-code tool that exposes JSON through an endpoint
+
+> **Note**
+>
+> API query loops are experimental. They do not support Query Filters, live search, or Bricks components.
+
+## How API Queries Work {#how-it-works}
+
+An API query loop follows this lifecycle:
+
+1. The loop element is set to Query Type **API**.
+2. You configure the API request in the API Settings popup.
+3. Bricks parses dynamic data in most API settings.
+4. Bricks builds the request URL, headers, authorization, body, and pagination parameters.
+5. Bricks checks the cache if caching is enabled.
+6. Bricks sends the request through WordPress.
+7. Bricks decodes the JSON response.
+8. Bricks extracts the configured response path.
+9. The extracted array becomes the query result.
+10. Each array item is rendered once by the loop.
+
+Only array data can be looped. If the response path resolves to an object, a string, a number, or a missing path, the loop cannot render the intended result set.
+
+## Create An API Query Loop {#create}
+
+1. Add a supported loop element such as a Container, Block, or Div.
+2. Enable **Query Loop**.
+3. Set **Type** to **API**.
+4. Click **API Settings**.
+5. Enter the API URL and request settings.
+6. Click **Fetch** in the preview panel.
+7. Set the response path so it resolves to the array you want to loop.
+8. Save the API settings.
+9. Add child elements inside the loop.
+10. Use `{query_api}` dynamic tags to render fields from each item.
+
+![](https://academy.bricksbuilder.io/assets/bricks-query-loop-type-api.png)
+
+## API Settings Popup {#settings-popup}
+
+The API Settings popup has controls on the left and a response preview on the right.
+
+![](https://academy.bricksbuilder.io/assets/bricks-query-loop-api-settings.png)
+
+Use the preview before building the design. If Bricks cannot fetch or parse the response, fix the request first.
+
+## Request Settings {#request-settings}
+
+### Name
+
+The name is an internal label for the API configuration. It is optional, but useful when a page has more than one API query.
+
+Examples:
+
+- `Books API`
+- `Events endpoint`
+- `Remote WP posts`
+
+### URL
+
+The URL is required. It must point to the endpoint that returns JSON.
+
+Example:
+
+```text
+https://example.com/wp-json/wp/v2/posts
+```
+
+Dynamic data is supported in the URL. The name and response path are not parsed as dynamic data.
+
+### HTTP Method
+
+Supported methods:
+
+- `GET`
+- `POST`
+
+Use `GET` for typical read-only API listings. Use `POST` only when the API requires a body.
+
+### Headers
+
+Bricks sends these default headers:
+
+```text
+Content-Type: application/json
+User-Agent: BricksBuilder/{CURRENT_VERSION}
+```
+
+You can add custom headers or override defaults in the Headers repeater.
+
+### URL Parameters
+
+URL parameters are appended to the endpoint query string.
+
+Example:
+
+| Key | Value |
+| --- | --- |
+| `limit` | `5` |
+| `category` | `news` |
+
+If the URL already contains query parameters, Bricks merges the existing parameters with the configured parameters.
+
+### Request Body
+
+Request Body settings appear for `POST` requests.
+
+Supported body types:
+
+- JSON
+- Form Data
+- x-www-form-urlencoded
+
+For JSON, enter the raw JSON body. For form modes, use key/value rows.
+
+Pagination parameters can also be added to the body when pagination is configured to use body location.
+
+## Authorization {#authorization}
+
+Bricks supports:
+
+- API key
+- Bearer token
+- Basic Auth
+
+API keys can be sent in either the request header or URL parameters. Bearer and Basic Auth use the `Authorization` header.
+
+For sensitive values, enable **Use PHP Constant**. Bricks then reads the secret from a PHP constant instead of storing the value in the builder.
+
+Constant names are based on the query element ID:
+
+```php
+define( 'BRX_QUERY_API_KEY_ABC123', 'your-api-key' );
+define( 'BRX_QUERY_BEARER_TOKEN_ABC123', 'your-token' );
+define( 'BRX_QUERY_BASIC_AUTH_USERNAME_ABC123', 'username' );
+define( 'BRX_QUERY_BASIC_AUTH_PASSWORD_ABC123', 'password' );
+```
+
+Replace `ABC123` with the uppercase query element ID.
+
+Use constants for production credentials. Builder-stored secrets are easier to expose through exports, screenshots, or team access.
+
+## Dynamic Data In API Settings {#dynamic-settings}
+
+Most string settings in the API configuration can use Bricks dynamic data. This includes URL, headers, parameters, body values, and auth values when they are stored directly in settings.
+
+The following are intentionally not parsed as dynamic data:
+
+- API name
+- Response path
+
+Dynamic API settings are parsed at request time using the current page context. This is useful for endpoints that depend on the current post, user, term, or URL state.
+
+Examples:
+
+```text
+https://example.com/api/events?city={acf_city}
+```
+
+```json
+{
+  "postId": "{post_id}"
+}
+```
+
+## Response Preview {#preview}
+
+Click **Fetch** to preview the response.
+
+The preview can show:
+
+- Full response tree
+- Extracted response path
+- Raw JSON view
+- Last fetch time
+- Error state
+
+If settings changed since the last fetch, Bricks asks you to fetch again before relying on the preview.
+
+Only the first part of large extracted arrays may be shown in the preview, but the saved API query still uses the configured response at render time.
+
+## Response Path {#response-path}
+
+The **Response path** tells Bricks which part of the JSON response should become the loop result.
+
+Leave it empty when the top-level response is already the array you want to loop.
+
+Use dot notation for nested data:
+
+```text
+data.results
+```
+
+Example response:
+
+```json
+{
+  "data": {
+    "results": [
+      {
+        "name": "Recipe A"
+      },
+      {
+        "name": "Recipe B"
+      }
+    ]
+  }
+}
+```
+
+For that response, set:
+
+```text
+data.results
+```
+
+> **Note**
+>
+> The response path must resolve to an array. If the path is missing, Bricks falls back to the full decoded response. If that full response is not the intended array, the loop will not render as expected.
+
+## Render API Fields {#render-fields}
+
+Use the `query_api` dynamic data tag inside the API query loop.
+
+Basic field:
+
+```text
+{query_api @key:'name'}
+```
+
+Nested field:
+
+```text
+{query_api @key:'title|rendered'}
+```
+
+The pipe character separates nested keys inside the current array item.
+
+![](https://academy.bricksbuilder.io/assets/bricks-query-loop-api-response.png)
+
+In the API response preview, hover a field to copy a ready-to-use dynamic data tag. You can also create a shortcut that appears in the Dynamic Data picker.
+
+> **Note**
+>
+> API dynamic-data shortcuts are saved in your browser localStorage. They are not saved to the database and are not shared with other users.
+
+## Pagination {#pagination}
+
+API query loops support pagination when the API can receive page or offset parameters and the response exposes a page count or item count.
+
+To enable pagination:
+
+1. Enable **Pagination** in API settings.
+2. Add a Pagination element to the page.
+3. Set the Pagination element to target the API query.
+4. Choose the pagination method.
+5. Configure where Bricks should send the pagination parameter.
+6. Configure the total items/pages path.
+
+Supported parameter locations:
+
+- URL parameter
+- Header
+- Request body
+
+### Page Number Pagination
+
+Use page-number pagination when the API expects a page number.
+
+Example:
+
+```text
+page=3
+```
+
+For the WordPress REST API:
+
+| Setting | Example |
+| --- | --- |
+| URL parameter | `page` |
+| Items per page parameter | `per_page=10` |
+| Total path | `header.x-wp-totalpages` |
+
+![](https://academy.bricksbuilder.io/assets/wp-api-pagination-example-new.png)
+
+For page-number pagination, Bricks treats the extracted total value as the total number of pages.
+
+### Offset Pagination
+
+Use offset pagination when the API expects an offset or skip value.
+
+Example:
+
+```text
+limit=5&skip=10
+```
+
+For offset pagination:
+
+- Configure **Page parameter** as the offset or skip parameter Bricks should update.
+- Configure **Offset key** as the parameter or header that contains the items-per-page value.
+- Keep that items-per-page value in a URL parameter or header so Bricks can calculate page count.
+- Set the total path to a numeric total item count.
+
+![](https://academy.bricksbuilder.io/assets/offset-api-pagination-example-new.png)
+
+For offset pagination, Bricks calculates total pages by dividing total items by items per page.
+
+## Cache Duration {#cache}
+
+API responses are cached with WordPress transients when cache duration is greater than `0`.
+
+Default cache duration:
+
+```text
+300 seconds
+```
+
+Set cache duration to:
+
+- `0` to disable caching
+- A short value while developing
+- A longer value for slow or rate-limited APIs
+
+The cache key includes request details such as endpoint, method, headers, URL parameters, and body. Different request parameters create different cache entries.
+
+If an API response does not update as expected, reduce the cache duration, temporarily set it to `0`, or click **Fetch** in the API settings popup to clear that element's API cache.
+
+## Error States {#errors}
+
+Bricks can show or return errors for:
+
+- Missing or invalid API endpoint
+- WordPress request errors
+- HTTP errors such as 401, 403, 404, or 500
+- Empty response body
+- JSON decode errors
+- Invalid pagination setup
+- Missing total path for pagination
+- Response path not resolving to the expected data
+
+Common fixes:
+
+- Test the endpoint in a browser or API client.
+- Confirm the API returns JSON, not HTML.
+- Check authentication values or PHP constants.
+- Check CORS only if custom frontend scripts call the API directly. Bricks server-side requests are made through WordPress.
+- Set the response path to the array, not to a single object.
+- Temporarily set cache duration to `0` while debugging.
+
+## Limitations {#limitations}
+
+API query loops are intentionally narrower than post, term, and user queries.
+
+Current limitations:
+
+- No Query Filters
+- No live search
+- No Bricks components
+- JSON responses only
+- Response data must resolve to an array
+- No built-in schema mapping beyond `query_api` dynamic tags
+- No automatic media import from remote URLs
+- No automatic retry/backoff for rate-limited APIs
+- Secrets should be handled carefully through PHP constants
+
+If you need filtering, searching, sorting, or complex data joins, consider syncing the external data into WordPress or building a custom integration.
+
+## Practical Examples {#examples}
+
+### WordPress REST API posts
+
+URL:
+
+```text
+https://example.com/wp-json/wp/v2/posts
+```
+
+URL parameters:
+
+| Key | Value |
+| --- | --- |
+| `per_page` | `6` |
+
+Response path:
+
+Leave this empty because the WordPress REST API returns an array at the top level.
+
+Render fields:
+
+```text
+{query_api @key:'title|rendered'}
+{query_api @key:'excerpt|rendered'}
+```
+
+### DummyJSON products
+
+URL:
+
+```text
+https://dummyjson.com/products
+```
+
+URL parameters:
+
+| Key | Value |
+| --- | --- |
+| `limit` | `8` |
+
+Response path:
+
+```text
+products
+```
+
+Render fields:
+
+```text
+{query_api @key:'title'}
+{query_api @key:'price'}
+{query_api @key:'thumbnail'}
+```
+
+## Troubleshooting {#troubleshooting}
+
+### The loop renders nothing
+
+Check that the response path resolves to an array. If the API returns an object with an array inside it, set the response path to that nested array.
+
+### The preview works but frontend output is stale
+
+Check the cache duration. The preview and frontend can reuse cached responses while caching is enabled.
+
+### Authentication works for one user but not another
+
+Use PHP constants for credentials instead of storing secrets in builder settings. Confirm the constants use the uppercase query element ID.
+
+### Pagination always shows one page
+
+Check **Total items path**. For page-number pagination it should resolve to total pages. For offset pagination it should resolve to total items and Bricks must be able to determine items per page.
+
+### Offset pagination returns the wrong page
+
+Make sure the offset key is the parameter that should receive the calculated offset. For `limit=5&skip=10`, the offset key is `skip`, while `limit` is the items-per-page value.
+
+### Dynamic tags are missing from another browser
+
+Shortcuts created in the API popup are stored in browser localStorage. Recreate the shortcut in that browser, or type the `query_api` tag manually.
+
+### Query Filters do not appear in the API query settings
+
+This is expected. API query loops do not support Query Filters or live search.
 
 ---
 
@@ -1010,433 +1738,6 @@ This argument is particularly useful if you have a shortcode outputting JavaScri
 [`bricks/dynamic_data/exclude_tags`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-dynamic_data-exclude_tags/) - exclude a list of tags from the Bricks dynamic data logic
 
 [`bricks/dynamic_data/replace_nonexistent_tags`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-dynamic_data-replace_nonexistent_tags/) - Disable the default Bricks behavior of replacing the non-existent dynamic data tags with an empty string
-
----
-
-<a id="builder-dynamic-content-global-queries-query-manager"></a>
-
-# Global Queries & Query Manager
-
-Source: https://academy.bricksbuilder.io/builder/dynamic-content/global-queries-query-manager/
-
-*Create, manage, reuse, import, and export global query definitions in Bricks.*
-
-https://youtu.be/b4nGPJIE5rE
-
-Starting with **Bricks 2.1**, Global Queries let you save a Query Loop configuration once and reuse it across your site. The Query Manager is the builder interface for creating, editing, organizing, importing, and exporting those reusable queries.
-
-Use a Global Query when several loops should use the same query logic:
-
-- "Latest news" cards used on multiple landing pages
-- A consistent product carousel query
-- A reusable team-member query
-- A directory listing query with specific roles, ordering, and pagination
-- A complex PHP Query Editor setup that should stay centralized
-- A shared API query configuration
-
-Global Queries are not required for ordinary one-off loops. Use a local query when the query only belongs to one element.
-
-## Local Query vs Global Query {#local-vs-global}
-
-A **local query** stores all query settings directly on the loop element.
-
-A **global query** stores the full query settings in the site's global Bricks data. The loop element stores only a reference to the global query ID.
-
-When Bricks renders a loop that references a global query, it resolves the global query first and then runs the resolved settings as if they were the loop's query settings.
-
-That means:
-
-- Editing a global query updates every loop that references it.
-- Disconnecting a global query copies its current settings into the local loop.
-- Deleting or missing global query data leaves referencing loops without the saved global settings.
-- Global query settings can include regular query controls, API query settings, and PHP Query Editor settings.
-
-## Create A Global Query From A Loop {#create-from-loop}
-
-<span id="create"></span>
-
-1. Select a supported loop element, such as a Container or Block.
-2. Enable **Query Loop**.
-3. Configure the query as a local query.
-4. In the Query control, click the **Create Global Query** icon.
-5. Enter a name.
-6. Optionally enter a description and category.
-7. Create the query.
-
-![](https://academy.bricksbuilder.io/assets/bricks-global-query-save-button.png)
-
-After creating the global query, Bricks assigns the new global query ID to the loop. The loop now references the global query instead of storing the full local settings.
-
-Use clear names. "Latest Three Properties" is better than "Query 1".
-
-## Create A Global Query In Query Manager {#create-in-manager}
-
-<span id="query-manager"></span>
-
-You can also create a global query directly in Query Manager.
-
-Open Query Manager from:
-
-- Toolbar: **Manage > Query Manager**
-- Command Palette: **Manage Queries**
-- Query control: globe/gear controls
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-manager-scaled.png)
-
-In Query Manager:
-
-1. Create a new query.
-2. Select the query.
-3. Enter a name, category, and description.
-4. Configure the query settings.
-5. Save the builder.
-
-The query is available to any loop that can use Global Queries.
-
-## Use A Global Query {#use}
-
-1. Select a loop element.
-2. Enable **Query Loop**.
-3. Open the Query control.
-4. Click the globe/select control.
-5. Choose a global query.
-
-If no global queries exist, the globe selection control is not shown.
-
-After selection, the loop stores the global query ID. The query settings are read from the global query when the builder renders and when the frontend renders.
-
-## Edit A Global Query {#edit}
-
-You can edit a global query in two places:
-
-- Query Manager
-- The Query control on a loop that references the global query
-
-When editing a global query inline, Bricks indicates that you are editing a shared query. Changes are global. They affect every loop that references that query ID.
-
-Use inline editing for small, obvious adjustments. Use Query Manager when you need to compare names, categories, descriptions, imports, exports, or several saved queries.
-
-## Disconnect A Global Query {#disconnect}
-
-Disconnect converts a global query reference back into a local query.
-
-When you disconnect:
-
-1. Bricks finds the active global query.
-2. It copies the global query settings into the current loop.
-3. It removes the global query ID from the loop.
-4. Future edits on this loop no longer affect the original global query.
-
-Use Disconnect when one instance needs to become a variation. For example, if five pages use "Latest Three Posts" but one page should show six posts, disconnect that one loop first.
-
-## Query Manager Organization {#organization}
-
-Global queries can have:
-
-- **Name**: Required for identifying the query.
-- **Description**: Optional context for teams.
-- **Category**: Optional grouping.
-- **Settings**: The query configuration itself.
-
-Categories help on larger sites where global queries are used for several areas such as blog, products, events, and members.
-
-Avoid creating too many near-duplicates. If two queries differ only by Posts Per Page, decide whether that difference should be local or whether the shared query should be renamed to match its real purpose.
-
-## Import And Export {#import-export}
-
-Query Manager can export selected global queries as JSON.
-
-Exported data includes:
-
-- Selected queries
-- Categories used by those selected queries
-
-Importing adds missing queries and categories to the current site. If an imported query already exists by ID, Bricks treats it as an existing query instead of blindly duplicating it.
-
-Use import/export for:
-
-- Moving reusable query definitions between sites
-- Sharing a starter query library across client projects
-- Backing up global query definitions before major edits
-
-After importing, open each query and verify post types, taxonomies, meta keys, API endpoints, and any dynamic-data assumptions. A query that is valid on one site can still return nothing on another site if the data model differs.
-
-## Permissions {#permissions}
-
-Access to Query Manager is controlled by the builder permission **Access query manager**.
-
-Users without this permission cannot create, edit, disconnect, or manage global queries through the Query Manager controls. They can still select an existing global query when global queries are available. This matters for teams because changing a global query can affect many pages at once.
-
-Give this permission only to users who understand the site-wide effect of shared query edits.
-
-## Multisite Storage {#multisite}
-
-On multisite installations, Bricks can read Global Queries from the main site when the multisite configuration is set to use main-site global queries. Global Query categories have their own main-site configuration.
-
-The normal builder save path stores query and category changes on the current site. If a multisite query appears missing, unexpectedly shared, or unexpectedly local, check both the main-site query configuration and where the latest save was made.
-
-## Global Queries And PHP Query Editor {#query-editor}
-
-A Global Query can include Query Editor PHP.
-
-Important behavior:
-
-- Code execution must be enabled for PHP query editor code to run.
-- Query Editor code is signed.
-- Missing or invalid signatures prevent the code from running.
-- Code Review can include global query Query Editor code.
-- Editing Query Editor code inside a global query can affect every loop using that query.
-
-Use a Global Query for PHP editor code only when centralization is worth the blast radius. For one-off special queries, a local query can be safer.
-
-## Global Queries And API Queries {#api}
-
-Global Queries can store API query settings. This is useful when several loops should read from the same endpoint with the same response path, auth method, cache duration, and pagination settings.
-
-When editing API settings from a loop that references a global query, Bricks can update the global query settings rather than only the local loop. Treat this like any other global edit: every instance may change.
-
-API query shortcuts created in the API popup are stored in browser localStorage. They are not saved as global query data and are not shared with other users.
-
-## Global Queries And Query Filters {#query-filters}
-
-Query Filters target the loop element, not the global query definition.
-
-That means you can reuse one global query in several places and use different filter layouts around each loop. Each filter element still needs the correct target query ID for the loop instance it should control.
-
-If you change the global query's object type or base query settings, all filtered instances may be affected.
-
-Starting with Bricks 2.5, [Global Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters) share a filter's behavior across elements of the same type. They are separate from Global Queries. Two linked filters targeting the same loop synchronize selections. Reusing that filter definition on another loop shares its settings while keeping the second loop's selections independent.
-
-## Template Import And Remote Templates {#templates}
-
-Templates and imported content can include loops that reference global queries or include global query data. After importing templates, verify whether the expected global queries came with the import and whether the local site data supports them.
-
-Common checks after import:
-
-- Does the loop still reference a valid global query?
-- Does the global query use post types that exist on this site?
-- Do taxonomy and meta field names exist?
-- Does API authentication need new constants or credentials?
-- Does Query Editor code need a valid signature?
-
-## Practical Workflow {#workflow}
-
-For a reusable query:
-
-1. Build and test the query locally on one loop.
-2. Confirm the output, pagination, filters, and dynamic data.
-3. Save it as a Global Query.
-4. Name it according to its purpose.
-5. Add a description that explains where it should be used.
-6. Apply it to other loops.
-7. When editing later, check every major place where it is used.
-
-For a one-off variation:
-
-1. Apply the global query.
-2. Disconnect it.
-3. Make local changes.
-4. Rename the local wrapper/section so future editors know it is intentionally different.
-
-## Troubleshooting {#troubleshooting}
-
-### The globe icon is missing
-
-No global queries exist yet, or the current loop already references a global query. Users without **Access query manager** can select existing global queries, but cannot create, edit, disconnect, or manage them.
-
-### A loop changed on several pages
-
-The loop probably uses a Global Query. Open the Query control and check whether it references a global query ID. If only one page should change, disconnect that loop before editing.
-
-### A global query is selected but output is empty
-
-Check the global query settings, then check the local site data. Missing post types, terms, user roles, meta keys, API responses, or query editor signatures can all produce empty output.
-
-### A disconnected loop still seems linked
-
-After disconnecting, save the builder and reopen the Query control. The loop should show local query settings instead of only a global query ID.
-
-### Imported queries are not organized
-
-Imported categories are included only for selected queries that use those categories. Reassign categories in Query Manager if the current site uses a different organization.
-
-### Team members cannot edit queries
-
-Check the user's builder permissions and enable **Access query manager** only for users who should be allowed to make site-wide query changes.
-
----
-
-<a id="builder-dynamic-content-global-filters-filter-manager"></a>
-
-# Global Filters & Filter Manager
-
-Source: https://academy.bricksbuilder.io/builder/dynamic-content/global-filters-filter-manager/
-
-*Reuse query filter settings across elements, synchronize desktop and mobile filters, and manage global filters in Bricks.*
-
-Starting with **Bricks 2.5**, Global Filters let several filter elements share one saved configuration. Use them for desktop sidebar and mobile Offcanvas filters that should filter the same listing and show the same selections.
-
-The **Filter manager** creates, edits, organizes, imports, and exports global filters. Each linked element keeps its own **Target query**, styling, and presentation.
-
-Enable [Query Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#enable) before setting up filter elements. Creating and editing global filters requires the **Access filter manager** [builder permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#general).
-
-## How Global Filters Work {#behavior}
-
-A global filter stores shared behavior, such as the source, taxonomy, comparison, URL parameter, and when to apply the filter. An element links to that configuration through its **Global filter** control.
-
-| Setup | Behavior |
-| --- | --- |
-| Two elements use the same global filter and target the same query | Selections synchronize, and Bricks applies the filter once to that query. |
-| Two elements use the same global filter and target different queries | Settings are shared. Each query keeps its own selections and results. |
-| Two elements have matching settings but no shared global filter | They remain independent filters. Matching URL parameter names do not link them. |
-
-Global filters are specific to an element type. A Checkbox global filter can be selected by other Checkbox elements, but not by Radio or Select elements.
-
-Supported types are Checkbox, Radio, Select, Range, Search, Datepicker, Geolocation, Submit/Reset, and Active Filters. Pagination is configured separately through its own [Query setting](https://academy.bricksbuilder.io/builder/elements/wordpress/pagination/).
-
-Global Filters do not require a [Global Query](https://academy.bricksbuilder.io/builder/dynamic-content/global-queries-query-manager/). A Global Query shares a loop's query settings. A Global Filter shares a filter's settings. Each filter element still targets the particular loop it should control.
-
-## Create From an Existing Filter {#create-from-element}
-
-1. Select a configured filter element in the builder.
-2. Click the save icon beside **Global filter** to open **Create global filter**.
-3. Enter a name, such as "Product categories".
-4. Optionally add a description and category.
-5. Click **Create**.
-6. Save the builder.
-
-Bricks moves the supported shared settings into the global filter and links the element to it. The element keeps its target query and presentation settings.
-
-<div className="screenshot screenshot--control-panel">
-
-![Create a global filter from a Checkbox element using the Name, Description, and Category fields.](https://academy.bricksbuilder.io/assets/global-filter-create-popover.webp)
-
-</div>
-
-## Create in Filter Manager {#create-in-manager}
-
-Open **Browser** from the builder toolbar and select **Filter manager**. The settings icon beside an element's **Global filter** control opens the manager directly.
-
-1. Enter a name in the new-filter field below the filter list.
-2. Click the save icon or press Enter.
-3. In the editor, choose the **Type**. New filters start as Checkbox filters.
-4. Set the source and other shared behavior.
-5. Optionally assign a category and description.
-6. Save the builder.
-
-Creating a global filter in the manager does not add an element to the page. Add a matching filter element and select the saved global filter to use it.
-
-![Filter manager with Product categories selected, organized under Products, and configured as a Checkbox filter using the product category taxonomy.](https://academy.bricksbuilder.io/assets/global-filter-manager-editor.webp)
-
-## Link and Edit Filter Elements {#link-and-edit}
-
-Select a filter element, choose a compatible entry under **Global filter**, and set **Target query** for that element. The dropdown only lists global filters of the same element type.
-
-On a linked element, settings marked with a globe icon belong to the global filter. Editing them updates the shared configuration for every linked element, including elements on other pages. Use the edit icon beside **Global filter** to open that configuration in Filter manager.
-
-| Shared settings | Settings kept on each element |
-| --- | --- |
-| Source, field mapping, comparison, taxonomy restrictions and ordering | Target query |
-| Hierarchical display, Auto toggle child terms, and Count: Include children | Expand/collapse controls, initial expansion, icons, and indentation |
-| Filter, sort, or results-per-page action and its options | Styling, classes, layout, and button-style display |
-| URL parameter and Apply on | Labels, placeholders, icons, and accessibility group labels |
-| Search criteria, debounce, minimum characters, and Enter behavior | Show more/less limits and presentation |
-| Range and date behavior, including Datepicker's End date meta key | Choices dropdown/search presentation |
-| Default values, range/date endpoints, and Geolocation default location | Geolocation map connection and appearance |
-| Reset exclusions and active-filter prefix, suffix, and title | The element's current selection, scoped to its target query |
-
-The available settings depend on the filter type. The globe icon identifies shared controls on the selected element.
-
-[Default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) belong to the global filter. Linked copies targeting the same query start with one shared selection. Copies targeting different queries resolve their defaults independently in the page context. Clearing a shared default leaves linked elements without that default; an older local default is not used instead.
-
-For a [Datepicker with separate start and end fields](https://academy.bricksbuilder.io/builder/elements/filter/filter-datepicker/#separate-date-fields), the provider, field type, and both field selections belong to the global filter. Native metadata and supported ACF, Meta Box, and JetEngine date fields work on posts, terms, and users. Linked elements share those settings and one index. Source, provider, or field-type changes clear the retained end field; select a compatible replacement. If you link an element to a global filter without an **End date meta key**, it uses one-field behavior. An older local end key is not used, including after unlinking.
-
-For a [hierarchical Checkbox filter](https://academy.bricksbuilder.io/builder/elements/filter/filter-checkbox/#collapsible-hierarchy), linked desktop and mobile copies share selections while keeping their own expanded branches and Show more/less state. For example, enable **Show expanded** on the desktop copy and leave it off on the mobile copy. **Count: Include children** uses the shared index. Edit it on the global filter to update every linked copy. See [taxonomy child counts](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#taxonomy-child-counts) for an example.
-
-When several elements in the current editing context use the same global filter, **Linked filter elements** lists them below the control. Click an entry to select it. Matching rows are highlighted in Structure. This list does not show every use across the site.
-
-<div className="screenshot screenshot--control-panel">
-
-![A Checkbox element linked to Product categories, with Desktop categories and Mobile categories listed as linked elements and globe icons beside shared settings.](https://academy.bricksbuilder.io/assets/global-filter-linked-controls.webp)
-
-</div>
-
-## Example: Desktop and Mobile Product Filters {#desktop-mobile}
-
-1. Create a product Query Loop and a Checkbox filter that targets it.
-2. Set the Checkbox source to **Taxonomy** and choose the product category taxonomy.
-3. Create a global filter from this element named "Product categories".
-4. Add a second Checkbox filter inside an Offcanvas.
-5. Select "Product categories" under **Global filter** and target the same product query.
-6. Style the sidebar and Offcanvas copies separately, then save the builder.
-
-Selecting a category in either copy updates the other copy. Both control one category selection for the product query. Test the selection after an AJAX update and after reloading a filtered URL.
-
-**Apply on** is shared. If it is set to **Submit**, both copies wait for a Submit button targeting that query. A desktop copy using Input and a mobile copy using Submit cannot share one global filter configuration.
-
-## URL Parameters and Separate Queries {#url-parameters}
-
-For one target query, the default parameter uses the global filter ID:
-
-```text
-?brx_glob01=shirts
-```
-
-A custom **URL parameter**, such as `product_category`, uses that name instead. Duplicate controls for one query and reuse on separate pages retain this format.
-
-When the same global filter targets multiple URL-enabled queries on one page, Bricks adds each target query ID to keep their selections separate:
-
-```text
-?brx_glob01_querya=shirts&brx_glob01_queryb=shoes
-```
-
-With a custom parameter:
-
-```text
-?product_category_querya=shirts&product_category_queryb=shoes
-```
-
-These IDs are examples. Component queries use their rendered instance IDs. Array-valued filters retain the `[]` URL format.
-
-Bricks derives the suffixes automatically. Reloads, resets, active-filter removal, submit/search redirects, and browser back/forward use the same query ownership. Existing unscoped links remain supported; an explicit query-scoped value takes precedence for that query.
-
-## Unlink, Delete, or Change Type {#unlink-delete}
-
-Clear **Global filter** on an element to unlink it. Bricks copies the current shared settings into that element, preserving its target query and presentation. Save the builder. Future edits on that element are independent.
-
-Bricks blocks deleting a global filter or changing its type while saved content still references it. Unlink the affected elements and save those changes first. References in saved templates, components, legacy global elements, and trashed posts can also prevent removal.
-
-The manager's linked-element list is local to the current editing context, so an empty list there does not prove the global filter is unused elsewhere.
-
-If a save reports that global filters changed since the builder loaded, preserve any work you need, reload the builder, and reapply the changes against the current configuration. Bricks rejects stale global-filter saves to prevent overwriting another saved edit.
-
-## Import and Export {#import-export}
-
-Filter manager's header exports the global filters and categories as JSON. To export only specific filters, select them and use the export icon in the filter-list toolbar. That export includes categories used by the selected filters.
-
-The manager accepts supported JSON and ZIP imports. Imported filters stay unsaved until you save the builder. An imported filter with an existing ID replaces that definition when its type matches. A same-ID filter with a different type is skipped.
-
-For a ZIP package with item selection and **Keep existing** or **Replace** conflict review, use [Global Import / Export](https://academy.bricksbuilder.io/builder/features/global-import-export/). Global filters appear as **Filters**. This import applies selected changes through the bundle importer.
-
-Global filter definitions can move between sites. Elements that still link to a global filter cannot be transferred through cross-site clipboard or template/component imports. Unlink the elements on the source site and save before copying or exporting them. After import, select the destination site's global filter on each matching element and check its target query. Same-site clipboard reuse can retain the link.
-
-Check that the destination has the required taxonomies, custom fields, and plugin data. Importing a definition does not create that content model or transfer generated filter indexes.
-
-## Indexing {#indexing}
-
-Indexable global filters share one index owned by the global filter ID. Adding another linked element does not create a second copy of that index. Counts still reflect each element's target query.
-
-Checkbox, Datepicker, Radio, Select, and Range global filters using the **Filter** action can own value indexes. Search, Submit/Reset, Active Filters, sorting, and results-per-page behavior do not generate their own value indexes.
-
-Source and behavior changes can queue indexing work. Renaming a global filter, changing its category, or editing only its default selections does not rebuild its index. Default-only edits preserve existing index data and indexing progress. Use the existing [indexing tools](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-index) to regenerate indexes or continue pending jobs.
-
-## Permissions and Compatibility {#compatibility}
-
-- **Access filter manager** controls creation, shared-setting edits, organization, deletion, and definition import/export. Users without it can select an existing compatible global filter and edit local settings.
-- Existing unlinked filter elements stay independent. Bricks does not automatically convert them into global filters.
-- Query Filter elements still cannot be placed inside components. Filters outside a component can target its query loops, including supported slot queries. Select the actual rendered loop instance as the target.
-- WPML and Polylang do not register global filter settings as translatable strings. Use separate definitions for languages that need different shared labels, values, or term restrictions, and link translated elements to the matching definition.
-- On multisite, definitions and categories follow their respective main-site sharing settings. Generated indexes remain separate for each site's content. Shared definition changes synchronize index ownership on each site's next applicable request, rather than immediately rebuilding every site's index.
 
 ---
 
@@ -2296,6 +2597,178 @@ Avoid combining Bricks Query Filters with plugins or custom code that force-reru
 ### Browser back/forward feels wrong
 
 Test whether filters are updating URL state as expected. Bricks restores selected filter state on browser navigation, but custom scripts that rewrite URLs can interfere.
+
+---
+
+<a id="builder-elements"></a>
+
+# Elements
+
+Source: https://academy.bricksbuilder.io/builder/elements/
+
+*Browse the built-in Bricks elements across layout, content, WordPress, WooCommerce, media, filters, and query-related use cases.*
+
+These are the elements that Bricks comes with:
+
+## Layout
+
+- [Container](https://academy.bricksbuilder.io/builder/elements/layout/container/)
+- [Block](https://academy.bricksbuilder.io/builder/elements/layout/block/)
+- [Section](https://academy.bricksbuilder.io/builder/elements/layout/section/)
+- [Div](https://academy.bricksbuilder.io/builder/elements/layout/div/)
+- [Divider](https://academy.bricksbuilder.io/builder/elements/layout/divider/)
+- [List](https://academy.bricksbuilder.io/builder/elements/layout/list/)
+
+## Basic
+
+- [Heading](https://academy.bricksbuilder.io/builder/elements/basic/heading/)
+- [Text Basic](https://academy.bricksbuilder.io/builder/elements/basic/text-basic/)
+- [Rich Text](https://academy.bricksbuilder.io/builder/elements/basic/text/)
+- [Text Link](https://academy.bricksbuilder.io/builder/elements/basic/text-link/)
+- [Button](https://academy.bricksbuilder.io/builder/elements/basic/button/)
+- [Icon](https://academy.bricksbuilder.io/builder/elements/basic/icon/)
+- [Image](https://academy.bricksbuilder.io/builder/elements/basic/image/)
+- [Video](https://academy.bricksbuilder.io/builder/elements/basic/video/)
+
+## General
+
+- [Icon Box](https://academy.bricksbuilder.io/builder/elements/general/icon-box/)
+- [Icon List](https://academy.bricksbuilder.io/builder/elements/general/icon-list/)
+- [Accordion](https://academy.bricksbuilder.io/builder/elements/general/accordion/)
+- [Accordion (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/accordion-nested/)
+- [Tabs](https://academy.bricksbuilder.io/builder/elements/general/tabs/)
+- [Tabs (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/tabs-nested/)
+- [Form](https://academy.bricksbuilder.io/builder/elements/general/form/)
+- [Map](https://academy.bricksbuilder.io/builder/elements/general/map/)
+- [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/)
+- [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/)
+- [Alert](https://academy.bricksbuilder.io/builder/elements/general/alert/)
+- [Animated Typing](https://academy.bricksbuilder.io/builder/elements/general/animated-typing/)
+- [Breadcrumbs](https://academy.bricksbuilder.io/builder/elements/general/breadcrumbs/)
+- [Code](https://academy.bricksbuilder.io/builder/elements/general/code/)
+- [HTML](https://academy.bricksbuilder.io/builder/elements/general/html/)
+- [Countdown](https://academy.bricksbuilder.io/builder/elements/general/countdown/)
+- [Counter](https://academy.bricksbuilder.io/builder/elements/general/counter/)
+- [Pricing Tables](https://academy.bricksbuilder.io/builder/elements/general/pricing-tables/)
+- [Progress Bar](https://academy.bricksbuilder.io/builder/elements/general/progress-bar/)
+- [Rating](https://academy.bricksbuilder.io/builder/elements/general/rating/)
+- [Pie Chart](https://academy.bricksbuilder.io/builder/elements/general/pie-chart/)
+- [Team Members](https://academy.bricksbuilder.io/builder/elements/general/team-members/)
+- [Testimonials](https://academy.bricksbuilder.io/builder/elements/general/testimonials/)
+- [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/)
+- [Dropdown](https://academy.bricksbuilder.io/builder/elements/general/dropdown/)
+- [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/)
+- [Toggle](https://academy.bricksbuilder.io/builder/elements/general/toggle/)
+- [Toggle - Mode](https://academy.bricksbuilder.io/builder/elements/general/toggle-mode/)
+- [Back to Top](https://academy.bricksbuilder.io/builder/elements/general/back-to-top/)
+- [Template](https://academy.bricksbuilder.io/builder/elements/general/template/)
+- [Slot](https://academy.bricksbuilder.io/builder/elements/general/slot/)
+- [Facebook Page](https://academy.bricksbuilder.io/builder/elements/general/facebook-page/)
+
+## Media
+
+- [Image Gallery](https://academy.bricksbuilder.io/builder/elements/media/image-gallery/)
+- [Instagram feed](https://academy.bricksbuilder.io/builder/elements/media/instagram-feed/)
+- [Audio](https://academy.bricksbuilder.io/builder/elements/media/audio/)
+- [Carousel](https://academy.bricksbuilder.io/builder/elements/media/carousel/)
+- [Logo](https://academy.bricksbuilder.io/builder/elements/media/logo/)
+- [Slider](https://academy.bricksbuilder.io/builder/elements/media/slider/)
+- [Slider (Nestable)](https://academy.bricksbuilder.io/builder/elements/media/slider-nested/)
+- [SVG](https://academy.bricksbuilder.io/builder/elements/media/svg/)
+
+## WordPress
+
+- [WordPress](https://academy.bricksbuilder.io/builder/elements/wordpress/wordpress/)
+- [Posts](https://academy.bricksbuilder.io/builder/elements/wordpress/posts/)
+- [Pagination](https://academy.bricksbuilder.io/builder/elements/wordpress/pagination/)
+- [Nav Menu](https://academy.bricksbuilder.io/builder/elements/wordpress/nav-menu/)
+- [Sidebar](https://academy.bricksbuilder.io/builder/elements/wordpress/sidebar/)
+- [Search](https://academy.bricksbuilder.io/builder/elements/wordpress/search/)
+- [Shortcode](https://academy.bricksbuilder.io/builder/elements/wordpress/shortcode/)
+
+## Single
+
+- [Post Title](https://academy.bricksbuilder.io/builder/elements/single/post-title/)
+- [Excerpt](https://academy.bricksbuilder.io/builder/elements/single/excerpt/)
+- [Meta Data](https://academy.bricksbuilder.io/builder/elements/single/meta-data/)
+- [Post Content](https://academy.bricksbuilder.io/builder/elements/single/post-content/)
+- [Social Sharing](https://academy.bricksbuilder.io/builder/elements/single/social-sharing/)
+- [Related Posts](https://academy.bricksbuilder.io/builder/elements/single/related-posts/)
+- [Author](https://academy.bricksbuilder.io/builder/elements/single/author/)
+- [Comments](https://academy.bricksbuilder.io/builder/elements/single/comments/)
+- [Taxonomy](https://academy.bricksbuilder.io/builder/elements/single/taxonomy/)
+- [Post Navigation](https://academy.bricksbuilder.io/builder/elements/single/post-navigation/)
+- [Post Reading Progress Bar](https://academy.bricksbuilder.io/builder/elements/single/post-reading-progress-bar/)
+- [Post Reading Time](https://academy.bricksbuilder.io/builder/elements/single/post-reading-time/)
+- [Post Table of Contents](https://academy.bricksbuilder.io/builder/elements/single/post-toc/)
+
+## Query
+
+- [Query Results Summary](https://academy.bricksbuilder.io/builder/elements/query/query-results-summary/)
+
+## Filter
+
+- [Filter Active Filters](https://academy.bricksbuilder.io/builder/elements/filter/filter-active-filters/)
+- [Filter Checkbox](https://academy.bricksbuilder.io/builder/elements/filter/filter-checkbox/)
+- [Filter Datepicker](https://academy.bricksbuilder.io/builder/elements/filter/filter-datepicker/)
+- [Filter Radio](https://academy.bricksbuilder.io/builder/elements/filter/filter-radio/)
+- [Filter Range](https://academy.bricksbuilder.io/builder/elements/filter/filter-range/)
+- [Filter Search](https://academy.bricksbuilder.io/builder/elements/filter/filter-search/)
+- [Filter Select](https://academy.bricksbuilder.io/builder/elements/filter/filter-select/)
+- [Filter Submit](https://academy.bricksbuilder.io/builder/elements/filter/filter-submit/)
+
+## WooCommerce
+
+- [WooCommerce Breadcrumbs](https://academy.bricksbuilder.io/builder/elements/woocommerce/breadcrumbs/)
+- [Mini Cart](https://academy.bricksbuilder.io/builder/elements/woocommerce/mini-cart/)
+- [Notice](https://academy.bricksbuilder.io/builder/elements/woocommerce/notice/)
+- [Template Hook](https://academy.bricksbuilder.io/builder/elements/woocommerce/template-hook/)
+- [Products](https://academy.bricksbuilder.io/builder/elements/woocommerce/products/)
+- [Products Pagination](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-pagination/)
+- [Products Orderby](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-orderby/)
+- [Products Total Results](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-total-results/)
+- [Products Filter](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-filter/)
+- [Products Archive Description](https://academy.bricksbuilder.io/builder/elements/woocommerce/products-archive-description/)
+- [Cart Items](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-items/)
+- [Cart Coupon](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-coupon/)
+- [Cart Collaterals](https://academy.bricksbuilder.io/builder/elements/woocommerce/cart-collaterals/)
+- [Checkout Login](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-login/)
+- [Checkout Coupon](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-coupon/)
+- [Checkout Customer Details](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-customer-details/)
+- [Checkout Order Review](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-review/)
+- [Checkout Order Payment](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-payment/)
+- [Checkout Order Table](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-order-table/)
+- [Checkout Thankyou](https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-thankyou/)
+- [Account Page](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page/)
+- [Account Orders](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-orders/)
+- [Account Downloads](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-downloads/)
+- [Account Addresses](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-addresses/)
+- [Account Payment Methods](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-payment-methods/)
+- [Account Add Payment Method](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-add-payment-method/)
+- [Account View Order](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-view-order/)
+- [Account Form Login](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-login/)
+- [Account Form Register](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-register/)
+- [Account Form Lost Password](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-lost-password/)
+- [Account Form Reset Password](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-reset-password/)
+- [Account Form Edit Account](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-edit-account/)
+- [Account Form Edit Address](https://academy.bricksbuilder.io/builder/elements/woocommerce/account-form-edit-address/)
+
+## Product
+
+- [Product Title](https://academy.bricksbuilder.io/builder/elements/product/product-title/)
+- [Product Gallery](https://academy.bricksbuilder.io/builder/elements/product/product-gallery/)
+- [Product Short Description](https://academy.bricksbuilder.io/builder/elements/product/product-short-description/)
+- [Product Price](https://academy.bricksbuilder.io/builder/elements/product/product-price/)
+- [Product Stock](https://academy.bricksbuilder.io/builder/elements/product/product-stock/)
+- [Product Meta](https://academy.bricksbuilder.io/builder/elements/product/product-meta/)
+- [Product Rating](https://academy.bricksbuilder.io/builder/elements/product/product-rating/)
+- [Product Content](https://academy.bricksbuilder.io/builder/elements/product/product-content/)
+- [Add to Cart](https://academy.bricksbuilder.io/builder/elements/product/product-add-to-cart/)
+- [Related Products](https://academy.bricksbuilder.io/builder/elements/product/product-related/)
+- [Product Additional Information](https://academy.bricksbuilder.io/builder/elements/product/product-additional-information/)
+- [Product Tabs](https://academy.bricksbuilder.io/builder/elements/product/product-tabs/)
+- [Product Reviews](https://academy.bricksbuilder.io/builder/elements/product/product-reviews/)
+- [Product Up/Cross-sells](https://academy.bricksbuilder.io/builder/elements/product/product-upsells/)
 
 ---
 
@@ -3301,7 +3774,7 @@ The connection has three parts:
 | Bricks abilities      | Bricks           | Registers Bricks actions with the WordPress Abilities API.                                               |
 | Bricks skills         | AI client        | Adds optional Bricks workflow guidance for clients that support skills, rules, or reusable instructions. |
 
-Bricks generates MCP config that runs `npx -y @automattic/mcp-wordpress-remote@latest` locally. That command connects the AI client to the WordPress MCP endpoint and authenticates with a WordPress application password.
+Your AI client can connect to the WordPress MCP Adapter directly over Streamable HTTP or through a local proxy. Both options use the same endpoint and WordPress application password.
 
 Every request uses the WordPress user behind that application password. Bricks then checks that user's WordPress capabilities, builder access, and builder permissions before abilities can read or write.
 
@@ -3420,6 +3893,40 @@ For shared local or staging environments, create a dedicated WordPress user for 
 
 ### 4. Connect your AI client
 
+If your client supports Streamable HTTP and can send an `Authorization` header, connect directly. You can skip installing Node.js and npm. You still need the active WordPress MCP Adapter, enabled Bricks abilities, and the credential from step 3.
+
+#### Connect directly with ChatGPT desktop or Codex
+
+The ChatGPT desktop app, Codex CLI, and Codex IDE extension share [MCP settings](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) on the same host. ChatGPT web and remote environments may need separate setup and network access to your WordPress site.
+
+1. Copy the full HTTPS endpoint from `Bricks > AI > Configuration`.
+2. On your computer, Base64-encode the WordPress username and application password together as `username:application-password`. Include the colon and omit any trailing newline. On Windows, run these lines in PowerShell and enter the credentials when prompted.
+
+   ```powershell
+   $credential = Get-Credential -Message "Enter your WordPress username and application password"
+   $pair = $credential.UserName + ":" + $credential.GetNetworkCredential().Password
+   [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pair))
+   ```
+
+3. In ChatGPT desktop, open `Settings > MCP servers > Add server`, enter a name, choose `Streamable HTTP`, and paste the endpoint. Add a header named `Authorization` with the value `Basic YOUR_BASE64_VALUE`. Replace the placeholder with the output from step 2. Keep the space after `Basic`. An empty `Basic` header cannot authenticate.
+4. Save the server and select `Restart`. Type `/mcp` in the composer to check the connection.
+
+If you use the CLI or IDE, or your desktop app has no header field, add the same settings to `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows). Replace the example URL and Base64 value, then restart the client. If the site already has a proxy entry, replace that entire entry, including its `.env` section.
+
+```toml
+[mcp_servers.example-com]
+url = "https://example.com/wp-json/mcp/mcp-adapter-default-server"
+http_headers = { Authorization = "Basic YOUR_BASE64_VALUE" }
+```
+
+Base64 is reversible. Keep the encoded value as private as the application password. Avoid online encoders, shared config files, screenshots, and chat prompts.
+
+For local HTTPS, make sure your client trusts the site's certificate. Once connected, continue to [Test the connection](#5-test-the-connection).
+
+#### Connect through the local proxy
+
+Use the [WordPress MCP proxy](https://github.com/Automattic/mcp-wordpress-remote#when-to-use-this-proxy) if your client only supports stdio, cannot send the required authentication header, or needs a proxy feature such as custom timeouts. This option requires Node.js and `npx`.
+
 Under `Connect AI client to MCP`, choose the client you use. Bricks shows a config block, a command, or a prompt depending on the client.
 
 Use `Paste config` when the client supports config files. It keeps the setup explicit and keeps credentials out of the chat prompt.
@@ -3489,9 +3996,9 @@ Many clients use a JSON config shape like this:
 
 Use the exact file path and wrapper key shown in `Bricks > AI`, because each client names its MCP config differently.
 
-> **Local HTTPS**
+> **Local HTTPS with the Node.js proxy**
 >
-> For local domains such as `.local`, `.test`, `.localhost`, `.ddev.site`, `localhost`, or `127.0.0.1`, Bricks may add `NODE_TLS_REJECT_UNAUTHORIZED=0` to the generated MCP server environment. Keep that setting scoped to this MCP server only. Do not set it globally.
+> For local domains such as `.local`, `.test`, `.localhost`, `.ddev.site`, `localhost`, or `127.0.0.1`, Bricks may add `NODE_TLS_REJECT_UNAUTHORIZED=0` to the generated MCP server environment. This disables certificate verification for the proxy process. Keep it scoped to that local server only.
 
 ### 5. Test the connection
 
@@ -3736,7 +4243,7 @@ Recommended defaults:
 | The client only shows `mcp-adapter-*` tools                | Bricks direct tools are not loaded or the ability is outside the fast path | Use `mcp-adapter-discover-abilities`, call long-tail abilities through `mcp-adapter-execute-ability`, and check `bricks-list-ability-status`. |
 | A Bricks ability returns disabled                          | The ability is off in `Bricks > AI > Abilities`                            | Enable the ability or reset abilities to defaults.                                                                                            |
 | `bricks/execute-php` is unavailable                        | `BRICKS_ENABLE_PHP_ABILITIES` is missing, a required permission is missing, code execution is disabled, or code signatures are locked | Open `Bricks > AI > Abilities`, select `View setup` for `bricks/execute-php`, and follow the blocked requirement shown there. |
-| Local HTTPS fails                                          | The local certificate is not trusted by the local `npx` process            | Use the scoped `NODE_TLS_REJECT_UNAUTHORIZED=0` generated by Bricks for local development, or trust the local certificate.                    |
+| Local HTTPS fails                                          | The client or proxy does not trust the local certificate | Trust the local certificate in the client for direct HTTP or in Node.js for the proxy.                    |
 | The AI client keeps asking for approval on every tool call | The client has per-tool approval settings                                  | Approve the Bricks MCP server or adjust that client's MCP approval settings if you trust the workflow.                                        |
 
 ### Upload or conversion exceeds a size limit
@@ -3780,6 +4287,130 @@ Audit before changing:
 ```text
 Audit the site's global classes, variables, and templates for naming drift or duplicated patterns. Show me the report first. Do not change anything yet.
 ```
+
+---
+
+<a id="builder-features-bricks-rce"></a>
+
+# Recovering a compromised Bricks or WordPress site
+
+Source: https://academy.bricksbuilder.io/builder/features/bricks-rce/
+
+*Inspect, clean, and recover a Bricks or WordPress site after a suspected compromise.*
+
+This article was originally published after the February 2024 Bricks security incident. That incident has passed, but the recovery workflow below remains useful for any Bricks or WordPress site that may have been compromised.
+
+The specific February 2024 Bricks RCE vulnerability was addressed in **Bricks 1.9.6.1**, released on February 13, 2024. Sites running Bricks 1.9.6.1 or later are not affected by that specific vulnerability. However, updating Bricks does not automatically clean a site that was already compromised before the update.
+
+> **Note**
+>
+> If you suspect a site is compromised, update Bricks, WordPress, plugins, and themes to their latest versions, preserve evidence, and involve your host or a security professional when you are unsure.
+
+## Before you start
+
+These are general recovery steps. The right cleanup path depends on your hosting environment, backups, plugins, custom code, and the type of compromise.
+
+Work from a recent backup or a cloned copy whenever possible. Keep notes of what you find, including suspicious users, files, redirects, cron jobs, changed credentials, and timestamps.
+
+## Immediate containment
+
+1. **Take a fresh backup:** Before changing anything, capture the current files and database so your host or security team can review evidence if needed.
+2. **Restrict public traffic:** If the site appears actively compromised, temporarily restrict access using your host's tools, maintenance mode, firewall rules, or IP allowlisting.
+3. **Update everything:** Update Bricks, WordPress core, plugins, and themes to their latest versions.
+4. **Disable suspicious access:** Remove unknown administrator accounts, revoke unfamiliar API keys, and disable plugins or custom code you do not recognize.
+5. **Contact your host:** Ask your hosting provider to check server logs, malware scans, file changes, outgoing mail, and suspicious processes.
+
+### Restrict public traffic while cleaning {#block-incoming-traffic}
+
+If you must clean the live site instead of a local or staging copy, keep public access restricted until the cleaned site is deployed and checked. Prefer your host's maintenance mode, firewall controls, password protection, or temporary IP allowlist.
+
+On Apache hosts, one possible temporary `.htaccess` restriction is:
+
+```apache
+Order Deny,Allow
+Deny from all
+Allow from YOUR_IP_ADDRESS
+```
+
+Replace `YOUR_IP_ADDRESS` with your public IP address. Remove the rule when the site is clean and ready to reopen. If you are unsure which method fits your host, ask the hosting provider before editing server rules.
+
+## Check for signs of compromise {#check}
+
+Review the site carefully before deciding that it is clean.
+
+1. **Review user accounts**
+  - Go to `Users` in the WordPress dashboard.
+  - Look for accounts you do not recognize, especially users with the `Administrator` role.
+  - Check recent profile changes and reset passwords for all trusted administrators.
+2. **Inspect themes and plugins**
+  - Go to `Appearance > Themes` and `Plugins`.
+  - Remove anything you did not install or no longer need.
+  - Reinstall trusted themes and plugins from clean sources instead of keeping possibly modified files.
+3. **Examine server files**
+  - Use your host's file manager, SFTP, SSH, or a local copy of the site files.
+  - Look for unfamiliar PHP files, random file names, recently modified files, and executable files in upload directories.
+  - On SSH, a command such as `find . -type f -mtime -14` can help list files changed in the last 14 days. Adjust the time window to match the suspected incident.
+4. **Review redirects and server rules**
+  - Check `.htaccess`, web server redirects, CDN redirects, firewall rules, and any redirect plugins.
+  - Look for rules that send visitors to unfamiliar domains or only affect certain user agents.
+5. **Check cron jobs and scheduled tasks**
+  - Review host-level cron jobs in your hosting control panel.
+  - Review WordPress cron events with a trusted tool such as [WP Crontrol](https://wordpress.org/plugins/wp-crontrol/).
+  - Remove unknown recurring tasks.
+6. **Review posts, pages, and templates**
+  - Check posts, pages, custom post types, Bricks templates, reusable content, and custom code areas.
+  - Look for injected scripts, unfamiliar links, hidden content, or changed embeds.
+7. **Review logs and performance anomalies**
+  - Ask your host for access logs, error logs, and malware scan results.
+  - Look for unusual login attempts, unexpected CPU usage, outgoing mail spikes, 500 errors, or repeated requests to suspicious files.
+
+## Clean the site {#fix}
+
+If you find evidence of compromise, clean from a trusted environment instead of editing a live, actively compromised site.
+
+1. **Restore or rebuild from a clean point**
+  - Restore a backup from before the compromise, or rebuild the site from clean WordPress, plugin, theme, and Bricks files.
+  - If you are not sure which backup is clean, restore locally and repeat the checks above before deploying it.
+2. **Reinstall WordPress core**
+  - In the dashboard, use `Dashboard > Updates > Re-install version` where available.
+  - Or reinstall WordPress core files from a clean WordPress download.
+3. **Reinstall plugins and themes**
+  - Update or reinstall every plugin and theme from trusted sources.
+  - For premium plugins and themes, download clean copies from the vendor.
+  - Remove abandoned or unnecessary plugins.
+4. **Update Bricks**
+  - Update Bricks to the latest available version through `Dashboard > Updates` or download the latest ZIP from [Downloads](https://my.bricksbuilder.io/#/downloads) in your Bricks account.
+  - Do not restore an old Bricks version as part of cleanup.
+5. **Rotate secrets and credentials**
+  - Change WordPress administrator passwords.
+  - Change hosting, SFTP, SSH, database, email, SMTP, payment, and API credentials.
+  - Generate new WordPress authentication salts using the [WordPress secret-key generator](https://api.wordpress.org/secret-key/1.1/salt/).
+  - Replace exposed license keys or ask vendors to rotate them when needed.
+6. **Replace `wp-config.php` if needed**
+  - If you suspect file tampering, create a fresh `wp-config.php` from a clean `wp-config-sample.php`.
+  - Re-enter database details and any required custom settings manually.
+7. **Check permissions**
+  - Confirm your file and folder permissions match your host's recommendations.
+  - Common defaults are `755` for directories and `644` for files, but managed hosts may use different settings.
+8. **Deploy the clean site**
+  - Move the cleaned local or staging site back to production.
+  - Keep public access restricted until the cleaned site is live, updated, and checked again.
+
+## After cleanup
+
+Continue monitoring the site after it is back online.
+
+- Run a server-level malware scan through your host.
+- Run an application-level scan with a trusted WordPress security plugin if appropriate.
+- Review new user registrations and administrator accounts.
+- Watch error logs, redirects, outgoing mail, and performance.
+- Keep Bricks, WordPress, plugins, and themes updated.
+- Schedule regular off-site backups.
+- Review the [WordPress Hardening Guide](https://developer.wordpress.org/advanced-administration/security/hardening/) for broader server and WordPress hardening practices.
+
+## Historical note
+
+This page was created after a February 2024 vulnerability affecting Bricks versions before 1.9.6.1. Bricks 1.9.6.1 included the security patch for that vulnerability. For current sites, the guidance is simpler: keep Bricks on the latest available version and follow the recovery checklist above if you suspect compromise.
 
 ---
 
@@ -4031,130 +4662,6 @@ For example, Bricks template sources can use **Template Bundles** to group indiv
 **The builder preview looks unrelated to the frontend:** Adjust **Populate Content**. Preview content controls the editing canvas, not the frontend assignment.
 
 **WooCommerce conditions are missing:** Product archive and single product templates can use conditions. Other WooCommerce route templates, such as cart, checkout, thank-you, and account templates, render automatically on the correct WooCommerce page, so Bricks hides normal Conditions and Populate Content controls for those types.
-
----
-
-<a id="builder-features-bricks-rce"></a>
-
-# Recovering a compromised Bricks or WordPress site
-
-Source: https://academy.bricksbuilder.io/builder/features/bricks-rce/
-
-*Inspect, clean, and recover a Bricks or WordPress site after a suspected compromise.*
-
-This article was originally published after the February 2024 Bricks security incident. That incident has passed, but the recovery workflow below remains useful for any Bricks or WordPress site that may have been compromised.
-
-The specific February 2024 Bricks RCE vulnerability was addressed in **Bricks 1.9.6.1**, released on February 13, 2024. Sites running Bricks 1.9.6.1 or later are not affected by that specific vulnerability. However, updating Bricks does not automatically clean a site that was already compromised before the update.
-
-> **Note**
->
-> If you suspect a site is compromised, update Bricks, WordPress, plugins, and themes to their latest versions, preserve evidence, and involve your host or a security professional when you are unsure.
-
-## Before you start
-
-These are general recovery steps. The right cleanup path depends on your hosting environment, backups, plugins, custom code, and the type of compromise.
-
-Work from a recent backup or a cloned copy whenever possible. Keep notes of what you find, including suspicious users, files, redirects, cron jobs, changed credentials, and timestamps.
-
-## Immediate containment
-
-1. **Take a fresh backup:** Before changing anything, capture the current files and database so your host or security team can review evidence if needed.
-2. **Restrict public traffic:** If the site appears actively compromised, temporarily restrict access using your host's tools, maintenance mode, firewall rules, or IP allowlisting.
-3. **Update everything:** Update Bricks, WordPress core, plugins, and themes to their latest versions.
-4. **Disable suspicious access:** Remove unknown administrator accounts, revoke unfamiliar API keys, and disable plugins or custom code you do not recognize.
-5. **Contact your host:** Ask your hosting provider to check server logs, malware scans, file changes, outgoing mail, and suspicious processes.
-
-### Restrict public traffic while cleaning {#block-incoming-traffic}
-
-If you must clean the live site instead of a local or staging copy, keep public access restricted until the cleaned site is deployed and checked. Prefer your host's maintenance mode, firewall controls, password protection, or temporary IP allowlist.
-
-On Apache hosts, one possible temporary `.htaccess` restriction is:
-
-```apache
-Order Deny,Allow
-Deny from all
-Allow from YOUR_IP_ADDRESS
-```
-
-Replace `YOUR_IP_ADDRESS` with your public IP address. Remove the rule when the site is clean and ready to reopen. If you are unsure which method fits your host, ask the hosting provider before editing server rules.
-
-## Check for signs of compromise {#check}
-
-Review the site carefully before deciding that it is clean.
-
-1. **Review user accounts**
-  - Go to `Users` in the WordPress dashboard.
-  - Look for accounts you do not recognize, especially users with the `Administrator` role.
-  - Check recent profile changes and reset passwords for all trusted administrators.
-2. **Inspect themes and plugins**
-  - Go to `Appearance > Themes` and `Plugins`.
-  - Remove anything you did not install or no longer need.
-  - Reinstall trusted themes and plugins from clean sources instead of keeping possibly modified files.
-3. **Examine server files**
-  - Use your host's file manager, SFTP, SSH, or a local copy of the site files.
-  - Look for unfamiliar PHP files, random file names, recently modified files, and executable files in upload directories.
-  - On SSH, a command such as `find . -type f -mtime -14` can help list files changed in the last 14 days. Adjust the time window to match the suspected incident.
-4. **Review redirects and server rules**
-  - Check `.htaccess`, web server redirects, CDN redirects, firewall rules, and any redirect plugins.
-  - Look for rules that send visitors to unfamiliar domains or only affect certain user agents.
-5. **Check cron jobs and scheduled tasks**
-  - Review host-level cron jobs in your hosting control panel.
-  - Review WordPress cron events with a trusted tool such as [WP Crontrol](https://wordpress.org/plugins/wp-crontrol/).
-  - Remove unknown recurring tasks.
-6. **Review posts, pages, and templates**
-  - Check posts, pages, custom post types, Bricks templates, reusable content, and custom code areas.
-  - Look for injected scripts, unfamiliar links, hidden content, or changed embeds.
-7. **Review logs and performance anomalies**
-  - Ask your host for access logs, error logs, and malware scan results.
-  - Look for unusual login attempts, unexpected CPU usage, outgoing mail spikes, 500 errors, or repeated requests to suspicious files.
-
-## Clean the site {#fix}
-
-If you find evidence of compromise, clean from a trusted environment instead of editing a live, actively compromised site.
-
-1. **Restore or rebuild from a clean point**
-  - Restore a backup from before the compromise, or rebuild the site from clean WordPress, plugin, theme, and Bricks files.
-  - If you are not sure which backup is clean, restore locally and repeat the checks above before deploying it.
-2. **Reinstall WordPress core**
-  - In the dashboard, use `Dashboard > Updates > Re-install version` where available.
-  - Or reinstall WordPress core files from a clean WordPress download.
-3. **Reinstall plugins and themes**
-  - Update or reinstall every plugin and theme from trusted sources.
-  - For premium plugins and themes, download clean copies from the vendor.
-  - Remove abandoned or unnecessary plugins.
-4. **Update Bricks**
-  - Update Bricks to the latest available version through `Dashboard > Updates` or download the latest ZIP from [Downloads](https://my.bricksbuilder.io/#/downloads) in your Bricks account.
-  - Do not restore an old Bricks version as part of cleanup.
-5. **Rotate secrets and credentials**
-  - Change WordPress administrator passwords.
-  - Change hosting, SFTP, SSH, database, email, SMTP, payment, and API credentials.
-  - Generate new WordPress authentication salts using the [WordPress secret-key generator](https://api.wordpress.org/secret-key/1.1/salt/).
-  - Replace exposed license keys or ask vendors to rotate them when needed.
-6. **Replace `wp-config.php` if needed**
-  - If you suspect file tampering, create a fresh `wp-config.php` from a clean `wp-config-sample.php`.
-  - Re-enter database details and any required custom settings manually.
-7. **Check permissions**
-  - Confirm your file and folder permissions match your host's recommendations.
-  - Common defaults are `755` for directories and `644` for files, but managed hosts may use different settings.
-8. **Deploy the clean site**
-  - Move the cleaned local or staging site back to production.
-  - Keep public access restricted until the cleaned site is live, updated, and checked again.
-
-## After cleanup
-
-Continue monitoring the site after it is back online.
-
-- Run a server-level malware scan through your host.
-- Run an application-level scan with a trusted WordPress security plugin if appropriate.
-- Review new user registrations and administrator accounts.
-- Watch error logs, redirects, outgoing mail, and performance.
-- Keep Bricks, WordPress, plugins, and themes updated.
-- Schedule regular off-site backups.
-- Review the [WordPress Hardening Guide](https://developer.wordpress.org/advanced-administration/security/hardening/) for broader server and WordPress hardening practices.
-
-## Historical note
-
-This page was created after a February 2024 vulnerability affecting Bricks versions before 1.9.6.1. Bricks 1.9.6.1 included the security patch for that vulnerability. For current sites, the guidance is simpler: keep Bricks on the latest available version and follow the recovery checklist above if you suspect compromise.
 
 ---
 
@@ -4463,479 +4970,6 @@ Before regenerating code signatures globally:
 - Fix invalid signatures by reviewing and signing the intended code again.
 - Do not copy the full `echo:` allowlist snippet without checking each function.
 - Back up the site before global signature regeneration.
-
----
-
-<a id="builder-dynamic-content-query-data-from-apis"></a>
-
-# Query Data from APIs
-
-Source: https://academy.bricksbuilder.io/builder/dynamic-content/query-data-from-apis/
-
-*Fetch JSON data from external APIs in Bricks and render the returned array inside a Query Loop.*
-
-Starting with Bricks 2.1, the Query Loop can fetch JSON from an external API and render the returned array as loop items.
-
-https://youtu.be/84jlX9gSz7o
-
-Use an API query loop when the data does not live in WordPress:
-
-- Products from an external inventory system
-- Recipes, books, events, or jobs from a public API
-- Data from another WordPress site's REST API
-- Structured data from a custom backend
-- A spreadsheet or no-code tool that exposes JSON through an endpoint
-
-> **Note**
->
-> API query loops are experimental. They do not support Query Filters, live search, or Bricks components.
-
-## How API Queries Work {#how-it-works}
-
-An API query loop follows this lifecycle:
-
-1. The loop element is set to Query Type **API**.
-2. You configure the API request in the API Settings popup.
-3. Bricks parses dynamic data in most API settings.
-4. Bricks builds the request URL, headers, authorization, body, and pagination parameters.
-5. Bricks checks the cache if caching is enabled.
-6. Bricks sends the request through WordPress.
-7. Bricks decodes the JSON response.
-8. Bricks extracts the configured response path.
-9. The extracted array becomes the query result.
-10. Each array item is rendered once by the loop.
-
-Only array data can be looped. If the response path resolves to an object, a string, a number, or a missing path, the loop cannot render the intended result set.
-
-## Create An API Query Loop {#create}
-
-1. Add a supported loop element such as a Container, Block, or Div.
-2. Enable **Query Loop**.
-3. Set **Type** to **API**.
-4. Click **API Settings**.
-5. Enter the API URL and request settings.
-6. Click **Fetch** in the preview panel.
-7. Set the response path so it resolves to the array you want to loop.
-8. Save the API settings.
-9. Add child elements inside the loop.
-10. Use `{query_api}` dynamic tags to render fields from each item.
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-loop-type-api.png)
-
-## API Settings Popup {#settings-popup}
-
-The API Settings popup has controls on the left and a response preview on the right.
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-loop-api-settings.png)
-
-Use the preview before building the design. If Bricks cannot fetch or parse the response, fix the request first.
-
-## Request Settings {#request-settings}
-
-### Name
-
-The name is an internal label for the API configuration. It is optional, but useful when a page has more than one API query.
-
-Examples:
-
-- `Books API`
-- `Events endpoint`
-- `Remote WP posts`
-
-### URL
-
-The URL is required. It must point to the endpoint that returns JSON.
-
-Example:
-
-```text
-https://example.com/wp-json/wp/v2/posts
-```
-
-Dynamic data is supported in the URL. The name and response path are not parsed as dynamic data.
-
-### HTTP Method
-
-Supported methods:
-
-- `GET`
-- `POST`
-
-Use `GET` for typical read-only API listings. Use `POST` only when the API requires a body.
-
-### Headers
-
-Bricks sends these default headers:
-
-```text
-Content-Type: application/json
-User-Agent: BricksBuilder/{CURRENT_VERSION}
-```
-
-You can add custom headers or override defaults in the Headers repeater.
-
-### URL Parameters
-
-URL parameters are appended to the endpoint query string.
-
-Example:
-
-| Key | Value |
-| --- | --- |
-| `limit` | `5` |
-| `category` | `news` |
-
-If the URL already contains query parameters, Bricks merges the existing parameters with the configured parameters.
-
-### Request Body
-
-Request Body settings appear for `POST` requests.
-
-Supported body types:
-
-- JSON
-- Form Data
-- x-www-form-urlencoded
-
-For JSON, enter the raw JSON body. For form modes, use key/value rows.
-
-Pagination parameters can also be added to the body when pagination is configured to use body location.
-
-## Authorization {#authorization}
-
-Bricks supports:
-
-- API key
-- Bearer token
-- Basic Auth
-
-API keys can be sent in either the request header or URL parameters. Bearer and Basic Auth use the `Authorization` header.
-
-For sensitive values, enable **Use PHP Constant**. Bricks then reads the secret from a PHP constant instead of storing the value in the builder.
-
-Constant names are based on the query element ID:
-
-```php
-define( 'BRX_QUERY_API_KEY_ABC123', 'your-api-key' );
-define( 'BRX_QUERY_BEARER_TOKEN_ABC123', 'your-token' );
-define( 'BRX_QUERY_BASIC_AUTH_USERNAME_ABC123', 'username' );
-define( 'BRX_QUERY_BASIC_AUTH_PASSWORD_ABC123', 'password' );
-```
-
-Replace `ABC123` with the uppercase query element ID.
-
-Use constants for production credentials. Builder-stored secrets are easier to expose through exports, screenshots, or team access.
-
-## Dynamic Data In API Settings {#dynamic-settings}
-
-Most string settings in the API configuration can use Bricks dynamic data. This includes URL, headers, parameters, body values, and auth values when they are stored directly in settings.
-
-The following are intentionally not parsed as dynamic data:
-
-- API name
-- Response path
-
-Dynamic API settings are parsed at request time using the current page context. This is useful for endpoints that depend on the current post, user, term, or URL state.
-
-Examples:
-
-```text
-https://example.com/api/events?city={acf_city}
-```
-
-```json
-{
-  "postId": "{post_id}"
-}
-```
-
-## Response Preview {#preview}
-
-Click **Fetch** to preview the response.
-
-The preview can show:
-
-- Full response tree
-- Extracted response path
-- Raw JSON view
-- Last fetch time
-- Error state
-
-If settings changed since the last fetch, Bricks asks you to fetch again before relying on the preview.
-
-Only the first part of large extracted arrays may be shown in the preview, but the saved API query still uses the configured response at render time.
-
-## Response Path {#response-path}
-
-The **Response path** tells Bricks which part of the JSON response should become the loop result.
-
-Leave it empty when the top-level response is already the array you want to loop.
-
-Use dot notation for nested data:
-
-```text
-data.results
-```
-
-Example response:
-
-```json
-{
-  "data": {
-    "results": [
-      {
-        "name": "Recipe A"
-      },
-      {
-        "name": "Recipe B"
-      }
-    ]
-  }
-}
-```
-
-For that response, set:
-
-```text
-data.results
-```
-
-> **Note**
->
-> The response path must resolve to an array. If the path is missing, Bricks falls back to the full decoded response. If that full response is not the intended array, the loop will not render as expected.
-
-## Render API Fields {#render-fields}
-
-Use the `query_api` dynamic data tag inside the API query loop.
-
-Basic field:
-
-```text
-{query_api @key:'name'}
-```
-
-Nested field:
-
-```text
-{query_api @key:'title|rendered'}
-```
-
-The pipe character separates nested keys inside the current array item.
-
-![](https://academy.bricksbuilder.io/assets/bricks-query-loop-api-response.png)
-
-In the API response preview, hover a field to copy a ready-to-use dynamic data tag. You can also create a shortcut that appears in the Dynamic Data picker.
-
-> **Note**
->
-> API dynamic-data shortcuts are saved in your browser localStorage. They are not saved to the database and are not shared with other users.
-
-## Pagination {#pagination}
-
-API query loops support pagination when the API can receive page or offset parameters and the response exposes a page count or item count.
-
-To enable pagination:
-
-1. Enable **Pagination** in API settings.
-2. Add a Pagination element to the page.
-3. Set the Pagination element to target the API query.
-4. Choose the pagination method.
-5. Configure where Bricks should send the pagination parameter.
-6. Configure the total items/pages path.
-
-Supported parameter locations:
-
-- URL parameter
-- Header
-- Request body
-
-### Page Number Pagination
-
-Use page-number pagination when the API expects a page number.
-
-Example:
-
-```text
-page=3
-```
-
-For the WordPress REST API:
-
-| Setting | Example |
-| --- | --- |
-| URL parameter | `page` |
-| Items per page parameter | `per_page=10` |
-| Total path | `header.x-wp-totalpages` |
-
-![](https://academy.bricksbuilder.io/assets/wp-api-pagination-example-new.png)
-
-For page-number pagination, Bricks treats the extracted total value as the total number of pages.
-
-### Offset Pagination
-
-Use offset pagination when the API expects an offset or skip value.
-
-Example:
-
-```text
-limit=5&skip=10
-```
-
-For offset pagination:
-
-- Configure **Page parameter** as the offset or skip parameter Bricks should update.
-- Configure **Offset key** as the parameter or header that contains the items-per-page value.
-- Keep that items-per-page value in a URL parameter or header so Bricks can calculate page count.
-- Set the total path to a numeric total item count.
-
-![](https://academy.bricksbuilder.io/assets/offset-api-pagination-example-new.png)
-
-For offset pagination, Bricks calculates total pages by dividing total items by items per page.
-
-## Cache Duration {#cache}
-
-API responses are cached with WordPress transients when cache duration is greater than `0`.
-
-Default cache duration:
-
-```text
-300 seconds
-```
-
-Set cache duration to:
-
-- `0` to disable caching
-- A short value while developing
-- A longer value for slow or rate-limited APIs
-
-The cache key includes request details such as endpoint, method, headers, URL parameters, and body. Different request parameters create different cache entries.
-
-If an API response does not update as expected, reduce the cache duration, temporarily set it to `0`, or click **Fetch** in the API settings popup to clear that element's API cache.
-
-## Error States {#errors}
-
-Bricks can show or return errors for:
-
-- Missing or invalid API endpoint
-- WordPress request errors
-- HTTP errors such as 401, 403, 404, or 500
-- Empty response body
-- JSON decode errors
-- Invalid pagination setup
-- Missing total path for pagination
-- Response path not resolving to the expected data
-
-Common fixes:
-
-- Test the endpoint in a browser or API client.
-- Confirm the API returns JSON, not HTML.
-- Check authentication values or PHP constants.
-- Check CORS only if custom frontend scripts call the API directly. Bricks server-side requests are made through WordPress.
-- Set the response path to the array, not to a single object.
-- Temporarily set cache duration to `0` while debugging.
-
-## Limitations {#limitations}
-
-API query loops are intentionally narrower than post, term, and user queries.
-
-Current limitations:
-
-- No Query Filters
-- No live search
-- No Bricks components
-- JSON responses only
-- Response data must resolve to an array
-- No built-in schema mapping beyond `query_api` dynamic tags
-- No automatic media import from remote URLs
-- No automatic retry/backoff for rate-limited APIs
-- Secrets should be handled carefully through PHP constants
-
-If you need filtering, searching, sorting, or complex data joins, consider syncing the external data into WordPress or building a custom integration.
-
-## Practical Examples {#examples}
-
-### WordPress REST API posts
-
-URL:
-
-```text
-https://example.com/wp-json/wp/v2/posts
-```
-
-URL parameters:
-
-| Key | Value |
-| --- | --- |
-| `per_page` | `6` |
-
-Response path:
-
-Leave this empty because the WordPress REST API returns an array at the top level.
-
-Render fields:
-
-```text
-{query_api @key:'title|rendered'}
-{query_api @key:'excerpt|rendered'}
-```
-
-### DummyJSON products
-
-URL:
-
-```text
-https://dummyjson.com/products
-```
-
-URL parameters:
-
-| Key | Value |
-| --- | --- |
-| `limit` | `8` |
-
-Response path:
-
-```text
-products
-```
-
-Render fields:
-
-```text
-{query_api @key:'title'}
-{query_api @key:'price'}
-{query_api @key:'thumbnail'}
-```
-
-## Troubleshooting {#troubleshooting}
-
-### The loop renders nothing
-
-Check that the response path resolves to an array. If the API returns an object with an array inside it, set the response path to that nested array.
-
-### The preview works but frontend output is stale
-
-Check the cache duration. The preview and frontend can reuse cached responses while caching is enabled.
-
-### Authentication works for one user but not another
-
-Use PHP constants for credentials instead of storing secrets in builder settings. Confirm the constants use the uppercase query element ID.
-
-### Pagination always shows one page
-
-Check **Total items path**. For page-number pagination it should resolve to total pages. For offset pagination it should resolve to total items and Bricks must be able to determine items per page.
-
-### Offset pagination returns the wrong page
-
-Make sure the offset key is the parameter that should receive the calculated offset. For `limit=5&skip=10`, the offset key is `skip`, while `limit` is the items-per-page value.
-
-### Dynamic tags are missing from another browser
-
-Shortcuts created in the API popup are stored in browser localStorage. Recreate the shortcut in that browser, or type the `query_api` tag manually.
-
-### Query Filters do not appear in the API query settings
-
-This is expected. API query loops do not support Query Filters or live search.
 
 ---
 
@@ -5379,6 +5413,197 @@ Confirm that the utility type is still enabled for the root color. Also check th
 ### Imported palettes look correct but behave unexpectedly
 
 Review variable names, duplicate naming conventions, dark-mode values, shade groups, and utility-class settings after import. Imported palettes are not automatically adapted to your existing naming system.
+
+---
+
+<a id="builder-features-create-update-posts-on-the-frontend"></a>
+
+# Create & Update Posts on the Frontend
+
+Source: https://academy.bricksbuilder.io/builder/features/create-update-posts-on-the-frontend/
+
+*Build frontend forms in Bricks that create or update WordPress posts without sending users into wp-admin.*
+
+Bricks 2.1 introduced the **Create post** and **Update post** form actions. They let a frontend Form element create a new WordPress post or update an existing one without sending the user to wp-admin.
+
+Use these actions for workflows such as property listings, classifieds, member-submitted posts, profile pages, or client portals. The examples below use a custom post type named `property`, but the same rules apply to any public post type that exists on your site.
+
+> **Note**
+>
+> **IMPORTANT:** By default, Bricks checks permissions twice: when rendering the form and again when processing the submission.
+>
+> - **Create post** requires the current user to have the selected post type's `edit_posts` capability.
+> - **Update post** requires the current user to have `edit_post` for the target post.
+>
+> Do not enable **Disable capability checks** unless the form is protected another way. When disabled, non-logged-in or unauthorized visitors can create or edit content through that form.
+
+https://www.youtube.com/watch?v=c9JcrLEVbnM
+
+## Before you start
+
+Decide these things before building the form:
+
+- Which post type the form creates or updates.
+- Which users are allowed to submit the form.
+- Whether new posts should be saved as draft, pending review, published, or another available post status.
+- Which core post fields, custom fields, and taxonomies the form may change.
+- Whether uploads should be saved to the Media Library. Featured images, attachment posts, and many ACF/Meta Box media fields need attachment IDs.
+
+## How to create or update posts via form submission
+
+The create and update workflows use the same pattern: add fields, choose the form action, then map the fields to the WordPress data that should change.
+
+### Step 1: Add form fields for post data
+
+Create form fields for all the post data that you want to save when creating or updating a post through the Form element:
+
+| Post data | Recommended field type |
+| --- | --- |
+| Post title | Text |
+| Post content | Rich text |
+| Post excerpt | Textarea |
+| Featured image | Image |
+| Post meta | The most suitable field type for the custom field |
+| Taxonomy terms | Checkbox, radio, or select |
+
+#### Post meta
+
+Make sure to select the most suitable field type for every piece of post meta data you want to modify. Bricks stores mapped meta through ACF, Meta Box, or `update_post_meta()` depending on the meta key and the integrations available on the site.
+
+For checkbox, radio, and select fields, Bricks can automatically load choices from ACF or Meta Box when:
+
+- The field is mapped to a matching meta key.
+- The form field has no manual options.
+- ACF or Meta Box can resolve that field for the post or post type.
+
+If you add manual options to the form field, Bricks uses your manual options instead.
+
+#### Taxonomy
+
+Use checkbox, radio, or select fields for taxonomies such as categories, tags, or custom taxonomies. You can leave the form field options empty. When the field is mapped in the **Taxonomies** repeater, Bricks automatically populates the field with terms from the selected taxonomy.
+
+If you manually add options, use term IDs as the submitted values. On submission, Bricks stores taxonomy terms by ID. If the mapped taxonomy field is empty, Bricks clears the terms for that mapped taxonomy.
+
+### Step 2: Select the form action
+
+Edit the Form element and select **Create post** or **Update post** in the **Actions** control group.
+
+![](https://academy.bricksbuilder.io/assets/bricks-form-action-create-update-post.png)
+
+The order of actions matters. If an action returns an error, Bricks stops processing the remaining actions. The **Redirect** action is always moved to the end of the action list so other selected actions can run first.
+
+### Step 3: Configure the action
+
+When creating a new post, select the post type that you want to create a new post for under the "Create post" control group:
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-09-16-at-14.07.14@2x.png)
+
+<figcaption>
+
+Create new post for post type "Property" on form submission
+
+</figcaption>
+
+When updating an existing post, select the specific post that you want to update under the "Update post" control group:
+
+![](https://academy.bricksbuilder.io/assets/bricks-form-update-post-control-group.png)
+
+Leave **Post to update** empty to update the current post. If the form is inside a query loop, Bricks uses the submitted loop object ID so each repeated form can update its own loop item.
+
+Both actions include a **Post status** setting. For **Create post**, leaving it empty lets WordPress use its default insert behavior. For **Update post**, leaving it empty keeps the current post status.
+
+When **Create post** runs for a logged-in user, that user becomes the post author. If you disable capability checks and allow anonymous submissions, Bricks falls back to the site's first super admin user when assigning the author.
+
+## Step 4: Field mapping
+
+The last, and most important step is to map/connect your form fields with the post data that should be modified when the form is submitted. The mapping controls are also located within the "Create post" and "Update post" control groups.
+
+### Mapping simple post data
+
+For simple post data such as the Post title, Post content, Post excerpt, and Featured image you just have to select the corresponding form field from the select dropdown:
+
+![](https://academy.bricksbuilder.io/assets/bricks-form-create-post-field-mapping-simple-post-data.png)
+
+For featured images and attachment posts, use fields that save uploads to the Media Library so Bricks can work with the uploaded attachment ID.
+
+Bricks verifies that the mapped featured image value is an image attachment ID before calling WordPress' featured image logic. If the mapped field has no value, Bricks removes the featured image.
+
+### Mapping post meta
+
+When updating post meta via a form field, add an item under **Post meta** and provide:
+
+- **Meta key**: The custom field key to update. Bricks sanitizes this key before saving.
+- **Meta value**: The form field whose submitted value should be saved.
+- **Sanitization method**: How Bricks should sanitize the submitted value before saving it.
+
+![](https://academy.bricksbuilder.io/assets/bricks-form-create-post-field-mapping-post-meta.png)
+
+Available sanitization methods include text, integer, float, email, URL, and post-safe HTML. Values that are not handled by ACF or Meta Box fall back to WordPress post meta.
+
+#### Date and time meta {#date-and-time-meta}
+
+In Bricks 2.5, a **Datepicker** field with **Enable time** and **Disable calendar** turned on collects a time without a date. See the [Form date and time picker settings](https://academy.bricksbuilder.io/builder/elements/general/form/#timepicker) for the field configuration.
+
+To save an appointment time:
+
+1. Add a mapping under **Post meta** in the **Create post** or **Update post** action.
+2. Set **Meta key** to your custom field key, such as `appointment_time`.
+3. Set **Meta value** to the time-only form field.
+4. Set **Sanitization method** to **Text (sanitize_text_field)** so the colon and minutes are preserved.
+
+For ordinary WordPress post meta, selecting `14:30` saves `14:30`. **Update post** preserves time-only values instead of converting them to a date. Datepicker fields that include a calendar retain their existing `Ymd` conversion in **Update post**, so a date-only selection of October 15, 2026 is saved as `20261015`.
+
+The **24-hour time** setting changes the picker's hour display. It does not change the submitted `H:i` time format. If the meta key belongs to an ACF or Meta Box field, choose a field type that accepts the submitted value; integration-specific handling still applies.
+
+#### ACF and Meta Box handling
+
+When possible, Bricks updates ACF fields through `update_field()` and Meta Box fields through `rwmb_set_meta()` instead of writing raw post meta only. This matters for field types that expect a specific value shape.
+
+For media fields, file upload fields should save files to the Media Library. Bricks processes those uploads before the create/update action so mapped fields can receive attachment IDs.
+
+For ACF group fields, Bricks can resolve nested meta keys and update the parent group value so nested data remains structured correctly.
+
+### Taxonomies
+
+Mapping a form field to a taxonomy is straightforward. Under **Taxonomies**, select the taxonomy to update and the corresponding form field.
+
+There is no need to manually enter taxonomy terms unless you want to limit the choices. Bricks will automatically populate the form field with the selected taxonomy's terms when the mapped form field has no manual options.
+
+## Security and validation details
+
+Bricks still runs the normal form submission checks before the create/update action:
+
+- The AJAX submission must include a valid Bricks form nonce.
+- Submitted field IDs must match fields that exist in the form settings. Unexpected or duplicate field IDs are rejected.
+- Required field validation, max-length validation, honeypot checks, and enabled captcha checks run before actions.
+- The action repeats capability checks server-side unless you disabled them.
+
+The form is not rendered for unauthorized users when capability checks are enabled. If you set a custom error message in the Create post or Update post control group, Bricks displays that message instead.
+
+## Common setups
+
+### Let users submit posts for review
+
+Use **Create post**, keep capability checks enabled for trusted logged-in users, and set **Post status** to **Pending** or **Draft**. Map only the fields users should control.
+
+### Let authors edit their own posts
+
+Use **Update post**, leave **Post to update** empty on a single post template, and keep capability checks enabled. WordPress will allow the update only if the current user can edit that post.
+
+### Update items inside a query loop
+
+Place the update form inside the query loop and leave **Post to update** empty. Bricks submits the loop object ID and updates the matching loop item.
+
+### Create attachment posts from uploads
+
+Set **Post type** to **Attachment** and use a file upload field that saves to the Media Library. Bricks uses the first uploaded attachment it finds and can update its title, content, excerpt, status, meta, and terms through the mapped fields.
+
+## Filters
+
+Bricks supports many ACF and Meta Box field types out of the box, but every custom setup is different. You can adjust mapped meta values before they are saved with these filters:
+
+- [`bricks/form/create_post/meta_value`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-form-create_post-meta_value/)
+- [`bricks/form/update_post/meta_value`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-form-update_post-meta_value/)
 
 ---
 
@@ -6254,197 +6479,6 @@ These details explain how Bricks stores and renders component instances:
 
 ---
 
-<a id="builder-features-create-update-posts-on-the-frontend"></a>
-
-# Create & Update Posts on the Frontend
-
-Source: https://academy.bricksbuilder.io/builder/features/create-update-posts-on-the-frontend/
-
-*Build frontend forms in Bricks that create or update WordPress posts without sending users into wp-admin.*
-
-Bricks 2.1 introduced the **Create post** and **Update post** form actions. They let a frontend Form element create a new WordPress post or update an existing one without sending the user to wp-admin.
-
-Use these actions for workflows such as property listings, classifieds, member-submitted posts, profile pages, or client portals. The examples below use a custom post type named `property`, but the same rules apply to any public post type that exists on your site.
-
-> **Note**
->
-> **IMPORTANT:** By default, Bricks checks permissions twice: when rendering the form and again when processing the submission.
->
-> - **Create post** requires the current user to have the selected post type's `edit_posts` capability.
-> - **Update post** requires the current user to have `edit_post` for the target post.
->
-> Do not enable **Disable capability checks** unless the form is protected another way. When disabled, non-logged-in or unauthorized visitors can create or edit content through that form.
-
-https://www.youtube.com/watch?v=c9JcrLEVbnM
-
-## Before you start
-
-Decide these things before building the form:
-
-- Which post type the form creates or updates.
-- Which users are allowed to submit the form.
-- Whether new posts should be saved as draft, pending review, published, or another available post status.
-- Which core post fields, custom fields, and taxonomies the form may change.
-- Whether uploads should be saved to the Media Library. Featured images, attachment posts, and many ACF/Meta Box media fields need attachment IDs.
-
-## How to create or update posts via form submission
-
-The create and update workflows use the same pattern: add fields, choose the form action, then map the fields to the WordPress data that should change.
-
-### Step 1: Add form fields for post data
-
-Create form fields for all the post data that you want to save when creating or updating a post through the Form element:
-
-| Post data | Recommended field type |
-| --- | --- |
-| Post title | Text |
-| Post content | Rich text |
-| Post excerpt | Textarea |
-| Featured image | Image |
-| Post meta | The most suitable field type for the custom field |
-| Taxonomy terms | Checkbox, radio, or select |
-
-#### Post meta
-
-Make sure to select the most suitable field type for every piece of post meta data you want to modify. Bricks stores mapped meta through ACF, Meta Box, or `update_post_meta()` depending on the meta key and the integrations available on the site.
-
-For checkbox, radio, and select fields, Bricks can automatically load choices from ACF or Meta Box when:
-
-- The field is mapped to a matching meta key.
-- The form field has no manual options.
-- ACF or Meta Box can resolve that field for the post or post type.
-
-If you add manual options to the form field, Bricks uses your manual options instead.
-
-#### Taxonomy
-
-Use checkbox, radio, or select fields for taxonomies such as categories, tags, or custom taxonomies. You can leave the form field options empty. When the field is mapped in the **Taxonomies** repeater, Bricks automatically populates the field with terms from the selected taxonomy.
-
-If you manually add options, use term IDs as the submitted values. On submission, Bricks stores taxonomy terms by ID. If the mapped taxonomy field is empty, Bricks clears the terms for that mapped taxonomy.
-
-### Step 2: Select the form action
-
-Edit the Form element and select **Create post** or **Update post** in the **Actions** control group.
-
-![](https://academy.bricksbuilder.io/assets/bricks-form-action-create-update-post.png)
-
-The order of actions matters. If an action returns an error, Bricks stops processing the remaining actions. The **Redirect** action is always moved to the end of the action list so other selected actions can run first.
-
-### Step 3: Configure the action
-
-When creating a new post, select the post type that you want to create a new post for under the "Create post" control group:
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-09-16-at-14.07.14@2x.png)
-
-<figcaption>
-
-Create new post for post type "Property" on form submission
-
-</figcaption>
-
-When updating an existing post, select the specific post that you want to update under the "Update post" control group:
-
-![](https://academy.bricksbuilder.io/assets/bricks-form-update-post-control-group.png)
-
-Leave **Post to update** empty to update the current post. If the form is inside a query loop, Bricks uses the submitted loop object ID so each repeated form can update its own loop item.
-
-Both actions include a **Post status** setting. For **Create post**, leaving it empty lets WordPress use its default insert behavior. For **Update post**, leaving it empty keeps the current post status.
-
-When **Create post** runs for a logged-in user, that user becomes the post author. If you disable capability checks and allow anonymous submissions, Bricks falls back to the site's first super admin user when assigning the author.
-
-## Step 4: Field mapping
-
-The last, and most important step is to map/connect your form fields with the post data that should be modified when the form is submitted. The mapping controls are also located within the "Create post" and "Update post" control groups.
-
-### Mapping simple post data
-
-For simple post data such as the Post title, Post content, Post excerpt, and Featured image you just have to select the corresponding form field from the select dropdown:
-
-![](https://academy.bricksbuilder.io/assets/bricks-form-create-post-field-mapping-simple-post-data.png)
-
-For featured images and attachment posts, use fields that save uploads to the Media Library so Bricks can work with the uploaded attachment ID.
-
-Bricks verifies that the mapped featured image value is an image attachment ID before calling WordPress' featured image logic. If the mapped field has no value, Bricks removes the featured image.
-
-### Mapping post meta
-
-When updating post meta via a form field, add an item under **Post meta** and provide:
-
-- **Meta key**: The custom field key to update. Bricks sanitizes this key before saving.
-- **Meta value**: The form field whose submitted value should be saved.
-- **Sanitization method**: How Bricks should sanitize the submitted value before saving it.
-
-![](https://academy.bricksbuilder.io/assets/bricks-form-create-post-field-mapping-post-meta.png)
-
-Available sanitization methods include text, integer, float, email, URL, and post-safe HTML. Values that are not handled by ACF or Meta Box fall back to WordPress post meta.
-
-#### Date and time meta {#date-and-time-meta}
-
-In Bricks 2.5, a **Datepicker** field with **Enable time** and **Disable calendar** turned on collects a time without a date. See the [Form date and time picker settings](https://academy.bricksbuilder.io/builder/elements/general/form/#timepicker) for the field configuration.
-
-To save an appointment time:
-
-1. Add a mapping under **Post meta** in the **Create post** or **Update post** action.
-2. Set **Meta key** to your custom field key, such as `appointment_time`.
-3. Set **Meta value** to the time-only form field.
-4. Set **Sanitization method** to **Text (sanitize_text_field)** so the colon and minutes are preserved.
-
-For ordinary WordPress post meta, selecting `14:30` saves `14:30`. **Update post** preserves time-only values instead of converting them to a date. Datepicker fields that include a calendar retain their existing `Ymd` conversion in **Update post**, so a date-only selection of October 15, 2026 is saved as `20261015`.
-
-The **24-hour time** setting changes the picker's hour display. It does not change the submitted `H:i` time format. If the meta key belongs to an ACF or Meta Box field, choose a field type that accepts the submitted value; integration-specific handling still applies.
-
-#### ACF and Meta Box handling
-
-When possible, Bricks updates ACF fields through `update_field()` and Meta Box fields through `rwmb_set_meta()` instead of writing raw post meta only. This matters for field types that expect a specific value shape.
-
-For media fields, file upload fields should save files to the Media Library. Bricks processes those uploads before the create/update action so mapped fields can receive attachment IDs.
-
-For ACF group fields, Bricks can resolve nested meta keys and update the parent group value so nested data remains structured correctly.
-
-### Taxonomies
-
-Mapping a form field to a taxonomy is straightforward. Under **Taxonomies**, select the taxonomy to update and the corresponding form field.
-
-There is no need to manually enter taxonomy terms unless you want to limit the choices. Bricks will automatically populate the form field with the selected taxonomy's terms when the mapped form field has no manual options.
-
-## Security and validation details
-
-Bricks still runs the normal form submission checks before the create/update action:
-
-- The AJAX submission must include a valid Bricks form nonce.
-- Submitted field IDs must match fields that exist in the form settings. Unexpected or duplicate field IDs are rejected.
-- Required field validation, max-length validation, honeypot checks, and enabled captcha checks run before actions.
-- The action repeats capability checks server-side unless you disabled them.
-
-The form is not rendered for unauthorized users when capability checks are enabled. If you set a custom error message in the Create post or Update post control group, Bricks displays that message instead.
-
-## Common setups
-
-### Let users submit posts for review
-
-Use **Create post**, keep capability checks enabled for trusted logged-in users, and set **Post status** to **Pending** or **Draft**. Map only the fields users should control.
-
-### Let authors edit their own posts
-
-Use **Update post**, leave **Post to update** empty on a single post template, and keep capability checks enabled. WordPress will allow the update only if the current user can edit that post.
-
-### Update items inside a query loop
-
-Place the update form inside the query loop and leave **Post to update** empty. Bricks submits the loop object ID and updates the matching loop item.
-
-### Create attachment posts from uploads
-
-Set **Post type** to **Attachment** and use a file upload field that saves to the Media Library. Bricks uses the first uploaded attachment it finds and can update its title, content, excerpt, status, meta, and terms through the mapped fields.
-
-## Filters
-
-Bricks supports many ACF and Meta Box field types out of the box, but every custom setup is different. You can adjust mapped meta values before they are saved with these filters:
-
-- [`bricks/form/create_post/meta_value`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-form-create_post-meta_value/)
-- [`bricks/form/update_post/meta_value`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-form-update_post-meta_value/)
-
----
-
 <a id="builder-features-custom-attributes"></a>
 
 # Custom Attributes
@@ -7278,161 +7312,6 @@ function run_my_custom_condition( $result, $condition_key, $condition ) {
 
 ---
 
-<a id="builder-features-html-css-to-bricks"></a>
-
-# HTML & CSS to Bricks
-
-Source: https://academy.bricksbuilder.io/builder/features/html-css-to-bricks/
-
-*Convert existing HTML and CSS into Bricks layouts more efficiently by using the builder structure, classes, and styling tools.*
-
-Building a layout in Bricks based on a web layout library or AI-generated layouts usually means building it from scratch, element by element. This feature changes that workflow. You can now paste HTML or CSS directly into the builder to create native elements and styles instantly.
-
-https://www.youtube.com/watch?v=Jxib7wc_1SU
-
-## Configuration
-
-You can control how Bricks handles pasted code in the settings.
-
-**Path:** `Bricks > Settings > Builder > HTML & CSS to Bricks`
-
-- **Enabled (confirm on paste):** A dialog appears asking for permission to convert the code on paste.
-- **Enabled (no confirm on paste):** Bricks converts the code automatically on paste.
-- **Disabled**
-
-## Paste requirements
-
-HTML & CSS to Bricks reads your clipboard through the browser Clipboard API. Open the builder in a secure context, such as HTTPS or a local origin that your browser recognizes as trustworthy.
-
-If you use LocalWP or another local domain, enable and trust its SSL certificate, then open the builder over HTTPS before testing the paste action. If pasting has no visible effect, allow clipboard access for the site in your browser settings, reload the builder, and retry with the HTML example below.
-
-## How it works
-
-When you paste HTML or CSS, the builder identifies the content type and initiates a conversion process.
-
-### HTML conversion
-
-Bricks parses the HTML and maps standard tags to native elements.
-
-- `<section>` becomes a Section element.
-- `<div>` becomes a Div.
-- `<h1>` through `<h6>` become Headings.
-- `<img>` becomes an Image.
-
-### Global classes & variables
-
-The converter identifies classes in your code and creates corresponding Bricks global classes and global variables.
-
-- **Mapped styles:** Properties like margin, padding, and typography are applied directly to the Bricks UI controls.
-- **Custom CSS:** Properties that do not have a dedicated UI control are added to the element's Custom CSS area.
-- **Variables:** Any variables defined in `:root` are converted into Bricks Global Variables.
-
-### Responsive class styles
-
-When a class uses a simple `@media (max-width: ...)` rule that exactly matches a configured Bricks breakpoint, supported declarations can become native controls at that breakpoint. For example, a `.card` padding rule at the site's mobile breakpoint can appear under that breakpoint's padding controls. Declarations without a matching control remain in Custom CSS. Compound or nested media conditions, unmatched widths, and rules whose source order cannot be represented by Bricks breakpoint order stay in Custom CSS rather than being applied at the wrong breakpoint.
-
-## Example: HTML with a global class
-
-Copy both the HTML and CSS, then paste them into the builder:
-
-```html
-<section class="feature">
-  <h2>Built for client work</h2>
-  <p>Start with a native Bricks structure, then refine it in the builder.</p>
-</section>
-
-<style>
-  :root {
-    --feature-space: 2rem;
-  }
-
-  .feature {
-    padding: var(--feature-space);
-    background-color: #f4f4f4;
-  }
-</style>
-```
-
-Bricks creates native Section, Heading, and text elements. It also creates the `feature` global class and the `--feature-space` global variable. Supported declarations are mapped to builder controls; remaining declarations stay in custom CSS.
-
-## Example: CSS-only paste
-
-Paste CSS by itself when the structure already exists and you only need classes or variables:
-
-```css
-:root {
-  --card-radius: 12px;
-}
-
-.card {
-  border-radius: var(--card-radius);
-  padding: 1.5rem;
-}
-```
-
-Bricks creates the variable and global class. Apply the new `card` class to an element from the builder.
-
-## Security
-
-Bricks will not execute JavaScript or load external stylesheets automatically upon pasting until reviewed.
-
-Any detected scripts or external links are placed inside a **Code** element. You must manually review, sign, and save these elements before they are executed.
-
-For example, pasting `<script>console.log('Ready')</script>` creates a Code element. The script remains inactive until a user with permission reviews and signs it.
-
-### Imports through AI abilities
-
-When an AI client imports HTML or CSS through Bricks abilities, Bricks checks the target and the connected user's permissions. Disallowed content is omitted automatically. A one-call import can apply the retained content and returns a prominent partial result with every omitted element and the reason it was omitted. An explicit preview is also available.
-
-If the retained tree is empty or invalid, the import is rejected. A nonempty replacement is also rejected when source content was omitted or invalid, because it could remove existing content incompletely.
-
-HTML and CSS imports do not grant PHP access. Without `unfiltered_html`, HTML is limited to WordPress safe post HTML (KSES). CSS follows the relevant style and resource permissions. JavaScript requires WordPress `unfiltered_html` and permission to edit the target. Code elements keep their existing **Execute code** permission, global code execution setting, and signing requirements. The abilities do not bypass those requirements. PHP in supported Code fields requires the separate PHP abilities opt-in and its signing safeguards. See [AI Abilities and Skills](https://academy.bricksbuilder.io/builder/features/ai-abilities-and-skills/#optional-enable-php-execution).
-
-## Notes
-
-- **Refinement:** The conversion provides a structural foundation. Because your site has existing theme styles and theme or plugin CSS, the output may require further manual adjustments to match the source perfectly.
-- **Permissions:** You must have the [user permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#custom) to "Create global classes" for the converter to generate styles correctly.
-- **CSS-only paste:** If you paste only CSS, Bricks will generate the global classes and variables.
-- **Missing class styles:** Confirm that your role can create global classes. Without that permission, the converter cannot create the class records used by the imported CSS.
-
----
-
-<a id="builder-features-icon-manager"></a>
-
-# Icon Manager
-
-Source: https://academy.bricksbuilder.io/builder/features/icon-manager/
-
-*Manage icon sets in Bricks, add custom packs, and control which icons are available inside the builder.*
-
-Bricks 2.0 introduces the **Icon Manager**, a new feature for uploading and managing your own custom SVG icon sets directly inside the builder. The Icon Manager makes it easy to create and maintain a consistent icon system across your site.
-
-![](https://academy.bricksbuilder.io/assets/bricks-icon-manager.png)
-
-## Accessing the Icon Manager
-
-To open the Icon Manager, go to **Settings > Icon Manager** in the builder toolbar, or click the **gear icon** within any icon control.
-
-This opens a popup where you can manage both built-in and custom icon sets.
-
-Access to the Icon Manager depends on the `Access icon manager` builder permission. Uploading SVG icons also requires SVG upload capability, and uploaded SVG files are sanitized. If an SVG cannot be sanitized, WordPress will reject the upload.
-
-## Core functionalities
-
-### Upload and manage custom icon sets
-
-You can create your own icon sets by uploading a collection of SVG files. Each icon set is organized by name and can include as many icons as needed.
-
-- **Create a new icon set** by entering a new name in the "Create icon set" field and click save
-- **Upload SVG files** individually or in bulk from the WordPress media library
-- Each icon in the set becomes available in all icon controls
-
-#### Enable or disable icon sets
-
-To keep your icon selection streamlined, you can disable any icon set, including built-in ones (i.e. FontAwesome). Disabled sets won't appear in the icon picker, but any icons already used on the page will still display and render as expected.
-
----
-
 <a id="builder-features-global-import-export"></a>
 
 # Global Import / Export
@@ -7655,6 +7534,125 @@ Check whether the target site has the required global classes, variables, custom
 Use a ZIP package created by Bricks Global Import / Export. The package must contain the expected manifest and data files, and it must fit within the server upload limits for the target site.
 
 If you are importing an older JSON export from an individual manager, upload the original JSON file in the relevant import flow. Bricks supports selected legacy manager JSON formats, but unsupported or edited JSON files are rejected.
+
+---
+
+<a id="builder-features-html-css-to-bricks"></a>
+
+# HTML & CSS to Bricks
+
+Source: https://academy.bricksbuilder.io/builder/features/html-css-to-bricks/
+
+*Convert existing HTML and CSS into Bricks layouts more efficiently by using the builder structure, classes, and styling tools.*
+
+Building a layout in Bricks based on a web layout library or AI-generated layouts usually means building it from scratch, element by element. This feature changes that workflow. You can now paste HTML or CSS directly into the builder to create native elements and styles instantly.
+
+https://www.youtube.com/watch?v=Jxib7wc_1SU
+
+## Configuration
+
+You can control how Bricks handles pasted code in the settings.
+
+**Path:** `Bricks > Settings > Builder > HTML & CSS to Bricks`
+
+- **Enabled (confirm on paste):** A dialog appears asking for permission to convert the code on paste.
+- **Enabled (no confirm on paste):** Bricks converts the code automatically on paste.
+- **Disabled**
+
+## Paste requirements
+
+HTML & CSS to Bricks reads your clipboard through the browser Clipboard API. Open the builder in a secure context, such as HTTPS or a local origin that your browser recognizes as trustworthy.
+
+If you use LocalWP or another local domain, enable and trust its SSL certificate, then open the builder over HTTPS before testing the paste action. If pasting has no visible effect, allow clipboard access for the site in your browser settings, reload the builder, and retry with the HTML example below.
+
+## How it works
+
+When you paste HTML or CSS, the builder identifies the content type and initiates a conversion process.
+
+### HTML conversion
+
+Bricks parses the HTML and maps standard tags to native elements.
+
+- `<section>` becomes a Section element.
+- `<div>` becomes a Div.
+- `<h1>` through `<h6>` become Headings.
+- `<img>` becomes an Image.
+
+### Global classes & variables
+
+The converter identifies classes in your code and creates corresponding Bricks global classes and global variables.
+
+- **Mapped styles:** Properties like margin, padding, and typography are applied directly to the Bricks UI controls.
+- **Custom CSS:** Properties that do not have a dedicated UI control are added to the element's Custom CSS area.
+- **Variables:** Any variables defined in `:root` are converted into Bricks Global Variables.
+
+### Responsive class styles
+
+When a class uses a simple `@media (max-width: ...)` rule that exactly matches a configured Bricks breakpoint, supported declarations can become native controls at that breakpoint. For example, a `.card` padding rule at the site's mobile breakpoint can appear under that breakpoint's padding controls. Declarations without a matching control remain in Custom CSS. Compound or nested media conditions, unmatched widths, and rules whose source order cannot be represented by Bricks breakpoint order stay in Custom CSS rather than being applied at the wrong breakpoint.
+
+## Example: HTML with a global class
+
+Copy both the HTML and CSS, then paste them into the builder:
+
+```html
+<section class="feature">
+  <h2>Built for client work</h2>
+  <p>Start with a native Bricks structure, then refine it in the builder.</p>
+</section>
+
+<style>
+  :root {
+    --feature-space: 2rem;
+  }
+
+  .feature {
+    padding: var(--feature-space);
+    background-color: #f4f4f4;
+  }
+</style>
+```
+
+Bricks creates native Section, Heading, and text elements. It also creates the `feature` global class and the `--feature-space` global variable. Supported declarations are mapped to builder controls; remaining declarations stay in custom CSS.
+
+## Example: CSS-only paste
+
+Paste CSS by itself when the structure already exists and you only need classes or variables:
+
+```css
+:root {
+  --card-radius: 12px;
+}
+
+.card {
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+}
+```
+
+Bricks creates the variable and global class. Apply the new `card` class to an element from the builder.
+
+## Security
+
+Bricks will not execute JavaScript or load external stylesheets automatically upon pasting until reviewed.
+
+Any detected scripts or external links are placed inside a **Code** element. You must manually review, sign, and save these elements before they are executed.
+
+For example, pasting `<script>console.log('Ready')</script>` creates a Code element. The script remains inactive until a user with permission reviews and signs it.
+
+### Imports through AI abilities
+
+When an AI client imports HTML or CSS through Bricks abilities, Bricks checks the target and the connected user's permissions. Disallowed content is omitted automatically. A one-call import can apply the retained content and returns a prominent partial result with every omitted element and the reason it was omitted. An explicit preview is also available.
+
+If the retained tree is empty or invalid, the import is rejected. A nonempty replacement is also rejected when source content was omitted or invalid, because it could remove existing content incompletely.
+
+HTML and CSS imports do not grant PHP access. Without `unfiltered_html`, HTML is limited to WordPress safe post HTML (KSES). CSS follows the relevant style and resource permissions. JavaScript requires WordPress `unfiltered_html` and permission to edit the target. Code elements keep their existing **Execute code** permission, global code execution setting, and signing requirements. The abilities do not bypass those requirements. PHP in supported Code fields requires the separate PHP abilities opt-in and its signing safeguards. See [AI Abilities and Skills](https://academy.bricksbuilder.io/builder/features/ai-abilities-and-skills/#optional-enable-php-execution).
+
+## Notes
+
+- **Refinement:** The conversion provides a structural foundation. Because your site has existing theme styles and theme or plugin CSS, the output may require further manual adjustments to match the source perfectly.
+- **Permissions:** You must have the [user permission](https://academy.bricksbuilder.io/builder/interface/builder-access/#custom) to "Create global classes" for the converter to generate styles correctly.
+- **CSS-only paste:** If you paste only CSS, Bricks will generate the global classes and variables.
+- **Missing class styles:** Confirm that your role can create global classes. Without that permission, the converter cannot create the class records used by the imported CSS.
 
 ---
 
@@ -8541,6 +8539,42 @@ If a background image loads before you scroll to it, also check its **Preload** 
 
 ---
 
+<a id="builder-features-icon-manager"></a>
+
+# Icon Manager
+
+Source: https://academy.bricksbuilder.io/builder/features/icon-manager/
+
+*Manage icon sets in Bricks, add custom packs, and control which icons are available inside the builder.*
+
+Bricks 2.0 introduces the **Icon Manager**, a new feature for uploading and managing your own custom SVG icon sets directly inside the builder. The Icon Manager makes it easy to create and maintain a consistent icon system across your site.
+
+![](https://academy.bricksbuilder.io/assets/bricks-icon-manager.png)
+
+## Accessing the Icon Manager
+
+To open the Icon Manager, go to **Settings > Icon Manager** in the builder toolbar, or click the **gear icon** within any icon control.
+
+This opens a popup where you can manage both built-in and custom icon sets.
+
+Access to the Icon Manager depends on the `Access icon manager` builder permission. Uploading SVG icons also requires SVG upload capability, and uploaded SVG files are sanitized. If an SVG cannot be sanitized, WordPress will reject the upload.
+
+## Core functionalities
+
+### Upload and manage custom icon sets
+
+You can create your own icon sets by uploading a collection of SVG files. Each icon set is organized by name and can include as many icons as needed.
+
+- **Create a new icon set** by entering a new name in the "Create icon set" field and click save
+- **Upload SVG files** individually or in bulk from the WordPress media library
+- Each icon in the set becomes available in all icon controls
+
+#### Enable or disable icon sets
+
+To keep your icon selection streamlined, you can disable any icon set, including built-in ones (i.e. FontAwesome). Disabled sets won't appear in the icon picker, but any icons already used on the page will still display and render as expected.
+
+---
+
 <a id="builder-features-maintenance-mode"></a>
 
 # Maintenance Mode
@@ -8628,98 +8662,6 @@ The individual user setting can explicitly enable or disable maintenance bypass 
 **Filters:**
 
 - [/developer/hooks/filters/filter-bricks-maintenance-should_apply/](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-maintenance-should_apply/)
-
----
-
-<a id="builder-features-nestable-slider-instance"></a>
-
-# Nestable Slider: Customization via JavaScript
-
-Source: https://academy.bricksbuilder.io/builder/features/nestable-slider-instance/
-
-*Customize individual Nestable Slider instances in Bricks with JavaScript while keeping the main slider reusable.*
-
-Bricks introduced the Nestable Slider in version 1.5, utilizing the [SplideJS](https://splidejs.com/) library.
-
-This article is intended for developers, walking you through how to access and customize the Splide instance.
-
-All initialized Splide instances are stored and can be accessed through `window.bricksData.splideInstances`.
-
-You must first identify the Nestable Slider element's unique ID to retrieve the appropriate instance from the variable. You can find this ID within the builder when editing this element or through your browsers' developer tools.
-
-![](https://academy.bricksbuilder.io/assets/how-to-get-nestable-slider-id.png)
-
-According to the example above, I can access my Splide Instance through `window.bricksData.splideInstances['rrbqsp']`
-
-> **Note**
->
-> If you have assigned a custom CSS ID to the Slider, please note that this ID is not the same as the element ID. In such cases, you should obtain the correct element ID through your browser's developer tools.
-
-## Update Nestable Slider options via JavaScript {#update-slider-options}
-
-Objective: Update `noDrag` option for all Nestable Sliders on the current page.
-
-```php
-<script>
-document.addEventListener('DOMContentLoaded', (event) => {
-  // Define a function to update the no-drag option for all splide instances on the page
-  const updateNoDragOption = () => {
-    for( const splideId in window.bricksData.splideInstances ) {
-      const splideInstance = window.bricksData.splideInstances[splideId]
-      if ( splideInstance ) {
-        // Tell Splide that any elements with .no-drag class is not draggable
-        splideInstance.options = { noDrag : '.no-drag' }
-      }
-    }
-  }
-
-  // Need some delay for Bricks to init the sliders
-  setTimeout(updateNoDragOption, 250)
-})
-</script>
-```
-
-## Custom navigation arrows outside the slider {#custom-arrows}
-
-Objective: Implement custom navigation buttons located outside of the Nestable Slider.
-
-![](https://academy.bricksbuilder.io/assets/slider-structure-example.png)
-
-Please set unique classes for your buttons. We assigned the `my-prev` and `my-next` CSS classes in our example.
-
-![](https://academy.bricksbuilder.io/assets/assign-css-classes-to-custom-slider-buttons.png)
-
-Next, place a Code element and write some simple JavaScript. Remember to turn **ON **the Execute code checkbox. (Arrows for the Slider remained **OFF**)
-
-![](https://academy.bricksbuilder.io/assets/slider-arrows-off.png)
-
-![](https://academy.bricksbuilder.io/assets/code-element-for-custom-navigation.png)
-
-```php
-<script>
-document.addEventListener('DOMContentLoaded', (event) => {
-  // Give some times for Bricks to init the sliders
-  setTimeout(() => {
-    // Please replace rrbqsp to your Slider element ID !!NOT CSS ID!!
-    const mySlider = window.bricksData?.splideInstances['rrbqsp'] || false
-    // Please replace the button classes to suit your scenario
-    const myPrevBtn = document.querySelector('.my-prev')
-    const myNextBtn = document.querySelector('.my-next')
-
-    if (mySlider && myPrevBtn && myNextBtn) {
-      // Add click event handlers for your custom buttons
-      myPrevBtn.addEventListener('click', function () {
-        mySlider.go('-1') // go() function by SplideJS
-      })
-      myNextBtn.addEventListener('click', function () {
-        mySlider.go('+1') // go() function by SplideJS
-      })
-    }
-  }, 250)
-})
-</script>
-
-```
 
 ---
 
@@ -9313,6 +9255,98 @@ Bonus tip: To prevent the mobile menu from covering your Toggle, which might hap
 
 ---
 
+<a id="builder-features-nestable-slider-instance"></a>
+
+# Nestable Slider: Customization via JavaScript
+
+Source: https://academy.bricksbuilder.io/builder/features/nestable-slider-instance/
+
+*Customize individual Nestable Slider instances in Bricks with JavaScript while keeping the main slider reusable.*
+
+Bricks introduced the Nestable Slider in version 1.5, utilizing the [SplideJS](https://splidejs.com/) library.
+
+This article is intended for developers, walking you through how to access and customize the Splide instance.
+
+All initialized Splide instances are stored and can be accessed through `window.bricksData.splideInstances`.
+
+You must first identify the Nestable Slider element's unique ID to retrieve the appropriate instance from the variable. You can find this ID within the builder when editing this element or through your browsers' developer tools.
+
+![](https://academy.bricksbuilder.io/assets/how-to-get-nestable-slider-id.png)
+
+According to the example above, I can access my Splide Instance through `window.bricksData.splideInstances['rrbqsp']`
+
+> **Note**
+>
+> If you have assigned a custom CSS ID to the Slider, please note that this ID is not the same as the element ID. In such cases, you should obtain the correct element ID through your browser's developer tools.
+
+## Update Nestable Slider options via JavaScript {#update-slider-options}
+
+Objective: Update `noDrag` option for all Nestable Sliders on the current page.
+
+```php
+<script>
+document.addEventListener('DOMContentLoaded', (event) => {
+  // Define a function to update the no-drag option for all splide instances on the page
+  const updateNoDragOption = () => {
+    for( const splideId in window.bricksData.splideInstances ) {
+      const splideInstance = window.bricksData.splideInstances[splideId]
+      if ( splideInstance ) {
+        // Tell Splide that any elements with .no-drag class is not draggable
+        splideInstance.options = { noDrag : '.no-drag' }
+      }
+    }
+  }
+
+  // Need some delay for Bricks to init the sliders
+  setTimeout(updateNoDragOption, 250)
+})
+</script>
+```
+
+## Custom navigation arrows outside the slider {#custom-arrows}
+
+Objective: Implement custom navigation buttons located outside of the Nestable Slider.
+
+![](https://academy.bricksbuilder.io/assets/slider-structure-example.png)
+
+Please set unique classes for your buttons. We assigned the `my-prev` and `my-next` CSS classes in our example.
+
+![](https://academy.bricksbuilder.io/assets/assign-css-classes-to-custom-slider-buttons.png)
+
+Next, place a Code element and write some simple JavaScript. Remember to turn **ON **the Execute code checkbox. (Arrows for the Slider remained **OFF**)
+
+![](https://academy.bricksbuilder.io/assets/slider-arrows-off.png)
+
+![](https://academy.bricksbuilder.io/assets/code-element-for-custom-navigation.png)
+
+```php
+<script>
+document.addEventListener('DOMContentLoaded', (event) => {
+  // Give some times for Bricks to init the sliders
+  setTimeout(() => {
+    // Please replace rrbqsp to your Slider element ID !!NOT CSS ID!!
+    const mySlider = window.bricksData?.splideInstances['rrbqsp'] || false
+    // Please replace the button classes to suit your scenario
+    const myPrevBtn = document.querySelector('.my-prev')
+    const myNextBtn = document.querySelector('.my-next')
+
+    if (mySlider && myPrevBtn && myNextBtn) {
+      // Add click event handlers for your custom buttons
+      myPrevBtn.addEventListener('click', function () {
+        mySlider.go('-1') // go() function by SplideJS
+      })
+      myNextBtn.addEventListener('click', function () {
+        mySlider.go('+1') // go() function by SplideJS
+      })
+    }
+  }, 250)
+})
+</script>
+
+```
+
+---
+
 <a id="builder-features-password-protection"></a>
 
 # Password Protection
@@ -9874,6 +9908,149 @@ You can then use interaction conditions elsewhere to check that key and adjust p
 
 ---
 
+<a id="builder-features-remote-templates"></a>
+
+# Remote Templates
+
+Source: https://academy.bricksbuilder.io/builder/features/remote-templates/
+
+*Connect Bricks sites, browse shared template libraries, and transfer templates with their component dependencies.*
+
+Remote Templates let you browse and insert templates from another Bricks installation without exporting and importing files manually.
+
+The workflow has two sides:
+
+- The **source site** exposes selected templates through its remote library.
+- The **destination site** adds that site under **Remote libraries** and accesses its templates from the Builder Browser.
+
+## 1. Expose Templates on the Source Site
+
+On the site that contains the templates:
+
+1. Go to **Bricks > Settings > Templates & components**.
+2. Under **My templates**, enable **My templates access**.
+3. Use **Exclude templates** to hide any templates that should not be shared.
+4. Configure the shared **Remote access** controls.
+5. Save the settings.
+
+![Bricks Templates and components settings with My templates access enabled and Exclude templates visible](https://academy.bricksbuilder.io/assets/bricks-settings-remote-templates-access.webp)
+
+The **Remote access** settings apply to remote templates and remote components:
+
+- **Whitelist URLs** restricts access to the listed destination sites. Enter one URL per line.
+- **Password protection** requires destination sites to provide the same password.
+
+If both fields are empty, any Bricks site that knows the source URL can request the templates exposed by **My templates access**.
+
+The source site's WordPress permalink structure must not be set to **Plain**.
+
+![](https://academy.bricksbuilder.io/assets/permalink-structure-not-plain-type-for-remote-templates-01.png)
+
+## 2. Add a Remote Site on the Destination Site
+
+On the site where you want to use the templates:
+
+1. Go to **Bricks > Settings > Templates & components**.
+2. Under **Remote libraries**, click **Add**.
+3. Enter the source site's full **URL**.
+4. Optionally enter a **Name**. Bricks shows this instead of the URL in source dropdowns.
+5. Enter the source site's **Remote access** password, if it uses one.
+6. Save the settings.
+
+You can add multiple remote sites. The same entry can provide templates, components, or both.
+
+![Remote libraries settings with Name, URL, and Password fields](https://academy.bricksbuilder.io/assets/bricks-settings-remote-libraries.webp)
+
+## 3. Browse Remote Templates
+
+Open the builder, click the folder icon, and select **Templates** in the [Builder Browser](https://academy.bricksbuilder.io/builder/features/builder-browser/).
+
+Choose the remote site under **Source**. You can search the library, filter its templates, switch between grid and list view, and use **Reload** to request the source again.
+
+The current user needs **Access remote templates** permission to see configured remote sites.
+
+![Builder Browser Templates view with HappyFiles selected as the remote source](https://academy.bricksbuilder.io/assets/bricks-browser-remote-templates.webp)
+
+## Insert a Remote Template
+
+Click **Insert** to add the template to the current canvas. The **Replace content** control decides whether Bricks replaces the current canvas or adds the template to it.
+
+Use **Import images** to download eligible template and component images to the destination Media Library. Leave it disabled to use placeholder images where the normal template import flow supports them.
+
+When the remote template includes related design-system data, Bricks may open additional reviews for theme styles, color palettes, variables, global classes, or Style Manager settings.
+
+Remote code signatures are not trusted. Bricks removes source signatures, and users without code-execution permission do not receive executable Code, SVG, or custom-query settings from the remote template.
+
+### Templates That Use Components
+
+In Bricks 2.4 and later, inserting a remote template also requests the components used by that template. The dependency package includes nested components and their referenced global classes, variable categories and variables, and color palettes.
+
+Bricks remaps the template to the imported local component and design-system IDs before inserting it. Save pending component, class, variable, and color changes before starting the insert.
+
+If a component from this source was imported before and changed remotely, Bricks asks whether to replace the local component before inserting the template. Replacing it updates the existing local component definition and its instances.
+
+If the template depends on a component excluded from remote access on the source site, Bricks blocks the dependency package instead of inserting an incomplete component graph.
+
+## Import to Templates
+
+Click **Import to templates** on a non-local template to save it into **My Templates** instead of inserting it directly onto the current canvas.
+
+For a configured Bricks remote site, Bricks first localizes supported component and design-system dependencies, then passes the template through the regular template import flow. The current user needs **Import/export templates** permission.
+
+## Compatibility With Older Remote Sites
+
+Bricks 2.4 introduces a versioned remote-library package for templates with component dependencies.
+
+When a configured source does not support that package protocol, Bricks falls back to the legacy Remote Templates response. The template can still use the older insertion workflow, but the legacy response does not provide the dependency-complete component package. Update the source site before sharing templates that use components.
+
+## Permissions
+
+Remote template operations use separate builder permissions:
+
+| Task                                                                 | Required permissions                                                                                                     |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| See configured remote sites                                          | **Access remote templates**                                                                                              |
+| Insert a remote template without component dependencies              | **Access remote templates** and **Insert templates**                                                                     |
+| Save a remote template under My Templates                            | **Access remote templates** and **Import/export templates**                                                              |
+| Insert a remote template with component dependencies                 | The insert permissions above, plus **Access remote components**, **Import/export components**, and **Insert components** |
+| Import a remote template with component dependencies to My Templates | The template import permissions above, plus **Access remote components** and **Import/export components**                |
+
+See [Builder Access & Capabilities](https://academy.bricksbuilder.io/builder/interface/builder-access/) for assigning these permissions.
+
+## Fetching and Caching
+
+Bricks keeps fetched template data outside the WordPress database. Remote template data can be cached in the builder browser for up to seven days per source. Use **Reload** when you need the source again before that cache expires.
+
+Remote-library capability checks and component catalogs use shorter server-side caches. In the Component Manager, **Refresh** bypasses those short caches and requests the source again.
+
+## Troubleshooting
+
+### A Remote Site Does Not Appear
+
+- Confirm the remote library row is saved under **Templates & components**.
+- Confirm the current user has **Access remote templates** permission.
+
+### A Remote Site Appears but Does Not Load
+
+Check the source site:
+
+- **My templates access** is enabled.
+- Permalinks are not set to **Plain**.
+- The destination site's URL is included under **Whitelist URLs**, when used.
+- The password saved on the destination matches **Remote access > Password protection**.
+- The expected templates are not selected under **Exclude templates**.
+
+### A Template With Components Cannot Be Inserted
+
+- Save pending component, class, variable, and color changes on the destination.
+- Confirm the user has the required component permissions.
+- Confirm every component dependency is available and not excluded on the source.
+- Update the source to Bricks 2.4 or later if it only supports the legacy template response.
+
+For the template library controls and local template actions, see [Template Library](https://academy.bricksbuilder.io/builder/features/template-library/).
+
+---
+
 <a id="builder-features-remote-components"></a>
 
 # Remote Components
@@ -10073,146 +10250,138 @@ For local component creation, properties, variants, slots, and instance behavior
 
 ---
 
-<a id="builder-features-remote-templates"></a>
+<a id="builder-features-search-criteria"></a>
 
-# Remote Templates
+# Search Criteria
 
-Source: https://academy.bricksbuilder.io/builder/features/remote-templates/
+Source: https://academy.bricksbuilder.io/builder/features/search-criteria/
 
-*Connect Bricks sites, browse shared template libraries, and transfer templates with their component dependencies.*
+*Use Search Criteria in Bricks to control which WordPress fields and meta values are searched for native search and query-filter search inputs.*
 
-Remote Templates let you browse and insert templates from another Bricks installation without exporting and importing files manually.
+Bricks 2.2 introduces a powerful new way to control **how search results are generated**, whether the search is triggered by:
 
-The workflow has two sides:
+- the **native WordPress search** (via the Search element), or
+- the **Filter – Search** element - Query Filters feature.
 
-- The **source site** exposes selected templates through its remote library.
-- The **destination site** adds that site under **Remote libraries** and accesses its templates from the Builder Browser.
+With **Search Criteria**, you can define exactly where Bricks should search: post fields, assigned post terms, term fields, user fields, and custom meta fields. This gives you far more control than the default WordPress `"s"` search and allows fully customized search behaviour across your site.
 
-## 1. Expose Templates on the Source Site
+> **Note**
+>
+> Search Criteria does not build or maintain a separate search index. It searches the selected WordPress database fields at query time, caches the matched IDs briefly, and then passes those IDs into the target query.
 
-On the site that contains the templates:
+## Override Native WordPress Search ("s" parameter)
 
-1. Go to **Bricks > Settings > Templates & components**.
-2. Under **My templates**, enable **My templates access**.
-3. Use **Exclude templates** to hide any templates that should not be shared.
-4. Configure the shared **Remote access** controls.
-5. Save the settings.
+The native WordPress search is usually triggered through the **Search element**, and the results land on the **Search Result template**.
 
-![Bricks Templates and components settings with My templates access enabled and Exclude templates visible](https://academy.bricksbuilder.io/assets/bricks-settings-remote-templates-access.webp)
+By default, WordPress only searches the following post fields:
 
-The **Remote access** settings apply to remote templates and remote components:
+- post_title
+- post_content
+- post_excerpt
 
-- **Whitelist URLs** restricts access to the listed destination sites. Enter one URL per line.
-- **Password protection** requires destination sites to provide the same password.
+If you want to override or extend this behaviour for native search results, configure Search Criteria **inside your Search Result template**.
 
-If both fields are empty, any Bricks site that knows the source URL can request the templates exposed by **My templates access**.
+## Search Criteria in the Search Result Template
 
-The source site's WordPress permalink structure must not be set to **Plain**.
+![](https://academy.bricksbuilder.io/assets/bricks-search-criteria-search-results-template.png)
 
-![](https://academy.bricksbuilder.io/assets/permalink-structure-not-plain-type-for-remote-templates-01.png)
+Inside the builder, open your **Search Result** template → Template Settings → **Search Criteria** section.
 
-## 2. Add a Remote Site on the Destination Site
+**Custom search criteria**: This reveals all available search settings for controlling how the native `s` search behaves.
 
-On the site where you want to use the templates:
+**Use weight score (optional):** When enabled, Bricks will calculate a ranking score based on your defined weight values and order the results accordingly. More about [weight scoring](#weight-score).
 
-1. Go to **Bricks > Settings > Templates & components**.
-2. Under **Remote libraries**, click **Add**.
-3. Enter the source site's full **URL**.
-4. Optionally enter a **Name**. Bricks shows this instead of the URL in source dropdowns.
-5. Enter the source site's **Remote access** password, if it uses one.
-6. Save the settings.
+#### Search Controls
 
-You can add multiple remote sites. The same entry can provide templates, components, or both.
+Search post fields - Enable to define which standard WordPress post fields should be searched. Available fields are Title, Content, and Excerpt.
 
-![Remote libraries settings with Name, URL, and Password fields](https://academy.bricksbuilder.io/assets/bricks-settings-remote-libraries.webp)
+Search post meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
 
-## 3. Browse Remote Templates
+Search post terms - Search assigned terms of selected taxonomies by term name, slug, and description.
 
-Open the builder, click the folder icon, and select **Templates** in the [Builder Browser](https://academy.bricksbuilder.io/builder/features/builder-browser/).
+Search Result templates only provide post-search criteria, because native WordPress search returns posts. Term and user search criteria are available in the **Filter – Search** element when that filter targets a term or user query.
 
-Choose the remote site under **Source**. You can search the library, filter its templates, switch between grid and list view, and use **Reload** to request the source again.
+> **Note**
+>
+> Make sure the **main Query Loop inside the Search Result template** has **"Is main query"** enabled. Otherwise the native search override will not apply.
 
-The current user needs **Access remote templates** permission to see configured remote sites.
+Once configured, perform a search on the frontend and your results will follow the criteria defined in the Search Result template. If **Custom search criteria** is enabled but no post fields, meta fields, or taxonomies are enabled, the search has no custom source to search and will return no matches.
 
-![Builder Browser Templates view with HappyFiles selected as the remote source](https://academy.bricksbuilder.io/assets/bricks-browser-remote-templates.webp)
+## Search Criteria in the "Filter – Search" Element
 
-## Insert a Remote Template
+When [Query Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/) are enabled in Bricks, you can create advanced filtering systems for any Query Loop on any page.
 
-Click **Insert** to add the template to the current canvas. The **Replace content** control decides whether Bricks replaces the current canvas or adds the template to it.
+Before Bricks 2.2, the **Filter – Search** element always used the default WordPress `"s"` logic. Now, you can define custom search criteria per filter element. Inside the Filter – Search element settings, you will now see a **Search Criteria** section.
 
-Use **Import images** to download eligible template and component images to the destination Media Library. Leave it disabled to use placeholder images where the normal template import flow supports them.
+If the Filter – Search element uses the native WordPress search URL parameter `s`, Bricks expects the search criteria to come from the Search Result template instead of the individual filter element. This keeps the frontend search box, URL parameter, and Search Result template aligned.
 
-When the remote template includes related design-system data, Bricks may open additional reviews for theme styles, color palettes, variables, global classes, or Style Manager settings.
+> **Note**
+>
+> Meta field search: ACF, Meta Box, and JetEngine Post Object, Relationship, and User fields usually store IDs in post meta. **Search Criteria searches the raw meta value** and does not automatically resolve those IDs to related post titles, post content, or user display names. To search those labels, store them in a separate searchable text meta field and include that meta key in Search Criteria.
 
-Remote code signatures are not trusted. Bricks removes source signatures, and users without code-execution permission do not receive executable Code, SVG, or custom-query settings from the remote template.
+#### Post Query
 
-### Templates That Use Components
+Search post fields - Enable to define whether to search in Title, Content, and Excerpt
 
-In Bricks 2.4 and later, inserting a remote template also requests the components used by that template. The dependency package includes nested components and their referenced global classes, variable categories and variables, and color palettes.
+Search post meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
 
-Bricks remaps the template to the imported local component and design-system IDs before inserting it. Save pending component, class, variable, and color changes before starting the insert.
+Search post terms - Search assigned terms of selected taxonomies by term name, slug, and description. Useful for product categories, tags, brands, or other taxonomy-based relationships.
 
-If a component from this source was imported before and changed remotely, Bricks asks whether to replace the local component before inserting the template. Replacing it updates the existing local component definition and its instances.
+#### Term Query
 
-If the template depends on a component excluded from remote access on the source site, Bricks blocks the dependency package instead of inserting an incomplete component graph.
+Search term fields - Enable to define whether to search in Name, Slug, and Description.
 
-## Import to Templates
+Search term meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
 
-Click **Import to templates** on a non-local template to save it into **My Templates** instead of inserting it directly onto the current canvas.
+#### User Query
 
-For a configured Bricks remote site, Bricks first localizes supported component and design-system dependencies, then passes the template through the regular template import flow. The current user needs **Import/export templates** permission.
+Search user fields - Enable to define whether to search in Username, Nicename, Email, URL, and Display name.
 
-## Compatibility With Older Remote Sites
+Search user meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
 
-Bricks 2.4 introduces a versioned remote-library package for templates with component dependencies.
+## How matches are applied
 
-When a configured source does not support that package protocol, Bricks falls back to the legacy Remote Templates response. The template can still use the older insertion workflow, but the legacy response does not provide the dependency-complete component package. Update the source site before sharing templates that use components.
+For post queries, Bricks searches the selected sources and sets the matching post IDs on the query. For term and user queries, Bricks sets the matching term or user IDs on the query. If there are no matches, Bricks passes an impossible ID/slug so the target query returns no results.
 
-## Permissions
+Search Criteria uses partial `LIKE` matching. For post terms, Bricks searches the assigned term name, slug, and description for each selected taxonomy. For custom meta fields, it searches the raw stored `meta_value`.
 
-Remote template operations use separate builder permissions:
+Every enabled field, meta key, or taxonomy adds work to the database query. Use the smallest set of searchable fields that matches the frontend experience you need.
 
-| Task                                                                 | Required permissions                                                                                                     |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| See configured remote sites                                          | **Access remote templates**                                                                                              |
-| Insert a remote template without component dependencies              | **Access remote templates** and **Insert templates**                                                                     |
-| Save a remote template under My Templates                            | **Access remote templates** and **Import/export templates**                                                              |
-| Insert a remote template with component dependencies                 | The insert permissions above, plus **Access remote components**, **Import/export components**, and **Insert components** |
-| Import a remote template with component dependencies to My Templates | The template import permissions above, plus **Access remote components** and **Import/export components**                |
+## What is "Use weight score"? {#weight-score}
 
-See [Builder Access & Capabilities](https://academy.bricksbuilder.io/builder/interface/builder-access/) for assigning these permissions.
+Weight score lets you control the order of your search results. The higher the weight score for a specific search field, the higher the result will appear if that field matches the search term.
 
-## Fetching and Caching
+> **Note**
+>
+> Important Notes:
+> - You must enable **Use weight score** for ranking to take effect.
+> - If a **Sort** filter is active, it will override the weight-score ordering.
 
-Bricks keeps fetched template data outside the WordPress database. Remote template data can be cached in the builder browser for up to seven days per source. Use **Reload** when you need the source again before that cache expires.
+#### Example: How weight scoring works
 
-Remote-library capability checks and component catalogs use shorter server-side caches. In the Component Manager, **Refresh** bypasses those short caches and requests the source again.
+Search Criteria setup:
 
-## Troubleshooting
+Search post fields:
+- Title → **weight 1**
+- Content → **weight 1**
 
-### A Remote Site Does Not Appear
+Search post meta fields:
+- my_field → **weight 3**
 
-- Confirm the remote library row is saved under **Templates & components**.
-- Confirm the current user has **Access remote templates** permission.
+Search term: **car**
 
-### A Remote Site Appears but Does Not Load
+Matched posts:
 
-Check the source site:
+| Post ID | Found in | Weight |
+| --- | --- | --- |
+| 1001 | Title | 1 |
+| 1002 | Title + Content | 1 + 1 = 2 |
+| 1003 | my_field | 3 |
 
-- **My templates access** is enabled.
-- Permalinks are not set to **Plain**.
-- The destination site's URL is included under **Whitelist URLs**, when used.
-- The password saved on the destination matches **Remote access > Password protection**.
-- The expected templates are not selected under **Exclude templates**.
+**Final result order:**
+**1003**, **1002**, **1001**
 
-### A Template With Components Cannot Be Inserted
-
-- Save pending component, class, variable, and color changes on the destination.
-- Confirm the user has the required component permissions.
-- Confirm every component dependency is available and not excluded on the source.
-- Update the source to Bricks 2.4 or later if it only supports the legacy template response.
-
-For the template library controls and local template actions, see [Template Library](https://academy.bricksbuilder.io/builder/features/template-library/).
+Weight scores are integer values with a minimum of 1. Matching scores are added together, so an item that matches multiple low-weight fields can outrank an item that matches one field. Bricks preserves the weighted order by ordering the query by the matched ID list. If a Sort filter is active, that sort order takes precedence.
 
 ---
 
@@ -10383,141 +10552,6 @@ For file fields, the Form Submissions table can link to files saved in the Media
 
 ---
 
-<a id="builder-features-search-criteria"></a>
-
-# Search Criteria
-
-Source: https://academy.bricksbuilder.io/builder/features/search-criteria/
-
-*Use Search Criteria in Bricks to control which WordPress fields and meta values are searched for native search and query-filter search inputs.*
-
-Bricks 2.2 introduces a powerful new way to control **how search results are generated**, whether the search is triggered by:
-
-- the **native WordPress search** (via the Search element), or
-- the **Filter – Search** element - Query Filters feature.
-
-With **Search Criteria**, you can define exactly where Bricks should search: post fields, assigned post terms, term fields, user fields, and custom meta fields. This gives you far more control than the default WordPress `"s"` search and allows fully customized search behaviour across your site.
-
-> **Note**
->
-> Search Criteria does not build or maintain a separate search index. It searches the selected WordPress database fields at query time, caches the matched IDs briefly, and then passes those IDs into the target query.
-
-## Override Native WordPress Search ("s" parameter)
-
-The native WordPress search is usually triggered through the **Search element**, and the results land on the **Search Result template**.
-
-By default, WordPress only searches the following post fields:
-
-- post_title
-- post_content
-- post_excerpt
-
-If you want to override or extend this behaviour for native search results, configure Search Criteria **inside your Search Result template**.
-
-## Search Criteria in the Search Result Template
-
-![](https://academy.bricksbuilder.io/assets/bricks-search-criteria-search-results-template.png)
-
-Inside the builder, open your **Search Result** template → Template Settings → **Search Criteria** section.
-
-**Custom search criteria**: This reveals all available search settings for controlling how the native `s` search behaves.
-
-**Use weight score (optional):** When enabled, Bricks will calculate a ranking score based on your defined weight values and order the results accordingly. More about [weight scoring](#weight-score).
-
-#### Search Controls
-
-Search post fields - Enable to define which standard WordPress post fields should be searched. Available fields are Title, Content, and Excerpt.
-
-Search post meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
-
-Search post terms - Search assigned terms of selected taxonomies by term name, slug, and description.
-
-Search Result templates only provide post-search criteria, because native WordPress search returns posts. Term and user search criteria are available in the **Filter – Search** element when that filter targets a term or user query.
-
-> **Note**
->
-> Make sure the **main Query Loop inside the Search Result template** has **"Is main query"** enabled. Otherwise the native search override will not apply.
-
-Once configured, perform a search on the frontend and your results will follow the criteria defined in the Search Result template. If **Custom search criteria** is enabled but no post fields, meta fields, or taxonomies are enabled, the search has no custom source to search and will return no matches.
-
-## Search Criteria in the "Filter – Search" Element
-
-When [Query Filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/) are enabled in Bricks, you can create advanced filtering systems for any Query Loop on any page.
-
-Before Bricks 2.2, the **Filter – Search** element always used the default WordPress `"s"` logic. Now, you can define custom search criteria per filter element. Inside the Filter – Search element settings, you will now see a **Search Criteria** section.
-
-If the Filter – Search element uses the native WordPress search URL parameter `s`, Bricks expects the search criteria to come from the Search Result template instead of the individual filter element. This keeps the frontend search box, URL parameter, and Search Result template aligned.
-
-> **Note**
->
-> Meta field search: ACF, Meta Box, and JetEngine Post Object, Relationship, and User fields usually store IDs in post meta. **Search Criteria searches the raw meta value** and does not automatically resolve those IDs to related post titles, post content, or user display names. To search those labels, store them in a separate searchable text meta field and include that meta key in Search Criteria.
-
-#### Post Query
-
-Search post fields - Enable to define whether to search in Title, Content, and Excerpt
-
-Search post meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
-
-Search post terms - Search assigned terms of selected taxonomies by term name, slug, and description. Useful for product categories, tags, brands, or other taxonomy-based relationships.
-
-#### Term Query
-
-Search term fields - Enable to define whether to search in Name, Slug, and Description.
-
-Search term meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
-
-#### User Query
-
-Search user fields - Enable to define whether to search in Username, Nicename, Email, URL, and Display name.
-
-Search user meta fields - You can add any meta key here (custom fields) to include them in your search criteria.
-
-## How matches are applied
-
-For post queries, Bricks searches the selected sources and sets the matching post IDs on the query. For term and user queries, Bricks sets the matching term or user IDs on the query. If there are no matches, Bricks passes an impossible ID/slug so the target query returns no results.
-
-Search Criteria uses partial `LIKE` matching. For post terms, Bricks searches the assigned term name, slug, and description for each selected taxonomy. For custom meta fields, it searches the raw stored `meta_value`.
-
-Every enabled field, meta key, or taxonomy adds work to the database query. Use the smallest set of searchable fields that matches the frontend experience you need.
-
-## What is "Use weight score"? {#weight-score}
-
-Weight score lets you control the order of your search results. The higher the weight score for a specific search field, the higher the result will appear if that field matches the search term.
-
-> **Note**
->
-> Important Notes:
-> - You must enable **Use weight score** for ranking to take effect.
-> - If a **Sort** filter is active, it will override the weight-score ordering.
-
-#### Example: How weight scoring works
-
-Search Criteria setup:
-
-Search post fields:
-- Title → **weight 1**
-- Content → **weight 1**
-
-Search post meta fields:
-- my_field → **weight 3**
-
-Search term: **car**
-
-Matched posts:
-
-| Post ID | Found in | Weight |
-| --- | --- | --- |
-| 1001 | Title | 1 |
-| 1002 | Title + Content | 1 + 1 = 2 |
-| 1003 | my_field | 3 |
-
-**Final result order:**
-**1003**, **1002**, **1001**
-
-Weight scores are integer values with a minimum of 1. Matching scores are added together, so an item that matches multiple low-weight fields can outrank an item that matches one field. Bricks preserves the weighted order by ordering the query by the matched ID list. If a Sort filter is active, that sort order takes precedence.
-
----
-
 <a id="builder-features-sidebars"></a>
 
 # Create Your Own Sidebars
@@ -10533,6 +10567,108 @@ All you need to do is give your sidebar a name and description (optional), and c
 Once your custom sidebar is created go to **Appearance > Widgets** and drag and drop the widgets of your choice into your newly created sidebar.
 
 You can now add this newly created sidebar inside the builder by dragging the **Sidebar** element onto the canvas.
+
+---
+
+<a id="builder-features-svg-uploads"></a>
+
+# SVG Uploads
+
+Source: https://academy.bricksbuilder.io/builder/features/svg-uploads/
+
+*Enable SVG uploads in Bricks, understand the security tradeoffs, and manage SVG assets inside the builder workflow.*
+
+WordPress does not allow SVG file uploads by default because SVG is an XML-based image format that can contain malicious code. SVG files are especially risky when they come from unknown sources or are uploaded by untrusted users.
+
+## How to enable SVG support
+
+You can enable SVG uploads by user role under **Bricks > Settings > General > SVG uploads**.
+
+Bricks only lists roles that can edit posts. When a role is enabled, Bricks grants that role the `bricks_upload_svg` capability and adds `svg` and `svgz` to the allowed upload MIME types for users with that capability.
+
+You can also override SVG upload access for an individual user from the user's WordPress profile. An individual user setting can enable or disable SVG uploads separately from the user's role default.
+
+Once SVG uploads are enabled for a user, Bricks tries to sanitize uploaded SVG files during the WordPress upload process.
+
+> **Note**
+>
+> No built-in SVG sanitizer can guarantee that every malicious SVG will be made safe. Upload SVG files only from trusted sources, and enable SVG uploads only for users you trust.
+
+## What Bricks sanitizes
+
+Bricks sanitizes uploaded files whose upload type is `image/svg+xml`.
+
+During upload, Bricks:
+
+- Allows `.svg` and `.svgz` uploads for users with SVG upload capability.
+- Runs SVG uploads through the `enshrined/svg-sanitize` sanitizer library.
+- Minifies the sanitized SVG output.
+- Detects gzipped SVG content, decodes it for sanitization, and re-encodes it afterward.
+- Blocks the upload with an error message if sanitization fails.
+- Removes the forced 1px image dimensions WordPress can assign to SVG attachments.
+
+SVG media uploads are different from the **SVG element > Source: Code** workflow. Pasted SVG source code in the SVG element is treated as executable Bricks code, requires code execution capability, and requires a valid code signature.
+
+## Bypass sanitization {#bypass-sanitization}
+
+Although it is wise to sanitize SVG files uploaded to WordPress, there may be situations where you want to bypass the Bricks SVG sanitizer because another trusted process handles sanitization.
+
+To bypass Bricks SVG sanitization, use the `bricks/svg/bypass_sanitization` filter:
+
+```php
+add_filter( 'bricks/svg/bypass_sanitization', function( $bypass, $file ) {
+  // Perform your own checks before bypassing Bricks sanitization.
+
+  return $bypass;
+}, 10, 2 );
+```
+
+Filter callback parameters:
+
+- `$bypass` is a boolean. Return `true` to bypass Bricks sanitization.
+- `$file` is the uploaded file array from `$_FILES`.
+
+To bypass Bricks SVG sanitization for every SVG upload:
+
+```php
+add_filter( 'bricks/svg/bypass_sanitization', '__return_true' );
+```
+
+Only bypass sanitization when you fully control the SVG source or run another trusted sanitizer before the file is stored.
+
+## Sanitizer allowed tags and attributes {#allowed-tags-attributes}
+
+The sanitizer uses the default allowed tags and attributes from the `enshrined/svg-sanitize` library. In some edge cases, you may need to allow additional SVG tags or attributes. In high-security environments, you may want to narrow the allowed lists.
+
+Bricks exposes two filters:
+
+```php
+add_filter( 'bricks/svg/allowed_tags', function( $tags ) {
+    $tags[] = 'filter'; // Allow the "filter" tag.
+
+    return $tags;
+} );
+```
+
+```php
+add_filter( 'bricks/svg/allowed_attributes', function( $attributes ) {
+    $attributes[] = 'filterUnits'; // Allow the "filterUnits" attribute.
+
+    return $attributes;
+} );
+```
+
+Use these filters carefully. Allowing extra SVG tags or attributes can reintroduce security risk, especially for attributes that can reference external resources or execute script-like behavior.
+
+## Security checklist
+
+Before enabling SVG uploads:
+
+- Enable SVG uploads only for trusted roles or trusted individual users.
+- Upload SVG files only from trusted sources.
+- Keep sanitization enabled unless you have another trusted sanitizer in place.
+- Review any custom allowed tags or attributes.
+- Do not treat media-upload SVG sanitization as protection for SVG element source code; SVG element source code uses the code execution and code signature security model.
 
 ---
 
@@ -10730,108 +10866,6 @@ The default shortcut to open or close Style Manager is:
 `CTRL + .` (Windows/Linux)
 
 In Bricks 2.5, change this combination under **Manage → Keyboard shortcuts**. Number-key tab navigation remains fixed. See [Keyboard Shortcuts](https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/).
-
----
-
-<a id="builder-features-svg-uploads"></a>
-
-# SVG Uploads
-
-Source: https://academy.bricksbuilder.io/builder/features/svg-uploads/
-
-*Enable SVG uploads in Bricks, understand the security tradeoffs, and manage SVG assets inside the builder workflow.*
-
-WordPress does not allow SVG file uploads by default because SVG is an XML-based image format that can contain malicious code. SVG files are especially risky when they come from unknown sources or are uploaded by untrusted users.
-
-## How to enable SVG support
-
-You can enable SVG uploads by user role under **Bricks > Settings > General > SVG uploads**.
-
-Bricks only lists roles that can edit posts. When a role is enabled, Bricks grants that role the `bricks_upload_svg` capability and adds `svg` and `svgz` to the allowed upload MIME types for users with that capability.
-
-You can also override SVG upload access for an individual user from the user's WordPress profile. An individual user setting can enable or disable SVG uploads separately from the user's role default.
-
-Once SVG uploads are enabled for a user, Bricks tries to sanitize uploaded SVG files during the WordPress upload process.
-
-> **Note**
->
-> No built-in SVG sanitizer can guarantee that every malicious SVG will be made safe. Upload SVG files only from trusted sources, and enable SVG uploads only for users you trust.
-
-## What Bricks sanitizes
-
-Bricks sanitizes uploaded files whose upload type is `image/svg+xml`.
-
-During upload, Bricks:
-
-- Allows `.svg` and `.svgz` uploads for users with SVG upload capability.
-- Runs SVG uploads through the `enshrined/svg-sanitize` sanitizer library.
-- Minifies the sanitized SVG output.
-- Detects gzipped SVG content, decodes it for sanitization, and re-encodes it afterward.
-- Blocks the upload with an error message if sanitization fails.
-- Removes the forced 1px image dimensions WordPress can assign to SVG attachments.
-
-SVG media uploads are different from the **SVG element > Source: Code** workflow. Pasted SVG source code in the SVG element is treated as executable Bricks code, requires code execution capability, and requires a valid code signature.
-
-## Bypass sanitization {#bypass-sanitization}
-
-Although it is wise to sanitize SVG files uploaded to WordPress, there may be situations where you want to bypass the Bricks SVG sanitizer because another trusted process handles sanitization.
-
-To bypass Bricks SVG sanitization, use the `bricks/svg/bypass_sanitization` filter:
-
-```php
-add_filter( 'bricks/svg/bypass_sanitization', function( $bypass, $file ) {
-  // Perform your own checks before bypassing Bricks sanitization.
-
-  return $bypass;
-}, 10, 2 );
-```
-
-Filter callback parameters:
-
-- `$bypass` is a boolean. Return `true` to bypass Bricks sanitization.
-- `$file` is the uploaded file array from `$_FILES`.
-
-To bypass Bricks SVG sanitization for every SVG upload:
-
-```php
-add_filter( 'bricks/svg/bypass_sanitization', '__return_true' );
-```
-
-Only bypass sanitization when you fully control the SVG source or run another trusted sanitizer before the file is stored.
-
-## Sanitizer allowed tags and attributes {#allowed-tags-attributes}
-
-The sanitizer uses the default allowed tags and attributes from the `enshrined/svg-sanitize` library. In some edge cases, you may need to allow additional SVG tags or attributes. In high-security environments, you may want to narrow the allowed lists.
-
-Bricks exposes two filters:
-
-```php
-add_filter( 'bricks/svg/allowed_tags', function( $tags ) {
-    $tags[] = 'filter'; // Allow the "filter" tag.
-
-    return $tags;
-} );
-```
-
-```php
-add_filter( 'bricks/svg/allowed_attributes', function( $attributes ) {
-    $attributes[] = 'filterUnits'; // Allow the "filterUnits" attribute.
-
-    return $attributes;
-} );
-```
-
-Use these filters carefully. Allowing extra SVG tags or attributes can reintroduce security risk, especially for attributes that can reference external resources or execute script-like behavior.
-
-## Security checklist
-
-Before enabling SVG uploads:
-
-- Enable SVG uploads only for trusted roles or trusted individual users.
-- Upload SVG files only from trusted sources.
-- Keep sanitization enabled unless you have another trusted sanitizer in place.
-- Review any custom allowed tags or attributes.
-- Do not treat media-upload SVG sanitization as protection for SVG element source code; SVG element source code uses the code execution and code signature security model.
 
 ---
 
@@ -11341,6 +11375,329 @@ These filters are useful for multilingual sites or projects that need different 
 
 ---
 
+<a id="builder-features-visual-grid-builder"></a>
+
+# Visual Grid Builder
+
+Source: https://academy.bricksbuilder.io/builder/features/visual-grid-builder/
+
+*Design CSS Grid layouts in Bricks with the Visual Grid Builder instead of hand-writing grid-template values.*
+
+https://youtu.be/V-YTXvwg6Fc
+
+The new **Visual Grid Builder **allows you to visually design and manage your grid layouts. The feature is available for any element with the `display` control set to `grid`, and allows you to:
+
+- **Adjust grid size**: Modify the number of columns and rows to fit your design needs.
+- **Resize and move elements**: Easily adjust the size and position of elements within your grid through simple drag and drop.
+- **Query loop support**: Tweak any query loop item inside your grid.
+- **Breakpoint support**: Create different grid layouts for various breakpoints to ensure responsiveness.
+- **Rename elements**: Organize your layout by renaming elements for better identification.
+- **Edit elements**: Hover over any grid item and click the pencil icon to continue editing it in the element panel.
+- **Reset options**: Reset the entire grid or individual elements on the current breakpoint.
+- **History**: Use history buttons to go back and forth between changes.
+- **Fill grid**: Auto-fill any empty grid cells with one click using Block elements.
+- **ID & class level**: Visually design your grid on the element ID or class-level.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.17.50@2x-1.png)
+
+<figcaption>
+
+Visual Grid Builder modal
+
+</figcaption>
+
+## How it works {#how-it-works}
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.39.14@2x.png)
+
+### Accessing the Visual Grid Builder {#access}
+
+Begin by setting the `display` property of your grid layout element to `grid`. Once activated, the Visual Grid Builder icon appears next to the `grid` value.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.43.02@2x.png)
+
+> **Note**
+>
+> *NOTE: The visual grid builder (icon) is not available when bulk-editing elements.*
+
+### Styling elements
+
+The Visual Grid Builder allows you to style both individual elements and elements that are part of a query loop. The approach to styling depends on whether you are working at the class or ID level. Here’s an overview of how this works:
+
+**Static elements:**
+
+- **ID level**: When you resize or move a static element, the changes are reflected in the `Grid Item` controls, specifically updating the `Grid Column` and `Grid Row` properties. This approach is straightforward and directly modifies the element's grid positioning.
+- **Class level**: If you have defined the grid at the class level, any resizing or movement of the element will save the changes as custom CSS. These custom styles are applied to the `Custom CSS` control of the main element.
+
+**Query loop element:**
+
+- **ID or class level**: When working with elements that are part of a query loop, changes to size or position are saved as custom CSS in the `Custom CSS` control of the main element, regardless of whether you are styling at the ID or class level.
+
+**Important**: It is crucial not to alter the auto-generated CSS styles, as they are essential for maintaining the layout's integrity. These styles are clearly marked with code comments, making them easy to identify and preserve. After moving or resizing an element, the CSS will automatically update to reflect the new values. If you choose to reset an element, the auto-generated custom CSS will be cleared, reverting the element to its original state.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.04.21@2x.png)
+
+## Controls {#controls}
+
+**Grid actions:**
+
+1. **Reset (Grid)**: Resets all grid styles for the currently selected breakpoint.
+2. **Breakpoints**: Toggle between different breakpoints without leaving the editor.
+3. **History**: Undo or redo actions.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.06.50@2x.png)
+
+**Grid controls: **
+
+1. **Columns and rows**: Adjust the number of columns and rows within the grid.
+2. **Gap**: Modify the gap between grid elements using any valid CSS value, including variables.
+3. **Use min/max**: Toggle to set column or row size to `minmax(0, 1fr)` for better flexibility.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.11.56@2x.png)
+
+When you open the Visual Grid Builder, it will automatically detect and adjust the column and row controls to match your existing grid configuration.
+
+**Grid panel controls: **
+
+1. **Individual Columns and rows**: Precisely control the size of columns and rows.
+2. **Elements**: Edit the elements within the grid.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.20.35@2x.png)
+
+Sizes aure automatically calculated from your main element settings. For instance, `repeat(3, 2fr)` is converted to `2fr 2fr 2fr`. You can also customize sizes using values like `1fr`, `300px`, or `minmax(0, 1fr)` or any other valid value, to adjust the design to your needs.
+
+**Single element controls: **
+
+1. **Resize**: Click and drag the borders to resize elements.
+2. **Move**: Click and drag within the element to reposition it.
+3. **Rename**: Click on the element label to rename it.
+4. **Reset**: Reset all styling for the element on the current breakpoint.
+5. **Edit**: Close the Visual Grid Builder and select the element in the structure panel for further editing.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.31.58@2x.png)
+
+You can also view the index of each element, and if an element is part of a query loop, its specific index within the loop will be displayed, starting at 0.
+
+## When columns or rows cannot be reduced {#grid-reduction}
+
+Since Bricks 2.5, the Visual Grid Builder shows a notice when an item’s placement prevents reducing the number of columns or rows. Items causing the issue are highlighted in orange when identified.
+
+Move or resize those items to fit within the desired grid, then reduce the count again.
+
+---
+
+<a id="builder-interface-builder-access"></a>
+
+# Builder Access & Capabilities
+
+Source: https://academy.bricksbuilder.io/builder/interface/builder-access/
+
+*Control who can access Bricks and which builder capabilities are available for different WordPress roles.*
+
+Bricks gives you full control over who can access the builder, and what actions they're allowed to perform. You can either assign a **predefined capability**, or create your own **custom capability** that allows only the specific permissions you enable for it.
+
+This gives you complete freedom and control to tailor the builder experience to any roles (i.e. content editor, designer, client, etc.) depending on what they should be able to do.
+
+https://youtu.be/5C52ddR5f54
+
+![](https://academy.bricksbuilder.io/assets/bricks-settings-builder-access.png)
+
+## Access levels
+
+There are two ways to manage builder access:
+
+1. Use one of the predefined capabilities: **Full access**, **Edit content**, or **No access**
+2. Create your own custom builder capability with detailed permission control
+
+### Predefined capabilities
+
+- **Full access**: Grants access to all features and permissions in the Bricks builder.
+- **Edit content**: Limits the user to content editing only. Layout, styling, and structural controls are disabled. More specifically, this includes the following permissions:
+  - Access revisions
+  - Set component properties (instance)
+  - Access content (HTML) settings
+  - Edit all elements
+  - Edit all Bricks-enabled post types
+- **No access**: Blocks access to the Bricks builder entirely.
+
+Every role except Administrator starts with **No access**. Administrators always have full access, and their setting can't be changed.
+
+## Creating a custom capability {#custom}
+
+If you need precise control over the actions a user or role should be able to perform, you can create your very own custom builder capability, following the steps outlines below.
+
+1. Go to **Bricks > Settings > Builder access**
+2. Under **Builder capabilities**, click **Add new capability**
+
+![](https://academy.bricksbuilder.io/assets/bricks-builder-access-add-custom-capability.png)
+
+Inside the capability popup, you can:
+
+- Give the capability a name & a description
+- Enable exactly the permissions you want to grant
+
+![](https://academy.bricksbuilder.io/assets/bricks-builder-access-permissions.png)
+
+Close the popup and click **Save Settings**. The new capability is only stored once the settings are saved.
+
+Once created, you can assign this capability to specific users or user roles.
+
+## Assigning capabilities
+
+You can assign any builder capability, whether predefined or custom:
+
+- To a **user role**, under **Bricks > Settings > Builder access > Builder access**
+
+![](https://academy.bricksbuilder.io/assets/bricks-builder-access-custom-capabilities.png)
+
+- To a **specific user**, by editing their WordPress user profile
+
+![](https://academy.bricksbuilder.io/assets/bricks-builder-edit-user-profile.png)
+
+![](https://academy.bricksbuilder.io/assets/bricks-builder-access-user-settings.png)
+
+This gives you flexibility to apply permissions globally or individually.
+
+A capability set on a user's profile overrides the one assigned to their role. The first option in the user's **Builder access** dropdown shows the role's capability marked **(Default)**. Select it to let the user follow their role again.
+
+Builder access works on top of the user's WordPress role. Bricks only opens a page in the builder if the user's role can also edit that page in WordPress. For example, an Editor can edit all pages, while an Author can't edit pages at all, whatever builder capability they have.
+
+## Example: let a client edit text and images {#client-example}
+
+A common setup is a client who keeps names, job titles, and photos up to date without changing the design, in a builder that only shows what she needs. Two settings do this: a builder capability decides what she is allowed to do, and a [builder interface profile](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/) decides what she sees.
+
+1. Create a custom capability, for example "Client editor".
+2. Under **Post types**, enable **Pages**.
+3. Under **Element editing & styling**, enable **Access content (HTML) settings**. Leave **Access style (CSS) settings** off.
+4. Under **Edit elements**, click **Enable all**, so the client can edit the content of every element.
+5. Leave everything else off, close the popup, and click **Save Settings**.
+6. In the builder, open **Builder interface**. Set **Structure** to **Hidden** and **Element quick access** to **Hide**, remove the toolbar items the client doesn't need, and save the layout as a profile, for example "Client". Both options are available since Bricks 2.5. In earlier versions, minimize the Structure panel with the arrow on its edge instead; the element quick access bar can't be hidden through a profile there.
+7. Open the client's WordPress user profile. Under **Builder access**, choose **Client editor**. Under **Builder interface profile**, choose **Client**. Click **Update User**.
+
+![The Bricks section of the client's user profile: Builder access set to Client editor and Builder interface profile set to Client.](https://academy.bricksbuilder.io/assets/bricks-builder-access-user-profile-client.webp)
+
+To give the same setup to every editor instead, choose the capability and the profile for the **Editor** role under **Bricks > Settings > Builder access**.
+
+In the builder, the client sees only the content settings of the selected element. There is nothing to add in the Elements panel, the Structure panel and the element quick access bar are hidden, and the toolbar only shows what the profile keeps.
+
+![The client's builder: a heading selected with only its content settings, no Structure panel or element quick access bar, and a toolbar with only the Bricks logo on the left.](https://academy.bricksbuilder.io/assets/bricks-builder-access-client-builder.webp)
+
+A profile only arranges the workspace. It doesn't restrict anything: a command palette hidden from the toolbar, for example, still opens with its keyboard shortcut. What a user can change is always set by their builder capability.
+
+## Drafts and site versions {#drafts-and-versions}
+
+With [Drafts](https://academy.bricksbuilder.io/builder/interface/drafts/) enabled, users need WordPress permission to edit the page and Bricks access for that page's post type to open its page draft. A page draft can be opened by other users with the same required access; it is not private to its creator.
+
+[Site versions](https://academy.bricksbuilder.io/builder/interface/site-versions/) span multiple pages. Opening or creating them requires Builder access and WordPress permission to edit other users' posts (`edit_others_posts`). Existing Builder permissions still control the actions available inside either kind of draft.
+
+Publishing checks the rights required for all included changes, including page and template settings, shared data, and code execution. Having access to a draft does not grant permission to publish every change someone else added to it.
+
+[Review links](https://academy.bricksbuilder.io/builder/interface/review-links/) provide a separate, view-only preview for people without an editor login. They do not give reviewers Builder access or permission to edit or publish.
+
+## Available permissions
+
+When editing a capability, the following permissions are available and grouped by category:
+
+### Post types {#post-types}
+
+Choose which post types can be edited using Bricks.
+
+### General {#general}
+
+- Access breakpoints manager
+- Access page settings
+- Access template settings
+- Access revisions
+- Delete revisions
+- Access font manager
+- Access icon manager
+- Access query manager
+- Access filter manager (Bricks 2.5)
+- Customize builder interface
+- Manage builder interface profiles
+- Manage global elements (only if legacy Global Elements exist)
+
+**Access filter manager** permits creating, editing, organizing, deleting, importing, and exporting [global filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters). This includes editing shared controls on linked elements. Users without it can select an existing compatible global filter and edit local settings such as the target query and presentation.
+
+### Templates {#templates}
+
+- Create templates
+- Edit templates
+- Delete templates
+- Insert templates
+- Access remote templates
+- Import/export templates
+
+### Global styles & settings {#styles-setting}
+
+- Access theme styles
+- Access color manager
+- Access variable manager
+- Access class manager
+- Create global classes
+- Edit global classes
+- Assign/unassign global classes
+- Delete global classes
+- Lock/unlock global classes
+- Copy/paste global class styles
+- Access pseudos & selectors
+
+To keep a user away from global classes, leave the class permissions off. Since Bricks 2.5, this replaces the deprecated **Disable global classes (interface)** builder setting.
+
+### Components {#components}
+
+- Access remote components
+- Insert components
+- Edit properties (instance)
+- Edit components
+- Create components
+- Delete components
+- Import/export components
+
+Remote workflows combine these permissions instead of using one broad access flag:
+
+| Workflow | Required permissions |
+| --- | --- |
+| Browse a configured remote component library | **Access remote components** |
+| Import a remote component | **Access remote components** and **Import/export components** |
+| Insert an imported component | **Insert components** |
+| Insert a remote template without components | **Access remote templates** and **Insert templates** |
+| Insert a remote template with component dependencies | **Access remote templates**, **Insert templates**, **Access remote components**, **Import/export components**, and **Insert components** |
+| Save a remote template to My Templates | **Access remote templates** and **Import/export templates** |
+| Save a remote template with component dependencies to My Templates | The template import permissions above, plus **Access remote components** and **Import/export components** |
+
+See [Remote Templates](https://academy.bricksbuilder.io/builder/features/remote-templates/) for the corresponding template setup.
+
+### Element editing & styling {#element-edit-style}
+
+- Access content (HTML) settings
+- Access style (CSS) settings
+- Access query loop builder
+- Access element hide
+- Access element conditions
+- Access element interactions
+- Duplicate elements
+- Delete elements
+- Move elements
+- Copy/paste elements
+- Copy/paste element styles
+- Copy/paste element conditions
+- Copy/paste element interactions
+- Copy/paste element attributes
+- Pin/unpin elements
+
+### Edit elements {#edit-elements}
+
+Controls general editing of existing elements.
+
+_Note: Requires access to content and/or style settings._
+
+### Add elements {#add-elements}
+
+Define which elements can be inserted.
+
+---
+
 <a id="builder-features-wireframe-templates"></a>
 
 # Wireframe Templates
@@ -11705,329 +12062,6 @@ Custom JS or PHP is only used if the use case requires it. We've commented the c
   - Please contact us by email (subject "Wireframes") or create a new report in the forums bugs category (title prefix: "Wireframes"). Please tell us the name of the template and the issue in as much detail as possible.
 
 Happy wireframing!
-
----
-
-<a id="builder-features-visual-grid-builder"></a>
-
-# Visual Grid Builder
-
-Source: https://academy.bricksbuilder.io/builder/features/visual-grid-builder/
-
-*Design CSS Grid layouts in Bricks with the Visual Grid Builder instead of hand-writing grid-template values.*
-
-https://youtu.be/V-YTXvwg6Fc
-
-The new **Visual Grid Builder **allows you to visually design and manage your grid layouts. The feature is available for any element with the `display` control set to `grid`, and allows you to:
-
-- **Adjust grid size**: Modify the number of columns and rows to fit your design needs.
-- **Resize and move elements**: Easily adjust the size and position of elements within your grid through simple drag and drop.
-- **Query loop support**: Tweak any query loop item inside your grid.
-- **Breakpoint support**: Create different grid layouts for various breakpoints to ensure responsiveness.
-- **Rename elements**: Organize your layout by renaming elements for better identification.
-- **Edit elements**: Hover over any grid item and click the pencil icon to continue editing it in the element panel.
-- **Reset options**: Reset the entire grid or individual elements on the current breakpoint.
-- **History**: Use history buttons to go back and forth between changes.
-- **Fill grid**: Auto-fill any empty grid cells with one click using Block elements.
-- **ID & class level**: Visually design your grid on the element ID or class-level.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.17.50@2x-1.png)
-
-<figcaption>
-
-Visual Grid Builder modal
-
-</figcaption>
-
-## How it works {#how-it-works}
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.39.14@2x.png)
-
-### Accessing the Visual Grid Builder {#access}
-
-Begin by setting the `display` property of your grid layout element to `grid`. Once activated, the Visual Grid Builder icon appears next to the `grid` value.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-21.43.02@2x.png)
-
-> **Note**
->
-> *NOTE: The visual grid builder (icon) is not available when bulk-editing elements.*
-
-### Styling elements
-
-The Visual Grid Builder allows you to style both individual elements and elements that are part of a query loop. The approach to styling depends on whether you are working at the class or ID level. Here’s an overview of how this works:
-
-**Static elements:**
-
-- **ID level**: When you resize or move a static element, the changes are reflected in the `Grid Item` controls, specifically updating the `Grid Column` and `Grid Row` properties. This approach is straightforward and directly modifies the element's grid positioning.
-- **Class level**: If you have defined the grid at the class level, any resizing or movement of the element will save the changes as custom CSS. These custom styles are applied to the `Custom CSS` control of the main element.
-
-**Query loop element:**
-
-- **ID or class level**: When working with elements that are part of a query loop, changes to size or position are saved as custom CSS in the `Custom CSS` control of the main element, regardless of whether you are styling at the ID or class level.
-
-**Important**: It is crucial not to alter the auto-generated CSS styles, as they are essential for maintaining the layout's integrity. These styles are clearly marked with code comments, making them easy to identify and preserve. After moving or resizing an element, the CSS will automatically update to reflect the new values. If you choose to reset an element, the auto-generated custom CSS will be cleared, reverting the element to its original state.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.04.21@2x.png)
-
-## Controls {#controls}
-
-**Grid actions:**
-
-1. **Reset (Grid)**: Resets all grid styles for the currently selected breakpoint.
-2. **Breakpoints**: Toggle between different breakpoints without leaving the editor.
-3. **History**: Undo or redo actions.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.06.50@2x.png)
-
-**Grid controls: **
-
-1. **Columns and rows**: Adjust the number of columns and rows within the grid.
-2. **Gap**: Modify the gap between grid elements using any valid CSS value, including variables.
-3. **Use min/max**: Toggle to set column or row size to `minmax(0, 1fr)` for better flexibility.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.11.56@2x.png)
-
-When you open the Visual Grid Builder, it will automatically detect and adjust the column and row controls to match your existing grid configuration.
-
-**Grid panel controls: **
-
-1. **Individual Columns and rows**: Precisely control the size of columns and rows.
-2. **Elements**: Edit the elements within the grid.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.20.35@2x.png)
-
-Sizes aure automatically calculated from your main element settings. For instance, `repeat(3, 2fr)` is converted to `2fr 2fr 2fr`. You can also customize sizes using values like `1fr`, `300px`, or `minmax(0, 1fr)` or any other valid value, to adjust the design to your needs.
-
-**Single element controls: **
-
-1. **Resize**: Click and drag the borders to resize elements.
-2. **Move**: Click and drag within the element to reposition it.
-3. **Rename**: Click on the element label to rename it.
-4. **Reset**: Reset all styling for the element on the current breakpoint.
-5. **Edit**: Close the Visual Grid Builder and select the element in the structure panel for further editing.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-04-04-at-22.31.58@2x.png)
-
-You can also view the index of each element, and if an element is part of a query loop, its specific index within the loop will be displayed, starting at 0.
-
-## When columns or rows cannot be reduced {#grid-reduction}
-
-Since Bricks 2.5, the Visual Grid Builder shows a notice when an item’s placement prevents reducing the number of columns or rows. Items causing the issue are highlighted in orange when identified.
-
-Move or resize those items to fit within the desired grid, then reduce the count again.
-
----
-
-<a id="builder-interface-builder-access"></a>
-
-# Builder Access & Capabilities
-
-Source: https://academy.bricksbuilder.io/builder/interface/builder-access/
-
-*Control who can access Bricks and which builder capabilities are available for different WordPress roles.*
-
-Bricks gives you full control over who can access the builder, and what actions they're allowed to perform. You can either assign a **predefined capability**, or create your own **custom capability** that allows only the specific permissions you enable for it.
-
-This gives you complete freedom and control to tailor the builder experience to any roles (i.e. content editor, designer, client, etc.) depending on what they should be able to do.
-
-https://youtu.be/5C52ddR5f54
-
-![](https://academy.bricksbuilder.io/assets/bricks-settings-builder-access.png)
-
-## Access levels
-
-There are two ways to manage builder access:
-
-1. Use one of the predefined capabilities: **Full access**, **Edit content**, or **No access**
-2. Create your own custom builder capability with detailed permission control
-
-### Predefined capabilities
-
-- **Full access**: Grants access to all features and permissions in the Bricks builder.
-- **Edit content**: Limits the user to content editing only. Layout, styling, and structural controls are disabled. More specifically, this includes the following permissions:
-  - Access revisions
-  - Set component properties (instance)
-  - Access content (HTML) settings
-  - Edit all elements
-  - Edit all Bricks-enabled post types
-- **No access**: Blocks access to the Bricks builder entirely.
-
-Every role except Administrator starts with **No access**. Administrators always have full access, and their setting can't be changed.
-
-## Creating a custom capability {#custom}
-
-If you need precise control over the actions a user or role should be able to perform, you can create your very own custom builder capability, following the steps outlines below.
-
-1. Go to **Bricks > Settings > Builder access**
-2. Under **Builder capabilities**, click **Add new capability**
-
-![](https://academy.bricksbuilder.io/assets/bricks-builder-access-add-custom-capability.png)
-
-Inside the capability popup, you can:
-
-- Give the capability a name & a description
-- Enable exactly the permissions you want to grant
-
-![](https://academy.bricksbuilder.io/assets/bricks-builder-access-permissions.png)
-
-Close the popup and click **Save Settings**. The new capability is only stored once the settings are saved.
-
-Once created, you can assign this capability to specific users or user roles.
-
-## Assigning capabilities
-
-You can assign any builder capability, whether predefined or custom:
-
-- To a **user role**, under **Bricks > Settings > Builder access > Builder access**
-
-![](https://academy.bricksbuilder.io/assets/bricks-builder-access-custom-capabilities.png)
-
-- To a **specific user**, by editing their WordPress user profile
-
-![](https://academy.bricksbuilder.io/assets/bricks-builder-edit-user-profile.png)
-
-![](https://academy.bricksbuilder.io/assets/bricks-builder-access-user-settings.png)
-
-This gives you flexibility to apply permissions globally or individually.
-
-A capability set on a user's profile overrides the one assigned to their role. The first option in the user's **Builder access** dropdown shows the role's capability marked **(Default)**. Select it to let the user follow their role again.
-
-Builder access works on top of the user's WordPress role. Bricks only opens a page in the builder if the user's role can also edit that page in WordPress. For example, an Editor can edit all pages, while an Author can't edit pages at all, whatever builder capability they have.
-
-## Example: let a client edit text and images {#client-example}
-
-A common setup is a client who keeps names, job titles, and photos up to date without changing the design, in a builder that only shows what she needs. Two settings do this: a builder capability decides what she is allowed to do, and a [builder interface profile](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/) decides what she sees.
-
-1. Create a custom capability, for example "Client editor".
-2. Under **Post types**, enable **Pages**.
-3. Under **Element editing & styling**, enable **Access content (HTML) settings**. Leave **Access style (CSS) settings** off.
-4. Under **Edit elements**, click **Enable all**, so the client can edit the content of every element.
-5. Leave everything else off, close the popup, and click **Save Settings**.
-6. In the builder, open **Builder interface**. Set **Structure** to **Hidden** and **Element quick access** to **Hide**, remove the toolbar items the client doesn't need, and save the layout as a profile, for example "Client". Both options are available since Bricks 2.5. In earlier versions, minimize the Structure panel with the arrow on its edge instead; the element quick access bar can't be hidden through a profile there.
-7. Open the client's WordPress user profile. Under **Builder access**, choose **Client editor**. Under **Builder interface profile**, choose **Client**. Click **Update User**.
-
-![The Bricks section of the client's user profile: Builder access set to Client editor and Builder interface profile set to Client.](https://academy.bricksbuilder.io/assets/bricks-builder-access-user-profile-client.webp)
-
-To give the same setup to every editor instead, choose the capability and the profile for the **Editor** role under **Bricks > Settings > Builder access**.
-
-In the builder, the client sees only the content settings of the selected element. There is nothing to add in the Elements panel, the Structure panel and the element quick access bar are hidden, and the toolbar only shows what the profile keeps.
-
-![The client's builder: a heading selected with only its content settings, no Structure panel or element quick access bar, and a toolbar with only the Bricks logo on the left.](https://academy.bricksbuilder.io/assets/bricks-builder-access-client-builder.webp)
-
-A profile only arranges the workspace. It doesn't restrict anything: a command palette hidden from the toolbar, for example, still opens with its keyboard shortcut. What a user can change is always set by their builder capability.
-
-## Drafts and site versions {#drafts-and-versions}
-
-With [Drafts](https://academy.bricksbuilder.io/builder/interface/drafts/) enabled, users need WordPress permission to edit the page and Bricks access for that page's post type to open its page draft. A page draft can be opened by other users with the same required access; it is not private to its creator.
-
-[Site versions](https://academy.bricksbuilder.io/builder/interface/site-versions/) span multiple pages. Opening or creating them requires Builder access and WordPress permission to edit other users' posts (`edit_others_posts`). Existing Builder permissions still control the actions available inside either kind of draft.
-
-Publishing checks the rights required for all included changes, including page and template settings, shared data, and code execution. Having access to a draft does not grant permission to publish every change someone else added to it.
-
-[Review links](https://academy.bricksbuilder.io/builder/interface/review-links/) provide a separate, view-only preview for people without an editor login. They do not give reviewers Builder access or permission to edit or publish.
-
-## Available permissions
-
-When editing a capability, the following permissions are available and grouped by category:
-
-### Post types {#post-types}
-
-Choose which post types can be edited using Bricks.
-
-### General {#general}
-
-- Access breakpoints manager
-- Access page settings
-- Access template settings
-- Access revisions
-- Delete revisions
-- Access font manager
-- Access icon manager
-- Access query manager
-- Access filter manager (Bricks 2.5)
-- Customize builder interface
-- Manage builder interface profiles
-- Manage global elements (only if legacy Global Elements exist)
-
-**Access filter manager** permits creating, editing, organizing, deleting, importing, and exporting [global filters](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters). This includes editing shared controls on linked elements. Users without it can select an existing compatible global filter and edit local settings such as the target query and presentation.
-
-### Templates {#templates}
-
-- Create templates
-- Edit templates
-- Delete templates
-- Insert templates
-- Access remote templates
-- Import/export templates
-
-### Global styles & settings {#styles-setting}
-
-- Access theme styles
-- Access color manager
-- Access variable manager
-- Access class manager
-- Create global classes
-- Edit global classes
-- Assign/unassign global classes
-- Delete global classes
-- Lock/unlock global classes
-- Copy/paste global class styles
-- Access pseudos & selectors
-
-To keep a user away from global classes, leave the class permissions off. Since Bricks 2.5, this replaces the deprecated **Disable global classes (interface)** builder setting.
-
-### Components {#components}
-
-- Access remote components
-- Insert components
-- Edit properties (instance)
-- Edit components
-- Create components
-- Delete components
-- Import/export components
-
-Remote workflows combine these permissions instead of using one broad access flag:
-
-| Workflow | Required permissions |
-| --- | --- |
-| Browse a configured remote component library | **Access remote components** |
-| Import a remote component | **Access remote components** and **Import/export components** |
-| Insert an imported component | **Insert components** |
-| Insert a remote template without components | **Access remote templates** and **Insert templates** |
-| Insert a remote template with component dependencies | **Access remote templates**, **Insert templates**, **Access remote components**, **Import/export components**, and **Insert components** |
-| Save a remote template to My Templates | **Access remote templates** and **Import/export templates** |
-| Save a remote template with component dependencies to My Templates | The template import permissions above, plus **Access remote components** and **Import/export components** |
-
-See [Remote Templates](https://academy.bricksbuilder.io/builder/features/remote-templates/) for the corresponding template setup.
-
-### Element editing & styling {#element-edit-style}
-
-- Access content (HTML) settings
-- Access style (CSS) settings
-- Access query loop builder
-- Access element hide
-- Access element conditions
-- Access element interactions
-- Duplicate elements
-- Delete elements
-- Move elements
-- Copy/paste elements
-- Copy/paste element styles
-- Copy/paste element conditions
-- Copy/paste element interactions
-- Copy/paste element attributes
-- Pin/unpin elements
-
-### Edit elements {#edit-elements}
-
-Controls general editing of existing elements.
-
-_Note: Requires access to content and/or style settings._
-
-### Add elements {#add-elements}
-
-Define which elements can be inserted.
 
 ---
 
@@ -12788,194 +12822,6 @@ Turning off **Enable drafts** makes draft contexts unavailable; a save from an a
 
 ---
 
-<a id="builder-interface-editing-elements"></a>
-
-# Adding & Editing Elements
-
-Source: https://academy.bricksbuilder.io/builder/interface/editing-elements/
-
-*Add elements to the canvas, edit their settings, and understand the main element editing workflow in Bricks.*
-
-Elements are the building blocks of a Bricks layout. This article explains how elements are added, selected, nested, styled, reset, copied, and edited in single-element and bulk-edit workflows.
-
-## Element mental model
-
-A Bricks layout is an element tree. Every element has:
-
-- A type, such as Section, Heading, Image, Button, or Form.
-- A unique Bricks ID.
-- Optional children if the element can contain other elements.
-- A parent, unless it is a root element.
-- Settings, which store content, styles, classes, conditions, interactions, custom attributes, and other element-level data.
-
-Root elements sit at the top of the page content. Nested elements sit inside another element. The canvas shows the visual result; the Structure panel shows the actual hierarchy.
-
-## Add an element
-
-Open the Elements panel, then drag an element onto the canvas or into the Structure panel.
-
-Where the element lands depends on the current drop target:
-
-- Drop onto a nestable element to place the new element inside it.
-- Drop between siblings to place the new element at that position.
-- Drop at root level to create a top-level element.
-
-You can also add layout elements from the [Context Menu](https://academy.bricksbuilder.io/builder/interface/context-menu/) when an existing nestable element is selected.
-
-## Layout elements
-
-The current layout elements are **Section**, **Container**, **Block**, and **Div**.
-
-Use them as structural wrappers:
-
-- **Section**: Common top-level page section.
-- **Container**: Common content-width wrapper.
-- **Block**: Generic block-level wrapper.
-- **Div**: Generic wrapper with fewer layout assumptions.
-
-Not every element can contain children. Elements that can contain children are nestable. Non-nestable elements, such as many content elements, can be moved, styled, copied, or deleted, but they cannot be used as parents.
-
-## Select and edit an element
-
-Click an element on the canvas or in the Structure panel to select it. The panel switches to the selected element and shows its controls.
-
-> **Note**
->
-> You can edit text directly on the canvas by clicking on it and typing. Select text portions with your mouse to reveal the text formatting toolbar with styling options such as bold, italic, and links.
-
-The panel header shows the selected element label. You can rename the label to make the Structure panel easier to scan. The label is for builder organization and does not change the HTML tag or frontend text by itself.
-
-The panel can also show quick actions for hide settings, conditions, interactions, Components, and legacy Global Elements depending on the selected element and your permissions.
-
-## Content controls
-
-Content controls affect the element's markup, data, and behavior. Examples include an Image element's image source, a Button element's link, a Heading element's text, or a Form element's fields and actions.
-
-The screenshot below shows Content controls for the Image element:
-
-![Panel: Content (Tab)](https://academy.bricksbuilder.io/assets/bricks-academy-panel-content-tab-1024x576.png)
-
-<figcaption>
-
-Element Image: Content Tab
-
-</figcaption>
-
-Content controls are not only for visible text. They can also control semantic tags, attributes, query settings, form behavior, media sources, links, and dynamic data.
-
-## Style controls
-
-Style controls affect the CSS Bricks generates for the selected element, active class, active selector, active pseudo state, and active breakpoint.
-
-Style controls are commonly grouped into:
-
-- Layout
-- Typography
-- Background
-- Border / Box Shadow
-- Gradient / Overlay
-- Shape Dividers
-- Transform
-- CSS
-
-![Panel: Style (Tab)](https://academy.bricksbuilder.io/assets/bricks-academy-panel-style-tab-1024x576.png)
-
-<figcaption>
-
-Element Image: Style Tab
-
-</figcaption>
-
-Before changing styles, check which selector is active at the top of the panel:
-
-- If the element ID is active, styles apply only to that element.
-- If a global class is active, styles apply to that class everywhere it is used.
-- If a pseudo selector is active, styles apply to that selector state.
-- If a breakpoint is active, responsive style values are stored for that breakpoint.
-
-This is the most important styling habit in Bricks: select the target first, then change the control.
-
-## Classes, selectors, and responsive edits
-
-The selector area above the Content/Style tabs controls whether you are styling the element ID, a global class, or a selector/pseudo state.
-
-Use global classes for reusable styling. Use the element ID for one-off styling. Use selectors and pseudo classes when styling states or child selectors.
-
-Responsive edits are controlled by the active breakpoint in the toolbar. A control indicator can show when a control has a value at the active breakpoint or another breakpoint, depending on your builder settings.
-
-## Bulk editing
-
-You can select multiple elements with Cmd/Ctrl or Shift selection. Bulk editing is useful for shared style changes, class assignment, moving, hiding, deleting, and some context-menu actions.
-
-Bulk editing has limits:
-
-- Bricks calculates the settings shared by the selected elements.
-- If selected elements have different values, the shared control can appear empty.
-- Editing a shared setting applies that change to the selected elements.
-- If different element types are selected, Bricks shows only the Style tab.
-- Some actions are disabled in bulk mode, such as saving as a Component or Template.
-- Bulk wrapping only works when selected elements share the same parent.
-
-Use bulk editing for broad, predictable operations. For content-heavy edits, edit one element type at a time.
-
-## Hide, conditions, and interactions
-
-Element-level hide settings, conditions, and interactions are opened from the element panel header when available.
-
-- **Hide element** can hide an element in the builder, on the frontend, or both.
-- **Conditions** control whether the element should render for the current request.
-- **Interactions** attach frontend behavior to triggers and actions.
-
-These panels are permission-gated. If you cannot see them, check [Builder Access](https://academy.bricksbuilder.io/builder/interface/builder-access/).
-
-## Components and locked editing states
-
-When you select a Component instance, Bricks shows instance controls and exposed properties instead of treating every nested element as local page content. To edit the Component definition, enter Component editing mode.
-
-Some elements may also be disabled through the Element Manager or unavailable because their element type no longer exists. In those cases, Bricks shows a notice instead of normal controls.
-
-Legacy Global Elements can still appear on existing sites. Bricks marks them as deprecated and recommends Components for new reusable content.
-
-## How To Reset Controls
-
-Controls that have a stored value show a small indicator next to the control label or group label. Hover the indicator to reveal the reset action.
-
-You can reset:
-
-- A single control.
-- A control group, such as Typography.
-- Element ID styles.
-- Active class styles, if you are styling a class and it is not locked.
-
-Resetting style controls removes the stored style values for the current target. It does not remove content such as text, links, form fields, or image selections.
-
-When styling a global class, resetting styles affects that class, not only the selected element.
-
-## Copy & Paste Styles
-
-To copy and paste element styles, right-click an element on the canvas or in the Structure panel to reveal the context menu. Use **Copy Styles**, then select the target element and use **Paste Styles**.
-
-Style paste respects the copied style data and the current target:
-
-- Pasting element styles applies copied style settings to the target element.
-- Pasting global class styles applies copied class style settings when a class is the active target.
-- Shape dividers, custom CSS, and other complex style controls are handled as style data when supported.
-
-For more copy and paste actions, including classes, conditions, interactions, and attributes, use the [Context Menu](https://academy.bricksbuilder.io/builder/interface/context-menu/).
-
-## Practical editing checklist
-
-Before making a change, confirm:
-
-- The correct element is selected.
-- The correct selector is active: element ID, class, or pseudo selector.
-- The correct breakpoint is active.
-- You are editing Content for markup/data changes or Style for CSS changes.
-- You are not accidentally editing a Component definition when you meant to edit an instance.
-- You have saved before testing frontend behavior.
-
----
-
 <a id="builder-interface-editing-with-bricks"></a>
 
 # Start Editing With Bricks
@@ -13164,153 +13010,191 @@ If the builder detects that the current browser session is no longer logged in, 
 
 ---
 
-<a id="builder-interface-keyboard-shortcuts"></a>
+<a id="builder-interface-editing-elements"></a>
 
-# Keyboard Shortcuts
+# Adding & Editing Elements
 
-Source: https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/
+Source: https://academy.bricksbuilder.io/builder/interface/editing-elements/
 
-*Customize Bricks keyboard shortcuts, restore defaults, share your settings, and use shortcuts with Builder Interface profiles.*
+*Add elements to the canvas, edit their settings, and understand the main element editing workflow in Bricks.*
 
-Keyboard shortcuts let you save, open panels, edit elements, and move through the builder without reaching for the toolbar. In Bricks 2.5, you can change, disable, restore, import, and export those shortcuts.
+Elements are the building blocks of a Bricks layout. This article explains how elements are added, selected, nested, styled, reset, copied, and edited in single-element and bulk-edit workflows.
 
-`CMD` means Command on macOS. Use `CTRL` on Windows and Linux. The shortcuts below show the Bricks defaults; your personal settings or an assigned [Builder Interface profile](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/) can change them.
+## Element mental model
 
-## Open Keyboard shortcuts
+A Bricks layout is an element tree. Every element has:
 
-Open **Manage** in the builder toolbar, then click **Keyboard shortcuts**. It is also available from the [Command Palette](https://academy.bricksbuilder.io/builder/interface/command-palette/).
+- A type, such as Section, Heading, Image, Button, or Form.
+- A unique Bricks ID.
+- Optional children if the element can contain other elements.
+- A parent, unless it is a root element.
+- Settings, which store content, styles, classes, conditions, interactions, custom attributes, and other element-level data.
 
-<div className="screenshot screenshot--control-panel">
+Root elements sit at the top of the page content. Nested elements sit inside another element. The canvas shows the visual result; the Structure panel shows the actual hierarchy.
 
-![The builder settings list with Keyboard shortcuts directly below Filter Manager.](https://academy.bricksbuilder.io/assets/keyboard-shortcuts/keyboard-shortcuts-settings.webp)
+## Add an element
 
-</div>
+Open the Elements panel, then drag an element onto the canvas or into the Structure panel.
 
-The manager lists commands by category. Search for an action or shortcut, or select a category such as **Workspace**, **Editing**, or **Elements**. To find a command by pressing its keys, click the keyboard icon beside Search, then press the combination. Press `ESC` to clear the recorded search.
+Where the element lands depends on the current drop target:
 
-Each row shows the action, its context, the source of its shortcut, and the current key combination. The notice above the list tells you whether you are editing personal shortcuts or a Builder Interface draft.
+- Drop onto a nestable element to place the new element inside it.
+- Drop between siblings to place the new element at that position.
+- Drop at root level to create a top-level element.
 
-![The Keyboard shortcuts manager with personal shortcut settings, category filters, and Disable and Reset controls.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-manager.webp)
+You can also add layout elements from the [Context Menu](https://academy.bricksbuilder.io/builder/interface/context-menu/) when an existing nestable element is selected.
 
-Changing your personal shortcuts requires the **Customize builder interface** permission. See [Builder access](https://academy.bricksbuilder.io/builder/interface/builder-access/) for role and user permissions.
+## Layout elements
 
-## Change a shortcut
+The current layout elements are **Section**, **Container**, **Block**, and **Div**.
 
-For example, to change the Preview shortcut:
+Use them as structural wrappers:
 
-1. Search for **Preview**.
-2. Click its current shortcut. The button shows **Press shortcut keys**.
-3. Press your preferred combination, such as `CMD / CTRL + ALT + U`.
-4. Click **Save**.
+- **Section**: Common top-level page section.
+- **Container**: Common content-width wrapper.
+- **Block**: Generic block-level wrapper.
+- **Div**: Generic wrapper with fewer layout assumptions.
 
-The new shortcut is saved for your WordPress user account on this site. Reload the builder and press the new combination to toggle Preview.
+Not every element can contain children. Elements that can contain children are nestable. Non-nestable elements, such as many content elements, can be moved, styled, copied, or deleted, but they cannot be used as parents.
 
-![Preview remapped to Command, Option, and U.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-remap.webp)
+## Select and edit an element
 
-Press `ESC` to stop recording a combination. `TAB` also leaves recording and moves focus to the next control. **Cancel** closes the manager without saving your changes.
+Click an element on the canvas or in the Structure panel to select it. The panel switches to the selected element and shows its controls.
 
-### Disable or restore a shortcut
+> **Note**
+>
+> You can edit text directly on the canvas by clicking on it and typing. Select text portions with your mouse to reveal the text formatting toolbar with styling options such as bold, italic, and links.
 
-- Click the **Disable** (power) icon to disable that command's shortcut. The action remains available through its normal builder controls.
-- Click the **Reset** icon beside a command to remove your override and inherit its default again.
-- Click **Reset** in the footer to clear all your shortcut overrides.
+The panel header shows the selected element label. You can rename the label to make the Structure panel easier to scan. The label is for builder organization and does not change the HTML tag or frontend text by itself.
 
-Click **Save** to keep disabled shortcuts or resets. Resetting shortcuts does not reset your toolbar or panel layout. If restoring a default would create a conflict, change the other conflicting shortcut first.
+The panel can also show quick actions for hide settings, conditions, interactions, Components, and legacy Global Elements depending on the selected element and your permissions.
 
-### Conflicts and reserved keys
+## Content controls
 
-Bricks rejects combinations that would trigger conflicting commands. The message names the conflicting command, and the existing shortcut stays unchanged. Choose a different combination or change the other command first.
+Content controls affect the element's markup, data, and behavior. Examples include an Image element's image source, a Button element's link, a Heading element's text, or a Form element's fields and actions.
 
-![A conflict message explains that the attempted Save shortcut is already used by Command palette.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-conflict.webp)
+The screenshot below shows Content controls for the Image element:
 
-Some combinations are reserved for browser, operating-system, or accessibility behavior. For example, you cannot assign a global command to `CMD / CTRL + L`, which focuses the browser address bar, or to an unmodified letter. `ESC` and `TAB` keep their built-in behavior.
+![Panel: Content (Tab)](https://academy.bricksbuilder.io/assets/bricks-academy-panel-content-tab-1024x576.png)
 
-A warning can appear for combinations used by text editing or browser printing. Read the warning before choosing **Use anyway**. Text and code editors keep their own editing behavior where needed, so a canvas shortcut can behave differently while you are typing in an input or editor. Copy, Paste, Undo, and Redo act on text while a text editor owns the focus.
+<figcaption>
 
-## Shortcut sources and profiles
+Element Image: Content Tab
 
-Bricks resolves shortcut settings in this order:
+</figcaption>
 
-1. Bricks defaults.
-2. Site defaults.
-3. Your personal preferences.
-4. An assigned Builder Interface profile.
+Content controls are not only for visible text. They can also control semantic tags, attributes, query settings, form behavior, media sources, links, and dynamic data.
 
-An assigned profile takes priority for the commands it defines. Those rows show the profile name and are read-only in your personal shortcut manager. Other commands remain customizable when your permissions allow it.
+## Style controls
 
-If a profile uses a combination assigned to another command in your preferences, Bricks suppresses the conflicting lower-priority shortcut. Your stored preference is kept. Removing the profile assignment restores it, or you can choose a different personal combination while the profile is assigned.
+Style controls affect the CSS Bricks generates for the selected element, active class, active selector, active pseudo state, and active breakpoint.
 
-To include shortcuts in a reusable profile, open **Builder interface → Keyboard shortcuts → Manage**. Edit the shortcuts and click **Save** to return to the Builder Interface draft. Then save or overwrite the profile. Saving a profile does not assign it to users automatically. See [Builder Interface Customiser and Profiles](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/#keyboard-shortcuts).
+Style controls are commonly grouped into:
 
-## Import and export
+- Layout
+- Typography
+- Background
+- Border / Box Shadow
+- Gradient / Overlay
+- Shape Dividers
+- Transform
+- CSS
 
-Click the import/export icon in the manager header.
+![Panel: Style (Tab)](https://academy.bricksbuilder.io/assets/bricks-academy-panel-style-tab-1024x576.png)
 
-- **Export** downloads your shortcut customizations as a JSON file, including shortcuts you have disabled. It does not export the full workspace layout or every inherited default.
-- **Import** adds the file's customizations to your current shortcut settings. Click **Save** after a successful import to keep them.
+<figcaption>
 
-If the file contains conflicting, reserved, unsupported, or profile-managed bindings, Bricks rejects the import without applying part of the file. Export and import a full Builder Interface profile when you want to share both the workspace layout and its shortcuts.
+Element Image: Style Tab
 
-## Default shortcuts
+</figcaption>
 
-These combinations are customizable in Bricks 2.5. Actions still require the relevant builder permissions and selection or editor context.
+Before changing styles, check which selector is active at the top of the panel:
 
-| Shortcut | Action |
-| --- | --- |
-| `CMD / CTRL + S` | Save changes |
-| `CMD / CTRL + SHIFT + S` | [Force save](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) page and shared data (conflicts still require a choice) |
-| `CMD / CTRL + K` | Open Command palette |
-| `CMD / CTRL + .` | Toggle Style Manager |
-| `CMD / CTRL + SHIFT + .` | Toggle Builder Browser |
-| `CMD / CTRL + SHIFT + L` | Open Templates in the Builder Browser |
-| `CMD / CTRL + P` | Toggle Preview |
-| `CMD / CTRL + SHIFT + V` | View on frontend |
-| `CMD / CTRL + B` | Go to the next breakpoint |
-| `CMD / CTRL + SHIFT + E` | Open Elements and focus its search |
-| `CMD / CTRL + SHIFT + C` | Open Components |
-| `CMD / CTRL + SHIFT + X` | Toggle Structure |
-| `CMD / CTRL + F` | Focus [Structure search](https://academy.bricksbuilder.io/builder/interface/structure-panel-search/) when outside a text field and there are elements to search |
-| `CMD / CTRL + SHIFT + H` | Open History |
-| `CMD / CTRL + SHIFT + F` | Search element controls |
-| `CMD / CTRL + Z` | Undo a builder change |
-| `CMD / CTRL + SHIFT + Z` | Redo a builder change |
-| `CMD / CTRL + C` | Copy selected elements |
-| `CMD / CTRL + V` | Paste copied elements |
-| `CMD / CTRL + SHIFT + D` | Duplicate selected elements |
-| `CMD / CTRL + Delete` | Delete selected elements and their children |
-| `CMD / CTRL + ENTER` | Toggle classes for the selected element |
-| `CMD / CTRL + SHIFT + G` | Open [Generate classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) for the selected element |
-| `CMD / CTRL + SHIFT + P` | Wrap the selection in the configured wrapper element |
-| `CMD / CTRL + SHIFT + ARROW LEFT` | Select the parent element |
-| `CMD / CTRL + SHIFT + ARROW RIGHT` | Select the first child element |
-| `CMD / CTRL + SHIFT + ARROW UP` | Select the previous element at the same level |
-| `CMD / CTRL + SHIFT + ARROW DOWN` | Select the next element at the same level |
-| `CMD / CTRL + ENTER` in the media picker | Insert the selected media |
-| `CMD / CTRL + R` in a focused Code control | Run code, when code execution is allowed |
+- If the element ID is active, styles apply only to that element.
+- If a global class is active, styles apply to that class everywhere it is used.
+- If a pseudo selector is active, styles apply to that selector state.
+- If a breakpoint is active, responsive style values are stored for that breakpoint.
 
-The same combination can serve different actions in separate contexts. For example, `CMD / CTRL + ENTER` inserts selected media while the media picker is open, and opens the classes UI when an element is selected on the canvas.
+This is the most important styling habit in Bricks: select the target first, then change the control.
 
-## Built-in interaction keys
+## Classes, selectors, and responsive edits
 
-These keys belong to focused controls, navigation, or direct manipulation and cannot be remapped. Expand **Built-in interaction keys** at the bottom of the manager to see the list.
+The selector area above the Content/Style tabs controls whether you are styling the element ID, a global class, or a selector/pseudo state.
 
-| Keys | Behavior |
-| --- | --- |
-| `ESC` | Close or dismiss the current popup or editing state |
-| `TAB` / `SHIFT + TAB` | Move keyboard focus |
-| `ENTER` / `SPACE` | Activate a focused control |
-| `ALT / OPTION + T` | Focus the builder toolbar, then use Tab to move through it |
-| `CMD / CTRL + ALT + 1–9` | Open an element-control quick-access group |
-| Number keys in Browser or Style Manager | Switch visible sections or tabs when focus is outside a text field |
-| `CMD / CTRL + ENTER` in Command palette | Insert the element structure from the focused palette |
-| `ENTER` / `SHIFT + ENTER` in Structure search | Select the next / previous match |
-| `CMD / CTRL + G` / `CMD / CTRL + SHIFT + G` in Structure search | Select the next / previous match |
-| `CMD / CTRL` while inserting | Insert outside the active parent element |
-| `SHIFT` while editing on the canvas | Use the existing precision, selection, or direct-edit modifier for that action |
+Use global classes for reusable styling. Use the element ID for one-off styling. Use selectors and pseudo classes when styling states or child selectors.
 
-Arrow-key navigation, typing, and native editing shortcuts in text fields, rich-text editors, code editors, and picker lists remain owned by those interfaces.
+Responsive edits are controlled by the active breakpoint in the toolbar. A control indicator can show when a control has a value at the active breakpoint or another breakpoint, depending on your builder settings.
 
-While typing in a field or editing text inline, Undo and Redo use the text editor's history. Leave the field or finish inline editing to use these shortcuts for builder changes.
+## Bulk editing
+
+You can select multiple elements with Cmd/Ctrl or Shift selection. Bulk editing is useful for shared style changes, class assignment, moving, hiding, deleting, and some context-menu actions.
+
+Bulk editing has limits:
+
+- Bricks calculates the settings shared by the selected elements.
+- If selected elements have different values, the shared control can appear empty.
+- Editing a shared setting applies that change to the selected elements.
+- If different element types are selected, Bricks shows only the Style tab.
+- Some actions are disabled in bulk mode, such as saving as a Component or Template.
+- Bulk wrapping only works when selected elements share the same parent.
+
+Use bulk editing for broad, predictable operations. For content-heavy edits, edit one element type at a time.
+
+## Hide, conditions, and interactions
+
+Element-level hide settings, conditions, and interactions are opened from the element panel header when available.
+
+- **Hide element** can hide an element in the builder, on the frontend, or both.
+- **Conditions** control whether the element should render for the current request.
+- **Interactions** attach frontend behavior to triggers and actions.
+
+These panels are permission-gated. If you cannot see them, check [Builder Access](https://academy.bricksbuilder.io/builder/interface/builder-access/).
+
+## Components and locked editing states
+
+When you select a Component instance, Bricks shows instance controls and exposed properties instead of treating every nested element as local page content. To edit the Component definition, enter Component editing mode.
+
+Some elements may also be disabled through the Element Manager or unavailable because their element type no longer exists. In those cases, Bricks shows a notice instead of normal controls.
+
+Legacy Global Elements can still appear on existing sites. Bricks marks them as deprecated and recommends Components for new reusable content.
+
+## How To Reset Controls
+
+Controls that have a stored value show a small indicator next to the control label or group label. Hover the indicator to reveal the reset action.
+
+You can reset:
+
+- A single control.
+- A control group, such as Typography.
+- Element ID styles.
+- Active class styles, if you are styling a class and it is not locked.
+
+Resetting style controls removes the stored style values for the current target. It does not remove content such as text, links, form fields, or image selections.
+
+When styling a global class, resetting styles affects that class, not only the selected element.
+
+## Copy & Paste Styles
+
+To copy and paste element styles, right-click an element on the canvas or in the Structure panel to reveal the context menu. Use **Copy Styles**, then select the target element and use **Paste Styles**.
+
+Style paste respects the copied style data and the current target:
+
+- Pasting element styles applies copied style settings to the target element.
+- Pasting global class styles applies copied class style settings when a class is the active target.
+- Shape dividers, custom CSS, and other complex style controls are handled as style data when supported.
+
+For more copy and paste actions, including classes, conditions, interactions, and attributes, use the [Context Menu](https://academy.bricksbuilder.io/builder/interface/context-menu/).
+
+## Practical editing checklist
+
+Before making a change, confirm:
+
+- The correct element is selected.
+- The correct selector is active: element ID, class, or pseudo selector.
+- The correct breakpoint is active.
+- You are editing Content for markup/data changes or Style for CSS changes.
+- You are not accidentally editing a Component definition when you meant to edit an instance.
+- You have saved before testing frontend behavior.
 
 ---
 
@@ -13520,218 +13404,153 @@ For agent workflows, the `bricks/list-global-revisions` and `bricks/restore-glob
 
 ---
 
-<a id="builder-interface-page-settings"></a>
+<a id="builder-interface-keyboard-shortcuts"></a>
 
-# Page Settings
+# Keyboard Shortcuts
 
-Source: https://academy.bricksbuilder.io/builder/interface/page-settings/
+Source: https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/
 
-*Use Bricks page settings to control per-page markup, styling, SEO metadata, social sharing output, and custom code.*
+*Customize Bricks keyboard shortcuts, restore defaults, share your settings, and use shortcuts with Builder Interface profiles.*
 
-Page Settings control output for the page, post, or content template you are currently editing. They are different from global Bricks settings and different from an individual element's controls.
+Keyboard shortcuts let you save, open panels, edit elements, and move through the builder without reaching for the toolbar. In Bricks 2.5, you can change, disable, restore, import, and export those shortcuts.
 
-Use Page Settings when a setting should apply to the whole current page, such as body classes, header/footer visibility, page-level scroll snap, SEO metadata, social sharing data, or page-specific code.
+`CMD` means Command on macOS. Use `CTRL` on Windows and Linux. The shortcuts below show the Bricks defaults; your personal settings or an assigned [Builder Interface profile](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/) can change them.
 
-## Open Page Settings
+## Open Keyboard shortcuts
 
-Open the builder and click the **Settings** icon in the toolbar. Choose **Page Settings**.
+Open **Manage** in the builder toolbar, then click **Keyboard shortcuts**. It is also available from the [Command Palette](https://academy.bricksbuilder.io/builder/interface/command-palette/).
 
-Page Settings are available only when the current user has permission to access them. Some groups can also be hidden by global settings.
+<div className="screenshot screenshot--control-panel">
 
-Use the **Reset** icon in the panel header to clear all page settings with a single click.
+![The builder settings list with Keyboard shortcuts directly below Filter Manager.](https://academy.bricksbuilder.io/assets/keyboard-shortcuts/keyboard-shortcuts-settings.webp)
 
-## How Page Settings are applied
+</div>
 
-Page Settings are stored with the current Bricks document. On the frontend, Bricks reads those settings while rendering the page.
+The manager lists commands by category. Search for an action or shortcut, or select a category such as **Workspace**, **Editing**, or **Elements**. To find a command by pressing its keys, click the keyboard icon beside Search, then press the combination. Press `ESC` to clear the recorded search.
 
-Some settings change markup, such as body classes or disabling the header. Some generate CSS, such as scroll snap and Custom CSS. Some print metadata or scripts into the document head or body. Some settings are visible in the builder immediately, while others should be checked on the frontend.
+Each row shows the action, its context, the source of its shortcut, and the current key combination. The notice above the list tells you whether you are editing personal shortcuts or a Builder Interface draft.
 
-![](https://academy.bricksbuilder.io/assets/bricks-page-settings.png)
+![The Keyboard shortcuts manager with personal shortcut settings, category filters, and Disable and Reset controls.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-manager.webp)
 
-## General settings
+Changing your personal shortcuts requires the **Customize builder interface** permission. See [Builder access](https://academy.bricksbuilder.io/builder/interface/builder-access/) for role and user permissions.
 
-The General group contains page-wide output options.
+## Change a shortcut
 
-| Setting | What it does |
+For example, to change the Preview shortcut:
+
+1. Search for **Preview**.
+2. Click its current shortcut. The button shows **Press shortcut keys**.
+3. Press your preferred combination, such as `CMD / CTRL + ALT + U`.
+4. Click **Save**.
+
+The new shortcut is saved for your WordPress user account on this site. Reload the builder and press the new combination to toggle Preview.
+
+![Preview remapped to Command, Option, and U.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-remap.webp)
+
+Press `ESC` to stop recording a combination. `TAB` also leaves recording and moves focus to the next control. **Cancel** closes the manager without saving your changes.
+
+### Disable or restore a shortcut
+
+- Click the **Disable** (power) icon to disable that command's shortcut. The action remains available through its normal builder controls.
+- Click the **Reset** icon beside a command to remove your override and inherit its default again.
+- Click **Reset** in the footer to clear all your shortcut overrides.
+
+Click **Save** to keep disabled shortcuts or resets. Resetting shortcuts does not reset your toolbar or panel layout. If restoring a default would create a conflict, change the other conflicting shortcut first.
+
+### Conflicts and reserved keys
+
+Bricks rejects combinations that would trigger conflicting commands. The message names the conflicting command, and the existing shortcut stays unchanged. Choose a different combination or change the other command first.
+
+![A conflict message explains that the attempted Save shortcut is already used by Command palette.](https://academy.bricksbuilder.io/assets/builder/release-2.5/shortcuts-conflict.webp)
+
+Some combinations are reserved for browser, operating-system, or accessibility behavior. For example, you cannot assign a global command to `CMD / CTRL + L`, which focuses the browser address bar, or to an unmodified letter. `ESC` and `TAB` keep their built-in behavior.
+
+A warning can appear for combinations used by text editing or browser printing. Read the warning before choosing **Use anyway**. Text and code editors keep their own editing behavior where needed, so a canvas shortcut can behave differently while you are typing in an input or editor. Copy, Paste, Undo, and Redo act on text while a text editor owns the focus.
+
+## Shortcut sources and profiles
+
+Bricks resolves shortcut settings in this order:
+
+1. Bricks defaults.
+2. Site defaults.
+3. Your personal preferences.
+4. An assigned Builder Interface profile.
+
+An assigned profile takes priority for the commands it defines. Those rows show the profile name and are read-only in your personal shortcut manager. Other commands remain customizable when your permissions allow it.
+
+If a profile uses a combination assigned to another command in your preferences, Bricks suppresses the conflicting lower-priority shortcut. Your stored preference is kept. Removing the profile assignment restores it, or you can choose a different personal combination while the profile is assigned.
+
+To include shortcuts in a reusable profile, open **Builder interface → Keyboard shortcuts → Manage**. Edit the shortcuts and click **Save** to return to the Builder Interface draft. Then save or overwrite the profile. Saving a profile does not assign it to users automatically. See [Builder Interface Customiser and Profiles](https://academy.bricksbuilder.io/builder/interface/builder-interface-customiser-profiles/#keyboard-shortcuts).
+
+## Import and export
+
+Click the import/export icon in the manager header.
+
+- **Export** downloads your shortcut customizations as a JSON file, including shortcuts you have disabled. It does not export the full workspace layout or every inherited default.
+- **Import** adds the file's customizations to your current shortcut settings. Click **Save** after a successful import to keep them.
+
+If the file contains conflicting, reserved, unsupported, or profile-managed bindings, Bricks rejects the import without applying part of the file. Export and import a full Builder Interface profile when you want to share both the workspace layout and its shortcuts.
+
+## Default shortcuts
+
+These combinations are customizable in Bricks 2.5. Actions still require the relevant builder permissions and selection or editor context.
+
+| Shortcut | Action |
 | --- | --- |
-| CSS classes (body) | Adds space-separated classes to the page `<body>` tag. Dynamic data can be used when appropriate. |
-| Disable header | Prevents the active Bricks header from rendering on this page. Not shown for header or footer templates. |
-| Disable footer | Prevents the active Bricks footer from rendering on this page. Not shown for header or footer templates. |
-| Disable lazy load | Disables Bricks' built-in lazy loading for images, videos, background images, and background videos on the current page. Background videos honor this setting from Bricks 2.5. |
-| Disable popups | Prevents Bricks popups from rendering on the current page. |
-| Page layout | Overrides the page layout inherited from Theme Styles. |
-| Page background | Overrides the page background inherited from Theme Styles. |
-| Content margin | Overrides the content margin inherited from Theme Styles when available. |
+| `CMD / CTRL + S` | Save changes |
+| `CMD / CTRL + SHIFT + S` | [Force save](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) page and shared data (conflicts still require a choice) |
+| `CMD / CTRL + K` | Open Command palette |
+| `CMD / CTRL + .` | Toggle Style Manager |
+| `CMD / CTRL + SHIFT + .` | Toggle Builder Browser |
+| `CMD / CTRL + SHIFT + L` | Open Templates in the Builder Browser |
+| `CMD / CTRL + P` | Toggle Preview |
+| `CMD / CTRL + SHIFT + V` | View on frontend |
+| `CMD / CTRL + B` | Go to the next breakpoint |
+| `CMD / CTRL + SHIFT + E` | Open Elements and focus its search |
+| `CMD / CTRL + SHIFT + C` | Open Components |
+| `CMD / CTRL + SHIFT + X` | Toggle Structure |
+| `CMD / CTRL + F` | Focus [Structure search](https://academy.bricksbuilder.io/builder/interface/structure-panel-search/) when outside a text field and there are elements to search |
+| `CMD / CTRL + SHIFT + H` | Open History |
+| `CMD / CTRL + SHIFT + F` | Search element controls |
+| `CMD / CTRL + Z` | Undo a builder change |
+| `CMD / CTRL + SHIFT + Z` | Redo a builder change |
+| `CMD / CTRL + C` | Copy selected elements |
+| `CMD / CTRL + V` | Paste copied elements |
+| `CMD / CTRL + SHIFT + D` | Duplicate selected elements |
+| `CMD / CTRL + Delete` | Delete selected elements and their children |
+| `CMD / CTRL + ENTER` | Toggle classes for the selected element |
+| `CMD / CTRL + SHIFT + G` | Open [Generate classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) for the selected element |
+| `CMD / CTRL + SHIFT + P` | Wrap the selection in the configured wrapper element |
+| `CMD / CTRL + SHIFT + ARROW LEFT` | Select the parent element |
+| `CMD / CTRL + SHIFT + ARROW RIGHT` | Select the first child element |
+| `CMD / CTRL + SHIFT + ARROW UP` | Select the previous element at the same level |
+| `CMD / CTRL + SHIFT + ARROW DOWN` | Select the next element at the same level |
+| `CMD / CTRL + ENTER` in the media picker | Insert the selected media |
+| `CMD / CTRL + R` in a focused Code control | Run code, when code execution is allowed |
 
-Use these settings for page-specific exceptions. If you need the same behavior on many pages, use global settings, Theme Styles, or templates instead.
+The same combination can serve different actions in separate contexts. For example, `CMD / CTRL + ENTER` inserts selected media while the media picker is open, and opens the classes UI when an element is selected on the canvas.
 
-For a single background, use the element's **Style > Background > Disable lazy load** control (Bricks 2.5). See [Lazy Loading](https://academy.bricksbuilder.io/builder/features/lazy-loading/) for the available scopes and how they affect the element control.
+## Built-in interaction keys
 
-## Scroll snap
+These keys belong to focused controls, navigation, or direct manipulation and cannot be remapped. Expand **Built-in interaction keys** at the bottom of the manager to see the list.
 
-The Scroll snap group configures page-level CSS scroll snapping.
-
-| Setting | What it does |
+| Keys | Behavior |
 | --- | --- |
-| Type | Sets the page scroll-snap type on the `html` element. |
-| Snapping elements selector | Defines which elements should snap. Defaults to Bricks sections when left empty. |
-| Align | Sets the snap alignment of snapping elements. |
-| Margin | Sets scroll margin for snapping elements. |
-| Padding | Sets scroll padding on the `html` element. |
-| Stop | Sets scroll-snap-stop behavior. |
+| `ESC` | Close or dismiss the current popup or editing state |
+| `TAB` / `SHIFT + TAB` | Move keyboard focus |
+| `ENTER` / `SPACE` | Activate a focused control |
+| `ALT / OPTION + T` | Focus the builder toolbar, then use Tab to move through it |
+| `CMD / CTRL + ALT + 1–9` | Open an element-control quick-access group |
+| Number keys in Browser or Style Manager | Switch visible sections or tabs when focus is outside a text field |
+| `CMD / CTRL + ENTER` in Command palette | Insert the element structure from the focused palette |
+| `ENTER` / `SHIFT + ENTER` in Structure search | Select the next / previous match |
+| `CMD / CTRL + G` / `CMD / CTRL + SHIFT + G` in Structure search | Select the next / previous match |
+| `CMD / CTRL` while inserting | Insert outside the active parent element |
+| `SHIFT` while editing on the canvas | Use the existing precision, selection, or direct-edit modifier for that action |
 
-Scroll snap is primarily a frontend behavior. Test it on the frontend, not only in the builder canvas. Layout height, overflow, sticky headers, and browser behavior can affect the result.
+Arrow-key navigation, typing, and native editing shortcuts in text fields, rich-text editors, code editors, and picker lists remain owned by those interfaces.
 
-If you use a custom selector, make sure the selector matches the elements that should become snap points. If the selector matches nothing, the page can have scroll snap enabled without visible snapping.
-
-## One Page Navigation {#one-page-nav}
-
-If enabled, Bricks adds a vertical dot menu to the right edge of the page in a fixed position, with each dot linking to the page's root element.
-
-![](https://academy.bricksbuilder.io/assets/bricks-one-page-navigation-1024x534.png)
-
-One Page Navigation is shown only where it applies, such as normal pages and content templates. It is not shown for header or footer templates.
-
-The navigation uses the IDs Bricks renders for root elements. Add custom CSS IDs when you need stable, readable anchors or when root elements are generated dynamically.
-
-> **Note**
->
-> If a root element is inside a query loop, use dynamic data in the CSS ID, such as a post ID or slug, so every repeated root element has a unique anchor.
-
-![](https://academy.bricksbuilder.io/assets/one-page-navigation-loop-unique-css-id.png)
-
-The One Page Navigation controls style the dot menu and its active state:
-
-- Spacing
-- Item width and height
-- Item color
-- Border
-- Box shadow
-- Active item width and height
-- Active item color
-- Active border
-- Active box shadow
-
-The active dot changes based on the root element currently in the scroll range.
-
-## SEO
-
-The SEO group controls page-level metadata. This group is hidden when Bricks SEO output is disabled globally.
-
-| Setting | What it does |
-| --- | --- |
-| Permalink | Updates the post slug. Use lowercase words separated by dashes. |
-| Title | Updates the WordPress post title after applying the change. |
-| Document title | Sets the frontend SEO title without changing the WordPress post title. |
-| Meta description | Prints a page-level meta description. |
-| Meta keywords | Prints page-level meta keywords. |
-| Meta robots | Prints robots directives such as `noindex` or `nofollow`. |
-
-Use **Save new title/permalink** after changing the post title or permalink in the SEO group. Other page settings are saved through the normal builder save flow.
-
-If you use a dedicated SEO plugin, decide which tool owns the metadata. Avoid setting competing metadata in multiple places.
-
-## Social media
-
-The Social media group controls Open Graph style sharing data for the current URL. This group is hidden when Bricks Open Graph output is disabled globally.
-
-| Setting | Default when empty |
-| --- | --- |
-| Title | The post/page title. |
-| Description | The post/page excerpt. |
-| Image | The featured image. |
-
-Use this group when a page needs a social title, description, or image that differs from its normal SEO data.
-
-## Custom Code
-
-The Custom Code group adds page-specific CSS and scripts.
-
-| Setting | Output location |
-| --- | --- |
-| Custom CSS | Inline CSS in the document `<head>`. Supports breakpoint-specific values. |
-| Header scripts | Before the closing `</head>` tag. |
-| Body (header) scripts | Immediately after the opening `<body>` tag. |
-| Body (footer) scripts | Before the closing `</body>` tag. |
-
-Script fields are shown only to users who are allowed to add unfiltered HTML. Users without that capability see an informational notice instead.
-
-Use page-level code sparingly. Prefer element settings, classes, Theme Styles, global settings, or properly enqueued code when the behavior should be reused across the site.
-
-## Common mistakes
-
-- **Changing SEO title but not applying it:** Use **Save new title/permalink** for title and slug changes.
-- **Expecting header/footer disable to affect templates globally:** These settings affect only the current page render.
-- **Using duplicate IDs for One Page Navigation:** Give repeated root elements unique IDs, especially inside query loops.
-- **Testing scroll snap only in the builder:** Always test on the frontend.
-- **Adding scripts without the right capability:** Script fields require permission to add unfiltered HTML.
-- **Using page code for reusable behavior:** Page Custom Code is local to the current page. Use global settings or enqueue code for site-wide behavior.
-
----
-
-<a id="builder-interface-review-links"></a>
-
-# Review Links
-
-Source: https://academy.bricksbuilder.io/builder/interface/review-links/
-
-*Share a saved Bricks draft or site version with someone without a WordPress login, set its expiry, and turn access off.*
-
-Review links let a client or teammate view a saved [page draft](https://academy.bricksbuilder.io/builder/interface/drafts/) or [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) without a WordPress login. They can browse the design, but cannot edit it, publish it, submit forms, or leave comments inside Bricks.
-
-Available since Bricks 2.5. Review links require the experimental Drafts feature and are disabled by default.
-
-## Enable review links {#enable}
-
-In **Bricks > Settings > Builder > Drafts**, enable **Enable drafts**, then **Enable review links**, and save the settings.
-
-To create a link, you must be allowed to edit the draft or site version you are sharing. A link does not give the recipient Builder access.
-
-## Create and copy a link {#create}
-
-1. Open the draft or site version in the Builder and save the changes you want reviewed.
-2. Open the version menu before **Save**, then choose **Review links…**. Bricks opens **Versions** with that version selected. Alternatively, use **Manage versions…** and select it from the list on the left.
-3. In **Review links** on the right, set **Expires after** to **1 day**, **7 days**, **14 days**, or **30 days**. The default is **7 days**.
-4. Click **Create review link**.
-5. Click **Copy** and send the generated link to your reviewer.
-
-Copy the link while it is shown. Bricks displays the full link only once; the list retains its expiry and active/inactive status. If you did not keep the link, create another one.
-
-Anyone who receives the link can use it until it expires or is turned off. Share it only with the people who should see the work.
-
-![Review-link controls with a seven-day expiry and active links that can be turned off.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-link-settings.webp)
-
-A link opens the saved version, not unsaved canvas edits. Further saves to that version appear when the reviewer reloads or revisits it. Use a separate named site version if another round of edits must stay separate from the work already under review.
-
-## What the reviewer sees {#reviewer}
-
-The link opens the frontend without the WordPress admin bar. A small **Review** panel shows the version name and **Available until** date. **Hide** collapses it; **Show review panel** opens it again.
-
-The reviewer can follow links on the same site while staying in the review. A page-draft link starts on that page; a site-version link starts at the site's homepage. A page draft can be reviewed before its page is published, but the link does not unlock unrelated private or unpublished posts.
-
-**Leave review** returns to the corresponding live URL. An unpublished page may have no public live page to show.
-
-![An anonymous review showing the Atelier North service cards and the Autumn services Review panel.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-frontend.webp)
-
-If the version contains alternatives, the panel offers **Explore alternatives**. The reviewer can inspect different combinations and comparisons, but cannot apply one to the draft or record a preferred choice in Bricks. See [Explore Alternatives and Compare](https://academy.bricksbuilder.io/builder/interface/explore-alternatives/).
-
-Review links are view-only, including when opened by a logged-in editor. They do not provide comments, an approval button, or a “choose this version” submission. Collect feedback through your usual email or project conversation. Forms in a review do not submit.
-
-## Expiry and turning links off {#expiry}
-
-Open **Versions**, select the shared draft or version, then find its **Review links** list. **Active until** shows the expiry. Click **Turn off** to stop a link before that date.
-
-The person who created a link, or an administrator who retains access to its version, can turn it off. Create a new link when you need a later expiry; the existing link is not extended.
-
-A link stops working when:
-
-- Its expiry is reached or it is turned off.
-- The draft or version is discarded.
-- A publish succeeds, including publishing a site version that remains open for further work.
-- Its creator loses permission to edit that draft or version.
-- Drafts or review links are disabled in Bricks settings.
-
-The recipient then sees **Review link unavailable** and can request a new link. After publishing a site version, create a fresh link for the next review so the old one cannot expose later work.
+While typing in a field or editing text inline, Undo and Redo use the text editor's history. Leave the field or finish inline editing to use these shortcuts for builder changes.
 
 ---
 
@@ -14017,6 +13836,155 @@ In Bricks 1.11.1, we introduced the responsive control indicator which helps you
 
 ---
 
+<a id="builder-interface-page-settings"></a>
+
+# Page Settings
+
+Source: https://academy.bricksbuilder.io/builder/interface/page-settings/
+
+*Use Bricks page settings to control per-page markup, styling, SEO metadata, social sharing output, and custom code.*
+
+Page Settings control output for the page, post, or content template you are currently editing. They are different from global Bricks settings and different from an individual element's controls.
+
+Use Page Settings when a setting should apply to the whole current page, such as body classes, header/footer visibility, page-level scroll snap, SEO metadata, social sharing data, or page-specific code.
+
+## Open Page Settings
+
+Open the builder and click the **Settings** icon in the toolbar. Choose **Page Settings**.
+
+Page Settings are available only when the current user has permission to access them. Some groups can also be hidden by global settings.
+
+Use the **Reset** icon in the panel header to clear all page settings with a single click.
+
+## How Page Settings are applied
+
+Page Settings are stored with the current Bricks document. On the frontend, Bricks reads those settings while rendering the page.
+
+Some settings change markup, such as body classes or disabling the header. Some generate CSS, such as scroll snap and Custom CSS. Some print metadata or scripts into the document head or body. Some settings are visible in the builder immediately, while others should be checked on the frontend.
+
+![](https://academy.bricksbuilder.io/assets/bricks-page-settings.png)
+
+## General settings
+
+The General group contains page-wide output options.
+
+| Setting | What it does |
+| --- | --- |
+| CSS classes (body) | Adds space-separated classes to the page `<body>` tag. Dynamic data can be used when appropriate. |
+| Disable header | Prevents the active Bricks header from rendering on this page. Not shown for header or footer templates. |
+| Disable footer | Prevents the active Bricks footer from rendering on this page. Not shown for header or footer templates. |
+| Disable lazy load | Disables Bricks' built-in lazy loading for images, videos, background images, and background videos on the current page. Background videos honor this setting from Bricks 2.5. |
+| Disable popups | Prevents Bricks popups from rendering on the current page. |
+| Page layout | Overrides the page layout inherited from Theme Styles. |
+| Page background | Overrides the page background inherited from Theme Styles. |
+| Content margin | Overrides the content margin inherited from Theme Styles when available. |
+
+Use these settings for page-specific exceptions. If you need the same behavior on many pages, use global settings, Theme Styles, or templates instead.
+
+For a single background, use the element's **Style > Background > Disable lazy load** control (Bricks 2.5). See [Lazy Loading](https://academy.bricksbuilder.io/builder/features/lazy-loading/) for the available scopes and how they affect the element control.
+
+## Scroll snap
+
+The Scroll snap group configures page-level CSS scroll snapping.
+
+| Setting | What it does |
+| --- | --- |
+| Type | Sets the page scroll-snap type on the `html` element. |
+| Snapping elements selector | Defines which elements should snap. Defaults to Bricks sections when left empty. |
+| Align | Sets the snap alignment of snapping elements. |
+| Margin | Sets scroll margin for snapping elements. |
+| Padding | Sets scroll padding on the `html` element. |
+| Stop | Sets scroll-snap-stop behavior. |
+
+Scroll snap is primarily a frontend behavior. Test it on the frontend, not only in the builder canvas. Layout height, overflow, sticky headers, and browser behavior can affect the result.
+
+If you use a custom selector, make sure the selector matches the elements that should become snap points. If the selector matches nothing, the page can have scroll snap enabled without visible snapping.
+
+## One Page Navigation {#one-page-nav}
+
+If enabled, Bricks adds a vertical dot menu to the right edge of the page in a fixed position, with each dot linking to the page's root element.
+
+![](https://academy.bricksbuilder.io/assets/bricks-one-page-navigation-1024x534.png)
+
+One Page Navigation is shown only where it applies, such as normal pages and content templates. It is not shown for header or footer templates.
+
+The navigation uses the IDs Bricks renders for root elements. Add custom CSS IDs when you need stable, readable anchors or when root elements are generated dynamically.
+
+> **Note**
+>
+> If a root element is inside a query loop, use dynamic data in the CSS ID, such as a post ID or slug, so every repeated root element has a unique anchor.
+
+![](https://academy.bricksbuilder.io/assets/one-page-navigation-loop-unique-css-id.png)
+
+The One Page Navigation controls style the dot menu and its active state:
+
+- Spacing
+- Item width and height
+- Item color
+- Border
+- Box shadow
+- Active item width and height
+- Active item color
+- Active border
+- Active box shadow
+
+The active dot changes based on the root element currently in the scroll range.
+
+## SEO
+
+The SEO group controls page-level metadata. This group is hidden when Bricks SEO output is disabled globally.
+
+| Setting | What it does |
+| --- | --- |
+| Permalink | Updates the post slug. Use lowercase words separated by dashes. |
+| Title | Updates the WordPress post title after applying the change. |
+| Document title | Sets the frontend SEO title without changing the WordPress post title. |
+| Meta description | Prints a page-level meta description. |
+| Meta keywords | Prints page-level meta keywords. |
+| Meta robots | Prints robots directives such as `noindex` or `nofollow`. |
+
+Use **Save new title/permalink** after changing the post title or permalink in the SEO group. Other page settings are saved through the normal builder save flow.
+
+If you use a dedicated SEO plugin, decide which tool owns the metadata. Avoid setting competing metadata in multiple places.
+
+## Social media
+
+The Social media group controls Open Graph style sharing data for the current URL. This group is hidden when Bricks Open Graph output is disabled globally.
+
+| Setting | Default when empty |
+| --- | --- |
+| Title | The post/page title. |
+| Description | The post/page excerpt. |
+| Image | The featured image. |
+
+Use this group when a page needs a social title, description, or image that differs from its normal SEO data.
+
+## Custom Code
+
+The Custom Code group adds page-specific CSS and scripts.
+
+| Setting | Output location |
+| --- | --- |
+| Custom CSS | Inline CSS in the document `<head>`. Supports breakpoint-specific values. |
+| Header scripts | Before the closing `</head>` tag. |
+| Body (header) scripts | Immediately after the opening `<body>` tag. |
+| Body (footer) scripts | Before the closing `</body>` tag. |
+
+Script fields are shown only to users who are allowed to add unfiltered HTML. Users without that capability see an informational notice instead.
+
+Use page-level code sparingly. Prefer element settings, classes, Theme Styles, global settings, or properly enqueued code when the behavior should be reused across the site.
+
+## Common mistakes
+
+- **Changing SEO title but not applying it:** Use **Save new title/permalink** for title and slug changes.
+- **Expecting header/footer disable to affect templates globally:** These settings affect only the current page render.
+- **Using duplicate IDs for One Page Navigation:** Give repeated root elements unique IDs, especially inside query loops.
+- **Testing scroll snap only in the builder:** Always test on the frontend.
+- **Adding scripts without the right capability:** Script fields require permission to add unfiltered HTML.
+- **Using page code for reusable behavior:** Page Custom Code is local to the current page. Use global settings or enqueue code for site-wide behavior.
+
+---
+
 <a id="builder-interface-revisions"></a>
 
 # Revisions
@@ -14062,6 +14030,72 @@ You may set the following values:
 - true: unlimited revisions
 - false or 0: do not store any Bricks' revisions
 - value above 0: store up to this number of revisions per post. Old revisions are automatically deleted.
+
+---
+
+<a id="builder-interface-review-links"></a>
+
+# Review Links
+
+Source: https://academy.bricksbuilder.io/builder/interface/review-links/
+
+*Share a saved Bricks draft or site version with someone without a WordPress login, set its expiry, and turn access off.*
+
+Review links let a client or teammate view a saved [page draft](https://academy.bricksbuilder.io/builder/interface/drafts/) or [site version](https://academy.bricksbuilder.io/builder/interface/site-versions/) without a WordPress login. They can browse the design, but cannot edit it, publish it, submit forms, or leave comments inside Bricks.
+
+Available since Bricks 2.5. Review links require the experimental Drafts feature and are disabled by default.
+
+## Enable review links {#enable}
+
+In **Bricks > Settings > Builder > Drafts**, enable **Enable drafts**, then **Enable review links**, and save the settings.
+
+To create a link, you must be allowed to edit the draft or site version you are sharing. A link does not give the recipient Builder access.
+
+## Create and copy a link {#create}
+
+1. Open the draft or site version in the Builder and save the changes you want reviewed.
+2. Open the version menu before **Save**, then choose **Review links…**. Bricks opens **Versions** with that version selected. Alternatively, use **Manage versions…** and select it from the list on the left.
+3. In **Review links** on the right, set **Expires after** to **1 day**, **7 days**, **14 days**, or **30 days**. The default is **7 days**.
+4. Click **Create review link**.
+5. Click **Copy** and send the generated link to your reviewer.
+
+Copy the link while it is shown. Bricks displays the full link only once; the list retains its expiry and active/inactive status. If you did not keep the link, create another one.
+
+Anyone who receives the link can use it until it expires or is turned off. Share it only with the people who should see the work.
+
+![Review-link controls with a seven-day expiry and active links that can be turned off.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-link-settings.webp)
+
+A link opens the saved version, not unsaved canvas edits. Further saves to that version appear when the reviewer reloads or revisits it. Use a separate named site version if another round of edits must stay separate from the work already under review.
+
+## What the reviewer sees {#reviewer}
+
+The link opens the frontend without the WordPress admin bar. A small **Review** panel shows the version name and **Available until** date. **Hide** collapses it; **Show review panel** opens it again.
+
+The reviewer can follow links on the same site while staying in the review. A page-draft link starts on that page; a site-version link starts at the site's homepage. A page draft can be reviewed before its page is published, but the link does not unlock unrelated private or unpublished posts.
+
+**Leave review** returns to the corresponding live URL. An unpublished page may have no public live page to show.
+
+![An anonymous review showing the Atelier North service cards and the Autumn services Review panel.](https://academy.bricksbuilder.io/assets/builder/drafts-and-versions/review-frontend.webp)
+
+If the version contains alternatives, the panel offers **Explore alternatives**. The reviewer can inspect different combinations and comparisons, but cannot apply one to the draft or record a preferred choice in Bricks. See [Explore Alternatives and Compare](https://academy.bricksbuilder.io/builder/interface/explore-alternatives/).
+
+Review links are view-only, including when opened by a logged-in editor. They do not provide comments, an approval button, or a “choose this version” submission. Collect feedback through your usual email or project conversation. Forms in a review do not submit.
+
+## Expiry and turning links off {#expiry}
+
+Open **Versions**, select the shared draft or version, then find its **Review links** list. **Active until** shows the expiry. Click **Turn off** to stop a link before that date.
+
+The person who created a link, or an administrator who retains access to its version, can turn it off. Create a new link when you need a later expiry; the existing link is not extended.
+
+A link stops working when:
+
+- Its expiry is reached or it is turned off.
+- The draft or version is discarded.
+- A publish succeeds, including publishing a site version that remains open for further work.
+- Its creator loses permission to edit that draft or version.
+- Drafts or review links are disabled in Bricks settings.
+
+The recipient then sees **Review link unavailable** and can request a new link. After publishing a site version, create a fresh link for the next review so the old one cannot expose later work.
 
 ---
 
@@ -14236,6 +14270,92 @@ Discarding removes the version's unpublished work and stops its review links. It
 
 ---
 
+<a id="builder-interface-undo-redo-history"></a>
+
+# Undo, Redo & History
+
+Source: https://academy.bricksbuilder.io/builder/interface/undo-redo-history/
+
+*Preview changes, undo or redo several steps at once, and navigate the History panel in Bricks.*
+
+Use undo and redo to reverse recent edits while working in the builder. The toolbar history menus let you review several changes before applying them. The History panel shows all available steps.
+
+The history menus, feedback messages, and redesigned History panel described here are available in **Bricks 2.5**.
+
+## Undo or redo one change
+
+Click **Undo** or **Redo** in the builder toolbar. Hover over either button to see the next change it will apply, including the element name and action. If no step is available, the tooltip shows **Nothing to undo** or **Nothing to redo**.
+
+The default [keyboard shortcuts](https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/) are:
+
+| Action       | macOS             | Windows / Linux    |
+| ------------ | ----------------- | ------------------ |
+| Undo         | `Cmd + Z`         | `Ctrl + Z`         |
+| Redo         | `Cmd + Shift + Z` | `Ctrl + Shift + Z` |
+| Open History | `Cmd + Shift + H` | `Ctrl + Shift + H` |
+
+While typing in a field or editing text inline, undo and redo use the text editor's history. Leave the field or finish inline editing to navigate builder history with these shortcuts.
+
+### Feedback after a change
+
+A brief message identifies the change you undid or redid. Repeated actions in the same direction add to a counter, such as **×3**. The message stays visible while you hover over it and otherwise closes after 2.5 seconds.
+
+The message includes a **Redo** or **Undo** button to reverse one step. This button reverses only one step, even when the counter shows several. Use a history menu to reverse a whole range.
+
+When the affected element is still present, Bricks briefly highlights it on the canvas and in the open Structure panel. An element outside the visible canvas scrolls into view. If the action removed the element, there is no element left to highlight.
+
+## Undo or redo several changes
+
+Click the chevron beside **Undo** or **Redo** to open its history menu. Each menu lists up to 10 available steps in the order they will be applied. Rows show the element or item name, the change, and the elapsed time.
+
+1. Hover over a row to highlight that step and every step above it.
+2. Check **Steps to undo** or **Steps to redo** at the bottom of the menu.
+3. Click the row to apply the entire highlighted range.
+
+For example, click the third row in the Undo menu to undo your three most recent recorded changes. You cannot undo just the third change while keeping the two changes after it.
+
+Hovering over a row outlines its affected element when it is present on the canvas. It does not apply the change.
+
+<div className="screenshot screenshot--control-panel">
+
+![Undo history menu with three highlighted changes and the summary "Steps to undo: 3".](https://academy.bricksbuilder.io/assets/undo-history-range.webp)
+
+</div>
+
+To use the menu with a keyboard, focus the toolbar's Undo or Redo item and press `Arrow Down`. The first row receives focus. Use `Arrow Up` and `Arrow Down` to change the range, then `Enter` to apply it. Press `Escape` to close the menu and return focus to the toolbar item.
+
+## Use the History panel
+
+Choose **Open history panel** at the bottom of either history menu, or use the Open History shortcut above.
+
+The panel separates available steps into **Redo** and **Undo** sections, with the newest changes at the top of each section. Hover over a row to check the highlighted range and step count before clicking:
+
+- **Undo:** Reverses the selected change and every newer applied change.
+- **Redo:** Reapplies the selected change and every earlier change needed to reach it.
+- **Start:** Undoes all currently available undo steps.
+
+Clicking an Undo row reverses that row's change too. It does not restore the state after that change. In the Redo section, the range extends through the older redo steps below the selected row.
+
+<div className="screenshot screenshot--control-panel">
+
+![History panel showing Redo and Undo sections, three selected undo steps, and the Start row.](https://academy.bricksbuilder.io/assets/history-panel-ranges.webp)
+
+</div>
+
+### Make a new edit after undoing
+
+If you undo changes and then make a new recorded edit, Bricks discards the redo steps ahead of your current position. You can undo the new edit, but you cannot use Redo to recover the discarded sequence.
+
+## History and saved revisions
+
+History is for recent editing steps. It is limited, and older steps drop out as you continue editing. **Start** means the earliest state still available in history, which may no longer be the state from when you opened the builder.
+
+Reloading the builder or switching to another document resets editing history. Use [Save & Publish](https://academy.bricksbuilder.io/builder/interface/save-publish/) to save your work and [Revisions](https://academy.bricksbuilder.io/builder/interface/revisions/) to restore a saved version or an available autosave.
+
+The History panel's **Delete** action clears the available undo and redo steps after confirmation. It keeps the current design in place; it does not undo the edits or delete saved revisions.
+
+---
+
 <a id="builder-interface-structure-panel-search"></a>
 
 # Structure Panel Search and Filters
@@ -14354,89 +14474,54 @@ Search follows the tree for the current editing context. On a page, component in
 
 ---
 
-<a id="builder-interface-undo-redo-history"></a>
+<a id="builder-license-restrict-license-key-usage"></a>
 
-# Undo, Redo & History
+# Restrict License Key Usage
 
-Source: https://academy.bricksbuilder.io/builder/interface/undo-redo-history/
+Source: https://academy.bricksbuilder.io/builder/license/restrict-license-key-usage/
 
-*Preview changes, undo or redo several steps at once, and navigate the History panel in Bricks.*
+*Restrict where a Bricks license key can be used so updates stay available only on approved production, staging, or local sites.*
 
-Use undo and redo to reverse recent edits while working in the builder. The toolbar history menus let you review several changes before applying them. The History panel shows all available steps.
+By default, you can activate your key on any site running Bricks, subject to your [license limit](https://bricksbuilder.io/pricing/). You can set separate activation rules for each license that supports them.
 
-The history menus, feedback messages, and redesigned History panel described here are available in **Bricks 2.5**.
+## Set activation rules
 
-## Undo or redo one change
+1. Open [Licenses](https://my.bricksbuilder.io/#/licenses) in your Bricks account.
+2. Open the license card and select **Activation rules**. This tab appears only if the license supports activation rules.
+3. Enter the [site address](#using-the-correct-site-url) in the appropriate list and click **Add**.
 
-Click **Undo** or **Redo** in the builder toolbar. Hover over either button to see the next change it will apply, including the element name and action. If no step is available, the tooltip shows **Nothing to undo** or **Nothing to redo**.
+- **Whitelist – Only these sites can activate** limits activation to the sites you add. Leave the whitelist empty to allow any site that isn’t blacklisted.
+- **Blacklist – These sites can't activate** prevents the listed sites from activating this license.
 
-The default [keyboard shortcuts](https://academy.bricksbuilder.io/builder/interface/keyboard-shortcuts/) are:
+If a site appears on both lists, the blacklist takes precedence.
 
-| Action       | macOS             | Windows / Linux    |
-| ------------ | ----------------- | ------------------ |
-| Undo         | `Cmd + Z`         | `Ctrl + Z`         |
-| Redo         | `Cmd + Shift + Z` | `Ctrl + Shift + Z` |
-| Open History | `Cmd + Shift + H` | `Ctrl + Shift + H` |
+Enter each site separately. Wildcards (`*`) aren’t supported. To remove an entry, click the **×** next to its address.
 
-While typing in a field or editing text inline, undo and redo use the text editor's history. Leave the field or finish inline editing to navigate builder history with these shortcuts.
+![](https://academy.bricksbuilder.io/assets/bricks-account-sites-whitelist-blacklist-urls.png)
 
-### Feedback after a change
+## Block an activated site
 
-A brief message identifies the change you undid or redid. Repeated actions in the same direction add to a counter, such as **×3**. The message stays visible while you hover over it and otherwise closes after 2.5 seconds.
+On [Activated sites](https://my.bricksbuilder.io/#/sites), choose **Manage > Block** to add the domain to that license’s blacklist. Blocking an active live site frees up its license slot. Bricks keeps running and visitors can still view the site, but the builder and updates are disabled.
 
-The message includes a **Redo** or **Undo** button to reverse one step. This button reverses only one step, even when the counter shows several. Use a history menu to reverse a whole range.
+Choose **Manage > Unblock** to restore access. If there aren’t enough free slots for the live sites on that domain, free up the required slots and try again.
 
-When the affected element is still present, Bricks briefly highlights it on the canvas and in the open Structure panel. An element outside the visible canvas scrolls into view. If the action removed the element, there is no element left to highlight.
+**Manage > Remove** takes a site off the list and frees any slot it used. If the key is still entered on an unblocked site, the site can reappear at its next license check.
 
-## Undo or redo several changes
+Removing a blocked site leaves the domain on the blacklist. If you’ve already removed the site, open **Licenses**, select the license, and remove the domain from the blacklist under **Activation rules**.
 
-Click the chevron beside **Undo** or **Redo** to open its history menu. Each menu lists up to 10 available steps in the order they will be applied. Rows show the element or item name, the change, and the elapsed time.
+You may see a notice on [Activated sites](https://my.bricksbuilder.io/#/sites) that sites on licenses from the previous store can’t be blocked or removed there yet.
 
-1. Hover over a row to highlight that step and every step above it.
-2. Check **Steps to undo** or **Steps to redo** at the bottom of the menu.
-3. Click the row to apply the entire highlighted range.
+## Using the correct site URL
 
-For example, click the third row in the Undo menu to undo your three most recent recorded changes. You cannot undo just the third change while keeping the two changes after it.
+In your WordPress dashboard, go to **Settings > General** and copy **Site Address (URL)**.
 
-Hovering over a row outlines its affected element when it is present on the canvas. It does not apply the change.
+By default, activation rules ignore the protocol, the `www.` prefix, and the path. For example, blocking `https://www.example.com/shop` also blocks `https://example.com` and any other installation on that host using the same license. A subdomain such as `shop.example.com` needs its own entry.
 
-<div className="screenshot screenshot--control-panel">
+For some older licenses, Bricks checks the full URL, including `http://` or `https://` and the path. The **Activation rules** tab tells you when this applies.
 
-![Undo history menu with three highlighted changes and the summary "Steps to undo: 3".](https://academy.bricksbuilder.io/assets/undo-history-range.webp)
+![](https://academy.bricksbuilder.io/assets/bricks-account-whitelist-site-address.png)
 
-</div>
-
-To use the menu with a keyboard, focus the toolbar's Undo or Redo item and press `Arrow Down`. The first row receives focus. Use `Arrow Up` and `Arrow Down` to change the range, then `Enter` to apply it. Press `Escape` to close the menu and return focus to the toolbar item.
-
-## Use the History panel
-
-Choose **Open history panel** at the bottom of either history menu, or use the Open History shortcut above.
-
-The panel separates available steps into **Redo** and **Undo** sections, with the newest changes at the top of each section. Hover over a row to check the highlighted range and step count before clicking:
-
-- **Undo:** Reverses the selected change and every newer applied change.
-- **Redo:** Reapplies the selected change and every earlier change needed to reach it.
-- **Start:** Undoes all currently available undo steps.
-
-Clicking an Undo row reverses that row's change too. It does not restore the state after that change. In the Redo section, the range extends through the older redo steps below the selected row.
-
-<div className="screenshot screenshot--control-panel">
-
-![History panel showing Redo and Undo sections, three selected undo steps, and the Start row.](https://academy.bricksbuilder.io/assets/history-panel-ranges.webp)
-
-</div>
-
-### Make a new edit after undoing
-
-If you undo changes and then make a new recorded edit, Bricks discards the redo steps ahead of your current position. You can undo the new edit, but you cannot use Redo to recover the discarded sequence.
-
-## History and saved revisions
-
-History is for recent editing steps. It is limited, and older steps drop out as you continue editing. **Start** means the earliest state still available in history, which may no longer be the state from when you opened the builder.
-
-Reloading the builder or switching to another document resets editing history. Use [Save & Publish](https://academy.bricksbuilder.io/builder/interface/save-publish/) to save your work and [Revisions](https://academy.bricksbuilder.io/builder/interface/revisions/) to restore a saved version or an available autosave.
-
-The History panel's **Delete** action clears the available undo and redo steps after confirmation. It keeps the current design in place; it does not undo the edits or delete saved revisions.
+If you don't have access to the backend of the site, use the home page URL of the site, but without any trailing slash at the end.
 
 ---
 
@@ -14562,57 +14647,6 @@ On [Activated sites](https://my.bricksbuilder.io/#/sites), both **Manage > Remov
 To restore access, choose **Manage > Unblock**. If you’ve reached your live site limit, free up a slot before unblocking a live site. See [Restrict License Key Usage](https://academy.bricksbuilder.io/builder/license/restrict-license-key-usage/).
 
 We monitor any potential misusage (attempts to avoid purchasing a sufficient plan) and reserve the right to limit further license activations.
-
----
-
-<a id="builder-license-restrict-license-key-usage"></a>
-
-# Restrict License Key Usage
-
-Source: https://academy.bricksbuilder.io/builder/license/restrict-license-key-usage/
-
-*Restrict where a Bricks license key can be used so updates stay available only on approved production, staging, or local sites.*
-
-By default, you can activate your key on any site running Bricks, subject to your [license limit](https://bricksbuilder.io/pricing/). You can set separate activation rules for each license that supports them.
-
-## Set activation rules
-
-1. Open [Licenses](https://my.bricksbuilder.io/#/licenses) in your Bricks account.
-2. Open the license card and select **Activation rules**. This tab appears only if the license supports activation rules.
-3. Enter the [site address](#using-the-correct-site-url) in the appropriate list and click **Add**.
-
-- **Whitelist – Only these sites can activate** limits activation to the sites you add. Leave the whitelist empty to allow any site that isn’t blacklisted.
-- **Blacklist – These sites can't activate** prevents the listed sites from activating this license.
-
-If a site appears on both lists, the blacklist takes precedence.
-
-Enter each site separately. Wildcards (`*`) aren’t supported. To remove an entry, click the **×** next to its address.
-
-![](https://academy.bricksbuilder.io/assets/bricks-account-sites-whitelist-blacklist-urls.png)
-
-## Block an activated site
-
-On [Activated sites](https://my.bricksbuilder.io/#/sites), choose **Manage > Block** to add the domain to that license’s blacklist. Blocking an active live site frees up its license slot. Bricks keeps running and visitors can still view the site, but the builder and updates are disabled.
-
-Choose **Manage > Unblock** to restore access. If there aren’t enough free slots for the live sites on that domain, free up the required slots and try again.
-
-**Manage > Remove** takes a site off the list and frees any slot it used. If the key is still entered on an unblocked site, the site can reappear at its next license check.
-
-Removing a blocked site leaves the domain on the blacklist. If you’ve already removed the site, open **Licenses**, select the license, and remove the domain from the blacklist under **Activation rules**.
-
-You may see a notice on [Activated sites](https://my.bricksbuilder.io/#/sites) that sites on licenses from the previous store can’t be blocked or removed there yet.
-
-## Using the correct site URL
-
-In your WordPress dashboard, go to **Settings > General** and copy **Site Address (URL)**.
-
-By default, activation rules ignore the protocol, the `www.` prefix, and the path. For example, blocking `https://www.example.com/shop` also blocks `https://example.com` and any other installation on that host using the same license. A subdomain such as `shop.example.com` needs its own entry.
-
-For some older licenses, Bricks checks the full URL, including `http://` or `https://` and the path. The **Activation rules** tab tells you when this applies.
-
-![](https://academy.bricksbuilder.io/assets/bricks-account-whitelist-site-address.png)
-
-If you don't have access to the backend of the site, use the home page URL of the site, but without any trailing slash at the end.
 
 ---
 
@@ -14996,86 +15030,6 @@ php_value max_execution_time 180
 ```php
 max_execution_time = 180
 ```
-
----
-
-<a id="builder-styling-adobe-fonts"></a>
-
-# Integration: Adobe Fonts
-
-Source: https://academy.bricksbuilder.io/builder/styling/adobe-fonts/
-
-*Connect Adobe Fonts to Bricks so your project can use synced Typekit fonts inside the builder and on the frontend.*
-
-## How to use Adobe Fonts with Bricks
-
-All you need to do is provide Bricks with your Adobe Fonts "Project ID".
-
-First, visit the "web projects" section inside your Adobe Fonts account: [https://fonts.adobe.com/my_fonts#web_projects-section](https://fonts.adobe.com/my_fonts#web_projects-section)
-
-Each of your web projects contains a unique "Project ID".
-
-Copy the project ID of the web project whose fonts you want to use on your Bricks site.
-
-![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-web-project-id.png)
-
-<figcaption>
-
-Copy the project ID into your clipboard
-
-</figcaption>
-
-Next, inside your WordPress dashboard, go to `Bricks > Settings > API keys` and paste the project ID into the "Adobe fonts (Project ID)" input field. Then save your settings.
-
-![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-project-id-saved.png)
-
-<figcaption>
-
-Click "Sync fonts" to fetch all fonts of this project
-
-</figcaption>
-
-Next to the project ID input, a "Sync fonts" button should now be visible. Click it to fetch the Adobe fonts of this project. A success message should appear & the "Published Adobe fonts" counter should reflect the number of published fonts.
-
-![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-synced.png)
-
-<figcaption>
-
-Fonts are now synced & available in the builder
-
-</figcaption>
-
-Those fonts are now available inside the builder in any `font-family` dropdown:
-
-![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-in-bricks.png)
-
-Syncing an Adobe Fonts project only makes its fonts available in Bricks typography controls. To apply and load an Adobe font on the frontend, select it in a typography setting, such as an element, global class, Theme Style, page setting, or template setting.
-
-Bricks loads the Adobe Fonts project CSS only when an Adobe font from the synced project is detected in the generated page CSS.
-
-> **Note**
->
-> NOTE: Bricks recognizes when you use an Adobe font that is also available as a Google font. Bricks will load only the Adobe font to prevent loading this font from Google as well.
-
-## Variable fonts {#font-variation-settings}
-
-Bricks also provides a new `font-variation-settings`. This CSS property allows you to control the four-letter axis names of a variable Adobe font. Such as the `wght`, `wdth`, `slnt`, and `ital`.
-
-For more information about the specifics please visit [https://developer.mozilla.org/en-US/docs/Web/CSS/font-variation-settings](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variation-settings)
-
-![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-variable-font-variation-settings.png)
-
-<figcaption>
-
-Variable Adobe font with a custom font-weight (axis: "wght") of 535
-
-</figcaption>
-
-You can view available variable Adobe fonts by selecting "Variable Fonts" under "Font technology on [https://fonts.adobe.com/fonts](https://fonts.adobe.com/fonts).
-
-> **Note**
->
-> NOTE: This new `font-variation-settings` is also available for [custom fonts](https://academy.bricksbuilder.io/builder/styling/custom-fonts/). For Google Fonts, Bricks can collect multiple variation axes from the selected font and your typography settings; the available axes depend on the font and the Google Fonts API.
 
 ---
 
@@ -16073,172 +16027,104 @@ Remove passwords, cookies, nonces, license keys, API keys, personal data, and da
 
 ---
 
-<a id="builder-styling-build-a-design-system"></a>
+<a id="builder-templates"></a>
 
-# Build a Design System in Bricks
+# Templates
 
-Source: https://academy.bricksbuilder.io/builder/styling/build-a-design-system/
+Source: https://academy.bricksbuilder.io/builder/templates/
 
-*Build a design system in Bricks from an unstyled page: color palette and shades, fluid type and spacing scales, variables, a theme style, classes, and components.*
+*Learn how Bricks templates work, including template types, conditions, settings, the template library, remote templates, and wireframes.*
 
-A design system is a set of decisions you make once and reuse everywhere: your colors, font sizes, spacing, the default look of plain elements, and the patterns and blocks that repeat. In Bricks, those decisions live in the Style Manager, in a theme style, in global classes, and in components. Once they are in place, a new page needs no new styles, and changing one value updates every page that uses it.
+Templates are central to how Bricks handles repeated layouts across headers, footers, archives, single posts, popups, and other site areas.
 
-This article builds a design system for a small coffee roaster's website, starting from a page with content and no styling. It follows the same steps as the video.
+## Template workflow
 
-https://youtu.be/lo2L313Cpko
+- [An Intro to Templates](https://academy.bricksbuilder.io/builder/features/an-intro-to-templates/) for the core concepts
+- [Create Template](https://academy.bricksbuilder.io/builder/features/create-template/) for creating new templates and choosing types
+- [Template Settings](https://academy.bricksbuilder.io/builder/features/template-settings/) for conditions and configuration
+- [Template Library](https://academy.bricksbuilder.io/builder/features/template-library/) for importing and reusing templates
+- [Remote Templates](https://academy.bricksbuilder.io/builder/features/remote-templates/) for external template sources
+- [Wireframe Templates](https://academy.bricksbuilder.io/builder/features/wireframe-templates/) for structure-first starting points
 
-## The four layers
+---
 
-Each layer builds on the one below it:
+<a id="builder-styling-adobe-fonts"></a>
 
-| Layer | In Bricks | Example |
-| --- | --- | --- |
-| Values | Colors and variables in the [Style Manager](https://academy.bricksbuilder.io/builder/features/style-manager/) | `var(--brand)`, `var(--heading-xl)`, `var(--space-m)` |
-| Rules | A [theme style](https://academy.bricksbuilder.io/builder/styling/theme-styles/) | Body text, headings, buttons, section padding |
-| Classes | [Global classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/) | `.eyebrow` for the small label above a heading |
-| Components | [Components](https://academy.bricksbuilder.io/builder/features/components/) | A product card |
+# Integration: Adobe Fonts
 
-A component uses classes, and classes use variables. When a value changes, everything above it follows.
+Source: https://academy.bricksbuilder.io/builder/styling/adobe-fonts/
 
-## Starting point
+*Connect Adobe Fonts to Bricks so your project can use synced Typekit fonts inside the builder and on the frontend.*
 
-The example starts with a header template, a footer template, and a home page with its content in place. Nothing is styled yet: default fonts, default colors, no spacing.
+## How to use Adobe Fonts with Bricks
 
-You could style this page element by element. A second page would then mean doing it all again and keeping both pages in sync by hand. The steps below put every decision in one place first.
+All you need to do is provide Bricks with your Adobe Fonts "Project ID".
 
-{/* screenshot: The unstyled home page in the Builder: header and footer templates, hero, product cards and panels with Bricks default styles. */}
+First, visit the "web projects" section inside your Adobe Fonts account: [https://fonts.adobe.com/my_fonts#web_projects-section](https://fonts.adobe.com/my_fonts#web_projects-section)
 
-## 1. Colors
+Each of your web projects contains a unique "Project ID".
 
-Open the Style Manager and select **Colors**. See [Color Manager](https://academy.bricksbuilder.io/builder/features/color-manager/) for every setting.
+Copy the project ID of the web project whose fonts you want to use on your Bricks site.
 
-1. Create a palette for the site.
-2. Add the brand color and name it `brand`, not `orange`. If the brand color changes later, the name is still correct.
-3. Enable **Light shades** and **Dark shades**. Bricks generates ten steps of each from the base color and names them after it: `brand-d-1` is one step darker than `brand`, `brand-l-9` is a soft tint for backgrounds.
-4. Add the neutrals: `ink` for text, `ink-muted` for quieter text, and `paper` for the page background.
-5. Add the colors that only serve one purpose. The example uses six pastels for the product cards (`blush`, `butter`, `lilac`, `mint`, `sky`, `clay`).
-6. For the pastels, enable the `background-color` utility class. Bricks then creates a global class for each color, such as `bg-butter`.
+![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-web-project-id.png)
 
-Only enable utility classes for colors you will apply as classes. Each one adds a global class per shade.
+<figcaption>
 
-{/* screenshot: Color Manager with the brand color expanded, light and dark shades enabled and the generated shade strips visible. */}
+Copy the project ID into your clipboard
 
-## 2. Typography and spacing scales
+</figcaption>
 
-Open **Typography** in the Style Manager and create a scale for headings:
+Next, inside your WordPress dashboard, go to `Bricks > Settings > API keys` and paste the project ID into the "Adobe fonts (Project ID)" input field. Then save your settings.
 
-1. Give the scale the prefix `heading-`.
-2. Set a base size and a ratio for the minimum (mobile) and another pair for the maximum (desktop). The example uses 20 px at 1.25 for mobile and 24 px at 1.5 for desktop.
-3. Generate the variables.
+![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-project-id-saved.png)
 
-Bricks turns every step into a `clamp()` value, from `--heading-2xs` to `--heading-2xl`. A heading grows with the screen instead of jumping at breakpoints. See [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/) for how the values are calculated.
+<figcaption>
 
-Create a second scale with the prefix `text-` for body sizes.
+Click "Sync fonts" to fetch all fonts of this project
 
-Spacing works the same way. Open **Spacing** and create a scale with the prefix `space-`, from `--space-2xs` to `--space-2xl`.
+</figcaption>
 
-{/* screenshot: Typography scale "Headings" with prefix heading-, minimum and maximum values and the generated preview rows. */}
+Next to the project ID input, a "Sync fonts" button should now be visible. Click it to fetch the Adobe fonts of this project. A success message should appear & the "Published Adobe fonts" counter should reflect the number of published fonts.
 
-## 3. Variables and categories
+![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-synced.png)
 
-A few values are not part of a scale. Add them in **Variables** and give each group its own category:
+<figcaption>
 
-| Category | Variable | Value |
-| --- | --- | --- |
-| Layout | `container` | `1240px` |
-| Shape | `radius-s` | `10px` (buttons) |
-| Shape | `radius-m` | `24px` (cards) |
+Fonts are now synced & available in the builder
 
-The scales already sit in their own categories, so the variable picker stays readable as the list grows. See [Global Variables Manager](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/).
+</figcaption>
 
-Name variables by role or step, like `radius-s` and `radius-m`. A name like `radius-24` is wrong the moment you change the value.
+Those fonts are now available inside the builder in any `font-family` dropdown:
 
-Values do nothing until something uses them. The page still looks the same after this step.
+![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-in-bricks.png)
 
-## 4. Theme style
+Syncing an Adobe Fonts project only makes its fonts available in Bricks typography controls. To apply and load an Adobe font on the frontend, select it in a typography setting, such as an element, global class, Theme Style, page setting, or template setting.
 
-The theme style sets the defaults for every element, so plain headings, text and buttons never need their own settings.
+Bricks loads the Adobe Fonts project CSS only when an Adobe font from the synced project is detected in the generated page CSS.
 
-Create a theme style. A new theme style applies to the entire website by default. Then set:
+> **Note**
+>
+> NOTE: Bricks recognizes when you use an Adobe font that is also available as a Google font. Bricks will load only the Adobe font to prevent loading this font from Google as well.
 
-| Group | Setting | Value |
-| --- | --- | --- |
-| Typography | Body | Figtree, `var(--text-m)`, `var(--ink)` |
-| Typography | Headings | Fraunces, `var(--brand)` |
-| Typography | H1 / H2 / H3 | `var(--heading-2xl)` / `var(--heading-l)` / `var(--heading-m)` |
-| Elements > Button | Background, text color, border radius | `var(--brand)`, `var(--brand-d-8)`, `var(--radius-s)` |
-| Elements > Section | Padding | `var(--space-2xl)` top and bottom, `var(--space-m)` left and right |
-| Elements > Container | Width | `var(--container)` |
-| Elements > Container and Block | Row gap | `var(--space-s)` |
+## Variable fonts {#font-variation-settings}
 
-The row gap on Container and Block gives stacked headings and text even space without a single margin.
+Bricks also provides a new `font-variation-settings`. This CSS property allows you to control the four-letter axis names of a variable Adobe font. Such as the `wght`, `wdth`, `slnt`, and `ital`.
 
-Save, and the whole page changes, including the header and footer templates. Switch to the mobile breakpoint: headings and section padding shrink with the screen, without any breakpoint-specific setting.
+For more information about the specifics please visit [https://developer.mozilla.org/en-US/docs/Web/CSS/font-variation-settings](https://developer.mozilla.org/en-US/docs/Web/CSS/font-variation-settings)
 
-{/* screenshot: Theme style Typography group with Body and Headings set, live preview of the styled home page on the right. */}
+![](https://academy.bricksbuilder.io/assets/bricks-adobe-fonts-variable-font-variation-settings.png)
 
-## 5. Classes
+<figcaption>
 
-A theme style styles headings, text and buttons. It does not know the small label above a heading or the quieter line under a title. Those are patterns, and patterns need [global classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/).
+Variable Adobe font with a custom font-weight (axis: "wght") of 535
 
-1. Select the label above the hero heading and add a class named `eyebrow`.
-2. Style it once: `var(--text-s)`, uppercase, a little letter spacing, and `var(--brand-d-4)`.
-3. Add the same class to the other labels.
-4. Add `text-l` for intro paragraphs and `text-muted` for quieter text.
+</figcaption>
 
-Name classes by purpose, in lowercase with hyphens. `text-muted` still makes sense when the color changes; `grey-text` does not.
+You can view available variable Adobe fonts by selecting "Variable Fonts" under "Font technology on [https://fonts.adobe.com/fonts](https://fonts.adobe.com/fonts).
 
-In the [Global Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/), put the three classes into a category called **Typography**. Layout classes such as `card-grid` (below) go into a second category, **Layout**.
-
-## 6. Components
-
-The coffee card repeats eight times on the home page. That makes it a component.
-
-1. Style one card first: `var(--space-m)` as padding and `var(--radius-m)` as border radius. In the variable picker, open the **Shape** category to find the radius quickly.
-2. Give the origin the `eyebrow` class, the tasting notes `text-muted`, and the name a darker brand shade.
-3. Right-click the card in the Structure panel, choose **Save as component**, and name it `Coffee card`.
-4. Add a property for everything that changes from card to card (image, origin, name, notes, price) and connect each one to its element. See [Property types](https://academy.bricksbuilder.io/builder/features/components/#property-types).
-
-A component has no color property type, but it has a [global classes property](https://academy.bricksbuilder.io/builder/features/components/#global-classes). Create one named `Color`, add an option for each pastel, assign each option its `bg-*` class, and connect the property to the card's root element. Each instance now only asks for its content and a color.
-
-Give the row of cards a class too:
-
-```css
-/* card-grid: as many columns as fit, four on a desktop */
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
-gap: var(--space-m);
-```
-
-The numbered section headings and the café panel become components the same way: `Section head`, and `Feature panel` with a `Style` option (global classes property) for a soft or a bold background.
-
-{/* screenshot: Coffee card component with its properties in the panel, the Color property dropdown open with the pastel options. */}
-
-## 7. Build a new page
-
-On a new page, the header and footer are already there because they are templates.
-
-1. Add a heading and an intro. They pick up the theme style without a single setting.
-2. Insert a `Section head`, then a Block with the `card-grid` class and `Coffee card` instances. Fill in the content and pick a color.
-3. Add a `Feature panel` with its own image and text.
-
-The page has no new styles. Everything on it comes from the system.
-
-{/* screenshot: The finished shop page on the frontend, built only from components, classes and the theme style. */}
-
-## Change the brand color
-
-Open the Color Manager and change `brand` to a new color. Bricks regenerates the shades from it, and headings, buttons, labels and panels follow on every page, in the header and in the footer.
-
-## Related
-
-- [Style Manager](https://academy.bricksbuilder.io/builder/features/style-manager/)
-- [Color Manager](https://academy.bricksbuilder.io/builder/features/color-manager/)
-- [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/)
-- [Global Variables Manager](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/)
-- [Theme Styles](https://academy.bricksbuilder.io/builder/styling/theme-styles/)
-- [Global Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/)
-- [Components](https://academy.bricksbuilder.io/builder/features/components/)
+> **Note**
+>
+> NOTE: This new `font-variation-settings` is also available for [custom fonts](https://academy.bricksbuilder.io/builder/styling/custom-fonts/). For Google Fonts, Bricks can collect multiple variation axes from the selected font and your typography settings; the available axes depend on the font and the Google Fonts API.
 
 ---
 
@@ -16346,162 +16232,6 @@ By moving default Bricks styles into a dedicated cascade layer, we ensure:
 
 - **Kevin Powell's YouTube video on cascade layers**: [A look at CSS Cascade Layers](https://www.youtube.com/watch?v=NDNRGW-_1EE)
 - **In-depth guide on CSS cascade layers**: [CSS-Tricks: Cascade Layers Guide](https://css-tricks.com/css-cascade-layers/)
-
----
-
-<a id="builder-styling-css-grid-layout"></a>
-
-# CSS Grid Layout
-
-Source: https://academy.bricksbuilder.io/builder/styling/css-grid-layout/
-
-*Build CSS Grid layouts in Bricks and control columns, rows, placement, and alignment directly from the builder.*
-
-Available since Bricks 1.6.1 CSS grid allows you to create two-dimensional layouts (columns & rows). Whereas CSS flexbox, which Bricks uses as the default layout model, is designed for one-dimensional layouts (either column or row).
-
-## Creating a grid layout
-
-You can turn any layout element (section, container, block, div) into a CSS grid layout by setting the **Display** value to `grid`. This element is your **Grid Container**.
-
-Every direct child element of your Grid container is a **Grid Item**, with additional settings for **Grid column** & **Grid row** to place an item it within the grid.
-
-When editing a grid container in the builder a grid overlay becomes visible indicating the [grid cells](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Cell). Clicking the little four-square element action icon lets to show/hide this overlay.
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid.jpg)
-
-<figcaption>
-
-Grid container (display: grid) with 6 grid items (direct children) and 20px gap
-
-</figcaption>
-
-As you can see in the screenshot above grid items are laid out in rows by default, covering the full width of the grid container. Which in itself doesn't unlock the true power of CSS grid, until you start ...
-
-## Visual Grid Builder {#visual-grid-builder}
-
-When a layout element's **Display** value is set to `grid`, Bricks adds a Visual Grid Builder action to the grid control. Open it to create and adjust columns, rows, and gaps visually instead of writing every `grid-template-columns` or `grid-template-rows` value by hand.
-
-The Visual Grid Builder shows the grid panel, row and column controls, breakpoint controls, undo/redo history, and actions such as filling or resetting the grid. Column, row, and gap values are saved back to the grid controls. Grid item placement is saved to child grid controls where possible; for query loop items, active class styling, non-nestable elements, or component roots, Bricks writes generated placement CSS into the selected grid's custom CSS between Visual Grid Builder markers.
-
-Since Bricks 2.5, a notice explains when placed items prevent reducing the column or row count. Identifiable blocking items are highlighted in the grid panel. Move, resize, or reset those items before trying the reduction again. See [when columns or rows cannot be reduced](https://academy.bricksbuilder.io/builder/features/visual-grid-builder/#grid-reduction).
-
-## Setting up column & row tracks (explicit grid)
-
-Once we've created our grid container it is time to define our grid column & row [tracks](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Tracks).
-
-We can do this explicitly via the **Grid template columns** ([`grid-template-columns`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns)) & **Grid template rows** ([`grid-template-rows`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows)) settings of our grid container.
-
-Let's explore a few examples together ...
-
-`***grid-template-columns: 200px 1fr 2fr***`
-
-Each value of the `grid-template-columns` property creates a column track.
-
-The example above creates a three-column grid layout.
-
-Column 1 has a fixed width of 200px. Column 2 is `1fr` a column 3 is `2fr` wide.
-
-`**fr**` is a new flexible unit, called the fractional unit, which takes up x parts of the available space.
-
-How is `fr` calculated?
-
-Let's say our grid container has a width of 1100px (the container's default width).
-
-We first need to subtract all non-fr values and gaps: So minus the fixed 200px width of column 1 the remaining available width is 900px.
-
-We have 3 fractional units in total (1fr from column 2 plus 2fr from column 3) to allocate the remaining space towards.
-
-Meaning 1fr equals 300px (= 900px / 3). So column 2 is 300px wide (= 1fr x 300px), and column 3 is 600px (= 2fr x 300px) wide.
-
-`***grid-template-rows: 100px 300px***`
-
-Each value of the `grid-template-row`s property creates a row track.
-
-The example above explicitly defines the first two rows. Row 1 is 100px high, and row 2 is 300px high.
-
-As we only explicitly defined the height for the first two rows, the height of any row after row 2 is determined by the height of its content by default. We can change this behaviour by creating an implicit grid ...
-
-### Implicit grid
-
-The grid container automatically generates additional (column & row) tracks for grid items that fall outside of your explicitly defined grid. This is called the implicit grid.
-
-You can define the column & row sizes of this implicit grid via the **Grid auto columns** (`grid-auto-columns`) and **Grid auto rows** (`grid-auto-rows`) settings of your grid container.
-
-### Min & max grid track sizes
-
-The [`minmax`](https://developer.mozilla.org/en-US/docs/Web/CSS/minmax) CSS function lets you set a minimum and maximum track size.
-
-It accepts two arguments. The first one is the minimum value, and the second one is the maximum value of your grid track.
-
-`grid-template-columns: repeat(3, minmax(200px, 1fr))`
-
-Creates an explicit 3-column grid where each grid item has a min. width of 200px, and a max. width of 1fr.
-
-The problem is this sort of explicit grid is that is it not responsive. It overflows when the viewport is less than 600px wide (3 columns of min. 200px), and the number of columns doesn't adjust to different breakpoints out of the box.
-
-### auto-fill & auto-fit keywords
-
-We can use the `auto-fill` or `auto-fit` keywords to address those responsive issues. Allowing us to create responsive grid layouts without media queries.
-
-So instead of setting an explicit 3 column grid, we use the `auto-fill` or `auto-fit` keyword like this:
-
-`grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`
-
-Which keyword to use depends on the desired behavior. `auto-fit` expands grid items to fill the available space. While `auto-fill` does not (it keeps the available space).
-
-### Repeat track sizes
-
-The [repeat](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) CSS function lets you define a repeating track size pattern in a compact format.
-
-It accepts two arguments. The first one is the number of times the track should repeat and the second one is the definition of the tracks.
-
-`grid-template-columns: repeat(3, 1fr)`
-Creates an explicit 3-column grid.
-
-`grid-template-rows: 100px repeat(2, 1fr) 200px`
-Creates an explicit 4-row grid. Where row 1 is 100px high, row 2 & 3 are 1fr each, and row 4 is 200px high.
-
-## Placing grid items (by line number) {#placing-grid-items-by-line-number}
-
-[Grid lines](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Lines) mark the start or end of a column or row track. The count starts at 1.
-
-We can use those line numbers to place a grid item onto the grid.
-
-The example below shows an explicit three column grid layout, whose grid items cover three rows.
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines.jpg)
-
-That means this grid has 4 column lines and 4 row lines.
-
-When inspecting the grid layout of any website by clicking the little blue `grid` button next to the element node in the browser, in this case Chrome, shows you the grid lines as well:
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines-browser-scaled.jpg)
-
-In our example above we positioned **Grid Item 2** via the Grid column ([`grid-column`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column)) and Grid row ([`grid-row`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row)) settings like this, so it takes up two columns and two rows:
-
-![](https://academy.bricksbuilder.io/assets/bricks-css-grid-column-grid-row.jpg)
-
-The **Grid column** & **Grid row** settings are available for all grid items (direct children of the grid container).
-
-Syntax: The first value specifies the starting line number. Followed by a forward slash (`/`). Followed by the second value, which specifies the end line number.
-
-In our example above we've set the Grid column to "2 / 4". Telling the grid we want Grid Item 2 to start at column line 2 and end at column line 4. The Grid row is set to "1 / 3", meaning Grid Item 2 starts at row line 1 and ends at row line 3.
-
-We could have achieved the same layout by setting the grid column & Grid row setting to "`span 2`". `span` is a keyword that tells the grid layout how many columns or rows the item should span.
-
-## Notes
-
-Named grid areas ([`grid-template-areas`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas)) have to be defined via custom CSS.
-
-Placing grid items inside a query loop are best done via `nth-child` custom CSS.
-
-This article is meant to provide an overview of CSS grid, and not a complete reference. We recommend following the resources linked below to learn more about CSS grid.
-
-### Additional resources
-
-- [A Complete Guide to CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) (by CSS tricks)
-- [learncssgrid.com](https://learncssgrid.com/) (comprehensive CSS grid overview)
-- [cssgrid.io](https://cssgrid.io/) (free CSS grid course by Wes Bos)
 
 ---
 
@@ -16678,81 +16408,328 @@ To unify the layout:
 
 ---
 
-<a id="builder-styling-fluid-spacing"></a>
+<a id="builder-styling-css-grid-layout"></a>
 
-# Fluid Spacing
+# CSS Grid Layout
 
-Source: https://academy.bricksbuilder.io/builder/styling/fluid-spacing/
+Source: https://academy.bricksbuilder.io/builder/styling/css-grid-layout/
 
-*Create a fluid spacing scale in Bricks and use its variables for padding, margins and gaps that grow smoothly from small to large screens.*
+*Build CSS Grid layouts in Bricks and control columns, rows, placement, and alignment directly from the builder.*
 
-A fluid spacing scale replaces fixed padding, margin and gap values with CSS variables that grow with the screen. Each variable uses a `clamp()` value: its minimum on small screens, its maximum on large screens, and a smooth transition in between. One spacing variable can replace a padding value and the separate values you would otherwise set on each breakpoint.
+Available since Bricks 1.6.1 CSS grid allows you to create two-dimensional layouts (columns & rows). Whereas CSS flexbox, which Bricks uses as the default layout model, is designed for one-dimensional layouts (either column or row).
 
-https://youtu.be/plfRsthxOXI
+## Creating a grid layout
 
-## Accessing fluid spacing {#access}
+You can turn any layout element (section, container, block, div) into a CSS grid layout by setting the **Display** value to `grid`. This element is your **Grid Container**.
 
-Open the **Style Manager** from the builder toolbar, then select **Spacing** in the Style Manager sidebar. From there you can create and edit spacing scales.
+Every direct child element of your Grid container is a **Grid Item**, with additional settings for **Grid column** & **Grid row** to place an item it within the grid.
 
-The minimum and maximum screen widths and the HTML font-size used for rem calculations are set once in the [Style Manager settings](https://academy.bricksbuilder.io/builder/features/style-manager/#settings) and apply to all spacing and typography scales (default: `360px` and `1440px`).
+When editing a grid container in the builder a grid overlay becomes visible indicating the [grid cells](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Cell). Clicking the little four-square element action icon lets to show/hide this overlay.
 
-![Style Manager Spacing tab with a scale named Spacing: prefix space-, scale type T-shirt, baseline step m, minimum and maximum settings, and steps from space-2xs to space-4xl with their minimum and maximum values.](https://academy.bricksbuilder.io/assets/bricks-style-manager-spacing-scale.webp)
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid.jpg)
 
-## Creating a spacing scale {#create-scale}
+<figcaption>
 
-Every spacing scale is a variable category. Enter a scale name, for example `Spacing`, and click **Create**. A new scale starts with these settings:
+Grid container (display: grid) with 6 grid items (direct children) and 20px gap
 
-- **Variable prefix:** `space-`
-- **Scale type:** T-shirt, with seven steps from `2xs` to `2xl`
-- **Baseline step:** `m`
-- **Minimum (Mobile):** base size `16px`, scale ratio 1.25
-- **Maximum (Desktop):** base size `20px`, scale ratio 1.333
+</figcaption>
 
-With these settings, `space-m` runs from `16px` on small screens to `20px` on large screens, and every other step is calculated from it with the scale ratio.
+As you can see in the screenshot above grid items are laid out in rows by default, covering the full width of the grid container. Which in itself doesn't unlock the true power of CSS grid, until you start ...
 
-The prefix, scale type, baseline step and ratios work the same way as in the typography scale generator. See [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/#controls-overview) for each control.
+## Visual Grid Builder {#visual-grid-builder}
 
-## Generating variables {#generating-variables}
+When a layout element's **Display** value is set to `grid`, Bricks adds a Visual Grid Builder action to the grid control. Open it to create and adjust columns, rows, and gaps visually instead of writing every `grid-template-columns` or `grid-template-rows` value by hand.
 
-Changes to the scale settings are previewed in the list first. Click **Regenerate variables** to create or update the variables of the category (without pending changes, the button reads **Generate variables**).
+The Visual Grid Builder shows the grid panel, row and column controls, breakpoint controls, undo/redo history, and actions such as filling or resetting the grid. Column, row, and gap values are saved back to the grid controls. Grid item placement is saved to child grid controls where possible; for query loop items, active class styling, non-nestable elements, or component roots, Bricks writes generated placement CSS into the selected grid's custom CSS between Visual Grid Builder markers.
 
-Generating replaces all variables of the category, and Bricks asks you to confirm this when the category already has variables. As long as the number of steps and the scale type stay the same, the names stay the same too, so every `var(--space-l)` in your design picks up the new value.
+Since Bricks 2.5, a notice explains when placed items prevent reducing the column or row count. Identifiable blocking items are highlighted in the grid panel. Move, resize, or reset those items before trying the reduction again. See [when columns or rows cannot be reduced](https://academy.bricksbuilder.io/builder/features/visual-grid-builder/#grid-reduction).
 
-Generated variables appear in the variable picker of every spacing and size control, grouped by their category.
+## Setting up column & row tracks (explicit grid)
 
-## Adding larger steps for section padding {#add-steps}
+Once we've created our grid container it is time to define our grid column & row [tracks](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Tracks).
 
-With the default settings, the largest step, `space-2xl`, ends at about `47px`. That is usually too small for the padding of a section.
+We can do this explicitly via the **Grid template columns** ([`grid-template-columns`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns)) & **Grid template rows** ([`grid-template-rows`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-rows)) settings of our grid container.
 
-Hover over the last row of the list and click **+** to add a larger step (`3xl`, then `4xl`, `5xl` and so on). With the default settings, `space-5xl` runs from about `61px` on small screens to `112px` on large screens. Hover over the first row to add a smaller step instead. To remove the smallest or largest step, hover over the first or last row and click **−**.
+Let's explore a few examples together ...
 
-## Using spacing in a theme style {#theme-style}
+`***grid-template-columns: 200px 1fr 2fr***`
 
-To give every section the same padding, set it once in a [theme style](https://academy.bricksbuilder.io/builder/styling/theme-styles/) instead of on each section: **Theme styles** > your theme style > **Elements** > **Section** > **Padding**.
+Each value of the `grid-template-columns` property creates a column track.
 
-Each side has its own variable picker. With **Opposites linked** turned on, setting the top value also sets the bottom value, and setting the left value also sets the right value. For example, use `var(--space-5xl)` for top and bottom and `var(--space-l)` for the sides. The **Container** group in the same theme style has its own padding, row gap and column gap.
+The example above creates a three-column grid layout.
 
-<div className="screenshot screenshot--control-panel">
+Column 1 has a fixed width of 200px. Column 2 is `1fr` a column 3 is `2fr` wide.
 
-![Theme style Section settings: the Padding control with var(--space-5xl) on top and bottom and var(--space-l) on the left and right, opposites linked.](https://academy.bricksbuilder.io/assets/bricks-theme-style-section-padding-variables.webp)
+`**fr**` is a new flexible unit, called the fractional unit, which takes up x parts of the available space.
 
-</div>
+How is `fr` calculated?
 
-To make a whole page tighter or roomier later, change the step in the theme style, for example from `var(--space-5xl)` to `var(--space-4xl)`. Every section that follows the theme style updates on every page.
+Let's say our grid container has a width of 1100px (the container's default width).
 
-## Clearing padding on elements {#clear-element-padding}
+We first need to subtract all non-fr values and gaps: So minus the fixed 200px width of column 1 the remaining available width is 900px.
 
-Padding set directly on an element, including padding set on a breakpoint, takes precedence over the theme style. Clear it on the sections that should follow the theme style.
+We have 3 fractional units in total (1fr from column 2 plus 2fr from column 3) to allocate the remaining space towards.
 
-To clear several sections at once, select them in the Structure panel. Click the first section, then Shift-click the last one to select all sections in between, or hold `CMD` (macOS) or `CTRL` (Windows/Linux) and click to add single elements. The panel switches to **Bulk edit** and shows how many elements are selected. Clearing a field clears it on all of them. If the sections have their own padding on a breakpoint, switch to that breakpoint and clear it there as well.
+Meaning 1fr equals 300px (= 900px / 3). So column 2 is 300px wide (= 1fr x 300px), and column 3 is 600px (= 2fr x 300px) wide.
 
-![Bulk edit of five selected sections in the Builder: the cleared Padding fields show the inherited theme style values as placeholders.](https://academy.bricksbuilder.io/assets/bricks-structure-bulk-edit-section-padding.webp)
+`***grid-template-rows: 100px 300px***`
 
-For an element that should deliberately differ, pick another step of the same scale instead of typing a value.
+Each value of the `grid-template-row`s property creates a row track.
 
-## Utility classes {#utility-classes}
+The example above explicitly defines the first two rows. Row 1 is 100px high, and row 2 is 300px high.
 
-Below the list, the spacing scale can generate utility classes such as `gap-m` or `p-l`. Only generate the classes you actually use.
+As we only explicitly defined the height for the first two rows, the height of any row after row 2 is determined by the height of its content by default. We can change this behaviour by creating an implicit grid ...
+
+### Implicit grid
+
+The grid container automatically generates additional (column & row) tracks for grid items that fall outside of your explicitly defined grid. This is called the implicit grid.
+
+You can define the column & row sizes of this implicit grid via the **Grid auto columns** (`grid-auto-columns`) and **Grid auto rows** (`grid-auto-rows`) settings of your grid container.
+
+### Min & max grid track sizes
+
+The [`minmax`](https://developer.mozilla.org/en-US/docs/Web/CSS/minmax) CSS function lets you set a minimum and maximum track size.
+
+It accepts two arguments. The first one is the minimum value, and the second one is the maximum value of your grid track.
+
+`grid-template-columns: repeat(3, minmax(200px, 1fr))`
+
+Creates an explicit 3-column grid where each grid item has a min. width of 200px, and a max. width of 1fr.
+
+The problem is this sort of explicit grid is that is it not responsive. It overflows when the viewport is less than 600px wide (3 columns of min. 200px), and the number of columns doesn't adjust to different breakpoints out of the box.
+
+### auto-fill & auto-fit keywords
+
+We can use the `auto-fill` or `auto-fit` keywords to address those responsive issues. Allowing us to create responsive grid layouts without media queries.
+
+So instead of setting an explicit 3 column grid, we use the `auto-fill` or `auto-fit` keyword like this:
+
+`grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))`
+
+Which keyword to use depends on the desired behavior. `auto-fit` expands grid items to fill the available space. While `auto-fill` does not (it keeps the available space).
+
+### Repeat track sizes
+
+The [repeat](https://developer.mozilla.org/en-US/docs/Web/CSS/repeat) CSS function lets you define a repeating track size pattern in a compact format.
+
+It accepts two arguments. The first one is the number of times the track should repeat and the second one is the definition of the tracks.
+
+`grid-template-columns: repeat(3, 1fr)`
+Creates an explicit 3-column grid.
+
+`grid-template-rows: 100px repeat(2, 1fr) 200px`
+Creates an explicit 4-row grid. Where row 1 is 100px high, row 2 & 3 are 1fr each, and row 4 is 200px high.
+
+## Placing grid items (by line number) {#placing-grid-items-by-line-number}
+
+[Grid lines](https://developer.mozilla.org/en-US/docs/Glossary/Grid_Lines) mark the start or end of a column or row track. The count starts at 1.
+
+We can use those line numbers to place a grid item onto the grid.
+
+The example below shows an explicit three column grid layout, whose grid items cover three rows.
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines.jpg)
+
+That means this grid has 4 column lines and 4 row lines.
+
+When inspecting the grid layout of any website by clicking the little blue `grid` button next to the element node in the browser, in this case Chrome, shows you the grid lines as well:
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-lines-browser-scaled.jpg)
+
+In our example above we positioned **Grid Item 2** via the Grid column ([`grid-column`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-column)) and Grid row ([`grid-row`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-row)) settings like this, so it takes up two columns and two rows:
+
+![](https://academy.bricksbuilder.io/assets/bricks-css-grid-column-grid-row.jpg)
+
+The **Grid column** & **Grid row** settings are available for all grid items (direct children of the grid container).
+
+Syntax: The first value specifies the starting line number. Followed by a forward slash (`/`). Followed by the second value, which specifies the end line number.
+
+In our example above we've set the Grid column to "2 / 4". Telling the grid we want Grid Item 2 to start at column line 2 and end at column line 4. The Grid row is set to "1 / 3", meaning Grid Item 2 starts at row line 1 and ends at row line 3.
+
+We could have achieved the same layout by setting the grid column & Grid row setting to "`span 2`". `span` is a keyword that tells the grid layout how many columns or rows the item should span.
+
+## Notes
+
+Named grid areas ([`grid-template-areas`](https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas)) have to be defined via custom CSS.
+
+Placing grid items inside a query loop are best done via `nth-child` custom CSS.
+
+This article is meant to provide an overview of CSS grid, and not a complete reference. We recommend following the resources linked below to learn more about CSS grid.
+
+### Additional resources
+
+- [A Complete Guide to CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/) (by CSS tricks)
+- [learncssgrid.com](https://learncssgrid.com/) (comprehensive CSS grid overview)
+- [cssgrid.io](https://cssgrid.io/) (free CSS grid course by Wes Bos)
+
+---
+
+<a id="builder-styling-build-a-design-system"></a>
+
+# Build a Design System in Bricks
+
+Source: https://academy.bricksbuilder.io/builder/styling/build-a-design-system/
+
+*Build a design system in Bricks from an unstyled page: color palette and shades, fluid type and spacing scales, variables, a theme style, classes, and components.*
+
+A design system is a set of decisions you make once and reuse everywhere: your colors, font sizes, spacing, the default look of plain elements, and the patterns and blocks that repeat. In Bricks, those decisions live in the Style Manager, in a theme style, in global classes, and in components. Once they are in place, a new page needs no new styles, and changing one value updates every page that uses it.
+
+This article builds a design system for a small coffee roaster's website, starting from a page with content and no styling. It follows the same steps as the video.
+
+https://youtu.be/lo2L313Cpko
+
+## The four layers
+
+Each layer builds on the one below it:
+
+| Layer | In Bricks | Example |
+| --- | --- | --- |
+| Values | Colors and variables in the [Style Manager](https://academy.bricksbuilder.io/builder/features/style-manager/) | `var(--brand)`, `var(--heading-xl)`, `var(--space-m)` |
+| Rules | A [theme style](https://academy.bricksbuilder.io/builder/styling/theme-styles/) | Body text, headings, buttons, section padding |
+| Classes | [Global classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/) | `.eyebrow` for the small label above a heading |
+| Components | [Components](https://academy.bricksbuilder.io/builder/features/components/) | A product card |
+
+A component uses classes, and classes use variables. When a value changes, everything above it follows.
+
+## Starting point
+
+The example starts with a header template, a footer template, and a home page with its content in place. Nothing is styled yet: default fonts, default colors, no spacing.
+
+You could style this page element by element. A second page would then mean doing it all again and keeping both pages in sync by hand. The steps below put every decision in one place first.
+
+{/* screenshot: The unstyled home page in the Builder: header and footer templates, hero, product cards and panels with Bricks default styles. */}
+
+## 1. Colors
+
+Open the Style Manager and select **Colors**. See [Color Manager](https://academy.bricksbuilder.io/builder/features/color-manager/) for every setting.
+
+1. Create a palette for the site.
+2. Add the brand color and name it `brand`, not `orange`. If the brand color changes later, the name is still correct.
+3. Enable **Light shades** and **Dark shades**. Bricks generates ten steps of each from the base color and names them after it: `brand-d-1` is one step darker than `brand`, `brand-l-9` is a soft tint for backgrounds.
+4. Add the neutrals: `ink` for text, `ink-muted` for quieter text, and `paper` for the page background.
+5. Add the colors that only serve one purpose. The example uses six pastels for the product cards (`blush`, `butter`, `lilac`, `mint`, `sky`, `clay`).
+6. For the pastels, enable the `background-color` utility class. Bricks then creates a global class for each color, such as `bg-butter`.
+
+Only enable utility classes for colors you will apply as classes. Each one adds a global class per shade.
+
+{/* screenshot: Color Manager with the brand color expanded, light and dark shades enabled and the generated shade strips visible. */}
+
+## 2. Typography and spacing scales
+
+Open **Typography** in the Style Manager and create a scale for headings:
+
+1. Give the scale the prefix `heading-`.
+2. Set a base size and a ratio for the minimum (mobile) and another pair for the maximum (desktop). The example uses 20 px at 1.25 for mobile and 24 px at 1.5 for desktop.
+3. Generate the variables.
+
+Bricks turns every step into a `clamp()` value, from `--heading-2xs` to `--heading-2xl`. A heading grows with the screen instead of jumping at breakpoints. See [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/) for how the values are calculated.
+
+Create a second scale with the prefix `text-` for body sizes.
+
+Spacing works the same way. Open **Spacing** and create a scale with the prefix `space-`, from `--space-2xs` to `--space-2xl`.
+
+{/* screenshot: Typography scale "Headings" with prefix heading-, minimum and maximum values and the generated preview rows. */}
+
+## 3. Variables and categories
+
+A few values are not part of a scale. Add them in **Variables** and give each group its own category:
+
+| Category | Variable | Value |
+| --- | --- | --- |
+| Layout | `container` | `1240px` |
+| Shape | `radius-s` | `10px` (buttons) |
+| Shape | `radius-m` | `24px` (cards) |
+
+The scales already sit in their own categories, so the variable picker stays readable as the list grows. See [Global Variables Manager](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/).
+
+Name variables by role or step, like `radius-s` and `radius-m`. A name like `radius-24` is wrong the moment you change the value.
+
+Values do nothing until something uses them. The page still looks the same after this step.
+
+## 4. Theme style
+
+The theme style sets the defaults for every element, so plain headings, text and buttons never need their own settings.
+
+Create a theme style. A new theme style applies to the entire website by default. Then set:
+
+| Group | Setting | Value |
+| --- | --- | --- |
+| Typography | Body | Figtree, `var(--text-m)`, `var(--ink)` |
+| Typography | Headings | Fraunces, `var(--brand)` |
+| Typography | H1 / H2 / H3 | `var(--heading-2xl)` / `var(--heading-l)` / `var(--heading-m)` |
+| Elements > Button | Background, text color, border radius | `var(--brand)`, `var(--brand-d-8)`, `var(--radius-s)` |
+| Elements > Section | Padding | `var(--space-2xl)` top and bottom, `var(--space-m)` left and right |
+| Elements > Container | Width | `var(--container)` |
+| Elements > Container and Block | Row gap | `var(--space-s)` |
+
+The row gap on Container and Block gives stacked headings and text even space without a single margin.
+
+Save, and the whole page changes, including the header and footer templates. Switch to the mobile breakpoint: headings and section padding shrink with the screen, without any breakpoint-specific setting.
+
+{/* screenshot: Theme style Typography group with Body and Headings set, live preview of the styled home page on the right. */}
+
+## 5. Classes
+
+A theme style styles headings, text and buttons. It does not know the small label above a heading or the quieter line under a title. Those are patterns, and patterns need [global classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/).
+
+1. Select the label above the hero heading and add a class named `eyebrow`.
+2. Style it once: `var(--text-s)`, uppercase, a little letter spacing, and `var(--brand-d-4)`.
+3. Add the same class to the other labels.
+4. Add `text-l` for intro paragraphs and `text-muted` for quieter text.
+
+Name classes by purpose, in lowercase with hyphens. `text-muted` still makes sense when the color changes; `grey-text` does not.
+
+In the [Global Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/), put the three classes into a category called **Typography**. Layout classes such as `card-grid` (below) go into a second category, **Layout**.
+
+## 6. Components
+
+The coffee card repeats eight times on the home page. That makes it a component.
+
+1. Style one card first: `var(--space-m)` as padding and `var(--radius-m)` as border radius. In the variable picker, open the **Shape** category to find the radius quickly.
+2. Give the origin the `eyebrow` class, the tasting notes `text-muted`, and the name a darker brand shade.
+3. Right-click the card in the Structure panel, choose **Save as component**, and name it `Coffee card`.
+4. Add a property for everything that changes from card to card (image, origin, name, notes, price) and connect each one to its element. See [Property types](https://academy.bricksbuilder.io/builder/features/components/#property-types).
+
+A component has no color property type, but it has a [global classes property](https://academy.bricksbuilder.io/builder/features/components/#global-classes). Create one named `Color`, add an option for each pastel, assign each option its `bg-*` class, and connect the property to the card's root element. Each instance now only asks for its content and a color.
+
+Give the row of cards a class too:
+
+```css
+/* card-grid: as many columns as fit, four on a desktop */
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+gap: var(--space-m);
+```
+
+The numbered section headings and the café panel become components the same way: `Section head`, and `Feature panel` with a `Style` option (global classes property) for a soft or a bold background.
+
+{/* screenshot: Coffee card component with its properties in the panel, the Color property dropdown open with the pastel options. */}
+
+## 7. Build a new page
+
+On a new page, the header and footer are already there because they are templates.
+
+1. Add a heading and an intro. They pick up the theme style without a single setting.
+2. Insert a `Section head`, then a Block with the `card-grid` class and `Coffee card` instances. Fill in the content and pick a color.
+3. Add a `Feature panel` with its own image and text.
+
+The page has no new styles. Everything on it comes from the system.
+
+{/* screenshot: The finished shop page on the frontend, built only from components, classes and the theme style. */}
+
+## Change the brand color
+
+Open the Color Manager and change `brand` to a new color. Bricks regenerates the shades from it, and headings, buttons, labels and panels follow on every page, in the header and in the footer.
+
+## Related
+
+- [Style Manager](https://academy.bricksbuilder.io/builder/features/style-manager/)
+- [Color Manager](https://academy.bricksbuilder.io/builder/features/color-manager/)
+- [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/)
+- [Global Variables Manager](https://academy.bricksbuilder.io/builder/styling/global-variables-manager/)
+- [Theme Styles](https://academy.bricksbuilder.io/builder/styling/theme-styles/)
+- [Global Class Manager](https://academy.bricksbuilder.io/builder/styling/global-class-manager/)
+- [Components](https://academy.bricksbuilder.io/builder/features/components/)
 
 ---
 
@@ -17357,6 +17334,84 @@ If **Generate classes** is missing, check **Bricks > Settings > General > Miscel
 
 ---
 
+<a id="builder-styling-fluid-spacing"></a>
+
+# Fluid Spacing
+
+Source: https://academy.bricksbuilder.io/builder/styling/fluid-spacing/
+
+*Create a fluid spacing scale in Bricks and use its variables for padding, margins and gaps that grow smoothly from small to large screens.*
+
+A fluid spacing scale replaces fixed padding, margin and gap values with CSS variables that grow with the screen. Each variable uses a `clamp()` value: its minimum on small screens, its maximum on large screens, and a smooth transition in between. One spacing variable can replace a padding value and the separate values you would otherwise set on each breakpoint.
+
+https://youtu.be/plfRsthxOXI
+
+## Accessing fluid spacing {#access}
+
+Open the **Style Manager** from the builder toolbar, then select **Spacing** in the Style Manager sidebar. From there you can create and edit spacing scales.
+
+The minimum and maximum screen widths and the HTML font-size used for rem calculations are set once in the [Style Manager settings](https://academy.bricksbuilder.io/builder/features/style-manager/#settings) and apply to all spacing and typography scales (default: `360px` and `1440px`).
+
+![Style Manager Spacing tab with a scale named Spacing: prefix space-, scale type T-shirt, baseline step m, minimum and maximum settings, and steps from space-2xs to space-4xl with their minimum and maximum values.](https://academy.bricksbuilder.io/assets/bricks-style-manager-spacing-scale.webp)
+
+## Creating a spacing scale {#create-scale}
+
+Every spacing scale is a variable category. Enter a scale name, for example `Spacing`, and click **Create**. A new scale starts with these settings:
+
+- **Variable prefix:** `space-`
+- **Scale type:** T-shirt, with seven steps from `2xs` to `2xl`
+- **Baseline step:** `m`
+- **Minimum (Mobile):** base size `16px`, scale ratio 1.25
+- **Maximum (Desktop):** base size `20px`, scale ratio 1.333
+
+With these settings, `space-m` runs from `16px` on small screens to `20px` on large screens, and every other step is calculated from it with the scale ratio.
+
+The prefix, scale type, baseline step and ratios work the same way as in the typography scale generator. See [Fluid Typography](https://academy.bricksbuilder.io/builder/styling/fluid-typography/#controls-overview) for each control.
+
+## Generating variables {#generating-variables}
+
+Changes to the scale settings are previewed in the list first. Click **Regenerate variables** to create or update the variables of the category (without pending changes, the button reads **Generate variables**).
+
+Generating replaces all variables of the category, and Bricks asks you to confirm this when the category already has variables. As long as the number of steps and the scale type stay the same, the names stay the same too, so every `var(--space-l)` in your design picks up the new value.
+
+Generated variables appear in the variable picker of every spacing and size control, grouped by their category.
+
+## Adding larger steps for section padding {#add-steps}
+
+With the default settings, the largest step, `space-2xl`, ends at about `47px`. That is usually too small for the padding of a section.
+
+Hover over the last row of the list and click **+** to add a larger step (`3xl`, then `4xl`, `5xl` and so on). With the default settings, `space-5xl` runs from about `61px` on small screens to `112px` on large screens. Hover over the first row to add a smaller step instead. To remove the smallest or largest step, hover over the first or last row and click **−**.
+
+## Using spacing in a theme style {#theme-style}
+
+To give every section the same padding, set it once in a [theme style](https://academy.bricksbuilder.io/builder/styling/theme-styles/) instead of on each section: **Theme styles** > your theme style > **Elements** > **Section** > **Padding**.
+
+Each side has its own variable picker. With **Opposites linked** turned on, setting the top value also sets the bottom value, and setting the left value also sets the right value. For example, use `var(--space-5xl)` for top and bottom and `var(--space-l)` for the sides. The **Container** group in the same theme style has its own padding, row gap and column gap.
+
+<div className="screenshot screenshot--control-panel">
+
+![Theme style Section settings: the Padding control with var(--space-5xl) on top and bottom and var(--space-l) on the left and right, opposites linked.](https://academy.bricksbuilder.io/assets/bricks-theme-style-section-padding-variables.webp)
+
+</div>
+
+To make a whole page tighter or roomier later, change the step in the theme style, for example from `var(--space-5xl)` to `var(--space-4xl)`. Every section that follows the theme style updates on every page.
+
+## Clearing padding on elements {#clear-element-padding}
+
+Padding set directly on an element, including padding set on a breakpoint, takes precedence over the theme style. Clear it on the sections that should follow the theme style.
+
+To clear several sections at once, select them in the Structure panel. Click the first section, then Shift-click the last one to select all sections in between, or hold `CMD` (macOS) or `CTRL` (Windows/Linux) and click to add single elements. The panel switches to **Bulk edit** and shows how many elements are selected. Clearing a field clears it on all of them. If the sections have their own padding on a breakpoint, switch to that breakpoint and clear it there as well.
+
+![Bulk edit of five selected sections in the Builder: the cleared Padding fields show the inherited theme style values as placeholders.](https://academy.bricksbuilder.io/assets/bricks-structure-bulk-edit-section-padding.webp)
+
+For an element that should deliberately differ, pick another step of the same scale instead of typing a value.
+
+## Utility classes {#utility-classes}
+
+Below the list, the spacing scale can generate utility classes such as `gap-m` or `p-l`. Only generate the classes you actually use.
+
+---
+
 <a id="builder-styling-global-class-import-manager"></a>
 
 # Global class import manager
@@ -17396,6 +17451,304 @@ You can control when the global class import manager opens by navigating to **Wo
 - **Show for new classes**: The manager opens for all new classes, allowing users to review and manage them, while conflicting classes are automatically discarded.
 - **Show for new & conflicting classes**: The manager opens for both new and conflicting classes, providing full control over the import process.
 - **Never**: The manager is disabled. New classes are imported automatically, and conflicting classes are automatically discarded.
+
+---
+
+<a id="builder-styling-global-class-manager"></a>
+
+# Global Class Manager
+
+Source: https://academy.bricksbuilder.io/builder/styling/global-class-manager/
+
+*Create, organize, and maintain CSS classes directly in Bricks with Global Class Manager.*
+
+The Global Class Manager is the central place to maintain your reusable CSS classes in Bricks. It is different from the class selector on an element: the element panel is for assigning and editing classes while you work on a specific element; the Class Manager is for editing custom CSS, organizing, importing, exporting, locking, deleting, and reviewing the whole class library.
+
+Use the Class Manager when your site has more than a few reusable classes or when you maintain a design system across pages, templates, and imported layouts.
+
+For the element-level workflow of assigning and styling classes while editing an element, see [Global CSS Classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/).
+
+## Accessing the class manager
+
+To access the Class Manager, click the **Style Manager** icon in the builder toolbar. Then select the **Classes** tab.
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-class-manager-scaled.png)
+
+The Class Manager can be disabled under `Bricks > Settings > General > Disable global class manager`.
+
+Access is also permission-based. A user may be able to use the builder without having permission to access the Class Manager, create classes, edit classes, delete classes, lock classes, or copy and paste class styles.
+
+## What the Class Manager stores
+
+A global class is a site-level record. It can contain:
+
+- A class ID.
+- A class name.
+- Style settings.
+- Breakpoint-specific custom CSS.
+- Custom selectors and pseudo-state settings.
+- A category.
+
+Bricks also tracks lock state, trash/restore data, and import conflict metadata around those class records so the manager can protect classes and resolve imports safely.
+
+Elements that use a class store a reference to the class. This is why class imports and conflicts matter: a class name is what you see, but Bricks also needs to keep element references mapped correctly.
+
+## Class Manager vs element class selector
+
+Use the element class selector when you want to:
+
+- Add a class to the selected element.
+- Remove a class from the selected element.
+- Select the active class and edit its styles through element controls.
+- Work with element-specific pseudo states and custom selectors.
+
+Use the Class Manager when you want to:
+
+- Create or rename classes without selecting a specific element.
+- Edit custom CSS for one selected class.
+- Organize classes into categories.
+- Bulk rename or duplicate classes.
+- Lock or unlock multiple classes.
+- Move classes to trash, restore them, or delete them permanently.
+- Export and import classes.
+- Review usage, conflicts, and imported classes.
+
+To generate names from element labels or review the classes used by one structure, use [Generate Classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) from the Structure panel's context menu.
+
+## Create and edit classes
+
+In the Class Manager, use the new-class input at the bottom of the class list to create a class.
+
+You can also select one or more classes and use the editor column to:
+
+- Rename one class.
+- Bulk rename multiple classes with find/replace, prefix, or suffix.
+- Duplicate classes with find/replace, prefix, or suffix.
+- Assign selected classes to a category.
+- Lock or unlock selected classes.
+
+If you rename or duplicate a class, Bricks checks for duplicate class names and skips names that would conflict.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager.png)
+
+## Edit custom CSS for a class
+
+Starting in Bricks 2.4, you can edit a class's custom CSS directly in the Class Manager. You do not need to find an element that uses the class first.
+
+Select one class to open its **Custom CSS** editor in the editor column. Use `%root%` to target the selected class:
+
+```css
+%root% {
+  color: firebrick;
+}
+```
+
+The breakpoint navigation above the editor lets you add CSS for each responsive breakpoint. An indicator shows which breakpoints contain a value. Changes appear in the canvas preview while you edit, and the indicator on the Class Manager save button shows that the class has unsaved changes.
+
+![](https://academy.bricksbuilder.io/assets/global-class-manager-custom-css.webp)
+
+Click the Class Manager save button to save the CSS with the class. Since Bricks 2.5, conflict checks for custom CSS and other class changes are always active.
+
+Renaming or duplicating the class preserves its custom CSS. If the stored CSS contains the previous class root selector, Bricks updates that selector for the renamed or duplicated class. CSS written outside Bricks-managed class settings is not changed.
+
+## Categories
+
+Categories help you organize large class libraries. They do not change CSS output by themselves; they are an organizational layer in the builder.
+
+You can:
+
+- Create categories.
+- Rename categories.
+- Reorder categories.
+- Filter the class list by category.
+- Export categories with the classes that belong to them.
+
+If a class has no category, or its stored category no longer exists, Bricks treats it as uncategorized.
+
+## Search, sorting, and filters
+
+Use the Class Manager header to reduce the class list before editing or exporting.
+
+Available filters include:
+
+- Text include/exclude filters.
+- Alphabetical sorting.
+- Used on this site.
+- Unused on this site.
+- Used on this page.
+- Unused on this page.
+- Has styles.
+- Has no styles.
+- Locked.
+- Unlocked.
+
+Usage filters are useful for cleanup, but review results carefully before deleting classes. A class can be unused on the current page and still be used elsewhere.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-subheader.png)
+
+## Lock classes
+
+Locking protects classes from accidental changes. A locked class can still exist in the class library and can still be assigned where permissions allow, but its styles and custom CSS cannot be edited until it is unlocked.
+
+If a selection contains a locked class, Bricks also blocks rename and delete actions for that selection. Unlock the class before renaming it, moving it to trash, or deleting it permanently.
+
+Use locks for foundational design-system classes such as layout wrappers, button bases, typography classes, or generated utility classes that should not be changed casually.
+
+Locking is permission-based. Users without lock/unlock permission cannot change the lock state.
+
+## Trash, restore, and permanent delete
+
+Deleting a class with an ID from the active list moves it to trash. Trashed classes can be restored from the trash view. Classes with a missing ID use the separate [recovery workflow](#classes-with-missing-names-or-ids).
+
+When a class is restored, Bricks attempts to restore it to its previous position. If a class with the same name already exists, Bricks may rename the restored class to avoid the name conflict.
+
+Permanent delete removes the class from the trash. Use permanent delete only after verifying that the class should not be restored.
+
+> **Note**
+>
+> Moving a class to trash is not the same as removing a class from one element. Removing a class from an element only removes that element's assignment. Moving a class to trash removes the class from the active class library.
+
+## Classes with missing names or IDs
+
+A global class needs a name for its CSS selector and an internal ID for Bricks to track it. Imported class data can be missing either value. Starting in Bricks 2.5, affected classes show a **Missing class name** or **Missing class ID** badge in the Class Manager list. Empty values and values containing only whitespace count as missing.
+
+If both values are missing, the class shows **Missing class ID**. These badges identify incomplete class records; they do not validate every possible CSS class name or guarantee that an import will reject invalid data.
+
+### Restore a missing class name
+
+A class with an ID but no name can be renamed without replacing its existing class record.
+
+1. Open **Style Manager > Classes**.
+2. Click the class marked **Missing class name**.
+3. In the editor column, choose **Rename**, enter a name in the **Name** field, and click **Rename**.
+4. Save your class changes with the Class Manager save button.
+
+Until the class has a name, custom CSS editing, categorizing, locking, duplicating, exporting the selection, and drag reordering are unavailable for it. If a selection includes a class with a missing name, the corresponding selection actions are unavailable too.
+
+If you do not need the class, use **Move to trash** in the class-list toolbar instead. Existing locks still block renaming and moving a class to trash.
+
+![Class Manager with a class marked Missing class name selected and the Name field and Rename button visible.](https://academy.bricksbuilder.io/assets/global-class-manager-missing-class-name.webp)
+
+### Remove a class with a missing ID
+
+Click a class marked **Missing class ID** to open its recovery panel. The panel explains why other actions are unavailable and provides a **Remove** button.
+
+Click **Remove**, then save your class changes. This removes the record directly from the active class library. It does not move it to trash, so it cannot be restored from the trash view.
+
+Classes with a missing ID must be selected individually. **Select all** skips them. If you still need the class, create a replacement with a name and assign it to the relevant elements.
+
+## Exporting and importing classes
+
+The Global Class Manager facilitates the exporting and importing of CSS classes, making it easier to maintain a consistent styling framework across various Bricks projects.
+
+### Exporting classes
+
+You have two options for exporting classes:
+
+1. **Export all:** Click the export button at the top of the manager to export the current class library.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-all-1024x682.png)
+
+2. **Export selected:** Select one or more classes and click the export-selected icon in the classes column.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-selected-1024x682.png)
+
+Exports include category metadata for classes that belong to a category.
+
+### Importing classes
+
+In the import popup, drag and drop a JSON file containing exported classes.
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-1024x682.png)
+
+![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-file.png)
+
+## Import conflicts
+
+When importing classes, Bricks checks for conflicts by class ID and class name.
+
+A conflict can happen when:
+
+- The imported class has the same ID as a local class but different data.
+- The imported class has the same name as a local class.
+- A template or pasted layout references a class that already exists locally.
+
+Depending on the global class import setting, Bricks can:
+
+- Add new classes automatically and show only conflicts for review.
+- Ask you to review new classes.
+- Skip conflicting classes.
+- Ask you to review both new and conflicting classes.
+- Map imported class IDs to existing local class IDs so inserted elements keep a valid class reference.
+
+When reviewing an import, you can accept, reject, rename, duplicate, categorize, lock, or mark conflicting classes to override local classes.
+
+If you're importing global classes and need to handle **conflicts** or organize new classes before they are added to your project, check out the [Global Class Import Manager](https://academy.bricksbuilder.io/builder/styling/global-class-import-manager/). This feature, introduced in Bricks 1.12, provides a structured way to resolve conflicts and categorize imported classes, ensuring a smooth and controlled workflow.
+
+## Template and paste imports
+
+Templates, remote templates, copied elements, and converted layouts can bring global classes with them.
+
+When Bricks inserts content that references imported classes, it must keep the element's class references valid. If the imported class is identical to an existing class, Bricks can map the imported class to the existing one. If the class differs, Bricks can route the class through the import review workflow.
+
+This is why reviewing class imports matters: accepting a class can change the class library, while mapping a class can make the inserted content reuse an existing local class.
+
+## Generated CSS lifecycle
+
+Bricks does not output every class record on every page just because it exists in the Class Manager.
+
+Global class CSS is generated for classes that are used by elements in the current rendered context. Bricks also generates class CSS per element type so element-specific controls can output the correct selectors for that class.
+
+Starting in Bricks 2.4, the **Output global class CSS in Class Manager order** setting under [Bricks settings](https://academy.bricksbuilder.io/builder/setup/settings/#miscellaneous) can make generated global class CSS follow the class order shown in the Class Manager. This affects same-specificity class overrides. It does not make unused classes output CSS.
+
+This has a few practical effects:
+
+- An unused class can exist in the Class Manager without producing frontend CSS on a page.
+- A class with no styles can be assigned but may not output useful CSS.
+- A class can output different generated rules depending on the element types that use it.
+- If a site uses external CSS files, class changes may require Bricks to regenerate CSS files.
+
+## Conflict detection while saving
+
+Since Bricks 2.5, conflict-safe saving is always active. Changes to different classes merge when you save. If two Builder sessions change the same class differently, Bricks asks which version to keep before completing the save. This includes changes to the class's custom CSS and cases where one session deletes or trashes a class while another edits it.
+
+Choose **Use saved version**, **Use my version**, or open **Overview changes** to compare the versions. See [Save & Publish](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) for the full conflict workflow and the different behavior of Force Save.
+
+These save conflicts are separate from conflicts encountered when importing classes.
+
+Resolve the notification before continuing. This protects shared class systems on teams.
+
+## Recover an earlier class
+
+Use [Global data revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) to inspect recorded class changes or recover an earlier value, including after deletion. Select **Revisions** in the class editor, or open **Manage > Global data revisions** and select **Classes**. Restoring a recorded class changes that item, while other classes keep their current values. This is separate from restoring a class out of trash.
+
+## Best practices
+
+- Use clear class names that describe purpose, not only appearance.
+- Keep foundational classes locked once they are stable.
+- Use categories for large systems such as layout, typography, buttons, cards, utilities, and components.
+- Avoid deleting classes based only on the current page's usage filter.
+- Review imports before accepting them on client sites.
+- Keep utility classes small and predictable.
+- Avoid creating several classes that set the same property in conflicting ways.
+
+## Troubleshooting
+
+### A class is in the manager but has no visible effect
+
+Check whether the class is assigned to an element, has styles, and is not overridden by element ID styles or custom CSS.
+
+### I cannot edit a class
+
+The class may be locked, your user role may not have the required permission, or the Class Manager may be disabled.
+
+### I restored a class and its name changed
+
+That can happen when a class with the same name already exists. Rename the restored class if you need a different convention.
+
+### Imported content does not look like the source site
+
+Check whether imported classes were accepted, mapped to local classes, or rejected. Also check whether required variables, color palettes, or theme styles were imported.
 
 ---
 
@@ -18029,363 +18382,6 @@ Use the same pseudo-class workflow for global classes, element ID styles, and ot
 
 ---
 
-<a id="builder-styling-global-class-manager"></a>
-
-# Global Class Manager
-
-Source: https://academy.bricksbuilder.io/builder/styling/global-class-manager/
-
-*Create, organize, and maintain CSS classes directly in Bricks with Global Class Manager.*
-
-The Global Class Manager is the central place to maintain your reusable CSS classes in Bricks. It is different from the class selector on an element: the element panel is for assigning and editing classes while you work on a specific element; the Class Manager is for editing custom CSS, organizing, importing, exporting, locking, deleting, and reviewing the whole class library.
-
-Use the Class Manager when your site has more than a few reusable classes or when you maintain a design system across pages, templates, and imported layouts.
-
-For the element-level workflow of assigning and styling classes while editing an element, see [Global CSS Classes](https://academy.bricksbuilder.io/builder/styling/global-css-classes/).
-
-## Accessing the class manager
-
-To access the Class Manager, click the **Style Manager** icon in the builder toolbar. Then select the **Classes** tab.
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.2-style-manager-class-manager-scaled.png)
-
-The Class Manager can be disabled under `Bricks > Settings > General > Disable global class manager`.
-
-Access is also permission-based. A user may be able to use the builder without having permission to access the Class Manager, create classes, edit classes, delete classes, lock classes, or copy and paste class styles.
-
-## What the Class Manager stores
-
-A global class is a site-level record. It can contain:
-
-- A class ID.
-- A class name.
-- Style settings.
-- Breakpoint-specific custom CSS.
-- Custom selectors and pseudo-state settings.
-- A category.
-
-Bricks also tracks lock state, trash/restore data, and import conflict metadata around those class records so the manager can protect classes and resolve imports safely.
-
-Elements that use a class store a reference to the class. This is why class imports and conflicts matter: a class name is what you see, but Bricks also needs to keep element references mapped correctly.
-
-## Class Manager vs element class selector
-
-Use the element class selector when you want to:
-
-- Add a class to the selected element.
-- Remove a class from the selected element.
-- Select the active class and edit its styles through element controls.
-- Work with element-specific pseudo states and custom selectors.
-
-Use the Class Manager when you want to:
-
-- Create or rename classes without selecting a specific element.
-- Edit custom CSS for one selected class.
-- Organize classes into categories.
-- Bulk rename or duplicate classes.
-- Lock or unlock multiple classes.
-- Move classes to trash, restore them, or delete them permanently.
-- Export and import classes.
-- Review usage, conflicts, and imported classes.
-
-To generate names from element labels or review the classes used by one structure, use [Generate Classes](https://academy.bricksbuilder.io/builder/styling/generate-classes/) from the Structure panel's context menu.
-
-## Create and edit classes
-
-In the Class Manager, use the new-class input at the bottom of the class list to create a class.
-
-You can also select one or more classes and use the editor column to:
-
-- Rename one class.
-- Bulk rename multiple classes with find/replace, prefix, or suffix.
-- Duplicate classes with find/replace, prefix, or suffix.
-- Assign selected classes to a category.
-- Lock or unlock selected classes.
-
-If you rename or duplicate a class, Bricks checks for duplicate class names and skips names that would conflict.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager.png)
-
-## Edit custom CSS for a class
-
-Starting in Bricks 2.4, you can edit a class's custom CSS directly in the Class Manager. You do not need to find an element that uses the class first.
-
-Select one class to open its **Custom CSS** editor in the editor column. Use `%root%` to target the selected class:
-
-```css
-%root% {
-  color: firebrick;
-}
-```
-
-The breakpoint navigation above the editor lets you add CSS for each responsive breakpoint. An indicator shows which breakpoints contain a value. Changes appear in the canvas preview while you edit, and the indicator on the Class Manager save button shows that the class has unsaved changes.
-
-![](https://academy.bricksbuilder.io/assets/global-class-manager-custom-css.webp)
-
-Click the Class Manager save button to save the CSS with the class. Since Bricks 2.5, conflict checks for custom CSS and other class changes are always active.
-
-Renaming or duplicating the class preserves its custom CSS. If the stored CSS contains the previous class root selector, Bricks updates that selector for the renamed or duplicated class. CSS written outside Bricks-managed class settings is not changed.
-
-## Categories
-
-Categories help you organize large class libraries. They do not change CSS output by themselves; they are an organizational layer in the builder.
-
-You can:
-
-- Create categories.
-- Rename categories.
-- Reorder categories.
-- Filter the class list by category.
-- Export categories with the classes that belong to them.
-
-If a class has no category, or its stored category no longer exists, Bricks treats it as uncategorized.
-
-## Search, sorting, and filters
-
-Use the Class Manager header to reduce the class list before editing or exporting.
-
-Available filters include:
-
-- Text include/exclude filters.
-- Alphabetical sorting.
-- Used on this site.
-- Unused on this site.
-- Used on this page.
-- Unused on this page.
-- Has styles.
-- Has no styles.
-- Locked.
-- Unlocked.
-
-Usage filters are useful for cleanup, but review results carefully before deleting classes. A class can be unused on the current page and still be used elsewhere.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-subheader.png)
-
-## Lock classes
-
-Locking protects classes from accidental changes. A locked class can still exist in the class library and can still be assigned where permissions allow, but its styles and custom CSS cannot be edited until it is unlocked.
-
-If a selection contains a locked class, Bricks also blocks rename and delete actions for that selection. Unlock the class before renaming it, moving it to trash, or deleting it permanently.
-
-Use locks for foundational design-system classes such as layout wrappers, button bases, typography classes, or generated utility classes that should not be changed casually.
-
-Locking is permission-based. Users without lock/unlock permission cannot change the lock state.
-
-## Trash, restore, and permanent delete
-
-Deleting a class with an ID from the active list moves it to trash. Trashed classes can be restored from the trash view. Classes with a missing ID use the separate [recovery workflow](#classes-with-missing-names-or-ids).
-
-When a class is restored, Bricks attempts to restore it to its previous position. If a class with the same name already exists, Bricks may rename the restored class to avoid the name conflict.
-
-Permanent delete removes the class from the trash. Use permanent delete only after verifying that the class should not be restored.
-
-> **Note**
->
-> Moving a class to trash is not the same as removing a class from one element. Removing a class from an element only removes that element's assignment. Moving a class to trash removes the class from the active class library.
-
-## Classes with missing names or IDs
-
-A global class needs a name for its CSS selector and an internal ID for Bricks to track it. Imported class data can be missing either value. Starting in Bricks 2.5, affected classes show a **Missing class name** or **Missing class ID** badge in the Class Manager list. Empty values and values containing only whitespace count as missing.
-
-If both values are missing, the class shows **Missing class ID**. These badges identify incomplete class records; they do not validate every possible CSS class name or guarantee that an import will reject invalid data.
-
-### Restore a missing class name
-
-A class with an ID but no name can be renamed without replacing its existing class record.
-
-1. Open **Style Manager > Classes**.
-2. Click the class marked **Missing class name**.
-3. In the editor column, choose **Rename**, enter a name in the **Name** field, and click **Rename**.
-4. Save your class changes with the Class Manager save button.
-
-Until the class has a name, custom CSS editing, categorizing, locking, duplicating, exporting the selection, and drag reordering are unavailable for it. If a selection includes a class with a missing name, the corresponding selection actions are unavailable too.
-
-If you do not need the class, use **Move to trash** in the class-list toolbar instead. Existing locks still block renaming and moving a class to trash.
-
-![Class Manager with a class marked Missing class name selected and the Name field and Rename button visible.](https://academy.bricksbuilder.io/assets/global-class-manager-missing-class-name.webp)
-
-### Remove a class with a missing ID
-
-Click a class marked **Missing class ID** to open its recovery panel. The panel explains why other actions are unavailable and provides a **Remove** button.
-
-Click **Remove**, then save your class changes. This removes the record directly from the active class library. It does not move it to trash, so it cannot be restored from the trash view.
-
-Classes with a missing ID must be selected individually. **Select all** skips them. If you still need the class, create a replacement with a name and assign it to the relevant elements.
-
-## Exporting and importing classes
-
-The Global Class Manager facilitates the exporting and importing of CSS classes, making it easier to maintain a consistent styling framework across various Bricks projects.
-
-### Exporting classes
-
-You have two options for exporting classes:
-
-1. **Export all:** Click the export button at the top of the manager to export the current class library.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-all-1024x682.png)
-
-2. **Export selected:** Select one or more classes and click the export-selected icon in the classes column.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-export-selected-1024x682.png)
-
-Exports include category metadata for classes that belong to a category.
-
-### Importing classes
-
-In the import popup, drag and drop a JSON file containing exported classes.
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-1024x682.png)
-
-![](https://academy.bricksbuilder.io/assets/bricks-classes-manager-import-file.png)
-
-## Import conflicts
-
-When importing classes, Bricks checks for conflicts by class ID and class name.
-
-A conflict can happen when:
-
-- The imported class has the same ID as a local class but different data.
-- The imported class has the same name as a local class.
-- A template or pasted layout references a class that already exists locally.
-
-Depending on the global class import setting, Bricks can:
-
-- Add new classes automatically and show only conflicts for review.
-- Ask you to review new classes.
-- Skip conflicting classes.
-- Ask you to review both new and conflicting classes.
-- Map imported class IDs to existing local class IDs so inserted elements keep a valid class reference.
-
-When reviewing an import, you can accept, reject, rename, duplicate, categorize, lock, or mark conflicting classes to override local classes.
-
-If you're importing global classes and need to handle **conflicts** or organize new classes before they are added to your project, check out the [Global Class Import Manager](https://academy.bricksbuilder.io/builder/styling/global-class-import-manager/). This feature, introduced in Bricks 1.12, provides a structured way to resolve conflicts and categorize imported classes, ensuring a smooth and controlled workflow.
-
-## Template and paste imports
-
-Templates, remote templates, copied elements, and converted layouts can bring global classes with them.
-
-When Bricks inserts content that references imported classes, it must keep the element's class references valid. If the imported class is identical to an existing class, Bricks can map the imported class to the existing one. If the class differs, Bricks can route the class through the import review workflow.
-
-This is why reviewing class imports matters: accepting a class can change the class library, while mapping a class can make the inserted content reuse an existing local class.
-
-## Generated CSS lifecycle
-
-Bricks does not output every class record on every page just because it exists in the Class Manager.
-
-Global class CSS is generated for classes that are used by elements in the current rendered context. Bricks also generates class CSS per element type so element-specific controls can output the correct selectors for that class.
-
-Starting in Bricks 2.4, the **Output global class CSS in Class Manager order** setting under [Bricks settings](https://academy.bricksbuilder.io/builder/setup/settings/#miscellaneous) can make generated global class CSS follow the class order shown in the Class Manager. This affects same-specificity class overrides. It does not make unused classes output CSS.
-
-This has a few practical effects:
-
-- An unused class can exist in the Class Manager without producing frontend CSS on a page.
-- A class with no styles can be assigned but may not output useful CSS.
-- A class can output different generated rules depending on the element types that use it.
-- If a site uses external CSS files, class changes may require Bricks to regenerate CSS files.
-
-## Conflict detection while saving
-
-Since Bricks 2.5, conflict-safe saving is always active. Changes to different classes merge when you save. If two Builder sessions change the same class differently, Bricks asks which version to keep before completing the save. This includes changes to the class's custom CSS and cases where one session deletes or trashes a class while another edits it.
-
-Choose **Use saved version**, **Use my version**, or open **Overview changes** to compare the versions. See [Save & Publish](https://academy.bricksbuilder.io/builder/interface/save-publish/#save-conflicts) for the full conflict workflow and the different behavior of Force Save.
-
-These save conflicts are separate from conflicts encountered when importing classes.
-
-Resolve the notification before continuing. This protects shared class systems on teams.
-
-## Recover an earlier class
-
-Use [Global data revisions](https://academy.bricksbuilder.io/builder/interface/global-data-history/) to inspect recorded class changes or recover an earlier value, including after deletion. Select **Revisions** in the class editor, or open **Manage > Global data revisions** and select **Classes**. Restoring a recorded class changes that item, while other classes keep their current values. This is separate from restoring a class out of trash.
-
-## Best practices
-
-- Use clear class names that describe purpose, not only appearance.
-- Keep foundational classes locked once they are stable.
-- Use categories for large systems such as layout, typography, buttons, cards, utilities, and components.
-- Avoid deleting classes based only on the current page's usage filter.
-- Review imports before accepting them on client sites.
-- Keep utility classes small and predictable.
-- Avoid creating several classes that set the same property in conflicting ways.
-
-## Troubleshooting
-
-### A class is in the manager but has no visible effect
-
-Check whether the class is assigned to an element, has styles, and is not overridden by element ID styles or custom CSS.
-
-### I cannot edit a class
-
-The class may be locked, your user role may not have the required permission, or the Class Manager may be disabled.
-
-### I restored a class and its name changed
-
-That can happen when a class with the same name already exists. Rename the restored class if you need a different convention.
-
-### Imported content does not look like the source site
-
-Check whether imported classes were accepted, mapped to local classes, or rejected. Also check whether required variables, color palettes, or theme styles were imported.
-
----
-
-<a id="builder-styling-masonry-layout"></a>
-
-# Masonry Layout
-
-Source: https://academy.bricksbuilder.io/builder/styling/masonry-layout/
-
-*Create masonry-style layouts in Bricks and understand the current options and constraints for staggered grids.*
-
-Starting with version 1.11.1, you can easily apply a masonry layout to any layout element in Bricks.
-
-The new Masonry Layout controls are available under `Style > Layout > Masonry` for all layout elements (Section, Container, Block, Div).
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-controls.png)
-
-Bricks utilizes the [IsotopeJS](https://isotope.metafizzy.co/) library to create the masonry layout, which it also uses for the **Image Gallery** and **Posts** elements, for optimal performance.
-
-## How It Works {#how-it-works}
-
-When the Masonry layout is enabled, all direct child elements become masonry items.
-
-You can customize the number of columns and adjust spacing for different breakpoints to achieve a responsive layout.
-
-> **Note**
->
-> **Tip:** Ensure that no conflicting CSS styles are applied to the masonry-enabled element, as they may interfere with the masonry layout. It’s best to clear all custom styles for the element to allow the masonry effect to work smoothly.
-
-You can also use the masonry layout to wrap items in a **query loop** for a dynamic grid effect. This is particularly useful for layouts with posts, products, or any repeated content, enabling you to display query items in a visually engaging, staggered grid format.
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-example-query-loop.png)
-
-## Use Bricks Interaction Animation
-
-If you want to apply custom animations using the **Interactions** panel (e.g., setting an **Entry Viewport Trigger** and **Start Animation** for masonry children), you can disable the default masonry animations by setting **Transition: Duration** to `0`.
-
-This prevents any overlap between the default masonry transitions and your custom animations, ensuring a smoother effect.
-
-![](https://academy.bricksbuilder.io/assets/masonry-layout-disable-animation.png)
-
-## Troubleshooting {#troubleshoot}
-
-### Custom CSS Conflicts
-
-If the masonry columns don’t align with your settings, inspect the CSS styles applied to the child elements. Styles such as **width**, **flex-basis** or **align-self** within flex layouts can override the masonry column settings. Adjust or remove these styles to ensure the masonry layout functions as expected.
-
-### Dynamic Content Updates via Custom JavaScript/AJAX
-
-If you have custom code/plugins that adds masonry child nodes via JavaScript or AJAX, it’s likely that the masonry layout may not update correctly. To fix this, you can manually refresh the masonry instance by running the following JavaScript.
-
-```php
-bricksUtils.updateIsotopeInstance('BRICKS_ID');
-
-```
-
-Replace `'BRICKS_ID'` with the specific ID of your masonry element. This function will reinitialize the masonry layout to accommodate the new nodes, ensuring the layout remains intact.
-
-![](https://academy.bricksbuilder.io/assets/masonry-copy-bricks-id-2.png)
-
----
-
 <a id="builder-styling-layout"></a>
 
 # Understanding The Layout
@@ -18581,35 +18577,62 @@ Starting at Bricks 1.11.1 you can enable the "Masonry layout" for all layout ele
 
 ---
 
-<a id="builder-styling-scroll-snap"></a>
+<a id="builder-styling-masonry-layout"></a>
 
-# Scroll Snap
+# Masonry Layout
 
-Source: https://academy.bricksbuilder.io/builder/styling/scroll-snap/
+Source: https://academy.bricksbuilder.io/builder/styling/masonry-layout/
 
-*Use CSS Scroll Snap in Bricks to create scroll-controlled sections, sliders, and other snapping layouts.*
+*Create masonry-style layouts in Bricks and understand the current options and constraints for staggered grids.*
 
-With the introduction of scroll snapping in Bricks 1.9.3, enhancing your web pages with sophisticated scrolling effects has never been easier.
+Starting with version 1.11.1, you can easily apply a masonry layout to any layout element in Bricks.
 
-In our latest video, we provide a step-by-step guide on using scroll snap in Bricks, including how to set it up on a page and fine-tune it for individual elements.
+The new Masonry Layout controls are available under `Style > Layout > Masonry` for all layout elements (Section, Container, Block, Div).
 
-https://www.youtube.com/watch?v=LoKCda8uDNw
+![](https://academy.bricksbuilder.io/assets/masonry-layout-controls.png)
 
-## Page-level scroll snap
+Bricks utilizes the [IsotopeJS](https://isotope.metafizzy.co/) library to create the masonry layout, which it also uses for the **Image Gallery** and **Posts** elements, for optimal performance.
 
-Open the page settings and use the **Scroll snap** controls to set the page scroll snap **Type**. Bricks applies `scroll-snap-type` to `html` and, by default, applies snap alignment to `.brxe-section`.
+## How It Works {#how-it-works}
 
-You can change the **Snapping elements selector** if your snap items are not sections. The **Align**, **Margin**, **Padding**, and **Stop** controls let you fine-tune the snapping behavior.
+When the Masonry layout is enabled, all direct child elements become masonry items.
 
-## Element-level scroll snap
-
-Layout elements also expose scroll snap controls under their layout settings. Use these when a specific element should become its own scroll snap container or when you need element-level snap alignment, margin, or stop behavior.
+You can customize the number of columns and adjust spacing for different breakpoints to achieve a responsive layout.
 
 > **Note**
 >
-> Scroll snap is disabled inside the builder preview. Check the page on the frontend to verify the actual snapping behavior.
+> **Tip:** Ensure that no conflicting CSS styles are applied to the masonry-enabled element, as they may interfere with the masonry layout. It’s best to clear all custom styles for the element to allow the masonry effect to work smoothly.
 
-For an in-depth look at the CSS properties behind this feature, such as `scroll-snap-align`, `scroll-snap-type`, and more, please visit [https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap)
+You can also use the masonry layout to wrap items in a **query loop** for a dynamic grid effect. This is particularly useful for layouts with posts, products, or any repeated content, enabling you to display query items in a visually engaging, staggered grid format.
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-example-query-loop.png)
+
+## Use Bricks Interaction Animation
+
+If you want to apply custom animations using the **Interactions** panel (e.g., setting an **Entry Viewport Trigger** and **Start Animation** for masonry children), you can disable the default masonry animations by setting **Transition: Duration** to `0`.
+
+This prevents any overlap between the default masonry transitions and your custom animations, ensuring a smoother effect.
+
+![](https://academy.bricksbuilder.io/assets/masonry-layout-disable-animation.png)
+
+## Troubleshooting {#troubleshoot}
+
+### Custom CSS Conflicts
+
+If the masonry columns don’t align with your settings, inspect the CSS styles applied to the child elements. Styles such as **width**, **flex-basis** or **align-self** within flex layouts can override the masonry column settings. Adjust or remove these styles to ensure the masonry layout functions as expected.
+
+### Dynamic Content Updates via Custom JavaScript/AJAX
+
+If you have custom code/plugins that adds masonry child nodes via JavaScript or AJAX, it’s likely that the masonry layout may not update correctly. To fix this, you can manually refresh the masonry instance by running the following JavaScript.
+
+```php
+bricksUtils.updateIsotopeInstance('BRICKS_ID');
+
+```
+
+Replace `'BRICKS_ID'` with the specific ID of your masonry element. This function will reinitialize the masonry layout to accommodate the new nodes, ensuring the layout remains intact.
+
+![](https://academy.bricksbuilder.io/assets/masonry-copy-bricks-id-2.png)
 
 ---
 
@@ -18711,6 +18734,38 @@ Resources (list of available pseudo keywords):
 [https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes)
 
 [https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)
+
+---
+
+<a id="builder-styling-scroll-snap"></a>
+
+# Scroll Snap
+
+Source: https://academy.bricksbuilder.io/builder/styling/scroll-snap/
+
+*Use CSS Scroll Snap in Bricks to create scroll-controlled sections, sliders, and other snapping layouts.*
+
+With the introduction of scroll snapping in Bricks 1.9.3, enhancing your web pages with sophisticated scrolling effects has never been easier.
+
+In our latest video, we provide a step-by-step guide on using scroll snap in Bricks, including how to set it up on a page and fine-tune it for individual elements.
+
+https://www.youtube.com/watch?v=LoKCda8uDNw
+
+## Page-level scroll snap
+
+Open the page settings and use the **Scroll snap** controls to set the page scroll snap **Type**. Bricks applies `scroll-snap-type` to `html` and, by default, applies snap alignment to `.brxe-section`.
+
+You can change the **Snapping elements selector** if your snap items are not sections. The **Align**, **Margin**, **Padding**, and **Stop** controls let you fine-tune the snapping behavior.
+
+## Element-level scroll snap
+
+Layout elements also expose scroll snap controls under their layout settings. Use these when a specific element should become its own scroll snap container or when you need element-level snap alignment, margin, or stop behavior.
+
+> **Note**
+>
+> Scroll snap is disabled inside the builder preview. Check the page on the frontend to verify the actual snapping behavior.
+
+For an in-depth look at the CSS properties behind this feature, such as `scroll-snap-align`, `scroll-snap-type`, and more, please visit [https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll_snap)
 
 ---
 
@@ -18993,24 +19048,609 @@ The Stylesheet group is plain CSS. Add your own media queries if the CSS needs b
 
 ---
 
-<a id="builder-templates"></a>
+<a id="builder-elements-basic-button"></a>
 
-# Templates
+# Button
 
-Source: https://academy.bricksbuilder.io/builder/templates/
+Source: https://academy.bricksbuilder.io/builder/elements/basic/button/
 
-*Learn how Bricks templates work, including template types, conditions, settings, the template library, remote templates, and wireframes.*
+*The Button element creates clickable buttons with customizable styles, sizes, and optional icons.*
 
-Templates are central to how Bricks handles repeated layouts across headers, footers, archives, single posts, popups, and other site areas.
+The Button element creates clickable buttons with customizable styles, sizes, and optional icons.
 
-## Template workflow
+## Settings
 
-- [An Intro to Templates](https://academy.bricksbuilder.io/builder/features/an-intro-to-templates/) for the core concepts
-- [Create Template](https://academy.bricksbuilder.io/builder/features/create-template/) for creating new templates and choosing types
-- [Template Settings](https://academy.bricksbuilder.io/builder/features/template-settings/) for conditions and configuration
-- [Template Library](https://academy.bricksbuilder.io/builder/features/template-library/) for importing and reusing templates
-- [Remote Templates](https://academy.bricksbuilder.io/builder/features/remote-templates/) for external template sources
-- [Wireframe Templates](https://academy.bricksbuilder.io/builder/features/wireframe-templates/) for structure-first starting points
+- **Text** (text) - The button text label. Default: "I am a button".
+
+- **HTML tag** (text) - The HTML tag to use for the button. Default: `span`. Changes to `a` automatically when a link is added.
+
+- **Size** (select) - Predefined button size. Options vary based on theme settings (e.g., `sm`, `md`, `lg`). Default: Default size.
+
+- **Style** (select) - Apply a predefined color style from your theme styles (e.g., `primary`, `secondary`, `success`, `danger`). Default: `primary`.
+
+- **Circle** (checkbox) - Make the button circular (typically used for icon-only buttons).
+
+- **Outline** (checkbox) - Apply an outline style instead of filled background.
+
+### Link
+
+- **Link type** (link) - Configure the button link behavior, URL, and attributes.
+
+### Icon
+
+- **Icon** (icon) - Add an icon to the button from the icon library.
+
+- **Typography** (typography) - Style settings for the icon. Only available when an icon is selected.
+
+- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`.
+
+- **Gap** (number with units) - Space between the icon and text.
+
+- **Space between** (checkbox) - Distribute space between icon and text to push them to opposite ends of the button.
+
+> **Developer reference**
+>
+> See the [Button Schema](https://academy.bricksbuilder.io/developer/schema/elements/button/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-basic-heading"></a>
+
+# Heading
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/heading/
+
+*The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.*
+
+The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.
+
+## Settings
+
+- **Text** (text) - The heading text content.
+
+- **HTML tag** (select) - The heading level to use. Options: `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `custom`. Default: `h3`.
+
+- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
+
+- **Type** (select) - Predefined heading type. Options: `hero`, `lead`. Default: None.
+
+- **Style** (select) - Apply a predefined style from your theme styles. Default: None.
+
+- **Link to** (link) - Make the heading clickable by adding a link.
+
+### Separator
+
+- **Separator** (select) - Add decorative lines beside the heading. Options: `right`, `left`, `both`, `none`. Default: None.
+
+- **Width** (number with units) - The width of the separator lines.
+
+- **Height** (number with units) - The height/thickness of the separator lines.
+
+- **Spacing** (number with units) - Gap between the heading text and separator lines. Default: 20.
+
+- **Style** (select) - The border style for separator lines. Options: `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`.
+
+- **Align** (align-items) - Vertical alignment of the heading and separator lines. Options: `flex-start`, `center`, `flex-end`.
+
+> **Developer reference**
+>
+> See the [Heading Schema](https://academy.bricksbuilder.io/developer/schema/elements/heading/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-basic-icon"></a>
+
+# Icon
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/icon/
+
+*The Icon element displays an icon from various icon libraries or custom SVG icons.*
+
+The Icon element displays an icon from various icon libraries or custom SVG icons.
+
+## Settings
+
+- **Icon** (icon) - Select an icon from the available icon libraries (Themify, Font Awesome, Ionicons, etc.). Default: `ti-star` from Themify library.
+
+- **Color** (color) - The icon color. Applies to both icon font and SVG fill.
+
+- **Size** (number with units) - The icon size using font-size property.
+
+- **Link** (link) - Make the icon clickable by adding a link.
+
+### Accordion integration
+
+The following settings are only available when the icon is placed inside an Accordion (Nestable) element title wrapper:
+
+- **Is Accordion (Nestable) Icon** (checkbox) - Enable accordion-specific behavior for the icon.
+
+- **Show** (select) - Control icon visibility based on accordion state. Options: `collapsed`, `expanded`. Default: Always visible. When set to a specific state, duplicate the icon element and set different states to show different icons.
+
+- **Transform (Expanded)** (transform) - CSS transform properties to apply when the accordion item is expanded. By default, icons rotate 90° when expanded.
+
+> **Developer reference**
+>
+> See the [Icon Schema](https://academy.bricksbuilder.io/developer/schema/elements/icon/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-basic-image"></a>
+
+# Image
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/image/
+
+*The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.*
+
+The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.
+
+## Settings
+
+### Basic
+
+- **Image** (image) - Select an image from the media library or use dynamic data. Since Bricks 2.5, drop a local image onto the selector or preview to upload and select it. This changes the element's selection without replacing an existing Media Library attachment. See [Media Browser](https://academy.bricksbuilder.io/builder/features/media-browser/#drop-images-directly-onto-a-control).
+
+- **HTML tag** (select) - The HTML tag to wrap the image. Options: `figure`, `picture`, `div`, `custom`. Default: `figure`. When sources are used, Bricks outputs a `<picture>` element around the image sources. If the image has a caption, Bricks keeps the `figure` wrapper and places the `<picture>` element inside it.
+
+- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom" and sources are not used.
+
+- **Sources** (repeater) - Configure different images for different breakpoints using the `<picture>` element. Each source has:
+  - **Breakpoint** (select) - Target breakpoint or custom media query
+  - **Media query** (text) - Custom media query string (only when breakpoint is "Custom")
+  - **Image** (image) - Image to display for this breakpoint
+
+  Order matters because the browser uses the first matching `<source>` inside the generated `<picture>` element. Add sources for breakpoints below the base breakpoint first, from smallest to largest. Then add sources for breakpoints above the base breakpoint, from largest to smallest. Add the base breakpoint source last so it can act as the fallback image.
+
+  Bricks generates `max-width` media queries for breakpoints below the base breakpoint and `min-width` media queries for breakpoints above the base breakpoint. For example, if Desktop is the base breakpoint and you add a Desktop XL breakpoint at `1890px`, the Desktop XL source uses `(min-width: 1890px)`. A Tablet portrait source below the base breakpoint uses its `max-width` condition.
+
+  Choose **Custom** when you need to write the media query manually. Bricks uses the custom media query as entered, so keep it in the correct source order.
+
+- **Aspect ratio** (text) - Set the image aspect ratio (e.g., `16/9`, `4/3`, `1/1`).
+
+- **Object fit** (select) - How the image should fit its container. Options: `fill`, `contain`, `cover`, `none`, `scale-down`.
+
+- **Object position** (text) - Position of the image within its container (e.g., `center center`, `top left`).
+
+### Alt & Caption
+
+- **Custom alt text** (text) - Override the default alt text from the media library.
+
+- **Caption type** (select) - Display a caption below the image. Options: `none`, `attachment` (from media library), `custom`. Default: `attachment`.
+
+- **Custom caption** (text) - Custom caption text. Only available when caption type is set to "custom".
+
+### Display Options
+
+- **Loading** (select) - Image loading behavior. Options: `eager`, `lazy`. Default: `lazy`.
+
+- **Show title** (checkbox) - Display the image title attribute from the media library.
+
+- **Stretch** (checkbox) - Make the image width 100% of its container.
+
+- **Image Overlay** (color) - Add a color overlay on top of the image.
+
+### Link To
+
+- **Link** (select) - Make the image clickable. Options: `lightbox`, `attachment` (attachment page), `media` (media file), `url` (custom URL). Default: None.
+
+#### Lightbox Settings
+
+Available when link is set to "lightbox":
+
+- **Image size** (select) - The image size to display in lightbox. Options based on registered image sizes. Default: Full.
+
+- **Width** (number) - Custom lightbox image width in pixels.
+
+- **Height** (number) - Custom lightbox image height in pixels.
+
+- **Animation** (select) - Lightbox animation type. Options: `zoom`, `fade`, `none`. Default: `zoom`.
+
+- **Caption** (checkbox) - Show image caption in lightbox.
+
+- **ID** (text) - Group multiple images with the same lightbox ID to create a gallery.
+
+- **Cropped** (checkbox) - Enable for smoother transitions if the image is cropped.
+
+- **Padding** (dimensions) - Padding around the lightbox image in pixels.
+
+#### Attachment/Media Settings
+
+Available when link is set to "attachment" or "media":
+
+- **Open in new tab** (checkbox) - Open the link in a new browser tab.
+
+#### URL Settings
+
+Available when link is set to "url":
+
+- **URL** (link) - Configure the custom link URL and attributes.
+
+### Icon
+
+Optional icon overlay displayed when the image has a link:
+
+- **Disable icon** (checkbox) - Hide the icon even if configured in theme styles.
+
+- **Icon** (icon) - Select an icon to display on the image.
+
+- **Icon background color** (color) - Background color for the icon.
+
+- **Icon border** (border) - Border styling for the icon.
+
+- **Icon box shadow** (box-shadow) - Box shadow for the icon.
+
+- **Icon typography** (typography) - Typography settings for the icon (size, color).
+
+- **Icon height** (number) - Height of the icon container.
+
+- **Icon width** (number) - Width of the icon container.
+
+- **Icon transition** (text) - CSS transition for the icon.
+
+### Mask
+
+Apply a mask to the image for creative shapes and effects:
+
+- **Mask** (select) - Choose from predefined mask shapes or use a custom mask image. Options include:
+  - **Custom** - Use a custom mask image
+  - **Boom** - Boom shape mask
+  - **Box** - Box shape mask
+  - **Bubbles** - Bubbles pattern mask
+  - **Circle dots** - Circle dots pattern mask
+  - **Circle line** - Circle line pattern mask
+  - **Circle waves** - Circle waves pattern mask
+  - **Circle** - Circle shape mask
+  - **Drop 2** - Drop 2 shape mask
+  - **Drop** - Drop shape mask
+  - **Fire** - Fire shape mask
+  - **Grid circles** - Grid circles pattern mask
+  - **Grid dots** - Grid dots pattern mask
+  - **Grid filled diagonal** - Grid filled diagonal pattern mask
+  - **Grid lines diagonal** - Grid lines diagonal pattern mask
+  - **Grid** - Grid pattern mask
+  - **Heart** - Heart shape mask
+  - **Hexagon dent** - Hexagon dent shape mask
+  - **Hexagon** - Hexagon shape mask
+  - **Hourglass** - Hourglass shape mask
+  - **Masonry** - Masonry pattern mask
+  - **Ninja star** - Ninja star shape mask
+  - **Octagon dent** - Octagon dent shape mask
+  - **Play** - Play shape mask
+  - **Plus** - Plus shape mask
+  - **Round zig zag** - Round zig zag pattern mask
+  - **Splash** - Splash shape mask
+  - **Square rounded** - Square rounded shape mask
+  - **Squares 3x3** - Squares 3x3 pattern mask
+  - **Squares 4x4** - Squares 4x4 pattern mask
+  - **Squares 4 diagonal rounded** - Squares 4 diagonal rounded pattern mask
+  - **Squares 4 diagonal** - Squares 4 diagonal pattern mask
+  - **Squares diagonal** - Squares diagonal pattern mask
+  - **Squares merged** - Squares merged pattern mask
+  - **Tiles 2** - Tiles 2 pattern mask
+  - **Tiles** - Tiles pattern mask
+  - **Waves** - Waves pattern mask
+
+- **Custom mask** (image) - Upload or select a custom mask image. Only available when mask is set to "Custom".
+
+- **Size** (select) - How the mask should fit. Options: `auto`, `cover`, `contain`, `custom`. Default: `contain`.
+
+- **Custom size** (number) - Custom mask size with units. Only available when size is set to "custom".
+
+- **Position** (select) - Position of the mask. Options: `center center`, `center left`, `center right`, `top center`, `top left`, `top right`, `bottom center`, `bottom left`, `bottom right`. Default: `center center`.
+
+- **Repeat** (select) - How the mask should repeat. Options: `no-repeat`, `repeat`, `repeat-x`, `repeat-y`, `round`, `space`. Default: `no-repeat`.
+
+> **Developer reference**
+>
+> See the [Image Schema](https://academy.bricksbuilder.io/developer/schema/elements/image/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-basic-text-link"></a>
+
+# Text Link
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text-link/
+
+*The Text Link element creates a clickable text link with optional icon and advanced styling options.*
+
+The Text Link element creates a clickable text link with optional icon and advanced styling options.
+
+## Settings
+
+- **Text** (text) - The link text to display. Default: "Text link".
+
+- **Link to** (link) - Configure the link URL, target, and attributes.
+
+### Icon
+
+- **Icon** (icon) - Add an icon to the link.
+
+- **Size** (number with units) - Icon size. Only available when an icon is selected.
+
+- **Width** (number with units) - Icon container width. Only available when an icon is selected.
+
+- **Height** (number with units) - Icon container height. Only available when an icon is selected.
+
+- **Color** (color) - Icon color (applies to icon font color and SVG fill). Only available when an icon is selected.
+
+- **Background color** (color) - Icon background color. Only available when an icon is selected.
+
+- **Border** (border) - Icon border styling. Only available when an icon is selected.
+
+- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`. Only available when an icon is selected.
+
+- **Gap** (number with units) - Space between the icon and text. Only available when an icon is selected.
+
+> **Developer reference**
+>
+> See the [Text Link Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-link/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-basic-text-basic"></a>
+
+# Text basic
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text-basic/
+
+*The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that.*
+
+The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that doesn't require rich text formatting.
+
+## Settings
+
+- **Text** (textarea) - The text content to display. Select text on canvas to access the formatting toolbar for styling options like bold, italic, and links. Line breaks are rendered as `<br>` tags.
+
+- **HTML tag** (select) - The HTML tag to wrap the text content. Options: `div`, `p`, `span`, `figcaption`, `address`, `figure`, `custom`. Default: `div`.
+
+- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
+
+- **Link to** (link) - Make the entire text element clickable by adding a link.
+
+- **Words limit** (number) - Limit the number of words displayed. Minimum value: 1.
+
+- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
+
+> **Developer reference**
+>
+> See the [Basic Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-basic/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-basic-text"></a>
+
+# Rich text
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/text/
+
+*The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.*
+
+The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.
+
+## Settings
+
+- **Text** (WYSIWYG editor) - Full rich text editor with support for headings, paragraphs, lists, links, and text formatting.
+
+- **Type** (select) - Predefined text type. Options: `hero`, `lead`. Default: None.
+
+- **Style** (select) - Apply a predefined color style from your theme styles. Default: None.
+
+- **Words limit** (number) - Limit the number of words displayed. Minimum: 1. Handles HTML tags properly when trimming.
+
+- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
+
+> **Developer reference**
+>
+> See the [Rich Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-basic-video"></a>
+
+# Video
+
+Source: https://academy.bricksbuilder.io/builder/elements/basic/video/
+
+*The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.*
+
+The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.
+
+![](https://academy.bricksbuilder.io/assets/bricks-video-element.png)
+
+Source dropdown options:
+
+- YouTube
+- Vimeo
+- Media
+- File URL
+- Dynamic Data
+
+## Settings
+
+### Source
+
+- **Source** (select) - The video source type. Options: `youtube`, `vimeo`, `media` (media library), `file` (file URL), `meta` (dynamic data). Default: `youtube`.
+
+- **Iframe title** (text) - Accessible title for the video iframe. Available for YouTube and Vimeo sources.
+
+### YouTube Settings
+
+Available when source is set to "youtube":
+
+- **YouTube video ID/URL** (text) - Enter the YouTube video ID or full URL. Default: `5DGo0AYOJ7s`.
+
+- **Autoplay** (checkbox) - Automatically play the video on page load. Not supported on mobile devices. Not available when preview image is enabled.
+
+- **Controls** (checkbox) - Show video player controls. Default: enabled.
+
+- **Loop** (checkbox) - Loop the video playback.
+
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Related videos from other channels** (checkbox) - Allow YouTube to show related videos from other channels.
+
+- **Do not track** (checkbox) - Use YouTube's privacy-enhanced mode (youtube-nocookie.com).
+
+### Vimeo Settings
+
+Available when source is set to "vimeo":
+
+- **Vimeo video ID/URL** (text) - Enter the Vimeo video ID or full URL.
+
+- **Vimeo privacy hash** (text) - Required for unlisted Vimeo videos.
+
+- **Autoplay** (checkbox) - Automatically play the video on page load. Not available when preview image is enabled.
+
+- **Loop** (checkbox) - Loop the video playback.
+
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Byline** (checkbox) - Show the video byline. Default: enabled.
+
+- **Title** (checkbox) - Show the video title. Default: enabled.
+
+- **User portrait** (checkbox) - Show the user portrait. Default: enabled.
+
+- **Do not track** (checkbox) - Enable Vimeo's Do Not Track feature.
+
+- **Color** (color) - Custom color for Vimeo player controls.
+
+### Preview Image
+
+Available when source is set to "youtube" or "vimeo":
+
+- **Preview image** (select) - Choose preview image source. Options: `default` (API), `custom`. The video iframe is lazy loaded after clicking the preview image.
+
+- **Custom preview image** (image) - Upload/select custom preview image. Only available when preview image is set to "custom".
+
+- **Image size** (select) - YouTube preview image size. Options: `default` (120x90), `medium` (320x180), `high` (480x360), `standard` (640x480), `maximum` (1280x720). Only available for YouTube with default preview image.
+
+### Media/File Settings
+
+Available when source is set to "media", "file", or "meta":
+
+#### Media Source
+
+- **Media** (video) - Upload or select video file from media library. Only available when source is set to "media".
+
+#### File Source
+
+- **Video file URL** (text) - Enter direct URL to video file. Only available when source is set to "file".
+
+#### Dynamic Data Source
+
+- **Dynamic data** (text) - Select dynamic data for video source. Only available when source is set to "meta".
+
+#### Video Controls
+
+- **Preload** (select) - Video preload behavior. Options: `metadata`, `auto`, `none`.
+
+- **Autoplay** (checkbox) - Automatically play the video on page load.
+
+- **Loop** (checkbox) - Loop the video playback.
+
+- **Mute** (checkbox) - Mute the video audio.
+
+- **Play inline** (checkbox) - Play video inline instead of fullscreen on mobile.
+
+- **Controls** (checkbox) - Show video player controls. Default: enabled.
+
+- **Disable download** (checkbox) - Remove download button from controls. Firefox: Not supported.
+
+- **Disable fullscreen** (checkbox) - Remove fullscreen button from controls. Firefox: Not supported.
+
+- **Disable remote playback** (checkbox) - Remove remote playback button from controls. Firefox: Not supported.
+
+- **Poster** (image) - Set poster image for video SEO. Used as preview image for YouTube/Vimeo sources.
+
+### Overlay / Icon
+
+- **Overlay** (background) - Background styling for the video overlay.
+
+- **Icon** (icon) - Select icon to display on the video overlay.
+
+- **aria-label** (text) - Accessibility label for the icon or overlay.
+
+- **Icon typography** (typography) - Typography settings for the icon (size, color).
+
+- **Icon padding** (spacing) - Padding around the icon.
+
+- **Icon background color** (color) - Background color for the icon.
+
+- **Icon border** (border) - Border styling for the icon.
+
+- **Icon box shadow** (box-shadow) - Box shadow for the icon.
+
+## Known Issues
+
+### Perfmatters Plugin Compatibility
+
+Enabling the "YouTube Preview Thumbnails" setting of the Perfmatters plugin might result in an empty space above the YouTube videos. A possible fix is adding the following CSS:
+
+```css
+.brxe-video .perfmatters-lazy-youtube {
+    margin-top: -56.25%;
+}
+```
+
+> **Developer reference**
+>
+> See the [Video Schema](https://academy.bricksbuilder.io/developer/schema/elements/video/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-filter-filter-active-filters"></a>
+
+# Filter active filters
+
+Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-active-filters/
+
+*Display selected query filters as removable buttons and exclude filters from the active list.*
+
+Displays the currently active or selected filters, allowing users to easily remove a filter with a single click for faster navigation. This element shows all active filters from the connected target query and provides quick access to clear individual filters.
+
+**Tip:** Use this element alongside other filter elements to give users clear visibility of their current filter selections and easy ways to modify their search criteria.
+
+## Settings
+
+- **Target query** (query-list) - Select the query whose active filters should be displayed.
+- **Global filter** (Bricks 2.5) - Reuse the shared behavior of another Active Filters configuration. The target query and styling remain local.
+- **Exclude filter IDs** (text) - Enter filter element IDs, separated by commas, to exclude from the active filters list. From Bricks 2.5, accepts global filter IDs too. A linked element's ID excludes its shared filter for the target query.
+- **Button** - Settings for the remove filter buttons.
+  - **Padding** (spacing) - Padding for filter remove buttons.
+  - **Gap** (number) - Gap between filter buttons.
+  - **Size** (select) - Button size preset. Options: Default, Small, Medium, Large, Extra Large.
+  - **Style** (select) - Button style. Options: None, Primary, Secondary, Success, Info, Warning, Danger, Dark, Light.
+  - **Circle** (checkbox) - Make buttons circular.
+  - **Outline** (checkbox) - Use outline button style.
+  - **Background color** (color) - Custom background color for buttons.
+  - **Border** (border) - Border styling for buttons.
+  - **Typography** (typography) - Typography settings for button text.
+- **Icon** - Settings for filter remove icons.
+  - **Icon** (icon) - Icon to display on filter buttons.
+  - **Color** (color) - Icon color.
+  - **Size** (number) - Icon size.
+  - **Gap** (number) - Gap between icon and text.
+  - **Position** (select) - Icon position. Options: Left, Right. Default: Right.
+- **Active filter** - Settings for active filter display.
+  - **Prefix** (text) - Text to display before filter value.
+  - **Suffix** (text) - Text to display after filter value.
+  - **Title** (text) - Custom title attribute for filter links.
+
+## Default selections
+
+Starting with Bricks 2.5, [configured default values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) appear as active selections on the first page load. Visitors can remove them like other selections. Removing a default does not immediately reapply it; a fresh visit or reload without filter parameters applies it again. Display exclusions still apply.
+
+## Excluding a Global Filter
+
+Starting with Bricks 2.5, use a [global filter](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters) ID or any linked element's ID in **Exclude filter IDs**. For example, exclude a shared results-per-page filter to keep it out of the active-filter list across desktop and mobile copies. This hides the entry without clearing its selection or changing the query.
+
+Copy a definition ID from Filter manager, or use the Bricks ID from a linked element's panel. Do not use a target query ID or URL parameter name. This display exclusion is separate from a Reset button's exclusions, which preserve values when resetting.
+
+> **Developer reference**
+>
+> See the [Filter - Active Filters Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-active-filters/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -19115,60 +19755,6 @@ The default applies even with **Apply on** set to **Submit**. Filter URL selecti
 > **Developer reference**
 >
 > See the [Filter - Checkbox Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-checkbox/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-filter-filter-active-filters"></a>
-
-# Filter active filters
-
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-active-filters/
-
-*Display selected query filters as removable buttons and exclude filters from the active list.*
-
-Displays the currently active or selected filters, allowing users to easily remove a filter with a single click for faster navigation. This element shows all active filters from the connected target query and provides quick access to clear individual filters.
-
-**Tip:** Use this element alongside other filter elements to give users clear visibility of their current filter selections and easy ways to modify their search criteria.
-
-## Settings
-
-- **Target query** (query-list) - Select the query whose active filters should be displayed.
-- **Global filter** (Bricks 2.5) - Reuse the shared behavior of another Active Filters configuration. The target query and styling remain local.
-- **Exclude filter IDs** (text) - Enter filter element IDs, separated by commas, to exclude from the active filters list. From Bricks 2.5, accepts global filter IDs too. A linked element's ID excludes its shared filter for the target query.
-- **Button** - Settings for the remove filter buttons.
-  - **Padding** (spacing) - Padding for filter remove buttons.
-  - **Gap** (number) - Gap between filter buttons.
-  - **Size** (select) - Button size preset. Options: Default, Small, Medium, Large, Extra Large.
-  - **Style** (select) - Button style. Options: None, Primary, Secondary, Success, Info, Warning, Danger, Dark, Light.
-  - **Circle** (checkbox) - Make buttons circular.
-  - **Outline** (checkbox) - Use outline button style.
-  - **Background color** (color) - Custom background color for buttons.
-  - **Border** (border) - Border styling for buttons.
-  - **Typography** (typography) - Typography settings for button text.
-- **Icon** - Settings for filter remove icons.
-  - **Icon** (icon) - Icon to display on filter buttons.
-  - **Color** (color) - Icon color.
-  - **Size** (number) - Icon size.
-  - **Gap** (number) - Gap between icon and text.
-  - **Position** (select) - Icon position. Options: Left, Right. Default: Right.
-- **Active filter** - Settings for active filter display.
-  - **Prefix** (text) - Text to display before filter value.
-  - **Suffix** (text) - Text to display after filter value.
-  - **Title** (text) - Custom title attribute for filter links.
-
-## Default selections
-
-Starting with Bricks 2.5, [configured default values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) appear as active selections on the first page load. Visitors can remove them like other selections. Removing a default does not immediately reapply it; a fresh visit or reload without filter parameters applies it again. Display exclusions still apply.
-
-## Excluding a Global Filter
-
-Starting with Bricks 2.5, use a [global filter](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#global-filters) ID or any linked element's ID in **Exclude filter IDs**. For example, exclude a shared results-per-page filter to keep it out of the active-filter list across desktop and mobile copies. This hides the entry without clearing its selection or changing the query.
-
-Copy a definition ID from Filter manager, or use the Bricks ID from a linked element's panel. Do not use a target query ID or URL parameter name. This display exclusion is separate from a Reset button's exclusions, which preserve values when resetting.
-
-> **Developer reference**
->
-> See the [Filter - Active Filters Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-active-filters/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -19374,121 +19960,6 @@ With this filter set to **Submit** and Geolocation set to **On submit**, a resol
 > **Developer reference**
 >
 > See the [Filter - Radio Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-radio/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-filter-filter-range"></a>
-
-# Filter range
-
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-range/
-
-*Filter query results by numeric ranges using sliders or input fields, with optional default minimum and maximum values.*
-
-Creates a range slider or input interface for filtering content by numeric ranges. Perfect for price filtering, numeric custom fields, or any data that has minimum and maximum values. Supports both slider and input field display modes.
-
-**Tip:** Essential for e-commerce price filtering or any scenario where users need to filter by numeric ranges.
-
-## Settings
-
-- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
-- **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
-- **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (requires button click). Default: Input.
-- **Source** (select) - Data source for filter options. Currently limited to Custom field.
-- **Field type** (select) - Type of field when using custom field source. Options: Post, Term, User.
-- **Provider** (select) - Custom field provider for integration (ACF, Meta Box, etc.).
-- **Meta key** (text) - Custom field key containing numeric values for range filtering.
-- **Disable auto min/max value** (checkbox) - Manually set min/max values instead of auto-detecting from query results.
-- **Mode** (select) - Display mode for the range filter. Options: Slider (visual slider), Input (text inputs).
-- **Step** (number) - Increment step for range values. Default: 1.
-- **Decimal places** (number) - Number of decimal places to display. Default: 0.
-- **Thousand separator** (checkbox) - Add thousand separators to displayed values.
-- **Separator** (text) - Thousand separator character. Default: ,.
-- **Label** - Settings for range value labels.
-  - **Min** (text) - Label for minimum value.
-  - **Max** (text) - Label for maximum value.
-  - **Direction** (direction) - Layout direction for min/max labels (row/column).
-  - **Gap** (number) - Spacing between min/max labels.
-- **Input** - Settings for input field mode.
-  - **Placeholder** (text) - Placeholder text for input fields.
-  - **Typography** (typography) - Typography for input field text.
-- **Slider** - Settings for slider mode.
-  - **Track color** (color) - Color of the slider track.
-  - **Range color** (color) - Color of the selected range on the slider.
-  - **Handle color** (color) - Color of the slider handles.
-  - **Handle size** (number) - Size of the slider handles.
-  - **Track height** (number) - Height of the slider track.
-- **Active filter** - Settings for active filter display.
-  - **Prefix** (text) - Text to display before filter value.
-  - **Suffix** (text) - Text to display after filter value.
-  - **Title** (text) - Custom title attribute for filter links.
-
-## Default selection {#default-selection}
-
-Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Under **Default value**, enter numeric **Minimum** and **Maximum** values. Leave one endpoint empty to use the original range boundary. Defaults are limited to the original available range and support dynamic data.
-
-The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
-
-> **Developer reference**
->
-> See the [Filter - Range Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-range/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-filter-filter-search"></a>
-
-# Filter search
-
-Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-search/
-
-*Search query results without a page reload, configure initial search text, and choose AJAX or redirect behavior for Enter.*
-
-Provides a live AJAX search input for real-time content filtering. Searches through post content, titles, and custom fields without page refresh. Features debouncing, minimum character requirements, and optional clear functionality.
-
-**Tip:** Perfect for creating instant search experiences. Use the debounce setting to control API call frequency, and minimum characters to improve performance.
-
-## Settings
-
-- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
-- **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
-- **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (button click or Enter). Default: Input.
-- **Debounce (ms)** (number) - Delay before triggering search after typing stops. Default: 500ms.
-- **Min. characters** (number) - Minimum characters required to trigger search. Default: 3.
-- **Enter action** (select, Bricks 2.4) - Choose **AJAX search** (default) or **Redirect to URL**. Requires a target query.
-- **Trigger Filter Submit interactions** (checkbox, Bricks 2.4) - Run the target query's Filter Submit start/end interactions when Enter triggers an AJAX search. Disabled by default and available when Enter action is AJAX search.
-- **Redirect to** (text, Bricks 2.4) - Destination URL when Enter action is Redirect to URL. Active filters for the same query are appended as URL parameters.
-- **Open in new tab** (checkbox, Bricks 2.4) - Open the Enter-key redirect in a new tab. Available when a redirect URL is set.
-- **Input** - Settings for the search input field.
-  - **Placeholder** (text) - Placeholder text for the search input. Default: Search.
-  - **Placeholder typography** (typography) - Typography for placeholder text.
-  - **Label** (text) - Optional label text above the input field.
-  - **Label typography** (typography) - Typography for the label text.
-- **Icon (Clear)** - Settings for the clear/reset icon.
-  - **Icon** (icon) - Icon to display for clearing the search.
-  - **Icon color** (color) - Color of the clear icon.
-  - **Icon size** (number) - Size of the clear icon.
-- **Active filter** - Settings for active filter display.
-  - **Prefix** (text) - Text to display before filter value.
-  - **Suffix** (text) - Text to display after filter value.
-  - **Title** (text) - Custom title attribute for filter links.
-
-## Search with Enter
-
-Pressing Enter runs the configured action immediately, including when **Apply on** is set to **Submit**. Enter bypasses the typing debounce and minimum character threshold.
-
-For a search field that takes visitors to another results page, select a **Target query**, set **Enter action** to **Redirect to URL**, and enter the destination under **Redirect to**. Configure the destination's filters to recognize the same URL parameter names. Leave **Open in new tab** off to navigate in the current tab. An empty redirect URL falls back to an AJAX search.
-
-For an AJAX search that should close an Offcanvas after submission, enable **Trigger Filter Submit interactions** and use the [Filter Submit interaction triggers](https://academy.bricksbuilder.io/builder/features/interactions/#filter-submit-triggers). Ordinary typing does not trigger these submit interactions. The redirect action does not run them.
-
-## Default selection {#default-selection}
-
-Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Use **Default value** to set initial search text. The field supports dynamic data and treats commas as part of the search text.
-
-The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
-
-> **Developer reference**
->
-> See the [Filter - Search Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-search/) for the schema snapshot and Bricks 2.4 settings reference.
 
 ---
 
@@ -19757,6 +20228,121 @@ Under **Status**, override the pending, loading, success, and error messages. Em
 
 ---
 
+<a id="builder-elements-filter-filter-range"></a>
+
+# Filter range
+
+Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-range/
+
+*Filter query results by numeric ranges using sliders or input fields, with optional default minimum and maximum values.*
+
+Creates a range slider or input interface for filtering content by numeric ranges. Perfect for price filtering, numeric custom fields, or any data that has minimum and maximum values. Supports both slider and input field display modes.
+
+**Tip:** Essential for e-commerce price filtering or any scenario where users need to filter by numeric ranges.
+
+## Settings
+
+- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
+- **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
+- **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (requires button click). Default: Input.
+- **Source** (select) - Data source for filter options. Currently limited to Custom field.
+- **Field type** (select) - Type of field when using custom field source. Options: Post, Term, User.
+- **Provider** (select) - Custom field provider for integration (ACF, Meta Box, etc.).
+- **Meta key** (text) - Custom field key containing numeric values for range filtering.
+- **Disable auto min/max value** (checkbox) - Manually set min/max values instead of auto-detecting from query results.
+- **Mode** (select) - Display mode for the range filter. Options: Slider (visual slider), Input (text inputs).
+- **Step** (number) - Increment step for range values. Default: 1.
+- **Decimal places** (number) - Number of decimal places to display. Default: 0.
+- **Thousand separator** (checkbox) - Add thousand separators to displayed values.
+- **Separator** (text) - Thousand separator character. Default: ,.
+- **Label** - Settings for range value labels.
+  - **Min** (text) - Label for minimum value.
+  - **Max** (text) - Label for maximum value.
+  - **Direction** (direction) - Layout direction for min/max labels (row/column).
+  - **Gap** (number) - Spacing between min/max labels.
+- **Input** - Settings for input field mode.
+  - **Placeholder** (text) - Placeholder text for input fields.
+  - **Typography** (typography) - Typography for input field text.
+- **Slider** - Settings for slider mode.
+  - **Track color** (color) - Color of the slider track.
+  - **Range color** (color) - Color of the selected range on the slider.
+  - **Handle color** (color) - Color of the slider handles.
+  - **Handle size** (number) - Size of the slider handles.
+  - **Track height** (number) - Height of the slider track.
+- **Active filter** - Settings for active filter display.
+  - **Prefix** (text) - Text to display before filter value.
+  - **Suffix** (text) - Text to display after filter value.
+  - **Title** (text) - Custom title attribute for filter links.
+
+## Default selection {#default-selection}
+
+Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Under **Default value**, enter numeric **Minimum** and **Maximum** values. Leave one endpoint empty to use the original range boundary. Defaults are limited to the original available range and support dynamic data.
+
+The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
+
+> **Developer reference**
+>
+> See the [Filter - Range Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-range/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-filter-filter-search"></a>
+
+# Filter search
+
+Source: https://academy.bricksbuilder.io/builder/elements/filter/filter-search/
+
+*Search query results without a page reload, configure initial search text, and choose AJAX or redirect behavior for Enter.*
+
+Provides a live AJAX search input for real-time content filtering. Searches through post content, titles, and custom fields without page refresh. Features debouncing, minimum character requirements, and optional clear functionality.
+
+**Tip:** Perfect for creating instant search experiences. Use the debounce setting to control API call frequency, and minimum characters to improve performance.
+
+## Settings
+
+- **Target query** (query-list) - Select the Posts, Terms, or Users query this filter should target.
+- **URL parameter** (text) - Define a unique, more readable URL parameter name for this filter.
+- **Apply on** (select) - Choose when to apply the filter. Options: Input (immediate), Submit (button click or Enter). Default: Input.
+- **Debounce (ms)** (number) - Delay before triggering search after typing stops. Default: 500ms.
+- **Min. characters** (number) - Minimum characters required to trigger search. Default: 3.
+- **Enter action** (select, Bricks 2.4) - Choose **AJAX search** (default) or **Redirect to URL**. Requires a target query.
+- **Trigger Filter Submit interactions** (checkbox, Bricks 2.4) - Run the target query's Filter Submit start/end interactions when Enter triggers an AJAX search. Disabled by default and available when Enter action is AJAX search.
+- **Redirect to** (text, Bricks 2.4) - Destination URL when Enter action is Redirect to URL. Active filters for the same query are appended as URL parameters.
+- **Open in new tab** (checkbox, Bricks 2.4) - Open the Enter-key redirect in a new tab. Available when a redirect URL is set.
+- **Input** - Settings for the search input field.
+  - **Placeholder** (text) - Placeholder text for the search input. Default: Search.
+  - **Placeholder typography** (typography) - Typography for placeholder text.
+  - **Label** (text) - Optional label text above the input field.
+  - **Label typography** (typography) - Typography for the label text.
+- **Icon (Clear)** - Settings for the clear/reset icon.
+  - **Icon** (icon) - Icon to display for clearing the search.
+  - **Icon color** (color) - Color of the clear icon.
+  - **Icon size** (number) - Size of the clear icon.
+- **Active filter** - Settings for active filter display.
+  - **Prefix** (text) - Text to display before filter value.
+  - **Suffix** (text) - Text to display after filter value.
+  - **Title** (text) - Custom title attribute for filter links.
+
+## Search with Enter
+
+Pressing Enter runs the configured action immediately, including when **Apply on** is set to **Submit**. Enter bypasses the typing debounce and minimum character threshold.
+
+For a search field that takes visitors to another results page, select a **Target query**, set **Enter action** to **Redirect to URL**, and enter the destination under **Redirect to**. Configure the destination's filters to recognize the same URL parameter names. Leave **Open in new tab** off to navigate in the current tab. An empty redirect URL falls back to an AJAX search.
+
+For an AJAX search that should close an Offcanvas after submission, enable **Trigger Filter Submit interactions** and use the [Filter Submit interaction triggers](https://academy.bricksbuilder.io/builder/features/interactions/#filter-submit-triggers). Ordinary typing does not trigger these submit interactions. The redirect action does not run them.
+
+## Default selection {#default-selection}
+
+Starting with **Bricks 2.5**, this filter can apply a selection before the first query runs. Use **Default value** to set initial search text. The field supports dynamic data and treats commas as part of the search text.
+
+The default applies even with **Apply on** set to **Submit**. Filter URL selections take precedence, and **Reset** clears the selection instead of restoring the default. A fresh visit or reload without filter parameters applies it again. See [default filter values](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#default-values) for shared defaults, validation, and URL behavior.
+
+> **Developer reference**
+>
+> See the [Filter - Search Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-search/) for the schema snapshot and Bricks 2.4 settings reference.
+
+---
+
 <a id="builder-elements-filter-filter-select"></a>
 
 # Filter select
@@ -19882,4000 +20468,6 @@ This setting is separate from the exclusion list on the Active Filters element, 
 > **Developer reference**
 >
 > See the [Filter - Submit / Reset Schema](https://academy.bricksbuilder.io/developer/schema/elements/filter-submit/) for the schema snapshot and Bricks 2.4 settings reference.
-
----
-
-<a id="builder-elements-basic-button"></a>
-
-# Button
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/button/
-
-*The Button element creates clickable buttons with customizable styles, sizes, and optional icons.*
-
-The Button element creates clickable buttons with customizable styles, sizes, and optional icons.
-
-## Settings
-
-- **Text** (text) - The button text label. Default: "I am a button".
-
-- **HTML tag** (text) - The HTML tag to use for the button. Default: `span`. Changes to `a` automatically when a link is added.
-
-- **Size** (select) - Predefined button size. Options vary based on theme settings (e.g., `sm`, `md`, `lg`). Default: Default size.
-
-- **Style** (select) - Apply a predefined color style from your theme styles (e.g., `primary`, `secondary`, `success`, `danger`). Default: `primary`.
-
-- **Circle** (checkbox) - Make the button circular (typically used for icon-only buttons).
-
-- **Outline** (checkbox) - Apply an outline style instead of filled background.
-
-### Link
-
-- **Link type** (link) - Configure the button link behavior, URL, and attributes.
-
-### Icon
-
-- **Icon** (icon) - Add an icon to the button from the icon library.
-
-- **Typography** (typography) - Style settings for the icon. Only available when an icon is selected.
-
-- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`.
-
-- **Gap** (number with units) - Space between the icon and text.
-
-- **Space between** (checkbox) - Distribute space between icon and text to push them to opposite ends of the button.
-
-> **Developer reference**
->
-> See the [Button Schema](https://academy.bricksbuilder.io/developer/schema/elements/button/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-basic-heading"></a>
-
-# Heading
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/heading/
-
-*The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.*
-
-The Heading element displays text in heading tags (h1-h6) with optional separator lines and styling options.
-
-## Settings
-
-- **Text** (text) - The heading text content.
-
-- **HTML tag** (select) - The heading level to use. Options: `h1`, `h2`, `h3`, `h4`, `h5`, `h6`, `custom`. Default: `h3`.
-
-- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
-
-- **Type** (select) - Predefined heading type. Options: `hero`, `lead`. Default: None.
-
-- **Style** (select) - Apply a predefined style from your theme styles. Default: None.
-
-- **Link to** (link) - Make the heading clickable by adding a link.
-
-### Separator
-
-- **Separator** (select) - Add decorative lines beside the heading. Options: `right`, `left`, `both`, `none`. Default: None.
-
-- **Width** (number with units) - The width of the separator lines.
-
-- **Height** (number with units) - The height/thickness of the separator lines.
-
-- **Spacing** (number with units) - Gap between the heading text and separator lines. Default: 20.
-
-- **Style** (select) - The border style for separator lines. Options: `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset`.
-
-- **Align** (align-items) - Vertical alignment of the heading and separator lines. Options: `flex-start`, `center`, `flex-end`.
-
-> **Developer reference**
->
-> See the [Heading Schema](https://academy.bricksbuilder.io/developer/schema/elements/heading/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-basic-icon"></a>
-
-# Icon
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/icon/
-
-*The Icon element displays an icon from various icon libraries or custom SVG icons.*
-
-The Icon element displays an icon from various icon libraries or custom SVG icons.
-
-## Settings
-
-- **Icon** (icon) - Select an icon from the available icon libraries (Themify, Font Awesome, Ionicons, etc.). Default: `ti-star` from Themify library.
-
-- **Color** (color) - The icon color. Applies to both icon font and SVG fill.
-
-- **Size** (number with units) - The icon size using font-size property.
-
-- **Link** (link) - Make the icon clickable by adding a link.
-
-### Accordion integration
-
-The following settings are only available when the icon is placed inside an Accordion (Nestable) element title wrapper:
-
-- **Is Accordion (Nestable) Icon** (checkbox) - Enable accordion-specific behavior for the icon.
-
-- **Show** (select) - Control icon visibility based on accordion state. Options: `collapsed`, `expanded`. Default: Always visible. When set to a specific state, duplicate the icon element and set different states to show different icons.
-
-- **Transform (Expanded)** (transform) - CSS transform properties to apply when the accordion item is expanded. By default, icons rotate 90° when expanded.
-
-> **Developer reference**
->
-> See the [Icon Schema](https://academy.bricksbuilder.io/developer/schema/elements/icon/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-basic-text-basic"></a>
-
-# Text basic
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text-basic/
-
-*The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that.*
-
-The Basic Text element displays simple text content with basic formatting options. Use this element for paragraphs, small text blocks, or any content that doesn't require rich text formatting.
-
-## Settings
-
-- **Text** (textarea) - The text content to display. Select text on canvas to access the formatting toolbar for styling options like bold, italic, and links. Line breaks are rendered as `<br>` tags.
-
-- **HTML tag** (select) - The HTML tag to wrap the text content. Options: `div`, `p`, `span`, `figcaption`, `address`, `figure`, `custom`. Default: `div`.
-
-- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom".
-
-- **Link to** (link) - Make the entire text element clickable by adding a link.
-
-- **Words limit** (number) - Limit the number of words displayed. Minimum value: 1.
-
-- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
-
-> **Developer reference**
->
-> See the [Basic Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-basic/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-basic-text-link"></a>
-
-# Text Link
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text-link/
-
-*The Text Link element creates a clickable text link with optional icon and advanced styling options.*
-
-The Text Link element creates a clickable text link with optional icon and advanced styling options.
-
-## Settings
-
-- **Text** (text) - The link text to display. Default: "Text link".
-
-- **Link to** (link) - Configure the link URL, target, and attributes.
-
-### Icon
-
-- **Icon** (icon) - Add an icon to the link.
-
-- **Size** (number with units) - Icon size. Only available when an icon is selected.
-
-- **Width** (number with units) - Icon container width. Only available when an icon is selected.
-
-- **Height** (number with units) - Icon container height. Only available when an icon is selected.
-
-- **Color** (color) - Icon color (applies to icon font color and SVG fill). Only available when an icon is selected.
-
-- **Background color** (color) - Icon background color. Only available when an icon is selected.
-
-- **Border** (border) - Icon border styling. Only available when an icon is selected.
-
-- **Position** (select) - Icon placement relative to text. Options: `left`, `right`. Default: `right`. Only available when an icon is selected.
-
-- **Gap** (number with units) - Space between the icon and text. Only available when an icon is selected.
-
-> **Developer reference**
->
-> See the [Text Link Schema](https://academy.bricksbuilder.io/developer/schema/elements/text-link/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-basic-image"></a>
-
-# Image
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/image/
-
-*The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.*
-
-The Image element displays images with support for responsive sources, captions, lightbox functionality, masks, and various other styling options.
-
-## Settings
-
-### Basic
-
-- **Image** (image) - Select an image from the media library or use dynamic data. Since Bricks 2.5, drop a local image onto the selector or preview to upload and select it. This changes the element's selection without replacing an existing Media Library attachment. See [Media Browser](https://academy.bricksbuilder.io/builder/features/media-browser/#drop-images-directly-onto-a-control).
-
-- **HTML tag** (select) - The HTML tag to wrap the image. Options: `figure`, `picture`, `div`, `custom`. Default: `figure`. When sources are used, Bricks outputs a `<picture>` element around the image sources. If the image has a caption, Bricks keeps the `figure` wrapper and places the `<picture>` element inside it.
-
-- **Custom tag** (text) - Specify a custom HTML tag name without attributes. Only available when HTML tag is set to "custom" and sources are not used.
-
-- **Sources** (repeater) - Configure different images for different breakpoints using the `<picture>` element. Each source has:
-  - **Breakpoint** (select) - Target breakpoint or custom media query
-  - **Media query** (text) - Custom media query string (only when breakpoint is "Custom")
-  - **Image** (image) - Image to display for this breakpoint
-
-  Order matters because the browser uses the first matching `<source>` inside the generated `<picture>` element. Add sources for breakpoints below the base breakpoint first, from smallest to largest. Then add sources for breakpoints above the base breakpoint, from largest to smallest. Add the base breakpoint source last so it can act as the fallback image.
-
-  Bricks generates `max-width` media queries for breakpoints below the base breakpoint and `min-width` media queries for breakpoints above the base breakpoint. For example, if Desktop is the base breakpoint and you add a Desktop XL breakpoint at `1890px`, the Desktop XL source uses `(min-width: 1890px)`. A Tablet portrait source below the base breakpoint uses its `max-width` condition.
-
-  Choose **Custom** when you need to write the media query manually. Bricks uses the custom media query as entered, so keep it in the correct source order.
-
-- **Aspect ratio** (text) - Set the image aspect ratio (e.g., `16/9`, `4/3`, `1/1`).
-
-- **Object fit** (select) - How the image should fit its container. Options: `fill`, `contain`, `cover`, `none`, `scale-down`.
-
-- **Object position** (text) - Position of the image within its container (e.g., `center center`, `top left`).
-
-### Alt & Caption
-
-- **Custom alt text** (text) - Override the default alt text from the media library.
-
-- **Caption type** (select) - Display a caption below the image. Options: `none`, `attachment` (from media library), `custom`. Default: `attachment`.
-
-- **Custom caption** (text) - Custom caption text. Only available when caption type is set to "custom".
-
-### Display Options
-
-- **Loading** (select) - Image loading behavior. Options: `eager`, `lazy`. Default: `lazy`.
-
-- **Show title** (checkbox) - Display the image title attribute from the media library.
-
-- **Stretch** (checkbox) - Make the image width 100% of its container.
-
-- **Image Overlay** (color) - Add a color overlay on top of the image.
-
-### Link To
-
-- **Link** (select) - Make the image clickable. Options: `lightbox`, `attachment` (attachment page), `media` (media file), `url` (custom URL). Default: None.
-
-#### Lightbox Settings
-
-Available when link is set to "lightbox":
-
-- **Image size** (select) - The image size to display in lightbox. Options based on registered image sizes. Default: Full.
-
-- **Width** (number) - Custom lightbox image width in pixels.
-
-- **Height** (number) - Custom lightbox image height in pixels.
-
-- **Animation** (select) - Lightbox animation type. Options: `zoom`, `fade`, `none`. Default: `zoom`.
-
-- **Caption** (checkbox) - Show image caption in lightbox.
-
-- **ID** (text) - Group multiple images with the same lightbox ID to create a gallery.
-
-- **Cropped** (checkbox) - Enable for smoother transitions if the image is cropped.
-
-- **Padding** (dimensions) - Padding around the lightbox image in pixels.
-
-#### Attachment/Media Settings
-
-Available when link is set to "attachment" or "media":
-
-- **Open in new tab** (checkbox) - Open the link in a new browser tab.
-
-#### URL Settings
-
-Available when link is set to "url":
-
-- **URL** (link) - Configure the custom link URL and attributes.
-
-### Icon
-
-Optional icon overlay displayed when the image has a link:
-
-- **Disable icon** (checkbox) - Hide the icon even if configured in theme styles.
-
-- **Icon** (icon) - Select an icon to display on the image.
-
-- **Icon background color** (color) - Background color for the icon.
-
-- **Icon border** (border) - Border styling for the icon.
-
-- **Icon box shadow** (box-shadow) - Box shadow for the icon.
-
-- **Icon typography** (typography) - Typography settings for the icon (size, color).
-
-- **Icon height** (number) - Height of the icon container.
-
-- **Icon width** (number) - Width of the icon container.
-
-- **Icon transition** (text) - CSS transition for the icon.
-
-### Mask
-
-Apply a mask to the image for creative shapes and effects:
-
-- **Mask** (select) - Choose from predefined mask shapes or use a custom mask image. Options include:
-  - **Custom** - Use a custom mask image
-  - **Boom** - Boom shape mask
-  - **Box** - Box shape mask
-  - **Bubbles** - Bubbles pattern mask
-  - **Circle dots** - Circle dots pattern mask
-  - **Circle line** - Circle line pattern mask
-  - **Circle waves** - Circle waves pattern mask
-  - **Circle** - Circle shape mask
-  - **Drop 2** - Drop 2 shape mask
-  - **Drop** - Drop shape mask
-  - **Fire** - Fire shape mask
-  - **Grid circles** - Grid circles pattern mask
-  - **Grid dots** - Grid dots pattern mask
-  - **Grid filled diagonal** - Grid filled diagonal pattern mask
-  - **Grid lines diagonal** - Grid lines diagonal pattern mask
-  - **Grid** - Grid pattern mask
-  - **Heart** - Heart shape mask
-  - **Hexagon dent** - Hexagon dent shape mask
-  - **Hexagon** - Hexagon shape mask
-  - **Hourglass** - Hourglass shape mask
-  - **Masonry** - Masonry pattern mask
-  - **Ninja star** - Ninja star shape mask
-  - **Octagon dent** - Octagon dent shape mask
-  - **Play** - Play shape mask
-  - **Plus** - Plus shape mask
-  - **Round zig zag** - Round zig zag pattern mask
-  - **Splash** - Splash shape mask
-  - **Square rounded** - Square rounded shape mask
-  - **Squares 3x3** - Squares 3x3 pattern mask
-  - **Squares 4x4** - Squares 4x4 pattern mask
-  - **Squares 4 diagonal rounded** - Squares 4 diagonal rounded pattern mask
-  - **Squares 4 diagonal** - Squares 4 diagonal pattern mask
-  - **Squares diagonal** - Squares diagonal pattern mask
-  - **Squares merged** - Squares merged pattern mask
-  - **Tiles 2** - Tiles 2 pattern mask
-  - **Tiles** - Tiles pattern mask
-  - **Waves** - Waves pattern mask
-
-- **Custom mask** (image) - Upload or select a custom mask image. Only available when mask is set to "Custom".
-
-- **Size** (select) - How the mask should fit. Options: `auto`, `cover`, `contain`, `custom`. Default: `contain`.
-
-- **Custom size** (number) - Custom mask size with units. Only available when size is set to "custom".
-
-- **Position** (select) - Position of the mask. Options: `center center`, `center left`, `center right`, `top center`, `top left`, `top right`, `bottom center`, `bottom left`, `bottom right`. Default: `center center`.
-
-- **Repeat** (select) - How the mask should repeat. Options: `no-repeat`, `repeat`, `repeat-x`, `repeat-y`, `round`, `space`. Default: `no-repeat`.
-
-> **Developer reference**
->
-> See the [Image Schema](https://academy.bricksbuilder.io/developer/schema/elements/image/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-basic-text"></a>
-
-# Rich text
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/text/
-
-*The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.*
-
-The Rich Text element provides a full WYSIWYG editor for creating formatted content with headings, paragraphs, lists, and other rich text elements.
-
-## Settings
-
-- **Text** (WYSIWYG editor) - Full rich text editor with support for headings, paragraphs, lists, links, and text formatting.
-
-- **Type** (select) - Predefined text type. Options: `hero`, `lead`. Default: None.
-
-- **Style** (select) - Apply a predefined color style from your theme styles. Default: None.
-
-- **Words limit** (number) - Limit the number of words displayed. Minimum: 1. Handles HTML tags properly when trimming.
-
-- **Read more** (text) - Text to display after the truncated content when using words limit. Only available when words limit is set.
-
-> **Developer reference**
->
-> See the [Rich Text Schema](https://academy.bricksbuilder.io/developer/schema/elements/text/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-basic-video"></a>
-
-# Video
-
-Source: https://academy.bricksbuilder.io/builder/elements/basic/video/
-
-*The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.*
-
-The Video element embeds YouTube, Vimeo, or self-hosted videos with support for custom players, preview images, and overlay icons.
-
-![](https://academy.bricksbuilder.io/assets/bricks-video-element.png)
-
-Source dropdown options:
-
-- YouTube
-- Vimeo
-- Media
-- File URL
-- Dynamic Data
-
-## Settings
-
-### Source
-
-- **Source** (select) - The video source type. Options: `youtube`, `vimeo`, `media` (media library), `file` (file URL), `meta` (dynamic data). Default: `youtube`.
-
-- **Iframe title** (text) - Accessible title for the video iframe. Available for YouTube and Vimeo sources.
-
-### YouTube Settings
-
-Available when source is set to "youtube":
-
-- **YouTube video ID/URL** (text) - Enter the YouTube video ID or full URL. Default: `5DGo0AYOJ7s`.
-
-- **Autoplay** (checkbox) - Automatically play the video on page load. Not supported on mobile devices. Not available when preview image is enabled.
-
-- **Controls** (checkbox) - Show video player controls. Default: enabled.
-
-- **Loop** (checkbox) - Loop the video playback.
-
-- **Mute** (checkbox) - Mute the video audio.
-
-- **Related videos from other channels** (checkbox) - Allow YouTube to show related videos from other channels.
-
-- **Do not track** (checkbox) - Use YouTube's privacy-enhanced mode (youtube-nocookie.com).
-
-### Vimeo Settings
-
-Available when source is set to "vimeo":
-
-- **Vimeo video ID/URL** (text) - Enter the Vimeo video ID or full URL.
-
-- **Vimeo privacy hash** (text) - Required for unlisted Vimeo videos.
-
-- **Autoplay** (checkbox) - Automatically play the video on page load. Not available when preview image is enabled.
-
-- **Loop** (checkbox) - Loop the video playback.
-
-- **Mute** (checkbox) - Mute the video audio.
-
-- **Byline** (checkbox) - Show the video byline. Default: enabled.
-
-- **Title** (checkbox) - Show the video title. Default: enabled.
-
-- **User portrait** (checkbox) - Show the user portrait. Default: enabled.
-
-- **Do not track** (checkbox) - Enable Vimeo's Do Not Track feature.
-
-- **Color** (color) - Custom color for Vimeo player controls.
-
-### Preview Image
-
-Available when source is set to "youtube" or "vimeo":
-
-- **Preview image** (select) - Choose preview image source. Options: `default` (API), `custom`. The video iframe is lazy loaded after clicking the preview image.
-
-- **Custom preview image** (image) - Upload/select custom preview image. Only available when preview image is set to "custom".
-
-- **Image size** (select) - YouTube preview image size. Options: `default` (120x90), `medium` (320x180), `high` (480x360), `standard` (640x480), `maximum` (1280x720). Only available for YouTube with default preview image.
-
-### Media/File Settings
-
-Available when source is set to "media", "file", or "meta":
-
-#### Media Source
-
-- **Media** (video) - Upload or select video file from media library. Only available when source is set to "media".
-
-#### File Source
-
-- **Video file URL** (text) - Enter direct URL to video file. Only available when source is set to "file".
-
-#### Dynamic Data Source
-
-- **Dynamic data** (text) - Select dynamic data for video source. Only available when source is set to "meta".
-
-#### Video Controls
-
-- **Preload** (select) - Video preload behavior. Options: `metadata`, `auto`, `none`.
-
-- **Autoplay** (checkbox) - Automatically play the video on page load.
-
-- **Loop** (checkbox) - Loop the video playback.
-
-- **Mute** (checkbox) - Mute the video audio.
-
-- **Play inline** (checkbox) - Play video inline instead of fullscreen on mobile.
-
-- **Controls** (checkbox) - Show video player controls. Default: enabled.
-
-- **Disable download** (checkbox) - Remove download button from controls. Firefox: Not supported.
-
-- **Disable fullscreen** (checkbox) - Remove fullscreen button from controls. Firefox: Not supported.
-
-- **Disable remote playback** (checkbox) - Remove remote playback button from controls. Firefox: Not supported.
-
-- **Poster** (image) - Set poster image for video SEO. Used as preview image for YouTube/Vimeo sources.
-
-### Overlay / Icon
-
-- **Overlay** (background) - Background styling for the video overlay.
-
-- **Icon** (icon) - Select icon to display on the video overlay.
-
-- **aria-label** (text) - Accessibility label for the icon or overlay.
-
-- **Icon typography** (typography) - Typography settings for the icon (size, color).
-
-- **Icon padding** (spacing) - Padding around the icon.
-
-- **Icon background color** (color) - Background color for the icon.
-
-- **Icon border** (border) - Border styling for the icon.
-
-- **Icon box shadow** (box-shadow) - Box shadow for the icon.
-
-## Known Issues
-
-### Perfmatters Plugin Compatibility
-
-Enabling the "YouTube Preview Thumbnails" setting of the Perfmatters plugin might result in an empty space above the YouTube videos. A possible fix is adding the following CSS:
-
-```css
-.brxe-video .perfmatters-lazy-youtube {
-    margin-top: -56.25%;
-}
-```
-
-> **Developer reference**
->
-> See the [Video Schema](https://academy.bricksbuilder.io/developer/schema/elements/video/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-accordion-nested"></a>
-
-# Accordion (nestable)
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/accordion-nested/
-
-*The Nestable Accordion element allows creating hierarchical collapsible content with drag-and-drop nesting in the builder.*
-
-The Nestable Accordion element allows creating hierarchical collapsible content with drag-and-drop nesting in the builder.
-
-## Settings
-
-- **Children** (nestable) - Drag and drop elements to create accordion items. Each item can contain nested content. Set "ID" on items to open via anchor link (no spaces, no pound sign).
-
-- **Expand item indexes** (text) - Comma-separated indexes of items to expand on page load (starting at 0).
-
-- **Independent toggle** (checkbox) - Allow multiple items to be open simultaneously. Enable to open & close an item without toggling other items.
-
-- **Transition (ms)** (number) - Animation duration for expanding/collapsing in milliseconds. Default: 200.
-
-- **FAQ schema** (checkbox) - Generate FAQPage structured data (JSON-LD) for search engines.
-
-### Title
-
-- **Min. height** (number with units) - Minimum height for title areas. Default: 50px.
-
-- **Margin** (spacing) - Margin around title wrappers.
-
-- **Padding** (spacing) - Padding inside title wrappers.
-
-- **Background color** (color) - Background color for title wrappers.
-
-- **Border** (border) - Border styling for title wrappers.
-
-- **Typography** (typography) - Typography settings for title text and headings.
-
-#### Active Title
-
-- **Background color** (color) - Background color for active/expanded title wrappers.
-
-- **Border** (border) - Border styling for active/expanded title wrappers.
-
-- **Typography** (typography) - Typography settings for active/expanded title text and headings.
-
-### Content
-
-- **Margin** (spacing) - Margin around content wrappers.
-
-- **Padding** (spacing) - Padding inside content wrappers. Default: 15px top/bottom, 0px left/right.
-
-- **Background color** (color) - Background color for content wrappers.
-
-- **Border** (border) - Border styling for content wrappers.
-
-- **Typography** (typography) - Typography settings for content text.
-
-> **Developer reference**
->
-> See the [Accordion (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/accordion-nested/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-accordion"></a>
-
-# Accordion
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/accordion/
-
-*The Accordion element creates collapsible content sections with titles and expandable content.*
-
-The Accordion element creates collapsible content sections with titles and expandable content.
-
-## Settings
-
-- **Accordion** (repeater) - Add accordion items. Each item has:
-  - **Title** (text) - The clickable title of the accordion item.
-  - **ID** (text) - Anchor ID for linking to the item (no spaces, no pound sign).
-  - **Subtitle** (text) - Optional subtitle below the title.
-  - **Content** (rich text) - The expandable content of the item.
-
-- **Expand item indexes** (text) - Comma-separated indexes of items to expand on page load (starting at 0).
-
-- **Independent toggle** (checkbox) - Allow multiple items to be open simultaneously. Enable to open & close an item without toggling other items.
-
-- **Transition (ms)** (number) - Animation duration for expanding/collapsing in milliseconds. Default: 200.
-
-- **FAQ schema** (checkbox) - Generate FAQPage structured data (JSON-LD) for search engines.
-
-### Title
-
-- **HTML tag** (select) - HTML tag for titles. Options: `div`, `h1`-`h6`. Default: `h3`.
-
-- **Icon** (icon) - Icon for collapsed state. Default: right arrow (ion-ios-arrow-forward).
-
-- **Icon typography** (typography) - Font settings for the collapsed icon.
-
-- **Icon expanded** (icon) - Icon for expanded state. Default: down arrow (ion-ios-arrow-down).
-
-- **Icon expanded typography** (typography) - Font settings for the expanded icon.
-
-- **Icon position** (select) - Position of the icon relative to text. Default: Right.
-
-- **Icon rotate in °** (number) - Rotation angle for the icon in degrees. Icon rotation for expanded accordion.
-
-- **Margin** (spacing) - Margin around title wrappers.
-
-- **Padding** (spacing) - Padding inside title wrappers.
-
-- **Title typography** (typography) - Typography settings for title text.
-
-- **Subtitle typography** (typography) - Typography settings for subtitle text.
-
-- **Background color** (color) - Background color for title wrappers.
-
-- **Border** (border) - Border styling for title wrappers.
-
-- **Box shadow** (box-shadow) - Box shadow for title wrappers.
-
-- **Active typography** (typography) - Typography settings for active/expanded title text.
-
-- **Active background** (color) - Background color for active/expanded title wrappers.
-
-- **Active border** (border) - Border styling for active/expanded title wrappers.
-
-### Content
-
-- **Margin** (spacing) - Margin around content wrappers.
-
-- **Padding** (spacing) - Padding inside content wrappers.
-
-- **Content typography** (typography) - Typography settings for content text.
-
-- **Background color** (color) - Background color for content wrappers.
-
-- **Border** (border) - Border styling for content wrappers.
-
-> **Developer reference**
->
-> See the [Accordion Schema](https://academy.bricksbuilder.io/developer/schema/elements/accordion/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-animated-typing"></a>
-
-# Animated typing
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/animated-typing/
-
-*The Animated Typing element creates a typewriter effect that cycles through a list of strings with customizable timing and behavior.*
-
-The Animated Typing element creates a typewriter effect that cycles through a list of strings with customizable timing and behavior.
-
-## Settings
-
-- **Tag** (select) - The HTML tag to use for the element. Options: `div`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`. Default: `div`.
-
-- **Prefix** (text) - Text displayed before the animated strings. Default: "We ".
-
-- **Suffix** (text) - Text displayed after the animated strings. Default: " for you!".
-
-- **Strings** (repeater) - List of strings to cycle through. Each item has a **Text** field. Default: "design", "code", "launch".
-
-### Settings
-
-- **Type speed in ms** (number) - Speed of typing each character. Default: 55.
-
-- **Back speed in ms** (number) - Speed of deleting each character. Default: 30.
-
-- **Start delay in ms** (number) - Delay before starting the animation. Default: 500.
-
-- **Back delay in ms** (number) - Delay before starting to delete. Default: 500.
-
-- **Cursor character** (text) - Character used as the cursor. Default: "|".
-
-- **Loop** (checkbox) - Repeat the animation indefinitely. Default: checked.
-
-- **Shuffle** (checkbox) - Randomize the order of strings each cycle.
-
-> **Developer reference**
->
-> See the [Anim. Typing Schema](https://academy.bricksbuilder.io/developer/schema/elements/animated-typing/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-alert"></a>
-
-# Alert
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/alert/
-
-*The Alert element displays informational messages with different types and optional dismiss functionality.*
-
-The Alert element displays informational messages with different types and optional dismiss functionality.
-
-## Settings
-
-- **Content** (rich text) - The alert message content. Supports dynamic data and rich text.
-
-- **Type** (select) - The alert style type. Options: `info`, `success`, `warning`, `danger`, `muted`. Default: `info`.
-
-- **Dismissable** (checkbox) - Adds a close button to allow users to dismiss the alert.
-
-> **Developer reference**
->
-> See the [Alert Schema](https://academy.bricksbuilder.io/developer/schema/elements/alert/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-back-to-top"></a>
-
-# Back to Top
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/back-to-top/
-
-*The Back to Top element renders a button (default tag: button) that scrolls the visitor back to the top of the page. It is nestable: you typically place an Icon.*
-
-The **Back to Top** element renders a button (default tag: `button`) that scrolls the visitor back to the top of the page. It is **nestable**: you typically place an **Icon** and/or **Text** element inside it (the defaults use an up-arrow icon and the label “Back to Top”).
-
-## Settings
-
-- **HTML tag** (text) — Root element tag. Default: `button`.
-
-- **aria-label** (text) — Accessible name when the control has no visible descriptive text.
-
-### Position
-
-- **Position** (select) — CSS `position` (placeholder suggests `fixed`).
-- **Top**, **Right**, **Bottom**, **Left** (number with units) — Position offsets.
-
-### Misc
-
-Bricks surfaces **z-index**, **gap** (space between nested children), and **CSS transition** on this element (moved from the default tabs).
-
-- **Visible after** (number) — Show the button only after the user has scrolled this many pixels. If empty and **Visible on scroll up** is off, the button stays visible.
-- **Visible on scroll up** (checkbox) — Show the button when the user scrolls upward.
-- **Smooth scroll** (checkbox) — Smooth scroll to the top when activated.
-- **Move focus to top** (checkbox) — Move keyboard focus to the top of the page after activation (accessibility).
-
-> **Developer reference**
->
-> See the [Back to Top Schema](https://academy.bricksbuilder.io/developer/schema/elements/back-to-top/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-breadcrumbs"></a>
-
-# Breadcrumbs
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/breadcrumbs/
-
-*Breadcrumbs are an essential part of website navigation, providing users with a clear path to navigate through the site hierarchy. They improve the overall user.*
-
-Breadcrumbs are an essential part of website navigation, providing users with a clear path to navigate through the site hierarchy. They improve the overall user experience by helping users know their location within the site and easily navigate back to previous pages.
-
-The Breadcrumbs element generates different breadcrumb items depending on the type of page being viewed.
-
-It supports various page types, including single posts or pages (`is_singular()`), the homepage (`is_home()`), categories (`is_category()`), taxonomies (`is_tax()`), post type archives (`is_post_type_archive()`), tags (`is_tag()`), date archives (`is_date()`), author pages (`is_author()`), search results (`is_search()`), and error pages (`is_404()`).
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-element.png)
-
-## Settings
-
-- **Gap** (number with units) - Gap between breadcrumb items. Controls `gap` property.
-
-### Structure
-
-This section allows you to customize the structure of breadcrumb items. Currently it supports single pages and the date archive.
-
-#### Date archive structure
-
-![](https://academy.bricksbuilder.io/assets/date-archive-context.png)
-
-#### Single page structure
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-structure-section.png)
-
-By default, Bricks displays breadcrumb items as follows:
-
-For posts:  
-`Home` > `Parent categories (if any)` > `Category (if any)` > `Post parents (if any)` > `Current post`
-
-For other post types:  
-`Home` > `Post archives` > `Post parents (if any)` > `Current post`  
-  
-You can customize the breadcrumb structure for different post types. You can also group multiple post types together if you want them to share the same structure. Any post type not specifically defined in your custom structures will automatically use the default structure.
-
-**Example 1:**  
-For the Tanks post type singular page, I want to display the post type archive and the custom taxonomy as breadcrumb items.
-
-![](https://academy.bricksbuilder.io/assets/structure-example-1.png)
-
-![](https://academy.bricksbuilder.io/assets/result-example-1.png)
-
-**Example 2:**  
-For the products singular page, I want to display custom taxonomy as breadcrumb items.
-
-![](https://academy.bricksbuilder.io/assets/structure-example-2.png)
-
-![](https://academy.bricksbuilder.io/assets/result-example-2.png)
-
-- **Post types** (repeater) - Define custom breadcrumb structures for specific post types.
-  - **Post types** (select, multiple) - Select post types to apply this structure to. Options: registered post types. Default: Posts.
-  - **Hide current post** (checkbox) - Hide the current post from breadcrumbs.
-  - **Show parent posts** (checkbox) - Show parent posts in hierarchy.
-  - **Show post type archive** (checkbox) - Show post type archive link.
-  - **Show taxonomy** (checkbox) - Show taxonomy in breadcrumbs.
-  - **Taxonomy slug** (text) - Taxonomy slug to display. Required when Show taxonomy is enabled. Default: "category".
-  - **Taxonomy info** (info) - Only the first assigned term will be displayed. Only shown when Show taxonomy is enabled.
-  - **Show parent terms** (checkbox) - Show parent terms in hierarchy. Only works if the first assigned term is a child term.
-
-- **Date** (separator) - Date-related breadcrumb settings.
-
-- **Add context** (checkbox) - Add context to dates on archive templates.
-
-### Home
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-home-section.png)
-
-In this section, you can customize the root item (home) of the breadcrumb trail. Adjust the URL, change the label text, select an icon, and determine the icon's position.
-
-- **URL** (text) - Custom URL for home link. Default: home URL.
-
-- **Text** (text) - Label for home link. Default: "Home".
-
-- **Icon** (icon) - Icon for home link.
-
-- **Icon: Gap** (number with units) - Gap between home icon and label. Controls `gap` property for `.item:has(> svg), .item:has(> i)` selector. Only available when Icon is set.
-
-- **Icon: Position** (select) - Position of home icon. Options: Before, After. Default: Before. Only available when Icon is set.
-
-- **Hide label** (checkbox) - Hide home label when icon is present. Only available when Icon is set.
-
-### Separator
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-separator-section.png)
-
-Here, you can modify the appearance and behavior of the separators between breadcrumb links, adjusting both display mode and styling.
-
-- **Separator** (select) - Separator type. Options: Text, Icon, None. Default: Text.
-
-- **Separator** (text) - Separator text. Default: "/". Only available when Separator is Text or empty.
-
-- **Icon** (icon) - Separator icon. Only available when Separator is Icon.
-
-- **Color** (color) - Separator color. Controls `color` property for `.separator` selector.
-
-- **Size** (number with units) - Separator size. Controls `font-size` property for `.separator` selector.
-
-### Item
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-item-section.png)
-
-This section allows you to style each breadcrumb link.
-
-- **Padding** (spacing) - Padding for breadcrumb items. Controls `padding` property for `.item` selector.
-
-- **Background color** (color) - Background color for breadcrumb items. Controls `background-color` property for `.item` selector.
-
-- **Border** (border) - Border settings for breadcrumb items. Controls `border` property for `.item` selector.
-
-- **Typography** (typography) - Typography for breadcrumb items. Controls `font` property for `.item` selector.
-
-### Current
-
-![](https://academy.bricksbuilder.io/assets/breadcrumbs-current-section.png)
-
-Use these settings to style the last item in the breadcrumb trail, which represents the current page or post.
-
-- **Padding** (spacing) - Padding for current page item. Controls `padding` property for `.item[aria-current="page"]` selector.
-
-- **Background color** (color) - Background color for current page item. Controls `background-color` property for `.item[aria-current="page"]` selector.
-
-- **Border** (border) - Border settings for current page item. Controls `border` property for `.item[aria-current="page"]` selector.
-
-- **Typography** (typography) - Typography for current page item. Controls `font` property for `.item[aria-current="page"]` selector.
-
-> **Developer reference**
->
-> See the [Breadcrumbs Schema](https://academy.bricksbuilder.io/developer/schema/elements/breadcrumbs/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-code"></a>
-
-# Code
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/code/
-
-*The Code element allows you to add and execute PHP, HTML, CSS, or JavaScript code with syntax highlighting and optional code execution.*
-
-The Code element allows you to add and execute PHP, HTML, CSS, or JavaScript code with syntax highlighting and optional code execution.
-
-## Settings
-
-### Code Execution
-
-Available only for users with code execution permissions:
-
-- **Execute code** (checkbox) - Run the code on your site instead of displaying it. Only add code you consider safe.
-
-- **Parse dynamic data** (checkbox) - Parse dynamic data tags within the code. Only available when execute code is enabled.
-
-- **Suppress PHP errors** (checkbox) - Hide caught PHP error diagnostics for this element. An authorized user can add `brx_code_errors=1` to the page URL to override suppression. This parameter does not grant permission to view diagnostics. Only available when execute code is enabled.
-
-- **Render without wrapper** (checkbox) - Render on the frontend without the div wrapper. Style tab settings won't apply when this is enabled. Only available when execute code is enabled.
-
-### Code Editors
-
-Use these editors to enter the code to display or execute:
-
-- **PHP & HTML** (code editor) - PHP and HTML code editor with syntax highlighting. Supports dynamic data and variables. Default example includes HTML heading and PHP date output.
-
-- **CSS** (code editor) - CSS code editor with syntax highlighting. CSS is automatically wrapped in style tags. Supports dynamic data and variables.
-
-- **JavaScript** (code editor) - JavaScript code editor with syntax highlighting. JavaScript is automatically wrapped in script tags. Supports dynamic data.
-
-### Syntax Highlighting
-
-Available when code execution is disabled:
-
-- **Theme** (select) - Code syntax highlighting theme. Options: `github` (light), `tomorrow` (light), `tomorrow-night` (dark), `tranquil-heart` (dark). Default: None. Can also be set globally via theme styles.
-
-## Inspect PHP execution errors {#php-errors}
-
-Since Bricks 2.5, a caught PHP exception, parse error, or PHP `Error` can appear as a red diagnostic on the affected Code element. The notice contains the error type and message.
-
-To inspect it, open the Builder or view the frontend while logged in with the Bricks **Execute code** capability and code execution enabled. Anonymous visitors and users without that permission do not receive these diagnostic details. This also applies to frontend AJAX and REST renders.
-
-If **Suppress PHP errors** is enabled, turn it off while diagnosing the element, or add `brx_code_errors=1` to the page URL. The URL parameter only overrides suppression after the permission check; it does not expose errors to an unauthorized visitor.
-
-Fix the PHP, sign the changed code, and render the element again. A successful evaluation clears the previous diagnostic. When execution fails, Bricks discards partial output from that evaluation rather than displaying it alongside the error. PHP warnings, notices, and deprecations are not converted into these caught-error diagnostics.
-
-For errors in a PHP Query Editor rather than a Code element, see [Query editor (PHP)](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#query-editor).
-
-## Component properties {#component-properties}
-
-Since Bricks 2.5, a Code element inside a component can display that instance's property values in its HTML output. Enable **Execute code** and **Parse dynamic data**, then use the copied property tag in the **PHP & HTML** editor:
-
-```html
-<p>Book {prop.title} today.</p>
-```
-
-Property tags are resolved in the rendered HTML after PHP execution. They are not substituted into PHP source, the CSS or JavaScript editors, script/style blocks, or executable HTML attributes. When code execution is disabled, the element displays the tag as part of the code snippet.
-
-For PHP logic, call `bricks_get_component_property()` with the reference key. It returns the typed value, or a `WP_Error` when the property cannot be resolved. Check the result and escape it for the output context:
-
-```php
-<?php
-$title = bricks_get_component_property( 'title' );
-
-if ( ! is_wp_error( $title ) && is_scalar( $title ) ) {
-    echo '<p>' . esc_html( (string) $title ) . '</p>';
-}
-?>
-```
-
-The PHP accessor requires **Execute code** and the usual code permissions and signature. It does not require **Parse dynamic data**. Both approaches need an active component instance. See [Properties as Dynamic Data](https://academy.bricksbuilder.io/builder/features/components/#property-dynamic-data) for reference keys and supported property fields.
-
-> **Developer reference**
->
-> See the [Code Schema](https://academy.bricksbuilder.io/developer/schema/elements/code/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-countdown"></a>
-
-# Countdown
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/countdown/
-
-*The Countdown element displays a countdown timer to a specified date with customizable fields and actions.*
-
-The Countdown element displays a countdown timer to a specified date with customizable fields and actions.
-
-## Settings
-
-- **Date** (datepicker) - The target date and time for the countdown.
-
-- **Time zone** (select) - The time zone for the countdown calculation. Options include various UTC offsets. Default: UTC+00:00.
-
-- **Date Reached** (select) - Action when the countdown reaches zero. Options: `countdown` (show countdown), `hide` (hide element), `text` (show custom text). Default: `countdown`.
-
-- **Date Reached: Custom text** (text) - Custom text to display when the date is reached. Only shown when "Date Reached" is set to "text".
-
-### Fields
-
-- **Fields** (repeater) - Configure the countdown display fields. Each field has:
-  - **Prefix** (text) - Text before the field value.
-  - **Format** (text) - Format string using %D (days), %H (hours), %M (minutes), %S (seconds). Lowercase removes leading zeros. Default: "%D days", "%H hours", "%M minutes", "%S seconds".
-  - **Suffix** (text) - Text after the field value.
-
-- **Direction** (direction) - Flex direction for the fields container.
-
-- **Align main axis** (justify-content) - Justify content alignment for fields.
-
-- **Align cross axis** (align-items) - Align items for fields.
-
-### Field
-
-- **Direction** (direction) - Flex direction for individual fields.
-
-- **Margin** (spacing) - Margin around individual fields. Default: 0 5px 0 0.
-
-## Dynamic target dates
-
-The Date control accepts a date returned by dynamic data. Bricks supports common date strings such as `YYYY-MM-DD HH:MM`, `YYYY-MM-DD`, and ISO 8601, plus Unix timestamps in seconds or milliseconds.
-
-The dynamic tag must resolve to a plain date or timestamp. Place the Countdown inside a query loop or template to let each post or product resolve its own target date.
-
-For a WooCommerce sale countdown, use the sale end date as the target. The Countdown tracks one date, so use element conditions when it should appear only after a sale starts or while a product is on sale. Bricks does not provide dedicated WooCommerce sale start and end date tags. Store the target in a custom field or provide it through a custom dynamic tag or helper that returns one of the supported formats.
-
-> **Developer reference**
->
-> See the [Countdown Schema](https://academy.bricksbuilder.io/developer/schema/elements/countdown/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-counter"></a>
-
-# Counter
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/counter/
-
-*The Counter element animates a number from a starting value to an ending value with customizable prefix, suffix, and formatting.*
-
-The Counter element animates a number from a starting value to an ending value with customizable prefix, suffix, and formatting.
-
-## Settings
-
-- **Count from** (text) - The starting number for the animation. Default: 0.
-
-- **Count to** (text) - The ending number for the animation. Default: 1000.
-
-- **Animation in ms** (number) - Duration of the counting animation in milliseconds. Default: 1000.
-
-- **Typography** (typography) - Font settings for the counter number.
-
-### Prefix
-
-- **Prefix** (text) - Text displayed before the counter number.
-
-- **Typography** (typography) - Font settings for the prefix text.
-
-### Suffix
-
-- **Suffix** (text) - Text displayed after the counter number.
-
-- **Typography** (typography) - Font settings for the suffix text.
-
-### Separator
-
-- **Thousand separator** (checkbox) - Add thousand separators to the number.
-
-- **Separator** (text) - Character used as the thousand separator. Default: ",". Only shown when "Thousand separator" is enabled.
-
-> **Developer reference**
->
-> See the [Counter Schema](https://academy.bricksbuilder.io/developer/schema/elements/counter/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-dropdown"></a>
-
-# Dropdown
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/dropdown/
-
-*The Dropdown element is a nestable menu item: a toggle (link/text + optional icon button) with a dropdown panel (default inner structure is a Div with tag ul.*
-
-The **Dropdown** element is a **nestable** menu item: a toggle (link/text + optional icon button) with a **dropdown panel** (default inner structure is a **Div** with tag `ul` and class `brx-dropdown-content` containing links). Use it inside [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/) or similar structures.
-
-Default HTML tag for the root is **`li`**. The script `bricksSubmenuPosition` handles positioning.
-
-## Top-level
-
-- **HTML tag** (text) — Root tag; validated in the builder. Placeholder: `li`.
-
-- **Text** (text) — Label for the trigger. Default: “Dropdown”.
-
-- **Link to** (link) — Optional link around the text (lightbox fields excluded).
-
-- **Attribute: aria-label** (text) — Applied to the **toggle button** when an icon is present. Placeholder: “Toggle dropdown”.
-
-## Icon
-
-- **Icon** (icon) — If set, shown in the toggle **button** next to the text.
-
-- **Icon padding** (spacing) — On `.brx-submenu-toggle button`.
-
-- **Gap** (number with units) — Flex gap on `.brx-submenu-toggle`.
-
-- **Icon position** (select) — Uses flex direction (`row-reverse` when set to place icon on the **left**).
-
-- **Icon size** (number with units) — `font-size` on the button.
-
-- **Icon color** (color).
-
-- **Icon transform**, **Icon transform (Open)** (transform) — Default vs `aria-expanded="true"`.
-
-- **Icon transition** (text) — CSS `transition` on the button.
-
-## Caret
-
-Optional triangle on the dropdown root (adds class `caret` when **Size** is set):
-
-- **Size** (number with units) — `border-width` on `> .brx-dropdown-content::before`.
-
-- **Color** (color) — `border-bottom-color` (when size ≠ 0).
-
-- **Transform** (transform).
-
-- **Position** (dimensions).
-
-## Content
-
-- **Position: Static** (checkbox) — Keeps the panel in document flow (e.g. inside [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/)). Static dropdowns **always toggle on click**, not hover.
-
-- **Toggle on** (select) — `click`, `hover`, or `click or hover`. Hidden when **Static** is enabled (click only).
-
-- **Min. width** (number with units) — On `.brx-dropdown-content`.
-
-- **Transition** (text), **Transform**, **Transform (Open)** — Panel motion (`&.open > .brx-dropdown-content` for open state).
-
-- **Background** (background), **Border**, **Box shadow**, **Typography** — Panel chrome on `.brx-dropdown-content`.
-
-### Item
-
-Row styling for direct links and submenu toggles inside the panel:
-
-- **Justify content** (justify-content).
-
-- **Padding** (spacing).
-
-- **Background** (color), **Border** (border), **Typography**, **Transition** (text).
-
-### Active
-
-States matching `aria-current="page"` / `.aria-current`:
-
-- **Background**, **Border**, **Typography**.
-
-## Mega menu
-
-- **Enable** (checkbox) — Full-width style mega panel (`brx-has-megamenu`); “covers entire available width” by default.
-
-- **Width** (since Bricks 2.5) — Set the mega panel width directly, such as `900px`, `80%`, a CSS variable, or a `clamp()` value. Leave empty to use the full horizontal reference width. Percentages are measured against that reference.
-
-- **Alignment** (since Bricks 2.5) — Position a custom-width panel at the left, center, or right of the horizontal reference area. Default: Left.
-
-- **CSS selector (Horizontal)** (text) — Optional: choose the horizontal reference element. Leave empty to use the page body.
-
-- **CSS selector (Vertical)** (text) — Optional: vertical alignment reference.
-
-Width and alignment support responsive breakpoint values. See [Set a custom mega menu width](https://academy.bricksbuilder.io/builder/features/menu-builder/#mega-menu-width) for examples.
-
-## Multilevel
-
-- **Enable** (checkbox) — Shows one submenu level at a time; toggles on click; inner dropdowns inherit multilevel behavior.
-
-- **Back: Text** (text) — Back control label (default “Back”).
-
-- **Back: Typography**, **Back: Background** — `.brx-multilevel-back` styling.
-
-> **Developer reference**
->
-> See the [Dropdown Schema](https://academy.bricksbuilder.io/developer/schema/elements/dropdown/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-facebook-page"></a>
-
-# Facebook page
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/facebook-page/
-
-*The Facebook Page element embeds a Facebook page plugin with customizable display options.*
-
-The Facebook Page element embeds a Facebook page plugin with customizable display options.
-
-## Settings
-
-- **Facebook page URL** (text) - The URL of the Facebook page to embed. Default: "https://facebook.com/facebook".
-
-- **Height (px)** (number) - Height of the embedded page in pixels. Minimum: 70, Maximum: 500. Default: 500.
-
-- **Width (px)** (number) - Width of the embedded page in pixels. Minimum: 180, Maximum: 500. Default: 340.
-
-- **Tabs** (select) - Tabs to display on the page plugin. Options: `timeline`, `events`, `messages`. Multiple selection allowed.
-
-- **Hide cover** (checkbox) - Hide the page cover photo.
-
-- **Show friends' photos** (checkbox) - Display profile photos of the page's friends.
-
-- **Hide CTA button** (checkbox) - Hide the call-to-action button.
-
-- **Small header** (checkbox) - Use a smaller header size.
-
-> **Developer reference**
->
-> See the [Facebook Page Schema](https://academy.bricksbuilder.io/developer/schema/elements/facebook-page/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-html"></a>
-
-# HTML
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/html/
-
-*The HTML element outputs raw HTML from a single code field. In the theme it is marked deprecated (deprecated flag): prefer the Code element, blocks, or native.*
-
-The **HTML** element outputs **raw HTML** from a single code field. In the theme it is marked **deprecated** (`deprecated` flag): prefer the [Code](https://academy.bricksbuilder.io/builder/elements/general/code/) element, blocks, or native elements for new layouts so you keep validation, security, and editor consistency.
-
-It exists for **backward compatibility** and for the **Gutenberg** block mapping (`core/html`) when converting content.
-
-## Settings
-
-- **Raw HTML** (code) — HTML source, editor mode `text/html`. Default includes a sample heading and paragraph.
-
-If the field is empty, the element shows a “No HTML markup defined” placeholder on the front end.
-
-> **Developer reference**
->
-> See the [HTML Schema](https://academy.bricksbuilder.io/developer/schema/elements/html/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-icon-box"></a>
-
-# Icon box
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/icon-box/
-
-*The Icon Box element combines an icon with content in a flexible layout.*
-
-The Icon Box element combines an icon with content in a flexible layout.
-
-## Settings
-
-- **Direction** (direction) - Layout direction of the icon and content.
-
-- **Spacing** (number with units) - Gap between the icon and content.
-
-### Icon
-
-- **Icon** (icon) - The icon to display. Default: WordPress icon from Themify library.
-
-- **Align** (align-items) - Vertical alignment of the icon.
-
-- **Link** (link) - Make the icon clickable with a link.
-
-- **Margin** (spacing) - Margin around the icon.
-
-- **Padding** (spacing) - Padding inside the icon container.
-
-- **Size** (number with units) - Font size of the icon.
-
-- **Height** (number with units) - Height of the icon container.
-
-- **Width** (number with units) - Minimum width of the icon container.
-
-- **Color** (color) - Color of the icon.
-
-- **Background color** (color) - Background color of the icon container.
-
-- **Border** (border) - Border styling for the icon container.
-
-- **Box shadow** (box-shadow) - Shadow effect for the icon container.
-
-### Content
-
-- **Content** (rich text) - The text content to display alongside the icon. Supports rich text and dynamic data.
-
-- **Align** (align-items) - Vertical alignment of the content.
-
-- **Margin** (spacing) - Margin around the content.
-
-- **Padding** (spacing) - Padding inside the content container.
-
-- **Heading typography** (typography) - Font settings for heading elements (h1-h6) in the content.
-
-- **Body typography** (typography) - Font settings for the content text.
-
-- **Background** (color) - Background color of the content container.
-
-- **Border** (border) - Border styling for the content container.
-
-- **Box shadow** (box-shadow) - Shadow effect for the content container.
-
-> **Developer reference**
->
-> See the [Icon Box Schema](https://academy.bricksbuilder.io/developer/schema/elements/icon-box/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-form"></a>
-
-# Form
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/form/
-
-*Build forms, validate submissions, and run email, integration, authentication, post, and custom actions with the Form element.*
-
-The Form element lets you build custom forms with the following form field types:
-
-- Email
-- Text
-- Textarea
-- Rich text
-- Telephone
-- Number
-- URL
-- Image (Media library)
-- Gallery (Media library)
-- Checkbox
-- Select
-- Radio
-- Files
-- Datepicker
-- Password
-- Remember me
-- HTML
-- Hidden
-
-You can define **actions** triggered by form submissions like sending an email notification, redirecting to a certain page, communicating to SendGrid or Mailchimp servers, or user login/registration. If this is not enough, you can also develop your own actions.
-
-The form element also integrates with [Google reCaptcha V3](#spam), [hCaptcha](https://www.hcaptcha.com/), and [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) to protect your sites from fraudulent activities, spam, and abuse. Supports dynamic data, and [form validation](#form-validation) through a new action hook.
-
-https://youtu.be/UoNv7OECMvw
-
-## How the Form element is structured {#structure}
-
-A new Form element starts with three fields: **Name** (Text), **Email** (required), and **Message** (Textarea, required), plus a **Send** button. Labels are hidden by default and only the placeholders show. Enable **Show labels** under **Fields** to display them.
-
-The settings are split into control groups:
-
-- **Fields**: The form fields and their validation settings. Each field shows its unique six-character **ID** at the end of its settings.
-- **Submit button**: Text, style, and icon of the submit button.
-- **Actions**: What happens after a valid submission, the **Success message**, and optional action conditions.
-- **Notices**: When and how success and error messages close.
-- One group for each selected action, for example **Email**, **Confirmation email**, or **Save submission**.
-- **Spam protection**: reCAPTCHA, hCaptcha, Turnstile, and honeypot information.
-
-An action's control group only appears once the action is selected under **Actions**. A new form has **Email** selected, so the **Email** and **Confirmation email** groups are visible right away.
-
-> **Note**
->
-> Form submissions only run on the frontend. Submitting a form inside the builder does nothing, so test your form on the live page.
-
-## Select fields {#select-fields}
-
-The **Select** field is a dropdown for choosing one option. It has no built-in multiple-selection setting. Use a **Checkbox** field when visitors need to choose several options without custom code.
-
-Starting with Bricks 2.5-beta, a Select field rejects submissions containing more than one value. Custom code or plugins that turn a Select field into a multi-select must explicitly allow multiple values for the intended form and field through the `bricks/form/select/allow_multiple` PHP filter. Adding a `multiple` attribute or a `name[]` suffix alone is insufficient.
-
-Bricks checks this before custom form validation and form actions. Normal single selections continue to work.
-
-## Auto-focus field (since 2.5) {#auto-focus-field}
-
-Use **Auto-focus field** to focus a field when the frontend page loads, so visitors can start typing without clicking it first.
-
-1. Select the Form element.
-2. Open **Content > Fields** and add the fields you need.
-3. In **Auto-focus field**, select the field to focus.
-4. Save the page and reload it on the frontend to check the focus.
-
-Leave the setting at **None** to keep the form from requesting initial focus. The dropdown includes **Email**, **Text**, **Textarea**, **Telephone**, **Number**, **URL**, **Select**, and **Password** fields. Honeypots and other field types are excluded.
-
-<div className="screenshot screenshot--control-panel">
-
-![Form Fields settings with Auto-focus field set to Username or email.](https://academy.bricksbuilder.io/assets/form-auto-focus-field.webp)
-
-</div>
-
-Bricks adds the native HTML `autofocus` attribute to the selected field on the frontend. It suppresses the attribute in Builder renders so the form does not take focus from the canvas or settings panel. If you delete the selected field or change it to an unsupported type or a honeypot, it no longer receives autofocus.
-
-For a [login form](#login-registration), select the username or email field. When that field has focus, pressing Enter can submit the form through the browser's normal form behavior. Test this on the frontend with your browser's saved credentials; autofill and Enter behavior can vary between browsers and field types. Autofocus does not change the form's action mapping or validation.
-
-> **Note**
->
-> Use autofocus on only one field per page, including pages with multiple forms or repeated form instances. It can scroll the page to the field and open an on-screen keyboard on touch devices. For screen reader users, it can move focus past introductory content. See the [HTML autofocus reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus) before enabling it on a page where the form is not the main task.
-
-## Field descriptions {#field-descriptions}
-
-Since Bricks 2.5, you can add a **Description** to each form field. Use it for instructions that visitors need while filling out the form, such as an accepted file format or an explanation of how you will use their email address.
-
-### Add a description
-
-1. Select the Form element and open **Content > Fields**.
-2. Expand the field you want to describe.
-3. Enter your instructions in **Description**.
-4. Save the page and check the description on the frontend.
-
-For example, add "Include your country code, such as +44." to a Telephone field. The instructions appear below the input and remain visible while the visitor types.
-
-<div className="screenshot screenshot--control-panel">
-
-![Telephone field settings with the label Telephone number and the description Include your country code, such as +44.](https://academy.bricksbuilder.io/assets/form-field-description.webp)
-
-</div>
-
-Descriptions appear after the field control. For Checkbox and Radio fields, one description appears below the whole list of options. The setting is available for all interactive field types, including Rich text, Datepicker, Files, Image, and Gallery. Hidden fields, HTML fields, and honeypots do not support descriptions.
-
-### Style descriptions
-
-Under **Content > Fields**, below the field list, find the **Description** styling section. These settings apply to all field descriptions in that Form element.
-
-Descriptions take up the full width of their field. Bricks does not add description-specific font sizes, colors, or spacing by default, so configure these to suit your form.
-
-### Dynamic data and HTML
-
-The **Description** field supports [dynamic data](https://academy.bricksbuilder.io/builder/dynamic-content/dynamic-data/) and HTML, such as links or emphasis. Bricks resolves dynamic data when rendering the field and sanitizes the HTML using WordPress's allowed post-content markup.
-
-If the description is empty, or has no text after dynamic data is resolved and HTML is sanitized, Bricks outputs no description or accessibility association.
-
-### Accessibility
-
-Bricks automatically connects each field to its description using `aria-describedby`, making the instructions available to assistive technology. You do not need to create an ID or add the attribute manually.
-
-For Checkbox and Radio fields, each option is connected to the shared description. Image and Gallery descriptions are connected to the media picker button. Datepicker display inputs and Rich text editors retain the association when initialized on the frontend.
-
-Keep a clear field label as well. The label names the field; the description provides extra instructions. Descriptions do not replace [validation messages](#form-validation) or enforce requirements such as file types or a password length.
-
-## Actions {#actions}
-
-Form actions run after the form has been submitted successfully.
-
-You may set one or multiple actions for your form. Actions run in the sequence they have been selected, except for the "Redirect" action, which always runs at the very end.
-
-For each selected action, a separate control group appears.
-
-The **Success message** setting in the **Actions** group sets the text visitors see after a successful submission. Bricks shows it below the submit button and resets the form fields.
-
-![Bricks Form element - email action settings](https://academy.bricksbuilder.io/assets/form-mail-action.jpg)
-
-<figcaption>
-
-Form element: email action settings
-
-</figcaption>
-
-### Conditional actions (@since 2.4) {#conditional-actions}
-
-Use **Action conditions** to run a selected action only when submitted form data matches your rules. An action without an action rule always runs after a successful submission.
-
-To add a rule:
-
-1. Select every action the form may run under **Actions after successful form submit**.
-2. Under **Action conditions**, click **Add action rule**.
-3. Choose the **Action** to control. The list only includes actions selected for the current form.
-4. Under **Run action if**, choose a form **Field** and a **Compare** operator.
-5. Enter a **Value** when the selected operator requires one.
-6. Add more conditions if needed, then set **Relation** to **And** or **Or**.
-
-<div className="screenshot screenshot--control-panel">
-
-![](https://academy.bricksbuilder.io/assets/form-action-conditions.webp)
-
-</div>
-
-The available comparison operators are:
-
-| Operator             | The condition matches when                    |
-| -------------------- | --------------------------------------------- |
-| **is**               | A submitted value exactly matches **Value**.  |
-| **is not**           | No submitted value exactly matches **Value**. |
-| **contains**         | A submitted value contains **Value**.         |
-| **does not contain** | No submitted value contains **Value**.        |
-| **is empty**         | The field has no submitted value.             |
-| **is not empty**     | The field has a submitted value.              |
-
-For fields that can submit multiple values, such as checkboxes, Bricks checks each submitted value. Use **is empty** or **is not empty** when the presence of a selection matters more than its exact value.
-
-#### Example: Subscribe only after consent
-
-A contact form can always send an enquiry email while subscribing only people who select a marketing consent checkbox:
-
-1. Add a checkbox field for marketing consent. Do not make it required if visitors must be able to submit the enquiry without subscribing.
-2. Select both **Email** and **Mailchimp** under **Actions after successful form submit**.
-3. Add an action rule and select **Mailchimp** as the action.
-4. Under **Run action if**, select the consent checkbox and set **Compare** to **is not empty**.
-
-The **Email** action has no rule, so it runs for every successful submission. **Mailchimp** runs only when the checkbox has a submitted value.
-
-> **Note**
->
-> Within one action rule, **And** requires every condition to match, while **Or** requires at least one condition to match. If you add multiple action rules for the same action, every rule must pass.
-
-HTML fields are not available as condition fields because they do not submit values. File-field conditions include newly uploaded files and verified files retained by an **Update post** form. An incomplete rule, such as a missing field or required comparison value, does not run the action.
-
-### Email {#email}
-
-The email form action sends one email on form submission. By default, it is configured to send the email to the site administrator email containing all the form fields content.
-
-You may customize the form email action with the following settings:
-
-- **Subject**: The email subject
-- **Send to email address**: Fill in the email recipients. You may choose to send the email to the website administrator or to a custom email address (it accepts multiple email addresses, separated by a comma)
-- **BCC email address**: Additional recipients who receive a blind copy.
-- **From email address**: The email address that shows as the sender
-- **From name**: The name that shows as the sender. It is only used when **From email address** is set.
-- **Reply to email address**: In case the recipient replies to the email, this email will be used instead of the "From email address". If empty, Bricks uses the first email address from the submitted form.
-- **Email content**: In case you want to personalize the email content message. Leave this field empty to send all submitted fields, followed by the URL of the page the form was sent from.
-- **Error message**: The message that will be presented to the site's user if the email fails for some reason.
-- **HTML email**: Enabled by default. Disable it to send a plain text email.
-
-### Confirmation email {#confirmation-email}
-
-Let the person who submitted a form know that you have received their email by automatically sending out a custom confirmation email whenever the form is submitted.
-
-The **Confirmation email** group belongs to the **Email** action, so it is only available while **Email** is selected. The confirmation email is only sent when its **Email content** is filled in. By default it goes to the email address entered in the form.
-
-We highly recommend properly setting up SMTP to ensure the best possible email delivery from your website. There are plenty of free WordPress plugins available that let you configure this within a few minutes. A search for "WordPress SMTP" should bring up countless articles & plugins for it.
-
-If the "From name" & "From email address" you have set under the "Confirmation Email" settings inside the Form element aren't used, you have to check if any plugin and/or custom code is overwriting/forcing another name & email address.
-
-### Form dynamic fields {#dynamic-fields}
-
-![](https://academy.bricksbuilder.io/assets/form-fields-ids.jpg)
-
-<figcaption>
-
-Field ID
-
-</figcaption>
-
-In certain scenarios, it could be useful to get some of the submitted form fields' content to populate the email action settings.
-
-To use the submitted data in your form settings, you have copy & paste the unique field ID (which you'll find at the end of every form field) and wrap it in two curly brackets like this: `{{form_field_id}}`
-
-Use those dynamic fields in the "Subject", "Email address", "Email content", "From name", and "From email" settings.
-
-Regular Bricks dynamic data works in these settings as well. For example, a subject like `Enquiry: {post_title}` in a single post template includes the title of the post the form was submitted on.
-
-Use the `{{referrer_url}}` in the above fields to insert the URL of the page where the form was submitted.
-
-To render all submitted fields in the "Email content" use the `{{all_fields}}` placeholder.
-
-### User Login, Registration, Lost Password, and Reset Password {#login-registration}
-
-These four actions allow you to build custom authentication forms without coding.
-
-When selecting one of these actions, you have to map the form fields appropriately:
-
-- **User login**: Map the form fields to "Login", "Password", and optionally the new "Remember me" checkbox.
-- **User registration**: Map the form fields to "Email", "Password", "Username", and optionally "First/Last name". If you want to customize the default WordPress emails sent to the admin or new user upon registration, use the following hooks:
-  - [`wp_new_user_notification_email`](https://developer.wordpress.org/reference/hooks/wp_new_user_notification_email/): Modify the email sent to the user.
-  - [`wp_new_user_notification_email_admin`](https://developer.wordpress.org/reference/hooks/wp_new_user_notification_email_admin/): Modify the email sent to the site admin.
-- **Lost password**: Map the form field to "Email" or "Username" to send reset instructions. If you want to customize the email content for password reset instructions, use the [`retrieve_password_message`](https://developer.wordpress.org/reference/hooks/retrieve_password_message/) filter.
-- **Reset password**: Map the form field "password".
-
-> **Note**
->
-> When using **Lost password** or **Reset password** actions, you **do not need to configure an Email Action**. WordPress automatically handles sending the necessary emails using its default methods.
-
-For detailed instructions on configuring custom authentication pages using the Form element, please visit the [Authentication Pages](https://academy.bricksbuilder.io/builder/features/custom-authentication-pages/) article.
-
-#### Confirm a password
-
-Since Bricks 2.4, a Password field can check that its value matches another Password field in the same form. Use this for registration or password reset forms:
-
-1. Add two **Password** fields, labeled **Password** and **Confirm password**.
-2. Copy the field ID shown at the end of the main Password field's settings.
-3. Open the Confirm password field and enable **Mark as confirmation password**.
-4. Paste the main field's ID into **Main password field ID**, without curly brackets or a `form-field-` prefix.
-5. Set **Password mismatch error message** if you want to replace the default "Passwords do not match" message.
-6. Map the authentication action's Password setting to the main field.
-
-Bricks checks the values when the form is submitted. A mismatch prevents the form actions from running. Leaving **Main password field ID** empty skips the comparison, so always link the confirmation field to the correct field ID.
-
-Matching and required-field validation are separate. Two empty optional fields pass the comparison. Enable **Required** on both fields when visitors must enter a password.
-
-### Redirect {#redirect}
-
-This form action redirects the user from the form page to a different page on your site. You may set the redirection to the admin area or to a custom URL and set the redirection to happen only after a specific period of time.
-
-The Redirect form action is only triggered after all the other actions run successfully.
-
-Since 1.10, Custom redirect URL field is supporting [Form dynamic field](#dynamic-fields) tag.
-
-### Unlock password protection {#unlock-password-protection}
-
-This form action is used to grant access to content protected by Bricks' password protection feature. You can map the relevant form field to “Password”, but if no field is mapped, the first password field in the form will be used by default.
-
-For more detailed instructions on setting up password protection with forms, please refer to the [Password Protection article](https://academy.bricksbuilder.io/builder/features/password-protection/).
-
-### Webhook (@since 2.0) {#webhook}
-
-The **Webhook** form action, available since version 2.0, sends submitted form data to one or more external URLs.
-
-Typical use cases include:
-
-- Sending leads to CRMs like **Zoho**, **Hubspot**, or **Salesforce**
-- Triggering **Zapier** or **Make** scenarios
-- Storing form data in **Google Sheets** or external databases
-- Notifying internal tools via a **custom API or Slack bot**
-
-A webhook is simply an HTTP request sent when the form is submitted. You can control what data is sent, how it’s formatted, and whether errors should stop the form.
-
-#### Setting: Endpoints
-
-You can set up multiple webhook endpoints. Each has these options:
-
-- **Name**: Label for this webhook (for your reference only)
-- **Endpoint URL**: The URL to send form data to
-- **Data format**: Choose how the data is sent:
-  `JSON` or `Form data` (x-www-form-urlencoded)
-- **Data**: Optional payload template using dynamic field tags
-  Leave empty to send all form fields. Example:
-
-```php
-{ "name": "{{43f295}}", "email": "{{a5c626}}" }
-```
-
-**Headers**: Optional custom headers in JSON format. Example:
-
-```php
-{ "Authorization": "Bearer token" }
-```
-
-#### Setting: Max payload size (KB)
-
-Set the max size of the request payload.
-Default: `1024` (1 MB)
-
-#### Setting: Rate limiting
-
-- **Rate limiting**
-  Enable to limit requests per hour
-- **Max requests per hour**
-  Set the limit (default: `60`)
-
-#### Setting: Error handling
-
-- **Continue on error**
-  If enabled, form submission succeeds even if the webhook fails
-- **Error message**
-  Message shown if the webhook fails and "Continue on error" is off
-
-**Example: Zapier**
-
-To trigger a Zap from a form submission, follow these steps:
-
-1. In [Zapier](https://zapier.com/), create a new Zap
-2. Choose **Webhooks by Zapier** as the trigger
-3. Select **Catch Hook**
-4. Copy the webhook URL Zapier gives you
-
-![](https://academy.bricksbuilder.io/assets/zapier-webhook-url.png)
-
-1. In Bricks, edit your form and add a **Webhook** action
-2. Paste the Zapier URL into the **Endpoint URL** field
-
-![](https://academy.bricksbuilder.io/assets/bricks-webhook-zapier-url.png)
-
-1. Set the **Data format** to `JSON` (recommended)
-2. Optionally define the payload or leave it empty to send all fields
-3. Save and test your form
-
-For full setup instructions, see [Zapier’s webhook guide](https://help.zapier.com/hc/en-us/articles/8496288690317-Trigger-Zaps-from-webhooks).
-
-### Create & update posts (@since 2.1)
-
-It is also possible to create powerful frontend forms with Bricks using the "Create post" and "Update post" actions.
-
-More information and examples can be found at [/builder/features/create-update-posts-on-the-frontend/](https://academy.bricksbuilder.io/builder/features/create-update-posts-on-the-frontend/)
-
-### Custom {#custom-action}
-
-The custom action will allow you to hook into the action `bricks/form/custom_action` and run your custom code.
-
-Please ensure you have included the **Custom** in the "Actions after successful form submit" field on your form element when using this hook.
-
-![](https://academy.bricksbuilder.io/assets/custom-action-form-element.png)
-
-The action callback will receive the `$form` object which exposes the following methods to get the form settings, the form fields, and the form uploaded files (if needed):
-
-**Settings**: `**$form->get_settings()**`
-
-This method exposes an associative array with the form settings (fields and actions settings) similar to this:
-
-```php
-Array
-(
-    [fields] => Array
-        (
-            [0] => Array
-                (
-                    [type] => text
-                    [label] => Name
-                    [placeholder] => Your Name
-                    [id] => 15bc57
-                )
-
-            [1] => Array
-                (
-                    [type] => email
-                    [label] => Email
-                    [placeholder] => Your Email
-                    [required] => 1
-                    [id] => 3db633
-                )
-
-            [2] => Array
-                (
-                    [type] => textarea
-                    [label] => Message
-                    [placeholder] => Your Message
-                    [required] => 1
-                    [id] => f65f2c
-                )
-            ...
-
-        )
-
-    [submitButtonStyle] => primary
-    [actions] => Array
-        (
-            [0] => email
-            ...
-        )
-
-    [successMessage] => Message successfully sent. We will get back to you as soon as possible.
-    [emailSubject] => Contact form request
-    [emailTo] => admin_email
-    [fromName] => bricks
-    [emailErrorMessage] => Submission failed. Please reload the page and try to submit the form again.
-    [htmlEmail] => 1
-    [mailchimpPendingMessage] => Please check your email to confirm your subscription.
-    [mailchimpErrorMessage] => Sorry, but we could not subscribe you.
-    [sendgridErrorMessage] => Sorry, but we could not subscribe you.
-    ...
-)
-
-```
-
-**Fields values**: `**$form->get_fields()**`
-
-This method exposes an associative array with the submitted values for each form field, together with the post Id and the form Id:
-
-```php
-Array
-(
-    [form-field-15bc57] => John Doe
-    [form-field-3db633] => john.doe@example.com
-    [form-field-f65f2c] => Thank you for using Bricks!
-    ...
-    [postId] => 167
-    [formId] => yrnkmt
-    ...
-    [referrer] => https://example.com/contact
-)
-```
-
-**Submitted files**: `**$form->get_uploaded_files()**`
-
-This method exposes an associative array with the properties of the submitted files, grouped by the form field Id:
-
-> **Note**
->
-> ['file'] => Physical saved location
-> ['url'] => Might not be accessible if not save to media or save to custom directory.
-
-```php
-Array
-(
-    [form-field-sajbjc] => Array
-        (
-            [0] => Array
-                (
-                    [file] => /.../public/wp-content/uploads/2022/03/my-uploaded-file.png
-                    [url] => https://example.com/wp-content/uploads/2022/03/my-uploaded-file.png
-                    [type] => image/png
-                )
-
-            [1] => Array
-                (
-                    [file] => /.../public/wp-content/uploads/2022/03/my-other-file.png
-                    [url] => https://example.com/wp-content/uploads/2022/03/my-other-file.png
-                    [type] => image/png
-                )
-            ...
-
-        )
-
-)
-```
-
-**Example #1** Basic setup
-
-```php
-<?php
-function my_form_custom_action( $form ) {
-  // $fields = $form->get_fields();
-  // $formId = $fields['formId'];
-  // $postId = $fields['postId'];
-  // $settings = $form->get_settings();
-  // $files = $form->get_uploaded_files();
-
-  // Perform some logic here...
-
-  // Set result in case it fails
-  $form->set_result([
-    'action' => 'my_custom_action',
-    'type'    => 'success', // or 'error' or 'info'
-    'message' => esc_html__('Oh my custom action failed', 'bricks'),
-  ]);
-}
-add_action( 'bricks/form/custom_action', 'my_form_custom_action', 10, 1 );
-```
-
-**Example #2** Trigger a second email after the form is submitted.
-
-With the current Bricks version, you can only set one email notification. With this code snippet, you may trigger a second one.
-
-```php
-<?php
-function my_form_custom_action_sending_email( $form ) {
-  $fields = $form->get_fields();
-  // $formId = $fields['formId'];
-  // $postId = $fields['postId'];
-  $settings = $form->get_settings();
-  // $files = $form->get_uploaded_files();
-
-  $to = 'recipient@example.com'; // Replace this
-  $from = 'sender@example.com'; // Replace this
-  $subject = 'Your Subject'; // Replace this
-
-  if ( ! empty( $settings['emailContent'] ) ) {
-    $message = $form->render_data( $settings['emailContent'] );
-    $message = isset( $settings['htmlEmail'] ) ? nl2br( $message ) : $message;
-  } else {
-    $email = new Bricks\Integrations\Form\Actions\Email('email');
-    $message = $email->get_default_message( $settings, $fields );
-  }
-
-  $headers[] = 'From: Your Name <'.$from.'>';
-  $headers[] = 'Reply-to: '. $from;
-  if ( isset( $settings['htmlEmail'] ) ) {
-    $headers[] = 'Content-Type: text/html; charset=UTF-8' . "\r\n";
-  }
-
-  $result = wp_mail( $to, $subject, $message, $headers );
-
-  // $form->set_result([
-  //  'action' => 'my_custom_action',
-  //  'type'    => 'success', // or 'error' or 'info'
-  //  'message' => esc_html__('Oh my custom action failed', 'bricks'),
-  // ]);
-}
-add_action( 'bricks/form/custom_action', 'my_form_custom_action_sending_email', 10, 1 );
-```
-
-<span id="custom-redirect-to-hidden-field"></span>
-
-**Example #3** Custom redirect to a hidden field URL
-
-In certain cases, you would like to redirect user to a page based on certain URL parameter values. In such scenario, you are not able to use `{url_parameter:key}` on the Custom redirect URL field. This is because the form was submitted in AJAX and the current page URL param will not be sent along the AJAX call.
-
-**Method 1**
-Since 1.10, Ridirect action is supporting dynamic form field. You can choose Redirect action and configure like this.
-
-![](https://academy.bricksbuilder.io/assets/form-redirect-support-dynamic-field-tag.png)
-
-**Method 2**
-You can use Custom action with some PHP code for more complicated logic. You can first place the url parameter into a hidden field.
-
-![](https://academy.bricksbuilder.io/assets/store-url-param-into-hidden-field.png)
-
-<figcaption>
-
-Store url parameter into hidden key, and choose Custom action
-
-</figcaption>
-
-Then choose Custom action, and follow below code as an example
-
-```php
-<?php
-add_action( 'bricks/form/custom_action', 'redirect_to_my_key', 10, 1 );
-
-function redirect_to_my_key( $form ) {
-  $form_fields   = $form->get_fields();
-  $form_id       = $form_fields['formId'];
-
-  // Check if the form id is the one you want
-  if( $form_id !== 'cyrozb' ) return;
-
-  // oeckxw is the hidden field Id where I placed the {url_parameter:my_key}
-  $my_key = isset( $form_fields['form-field-oecdxz'] ) ? $form_fields['form-field-oecdxz'] : '';
-
-  if( $my_key ) {
-    // Now you get the hidden field value and redirect to the page you want, for example:
-    $redirect_to = get_site_url() . '/?key=' . $my_key;
-
-    // If the hidden field value is a URL, just redirect to it instead of following my code
-    // $redirect_to = $my_key;
-
-    $form->set_result(
-      [
-        'action'          => 'my_custom_redirect', // This is the action name, you can set it to anything you want
-        'type'            => 'redirect', // Must be set to 'redirect'
-        'redirectTo'      => $redirect_to,
-        'redirectTimeout' => 0 // Need to delay ? Set a timeout in milliseconds
-      ]
-    );
-  }
-}
-```
-
-### Custom form actions {#custom-form-actions}
-
-Since Bricks 1.12.2, you can extend the functionality of Bricks forms by adding multiple **custom form actions**. This allows seamless integration with external services like CRMs, email marketing providers, notification systems, or any custom workflows you require.
-
-To create custom actions, you use three key filters:
-
-- **[`bricks/elements/{element_name}/controls`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-elements-element_name-controls/)**: Add new actions and their settings to the form builder.
-- **[`bricks/elements/{element_name}/control_groups`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-elements-element_name-control_groups/)**: Group settings for better organization in the builder.
-- **[`bricks/form/action/{form_action}`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-form-action-form_action/)**: Handle the logic for the custom action when the form is submitted.
-
-These filters give you complete control over how custom actions are configured and executed.
-
-#### Example: Creating a custom Slack notification action
-
-**1 - Add the action to form actions setting:**
-
-```php
-add_filter(
-    'bricks/elements/form/controls',
-    function( $controls ) {
-        $controls['actions']['options']['slack-notification'] = esc_html__( 'Send to Slack', 'bricks' );
-
-        $controls['slackFields'] = [
-            'group'       => 'slack',
-            'label'       => esc_html__( 'Fields to include', 'bricks' ),
-            'type'        => 'select',
-            'multiple'    => true,
-            'options'     => [], // Auto-populated with form fields with 'map_fields' => true
-            'map_fields'  => true,
-            'description' => esc_html__( 'Select which form fields to include in the Slack notification', 'bricks' ),
-        ];
-
-        return $controls;
-    }
-);
-```
-
-**2 - Add a new control group:**
-
-```php
-add_filter(
-    'bricks/elements/form/control_groups',
-    function( $control_groups ) {
-        $control_groups['slack'] = [
-            'title' => esc_html__( 'Slack notification', 'bricks' ),
-            'required' => [ 'actions', '=', 'slack-notification' ],
-        ];
-
-        return $control_groups;
-    }
-);
-```
-
-1.
-
-**3 - Handle the action logic on form submission:**
-
-```php
-add_action(
-    'bricks/form/action/slack-notification',
-    function ( $form ) {
-        $settings = $form->get_settings();
-        $fields   = $form->get_fields();
-
-        // Custom Slack notification implementation
-    }
-);
-```
-
-## Form validation {#form-validation}
-
-Bricks 1.7.1 provides a new filter named `bricks/form/validate` that allows you to validate every form submission and return error messages if your custom validation fails. The first `$errors` param is an array with each item being an error message. And the second `$form` param is the instance of the form that has been submitted.
-
-The following code example validates the submitted email address for the form field ID `7e30aa`.
-
-If no user account with this email address exists on this site, the validation fails, an error message is displayed, and no email will be sent.
-
-```php
-add_filter( 'bricks/form/validate', function( $errors, $form ) {
-  $form_settings = $form->get_settings();
-  $form_fields   = $form->get_fields();
-  $form_id       = $form_fields['formId'];
-
-  // Skip validation: Form ID is not 'kfbqso'
-  if ( $form_id !== 'kfbqso' ) {
-    // Early return the $errors array if it's not target form
-    return $errors;
-  }
-
-  // Get submitted field value of form field ID '7e30aa'
-  $email_address = $form->get_field_value( '7e30aa' );
-
-  // Error: Email from registered user (show error message, and don't send email)
-  if ( ! email_exists( $email_address ) ) {
-    // Add error message to the $errors message array
-    $errors[] = esc_html__( 'This email address is not in our system, sorry.', 'bricks' );
-  }
-
-  // Make sure to always return the $errors array
-  return $errors;
-}, 10, 2 );.
-```
-
-## Immediate input validation {#input-validation}
-
-![](https://academy.bricksbuilder.io/assets/form-error-message-582x1024.png)
-
-<figcaption>
-
-Form field: Error message
-
-</figcaption>
-
-Bricks can show an error message directly below a field while the visitor types and when the field loses focus.
-
-To utilize this feature:
-
-1. Add an "Error Message" to a specific form field.
-2. On input and when the field loses focus, the form will evaluate the user input to determine if the "Error Message" should be displayed based on the following criteria:
-
-- **Required:** Checks if mandatory fields have data.
-- **Min/Max number:** Ensures entered numbers fall within a defined range.
-- **Email:** Confirms the correctness of the email format.
-- **URL:** Validates the structure of inputted URLs.
-
-Fields without an "Error Message" do not show this inline message. The browser's own validation message appears on submit instead, unless **Don't use browser validation** is enabled under **Fields**.
-
-### Disabling immediate input validation
-
-Sometimes, we don’t want error messages to appear immediately. Instead, we may want to display them only on specific events. This is now possible (@since 1.12) with the new **"Disable Form Validation"** control.
-
-You can choose to disable validation on input, on blur, or both. However, the form will still be validated upon submission.
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2024-12-17-at-11.38.32@2x.png)
-
-## Pattern attribute validation {#pattern-validation}
-
-With the new `pattern` attribute (`@since 2.0.2`), you can now validate form input natively before submission. Combined with the `title` attribute (also `@since 2.0.2`), you can display custom error messages directly from the browser. Make sure the "Don't use browser validation" toggle it not enabled.
-
-The `pattern` attribute works with the following field types: `text`, `tel`, `email`, `url`, and `password`.
-
-**Example:**
-To require a simple phone number in the `###-###-###` format, you can use the pattern `^\d{3}-\d{3}-\d{3}$`.
-Additionally, you can use the `title` attribute to guide users or show a helpful message if the input doesn’t match the pattern:
-
-![](https://academy.bricksbuilder.io/assets/CleanShot-2025-07-30-at-15.38.08@2x.png)
-
-## Spam protection (Google reCaptcha V3) {#spam}
-
-The Bricks form element supports the latest [Google reCaptcha V3](https://developers.google.com/recaptcha/docs/v3) mechanism. To enable it, first, [create](https://g.co/recaptcha/v3) a site key and a site secret key and then add both in your admin area under "Bricks > Settings > API keys".
-
-After adding the keys, enable the reCaptcha setting when editing the Form element in the builder under the "Spam Protection" control group.
-
-The reCAPTCHA, hCaptcha, and Turnstile settings only appear once their keys are saved. Until then, the **Spam protection** group shows a note that links to **Bricks > Settings > API keys**. A [honeypot field](#honeypot) needs no keys.
-
-If you still get a lot of spam, you might need to tweak the score threshold level. The threshold is configured to 0.5 by default. Google reCaptcha V3 API returns a value between 0.0 and 1.0, where 0.0 is very likely a bot, and 1.0 is very likely a human interaction. To increase the Bricks threshold, please use the following PHP snippet:
-
-```php
-add_filter( 'bricks/form/recaptcha_score_threshold', function( $score ) {
-    // Bricks default is 0.5
-    $score = 0.8;
-    return $score;
-}, 10, 1 );
-```
-
-Setting the threshold to 0.8 means Bricks will only accept form submissions with higher scores (more likely to be human interactions).
-
-## Spam protection (hCaptcha) {#hcaptcha}
-
-Bricks integrates with hCaptcha. To utilize it, add your hCaptcha Sitekey and hCaptcha Secret Key under "Bricks > Settings > API keys".
-
-After adding the keys, enable the hCaptcha setting when editing the Form element in the builder under the "Spam Protection" control group. You'll find options to select either "Invisible" or "Visible" hCaptcha. For the "Visible" hCaptcha:
-
-- **Theme:** Choose between a `dark` or `light` theme.
-- **Size:** Pick from `compact` or `normal`.
-
-For detailed setup instructions, refer to the [hCaptcha documentation](https://docs.hcaptcha.com/switch/#get-your-hcaptcha-sitekey-and-secret-key).
-
-### Automated form testing
-
-For automated tests on a staging or test site, use [hCaptcha's test keys](https://docs.hcaptcha.com/#integration-testing-test-keys). Test keys do not provide anti-bot protection and must not be used on a production form.
-
-Keep production monitoring separate from the public form, for example by testing the same setup on staging or using a dedicated protected monitoring form.
-
-## Spam Protection (Cloudflare Turnstile) {#turnstile}
-
-Beginning with version 1.9.2, Bricks has introduced support for Cloudflare Turnstile. To leverage its capabilities, first, add your Cloudflare Turnstile site key & secret key under "Bricks > Settings > API keys".
-
-After registering the necessary details, go to the Form element in the builder and look for the “Spam Protection” control group. Here, you can toggle the Cloudflare Turnstile setting on or off.
-
-Once enabled, you will have the ability to customize the following:
-
-- **Theme:** Select between a "dark", "light", or the default "auto" theme.
-- **Size:** Opt for either "compact" or "normal".
-
-For more details about getting your site key and secret key, refer to the [Cloudflare Turnstile documentation](https://developers.cloudflare.com/turnstile/get-started/).
-
-## Honeypot {#honeypot}
-
-![](https://academy.bricksbuilder.io/assets/bricks-1.12.2-form-field-honeypot.png)
-
-Another spam protection layer, available since Bricks 1.12.2 is the ability to turn any form field (except "Files", "Remember me", "HTML" and "Hidden") into a honeypot field. This won't affect or interrupt actual website visitors, but it'll prevent bot form submissions if they fill out any of your honeypot fields.
-
-## Date and time picker fields {#datepicker}
-
-Use a **Datepicker** field to let visitors select a date, a date with a time, or a time on its own. Bricks 2.5 adds **Disable calendar** for time-only selection and **24-hour time** to control the hour display in the picker.
-
-Select the Form element, open a field under **Fields**, and set **Type** to **Datepicker**.
-
-| Selection | Field settings |
-| --- | --- |
-| Date only | Leave **Enable time** off. |
-| Date and time | Turn **Enable time** on and leave **Disable calendar** off. |
-| Time only (Bricks 2.5) | Turn both **Enable time** and **Disable calendar** on. |
-
-Existing datepicker fields keep their date selection behavior unless you enable **Disable calendar**.
-
-### Time-only selection (@since 2.5) {#timepicker}
-
-To collect an appointment time separately from its date:
-
-1. Add a **Datepicker** field and give it a label such as `Appointment time`.
-2. Turn on **Enable time**.
-3. Turn on **Disable calendar**. This setting appears after you enable time.
-4. Set **24-hour time** to **Enabled** if you want hours from `00` to `23` without an AM/PM selector.
-5. Optionally enter **Min. time** and **Max. time**, such as `09:00` and `17:00`, to limit the times visitors can select in the picker.
-
-<div className="screenshot screenshot--control-panel">
-
-![Datepicker settings with Enable time and Disable calendar on, 24-hour time enabled, and time limits of 09:00 and 17:00.](https://academy.bricksbuilder.io/assets/form-timepicker-settings.webp)
-
-</div>
-
-<figcaption>
-
-Time-only field settings with 24-hour selection and time limits of 09:00 to 17:00.
-
-</figcaption>
-
-<div className="screenshot screenshot--control-panel">
-
-![Frontend appointment field showing 14:30 with a time picker open and no calendar.](https://academy.bricksbuilder.io/assets/form-timepicker-frontend.webp)
-
-</div>
-
-On the frontend, this field opens a time picker without a calendar. To collect the appointment date, add a second **Datepicker** field and leave **Enable time** off. Each field has its own value and field ID.
-
-### 24-hour time (@since 2.5) {#24-hour-time}
-
-The **24-hour time** setting appears when **Enable time** is on. It applies to both date-and-time and time-only pickers.
-
-| Setting | Picker behavior |
-| --- | --- |
-| **Default** | Uses the WordPress time format under **Settings > General** to choose the hour display. |
-| **Enabled** | Uses 24-hour selection without an AM/PM selector. |
-| **Disabled** | Uses 12-hour selection with an AM/PM selector. |
-
-This setting changes the controls inside the picker, not the format of the value shown in the form field or submitted with the form. A time-only field uses `H:i` (24-hour hours and minutes), so selecting `2:30 PM` still fills and submits `14:30`. A date-and-time field uses the WordPress date format followed by `H:i`.
-
-These are the built-in formats. Custom code using the [datepicker options filter](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-element-form-datepicker_options/) can override them.
-
-### Saving time values to post meta
-
-When mapping a time-only field through **Create post** or **Update post**, set **Sanitization method** to **Text (sanitize_text_field)** to preserve a value such as `14:30`. Integer or float sanitization will not preserve the full time string.
-
-With **Update post**, time-only fields bypass the date conversion used for datepicker fields that include a calendar. Those calendar fields still use the existing `Ymd` conversion when saving mapped post meta. For example, a date-only selection of October 15, 2026 is saved as `20261015`.
-
-See [Create & Update Posts on the Frontend](https://academy.bricksbuilder.io/builder/features/create-update-posts-on-the-frontend/#date-and-time-meta) for a mapping example and custom-field integration details.
-
-### Customize the picker options {#datepicker-options}
-
-Bricks uses the [Flatpickr](https://flatpickr.js.org/) JavaScript library for date and time selection. Extend or customize the picker using its [available options](https://flatpickr.js.org/options/).
-
-To change the library initialization options, use the `bricks/element/form/datepicker_options` filter, like so:
-
-```php
-add_filter( 'bricks/element/form/datepicker_options', function( $options, $element ) {
-    $options['locale'] = [
-        'firstDayOfWeek' => 1 // Set Monday as the first week day
-    ];
-
-    return $options;
-}, 10, 2 );
-```
-
-The filter callback function accepts two arguments:
-
-- $options - an array of [Flatpickr options](https://flatpickr.js.org/options/)
-- $element - the Bricks element object
-
-### Localize the date picker strings {#datepicker-l10n}
-
-Flatpickr supports [l10n](https://flatpickr.js.org/localization/) for a variety of languages. You would need to load the language package by placing the following instructions into the Bricks Settings > Custom Code > Body (footer) scripts:
-
-```php
-<script src="https://npmcdn.com/flatpickr/dist/l10n/XX.js"></script>
-
-<script>
-   window.flatpickr.localize(window.flatpickr.l10ns.XX)
-</script>
-```
-
-Replace the XX with the language code you need (e.g. **de** for German, **pt** for Portuguese, ...).
-
-If you need to adjust the language on a specific form, you would need to load the language package as explained in the first line of the code above but then you may use the Bricks filter to load the language for a specific form element
-
-```php
-add_filter( 'bricks/element/form/datepicker_options', function( $options, $element ) {
-    if ( $element->id === 'abcdef' ) {
-      // localize the form "abcdef" element
-      $options['locale'] = 'XX';
-    }
-
-    return $options;
-}, 10, 2 );
-```
-
-## Define options value & label {#options}
-
-Starting at Bricks 1.10.2 you can define the value & label for the checkbox, radio, and select field types by separating the option through a colon (:) like this:
-
-![](https://academy.bricksbuilder.io/assets/bricks-form-options-value-label.png)
-
-## Integrations {#integrations}
-
-The Form element integrates with Mailchimp & Sendgrid. Allowing you to add new contacts to your email lists. Make sure you've added your Mailchimp/Sendgrid API keys as described below.
-
-When editing your form element, you have to select Mailchimp or Sendgrid under "Actions" so the form knows to add the submitted email address to your list.
-
-Once you've selected the proper action, a new "Mailchimp" or "Sendgrid" control group should appear. There you have to select the list you want to add this new contact to and the "Email field" of your form that contains the email address.
-
-### Mailchimp {#mailchimp}
-
-The Mailchimp form action allows you to automatically communicate your form data (email, first name, and last name) to a Mailchimp list and group.
-
-To use the Mailchimp action, you need to create a Mailchimp account and then [get an API key](https://mailchimp.com/help/about-api-keys/).
-
-To use this form action, add the API key under "Bricks > Settings > API keys > Mailchimp API key".
-
-### SendGrid {#sendgrid}
-
-The SendGrid form action allows you to automatically communicate your form data (email, first name, and last name) to a SendGrid list.
-
-To use the SendGrid action, you need to create a SendGrid account and then [get an API key](https://docs.sendgrid.com/ui/account-and-settings/api-keys#creating-an-api-key).
-
-To use this form action, add the API key under "Bricks > Settings > API keys > SendGrid API key".
-
-## How to create a multi-column form {#multi-column}
-
-To create a multi-column form, we first need to set the "Width" of the form fields in percentage.
-
-**Example: Two-column layout**
-
-Creating a two-column form is as simple as setting the width of the individual form fields to 50%.
-
-To add some spacing between our form fields, let's set the "Width" of the first two form fields in our example to 49%. Those fields now take up 98% of the horizontal width. Creating a 2% gap between our columns. Set the bottom "Spacing" value to "2%" to apply the same spacing in all directions.
-
-Lastly, set the "Alignment" to "space-between" to ensure our fields horizontally align with the outer edges of our form.
-
-![](https://academy.bricksbuilder.io/assets/form-element-multi-column-layout-1024x539.png)
-
-<figcaption>
-
-Two-column form layout
-
-</figcaption>
-
----
-
-<a id="builder-elements-general-map-connector"></a>
-
-# Map Connector
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/map-connector/
-
-*Connect query-loop items to Google or Leaflet map markers using coordinates, per-item marker settings, and Info Box templates.*
-
-The **Map Connector** works with the Google [Map](https://academy.bricksbuilder.io/builder/elements/general/map/) element and, starting with **Bricks 2.5**, [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/) when **Sync with query** is enabled. Place **one Map Connector inside each item** of the query loop that should produce a marker.
-
-It renders an invisible **`<template>`** node that stores latitude, longitude, and/or address plus optional **Info Box** popup template data and **per-item marker overrides**. The Map reads these nodes to build markers when the query updates (pagination, filters, load more, etc.).
-
-See [Google Map: Sync with query](https://academy.bricksbuilder.io/builder/elements/general/map/#3-sync-with-query) or [Leaflet: Sync with query](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#sync-with-query) for setup. External controls target the results loop containing the connectors, rather than the map itself.
-
-Leaflet requires both **Latitude** and **Longitude**. It ignores address-only connectors. Google Maps can geocode an **Address** when coordinates are not supplied.
-
-For [Geolocation filtering](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element), the filter's data source must contain saved coordinates. Geocoding a connector's Address for a Google marker does not create coordinates in the filter index. Use the same location fields for the filter and connector so the radius search and markers agree.
-
-Both map types preview the connected loop's markers in the builder. Test filters and pagination on the frontend.
-
-## Active Marker State {#active-marker-state}
-
-Starting with **Bricks 2.5**, a connector synced to a **Google Map** or **Map (Leaflet)** receives `map-marker-active` when its marker is selected by a click or an **Open address (Map)** interaction. This works without an Info Box. The class is removed when another marker is selected or the marker state is reset.
-
-The connector itself is invisible. To highlight a card, assign a class such as `property-card` to the repeated item and use `.property-card:has(.map-marker-active)` in your CSS. See the [active connected item example](https://academy.bricksbuilder.io/builder/elements/general/map/#active-connected-item).
-
-Both Google Map and Map (Leaflet) support **Scroll active item into view** in Sync mode. Bricks finds the loop item and scroll container automatically. See the [Google Map scroll settings](https://academy.bricksbuilder.io/builder/elements/general/map/#scroll-active-item) or [Leaflet scroll settings](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#scroll-active-item).
-
-The `infobox-opened` class on interaction elements follows the Info Box's open/close state. Use `map-marker-active` on the connector to style the selected result independently of whether it has an Info Box.
-
-## Settings
-
-- **Latitude** (text) - Use dynamic data from the looped post (placeholder shows Berlin-area example).
-
-- **Longitude** (text).
-
-- **Address** (text) - Google Maps only: alternative to coordinates, resolved through geocoding. Leaflet requires latitude and longitude.
-
-An error notice appears when all three fields are empty. For Leaflet, fill in both coordinate fields even if an Address is already set.
-
-### Info Box (Popup)
-
-- **Info Box: Template (Popup)** (select) - Popup template with **Template Settings > Popup > Info Box (Map)** enabled.
-
-- **Info** - Reminds you to enable the Info Box option on the popup template.
-
-### Markers
-
-An **info** control notes that **Marker: Type** (text vs image) is configured on the connected map element, while fields here **override** that map’s defaults for **this** loop item.
-
-Use the connector to set values for each loop item. Set global marker typography and image dimensions on the connected map element.
-
-- **Label** (text) - Screen reader label (`aria-label`) for the marker.
-
-- **Marker: Text** - Text for the default text marker.
-
-- **Marker: Text (Active)** - Text for the active text marker.
-
-- **Marker: Image** - Image for the default image marker.
-
-- **Marker: Image (Active)** - Image for the active image marker.
-
-> **Developer reference**
->
-> See the [Map Connector Schema](https://academy.bricksbuilder.io/developer/schema/elements/map-connector/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-map-leaflet"></a>
-
-# Map (Leaflet)
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/
-
-*Display tile-based maps, populate markers from a query, or sync them with a filterable listing using Map Connectors.*
-
-**Map (Leaflet)** displays maps using tile layers such as OpenStreetMap. Configure the tile provider under **Layers**, add locations under **Markers**, and set the center, zoom, and interactions under **Map**. It does not require a Google Maps API key. Tile providers may have their own access and attribution requirements.
-
-Starting with **Bricks 2.5**, the element supports query-generated markers, **Sync with query**, clustering, text and image markers with active styles, and custom Info Boxes.
-
-## Layers
-
-Add a row to **Layers** for each tile source visitors should be able to select. Each row has:
-
-- **Name**: Label in the layer switcher.
-- **URL**: Tile URL template, such as `https://tile.openstreetmap.org/{z}/{x}/{y}.png`.
-- **Min Zoom** and **Max Zoom**: Zoom levels supported by the tile provider.
-- **Error Tile URL**: Fallback image for failed tiles.
-- **Attribution**: Credits required by the provider.
-
-The default layer uses OpenStreetMap. See the [Leaflet integration guide](https://academy.bricksbuilder.io/integrations/map-leaflet/#layers) for tile URL placeholders and provider examples.
-
-## Choose the marker source {#marker-source}
-
-| Mode | Use it for | Location data comes from |
-| --- | --- | --- |
-| Static | A fixed set of locations | Rows in the **Markers** repeater |
-| Query loop | Markers generated from posts, terms, or other query results | Dynamic data in the first marker row |
-| Sync with query | A map beside a listing that changes through filters, AJAX pagination, or Load More | Map Connectors inside a separate query loop |
-
-Leaflet requires latitude and longitude. It does not convert street addresses into coordinates. Address-only Map Connectors are ignored.
-
-### Static markers {#static-markers}
-
-Add a row under **Markers** for each location. Enter **Coordinates** as `latitude, longitude`, for example `52.5164, 13.3776`. Dynamic data is supported. Static and query markers with missing, nonnumeric, or out-of-range coordinates are skipped.
-
-Use **Label** to distinguish rows in the builder. It is separate from the screen reader **Label** in the marker settings. Add **Popup (Text)** for content shown when the marker is clicked. Each row can override the map's text or image marker defaults.
-
-### Query loop {#query-loop}
-
-Use the map's own query when you need markers without a separate visible results listing.
-
-1. Under **Markers**, enable **Query loop**.
-2. Open **Query** and choose the content to retrieve.
-3. In the first marker row, use dynamic data for **Coordinates** and any marker text, images, or **Popup (Text)** that should change for each result.
-4. For a custom popup design, select an **Info Box: Template (Popup)**. See [Info Boxes](#info-boxes).
-
-Bricks uses the first marker row as the template for every query result. The screenshots below use a Publisher terms query with an ACF Google Map field named `map_location`. Its **Coordinates** value is:
-
-```text
-{acf_map_location:array_value|lat}, {acf_map_location:array_value|lng}
-```
-
-<div className="screenshot screenshot--control-panel">
-
-![The first Leaflet marker row uses dynamic latitude and longitude from an ACF map field.](https://academy.bricksbuilder.io/assets/leaflet-query-marker-coordinates-2x.webp)
-
-</div>
-
-<div className="screenshot screenshot--control-panel">
-
-![Leaflet Query loop enabled with a Terms query targeting the Publishers taxonomy.](https://academy.bricksbuilder.io/assets/leaflet-query-source-settings-2x.webp)
-
-</div>
-
-To update markers through filters, pagination, or Load More, create a separate results loop and use [Sync with query](#sync-with-query).
-
-### Sync with query {#sync-with-query}
-
-Use this mode to keep markers connected to a visible listing, such as property cards beside a map.
-
-1. Create a [Query Loop](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/) on a layout element, such as a Block or Div.
-2. Place one [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/) inside the repeated item.
-3. Set the connector's **Latitude** and **Longitude** using dynamic data from each result. Add marker overrides or an Info Box template if needed.
-4. On Map (Leaflet), leave **Query loop** off. Under **Markers > Sync with query**, select the results loop.
-5. Point filters, AJAX Pagination, Load More, and any Query Results Summary at that same results loop.
-6. Enable **Map > Fit map on markers change** if the map should adjust its view after the results change.
-
-Markers refresh when the connected loop changes on the frontend. Set **Text: No results** under **Markers** to customize the message when there are no locations. The default is `No locations found`. **No results typography** styles the message, and **No results position** places it at the top, bottom, or center of the map.
-
-![Publisher cards beside Leaflet markers populated from the same Terms query.](https://academy.bricksbuilder.io/assets/leaflet-synced-publisher-list-2x.webp)
-
-The builder previews the connected loop's markers. Test visitor filtering, pagination, and Load More on the frontend.
-
-### Geolocation filtering {#geolocation-filtering}
-
-Starting with **Bricks 2.5**, a [Filter - Geolocation](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element) can limit the connected Posts, Terms, or Users listing to a radius around a location. Set its **Target query** to the results loop containing the Map Connectors, then select that same loop under the map's **Sync with query** control. The map's own query and static markers are not filter targets.
-
-The filter connects automatically when exactly one Geolocation filter and one matching map use the query. For multiple filters or maps, select **Map (Optional)** on the filter. Each filter connects to one map, and each map can be controlled by one filter.
-
-Device-location searches and **Search on map drag** work without Google APIs. Optional address search uses Google Maps JavaScript API and Geocoding API, and autocomplete additionally requires Places API (New). These services are separate from Leaflet's tile provider.
-
-The map shows the applied search origin and radius, including when no locations match. Configure their appearance on the filter. Enable **Search on map drag** on the filter to search around the map center after a visitor finishes panning. Dragging must be enabled on the map. In **Visitor controlled** mode, visitors choose whether to search using a **Search as I move the map** checkbox; **Automatic** mode searches after every qualifying drag. Zooming alone does not trigger a search. **Apply on: On submit** stages the new location until submitted.
-
-### Scroll the active item into view {#scroll-active-item}
-
-In Sync mode, enable **Scroll active item into view** under **Markers** to scroll to a marker's connected result when the marker is clicked or selected through an **Open address (Map)** interaction. This works even when the marker has no Info Box. It is off by default.
-
-- **Scroll behavior**: **Follow site setting** (default), **Smooth**, or **Instant**.
-- **Scroll position**: **Nearest** (default), **Start**, or **Center**.
-
-Bricks finds the result's nearest vertically scrollable parent, or scrolls the page when there is none. **Nearest** leaves an already visible item in place. No scroll-container selector is needed.
-
-The selected result's Map Connector also receives `map-marker-active`, including when no Info Box is configured. Use this class to [style the connected card](https://academy.bricksbuilder.io/builder/elements/general/map-connector/#active-marker-state).
-
-<div className="screenshot screenshot--control-panel">
-
-![Leaflet synced to Publishers (Terms), with Scroll active item into view enabled, Smooth behavior, and Center positioning.](https://academy.bricksbuilder.io/assets/leaflet-sync-query-settings-2x.webp)
-
-</div>
-
-## Marker appearance {#marker-appearance}
-
-Under **Markers > Marker**, choose **Type: Image** (default) or **Text**. Settings on individual marker rows or Map Connectors override the map's defaults.
-
-### Text markers
-
-Set the marker text and its active text, then style typography, background, border, box shadow, and padding for each state. **Max. width** limits the text marker's width. Dynamic data can display a property's price or a location's name.
-
-### Image markers
-
-Choose the normal and active marker images. Each state has height, width, border, and box shadow controls. Existing Leaflet **Icon** and **Marker (Default)** settings remain supported for saved maps.
-
-Use the marker's screen reader **Label** to describe its location or purpose.
-
-### Clustering
-
-Enable **Cluster: Markers** to group nearby markers. Set **Cluster: Background color** and **Cluster: Text color** to style the cluster icons. The clustering library loads only when clustering is enabled.
-
-![Publisher-name text markers and purple clusters showing marker counts on a Leaflet map.](https://academy.bricksbuilder.io/assets/leaflet-text-markers-clustering-2x.webp)
-
-## Info Boxes and interactions {#info-boxes}
-
-Static markers use **Popup (Text)**. Query and Sync modes support custom Bricks popup templates:
-
-1. Create a Popup template and enable **Template Settings > Popup > Info Box (Map)**.
-2. Design and publish the template. Use dynamic data for the current query result.
-3. In Query mode, select it under **Markers > Info Box: Template (Popup)** on the map. In Sync mode, select it on the Map Connector instead.
-
-Info Box templates support **Fetch content via AJAX** and its loader animation. See the [Info Box template guide](https://academy.bricksbuilder.io/builder/elements/general/map/#info-box-popup-template) for template setup.
-
-Use **Open address (Map)** on an element inside the connected result to select its marker and open its Info Box. Use **Close address (Map)** on a button or icon inside the Info Box to close it. These actions are available under [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/#action).
-
-![A custom publisher Info Box showing Hachette Book Group, Saint Joseph, MO, a View publisher link, and a close button.](https://academy.bricksbuilder.io/assets/leaflet-custom-infobox-detail.webp)
-
-## Map view and behavior {#map-view}
-
-| Setting | Behavior |
-| --- | --- |
-| Height | Map height. The placeholder is `300px`. |
-| Map center | Center coordinates as `latitude, longitude`. |
-| Disable initial fit map | Keep the configured center and zoom on page load. Off by default. |
-| Fit map on markers change | Adjust the view after synced query results change. Off by default. |
-| Zoom level (Initial) | Starting zoom. Defaults to `13`. Used when centering a single marker automatically. |
-| Zoom level (Min) / (Max) | Constrain how far the map can zoom. |
-
-By default, the initial view centers a single marker at the configured zoom or fits multiple markers.
-
-**Disable initial fit map** and **Fit map on markers change** are independent. Enable the first to preserve the view on page load, and the second if later query updates should fit the current markers.
-
-An active Geolocation search keeps its origin and radius visible instead of fitting the view to the result markers. A successful search with no matching locations retains the search area.
-
-> **Existing Leaflet maps**
->
-> Starting with Bricks 2.5, existing static Leaflet maps also use automatic initial fitting. To retain a manually configured center and zoom, enable **Map > Disable initial fit map**, including for maps with one marker.
-
-<div className="screenshot screenshot--control-panel">
-
-![Leaflet Map settings with Disable initial fit map enabled, Fit map on markers change disabled, and the center and zoom controls visible.](https://academy.bricksbuilder.io/assets/leaflet-initial-fit-settings-2x.webp)
-
-</div>
-
-The Map group also includes zoom snapping and increments, double-click and scroll wheel zoom, box zoom, zoom and attribution controls, closing popups on map clicks, dragging, and resize tracking. See [Leaflet's map options](https://leafletjs.com/reference.html#map) for the underlying behavior.
-
-> **Developer reference**
->
-> See the [Map (Leaflet) Schema](https://academy.bricksbuilder.io/developer/schema/elements/map-leaflet/) for the element's settings and controls.
-
----
-
-<a id="builder-elements-general-nav-nested"></a>
-
-# Nav (Nestable)
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/nav-nested/
-
-*The Nav (Nestable) element creates hierarchical navigation menus with dropdown functionality, multilevel support, and mobile-responsive behavior. It supports.*
-
-The Nav (Nestable) element creates hierarchical navigation menus with dropdown functionality, multilevel support, and mobile-responsive behavior. It supports nested menu structures and can be used to build complex navigation systems.
-
-## Settings
-
-### HTML Tag & Accessibility
-
-- **HTML tag** (text) - HTML tag for the navigation element. Supports dynamic data. Default placeholder: `nav`. Validates HTML tag format.
-
-- **aria-label** (text) - Accessibility label for the navigation. Supports dynamic data. Default placeholder: "Menu".
-
-### Top Level (Item)
-
-- **Gap** (number with units) - Gap between top-level navigation items. Controls `gap` property for `.brx-nav-nested-items` selector.
-
-- **Justify content** (justify-content) - Horizontal alignment of top-level items. Deprecated since version 1.10. Description suggests using "Align items" under "Mobile menu" instead. Direction: row. Excludes space options.
-
-- **Padding** (spacing) - Padding for top-level navigation items. Controls `padding` property for multiple selectors including `.brx-nav-nested-items > li > a`, text links, icons, SVG elements, and submenu toggles.
-
-- **Background color** (color) - Background color for top-level items. Controls `background-color` property for links, text links, icons, SVG elements, and submenu toggles.
-
-- **Border** (border) - Border styling for top-level items. Controls `border` property for links, text links, icons, SVG elements, and submenu toggles.
-
-- **Typography** (typography) - Typography settings for top-level items. Controls `font` property for links, text links, icons, SVG elements, and submenu toggles.
-
-- **Transform** (transform) - Transform settings for top-level items. Controls `transform` property for links, text links, icons, SVG elements, and submenu toggles.
-
-- **Transition** (text) - Transition settings for top-level items. Supports dynamic data. Controls `transition` property for list items, links, text links, icons, SVG elements, submenu toggles, and submenu toggle children.
-
-#### Active State
-
-- **Active** (separator) - Visual separator for active state controls.
-
-- **Background color** (color) - Background color for active/current page items. Controls `background-color` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current` selectors.
-
-- **Border** (border) - Border styling for active items. Controls `border` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current` selectors.
-
-- **Typography** (typography) - Typography settings for active items. Controls `font` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current > *` selectors.
-
-#### Dropdown (Top Level Only)
-
-- **Dropdown** (separator) - Separator for top-level dropdown controls. Description: "Only applies to top level dropdown elements."
-
-- **Text padding** (spacing) - Padding for dropdown text. Controls `padding` property for `.brx-nav-nested-items > li > .brx-submenu-toggle > span` selector.
-
-- **Icon padding** (spacing) - Padding for dropdown icons. Controls `padding` property for `.brx-nav-nested-items > li > .brx-submenu-toggle button` selector.
-
-- **Gap** (number with units) - Gap between text and icon in dropdown toggles. Controls `gap` property for `.brx-nav-nested-items > li > .brx-submenu-toggle` selector.
-
-### Dropdown
-
-#### Text
-
-- **Text** (separator) - Separator for dropdown text controls. Description: "Control dropdown element text."
-
-- **Text padding** (spacing) - Padding for dropdown text. Controls `padding` property for `.brx-submenu-toggle span` selector (applies to all dropdowns).
-
-#### Icon
-
-- **Icon** (separator) - Separator for dropdown icon controls. Description: "Edit dropdown to set icon individually."
-
-- **Icon padding** (spacing) - Padding for dropdown icons. Controls `padding` property for `.brx-submenu-toggle button` selector.
-
-- **Gap** (number with units) - Gap between text and icon in dropdown toggles. Controls `gap` property for `.brx-submenu-toggle` selector.
-
-- **Icon position** (select) - Position of the dropdown icon. Options from icon position control options. Default placeholder: "Right". Controls `flex-direction` property for `.brx-submenu-toggle` selector (sets to `row-reverse` when left).
-
-- **Icon size** (number with units) - Size of the dropdown icon. Controls `font-size` property for `.brx-submenu-toggle button` selector.
-
-- **Icon color** (color) - Color of the dropdown icon. Controls `color` property for `.brx-submenu-toggle button` selector.
-
-- **Icon transform** (transform) - Transform settings for dropdown icons. Controls `transform` property for `.brx-submenu-toggle button > *` selector (targets icon only).
-
-- **Icon transform (Open)** (transform) - Transform settings for dropdown icons when open. Controls `transform` property for `.brx-submenu-toggle button[aria-expanded="true"] > *` selector (targets icon only).
-
-- **Icon transition** (text) - Transition settings for dropdown icons. Supports dynamic data. Controls `transition` property for `.brx-submenu-toggle button[aria-expanded] > *` selector (targets icon only). Uses `!important` to override other transitions.
-
-#### Content
-
-- **Content** (separator) - Separator for dropdown content controls. Description: "Sub menu, mega menu, or multilevel area."
-
-- **Min. width** (number with units) - Minimum width for dropdown content. Controls `min-width` property for `.brx-dropdown-content` selector. Triggers re-render.
-
-- **Background color** (color) - Background color for dropdown content. Controls `background-color` property for `.brx-dropdown-content` selector.
-
-- **Border** (border) - Border styling for dropdown content. Controls `border` property for `.brx-dropdown-content` selector.
-
-- **Box shadow** (box-shadow) - Box shadow for dropdown content. Controls `box-shadow` property for `.brx-dropdown-content` selector.
-
-- **Typography** (typography) - Typography settings for dropdown content. Controls `font` property for `.brx-dropdown-content` selector.
-
-- **Transform** (transform) - Transform settings for dropdown content. Controls `transform` property for `.brx-nav-nested-items > .brxe-dropdown > .brx-dropdown-content` selector.
-
-- **Transform (Open)** (transform) - Transform settings for dropdown content when open. Controls `transform` property for `.brx-nav-nested-items > .brxe-dropdown.open > .brx-dropdown-content` selector.
-
-- **Transition** (text) - Transition settings for dropdown content. Supports dynamic data. Controls `transition` property for `.brx-dropdown-content` selector.
-
-- **Z-index** (number) - Z-index for dropdown elements. Controls `z-index` property for `.brxe-dropdown` selector. Default placeholder: 1001.
-
-#### Item
-
-- **Item** (separator) - Separator for dropdown item controls.
-
-- **Padding** (spacing) - Padding for dropdown items. Controls `padding` property for `.brx-dropdown-content > li > a` and `.brx-dropdown-content :where(.brx-submenu-toggle > *)` selectors.
-
-- **Background** (color) - Background color for dropdown items. Controls `background-color` property for `.brx-dropdown-content > li` and `.brx-dropdown-content .brx-submenu-toggle` selectors.
-
-- **Border** (border) - Border styling for dropdown items. Controls `border` property for `.brx-dropdown-content > li:not(.brxe-dropdown)` and `.brx-dropdown-content .brx-submenu-toggle` selectors.
-
-- **Typography** (typography) - Typography settings for dropdown items. Controls `font` property for `.brx-dropdown-content > li > a` and `.brx-dropdown-content .brx-submenu-toggle > *` selectors.
-
-- **Transition** (text) - Transition settings for dropdown items. Supports dynamic data. Controls `transition` property for dropdown content items, links, submenu toggles, and megamenu elements.
-
-#### Multilevel
-
-- **Multilevel** (separator) - Separator for multilevel controls. Description: "Show only active dropdown. Toggle on click. Inner dropdowns inherit multilevel."
-
-- **Enable** (checkbox) - Enable multilevel dropdown functionality.
-
-- **Back: Text** (text) - Text for the back button in multilevel navigation. Only available when multilevel is enabled.
-
-- **Back: Typography** (typography) - Typography settings for the back button. Only available when multilevel is enabled. Controls `font` property for `.brx-multilevel-back` selector.
-
-- **Back: Background** (color) - Background color for the back button. Only available when multilevel is enabled. Controls `background-color` property for `.brx-multilevel-back` selector.
-
-### Mobile Menu
-
-- **Mobile menu** (separator) - Separator for mobile menu controls. Description: "Insert "Toggle" element after "Nav items" to show/hide your mobile menu."
-
-- **Keep open while styling** (checkbox) - Keep mobile menu open during styling in the builder. Adds `brx-open` class. Not saved as setting.
-
-- **Hide at breakpoint** / **Show at breakpoint** (select) - Breakpoint at which to show/hide mobile menu. Options include all breakpoints plus "Always" and "Never". Default placeholder: "Mobile landscape". Triggers re-render.
-
-- **Width** (number with units) - Width of the mobile menu. Controls `width` property for `&.brx-open .brx-nav-nested-items` selector.
-
-- **Height** (number with units) - Height of the mobile menu. Controls `height` property for `&.brx-open .brx-nav-nested-items` selector.
-
-- **Padding (Dropdown)** (spacing) - Padding for dropdown content in mobile view. Controls padding for `&.brx-open .brx-dropdown-content > *` selector. Description: "Used to create visual hierarchy between nested dropdowns."
-
-- **Align items** (align-items) - Vertical alignment of mobile menu items. Controls `align-items` property for `&.brx-open .brx-nav-nested-items` selector.
-
-- **Justify content** (justify-content) - Horizontal alignment of mobile menu items. Controls `justify-content` property for `&.brx-open .brx-nav-nested-items` selector.
-
-- **Position** (dimensions) - Position settings for the mobile menu. Controls multiple position properties.
-
-- **Background color** (color) - Background color for the mobile menu. Controls `background-color` property for mobile menu selectors.
-
-#### Item
-
-- **Item** (separator) - Separator for mobile menu item controls.
-
-- **Align items** (align-items) - Vertical alignment of mobile menu items. Excludes `stretch` option. Controls `align-items` property for various mobile menu item selectors.
-
-> **Developer reference**
->
-> See the [Nav (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/nav-nested/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-offcanvas"></a>
-
-# Offcanvas
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/offcanvas/
-
-*The Offcanvas element is a nestable panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding.*
-
-The **Offcanvas** element is a **nestable** panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding a [Toggle](https://academy.bricksbuilder.io/builder/elements/general/toggle/) elsewhere on the page that targets this Offcanvas (see the in-element info link to the menu builder article).
-
-The default structure includes an inner **Block** (`.brx-offcanvas-inner`) for your content—often with starter **Text** and a **Toggle** labeled for closing—and a second **Block** acting as the **Backdrop** (`.brx-offcanvas-backdrop`), which you can remove if you do not want a backdrop.
-
-https://youtu.be/Lhyh52twZoE
-
-## Settings
-
-- **Direction** (select) — `top`, `right`, `bottom`, or `left`. Default: left.
-
-- **Effect** (select) — `slide` or `offset`.
-
-- **Close on** (select) — `backdrop` (click), `esc`, `none`, or default: backdrop and ESC.
-
-- **Width**, **Height** (number with units) — Size of the inner panel (`.brx-offcanvas-inner`).
-
-- **Transition: Duration** (number with units) — Open/close animation; set to `0s` to disable.
-
-- **Transition: Timing function** (text) — Easing, e.g. `cubic-bezier(0.25, 0, 0.25, 1)`.
-
-- **aria-label** (text) — Root dialog label; defaults to “Offcanvas”.
-
-- **Keep open while styling** (checkbox) — Builder helper class `brx-open` to keep the panel open while designing.
-
-- **No scroll (body)** (checkbox) — Prevents body scrolling while open.
-
-- **Scroll to top** (checkbox) — Scrolls to top when the Offcanvas opens.
-
-- **Disable auto focus** (checkbox) — Skips auto-focusing the first focusable element when opening.
-
-- **Open on page load** (checkbox) — Opens on the front end when the page loads (not applied in the builder).
-
-## Build a mobile menu
-
-This example replaces the menu element's built-in mobile menu with an Offcanvas, so the phone menu can have its own design and extra content such as contact details.
-
-1. Open the header template, select the header section, and add an **Offcanvas**. It is hidden on the canvas until you select it.
-2. Turn on **Keep open while styling**. Without it, the panel closes as soon as you select an element inside it.
-3. Set **Direction**, **Width**, and **No scroll (body)** to suit the design, for example `Right` and `86%`.
-4. Replace the starter Basic Text with your menu, for example a [Nav Menu](https://academy.bricksbuilder.io/builder/elements/wordpress/nav-menu/) element that uses the same WordPress menu as the desktop header. Set its **Show at breakpoint** to `Never`, so it always shows the links instead of its own menu button.
-5. Add a **Toggle** to the header. Select the Offcanvas, hover the **b** icon at the top of the panel, and click **#** (Copy: CSS ID). Paste the ID into the Toggle's **CSS selector**.
-6. On the Toggle's **Style** tab, set **Display** (Layout group) to `none` on desktop. Switch to the breakpoint where the menu should change, for example Tablet portrait, set the Toggle's Display to `flex`, and set the desktop menu's Display to `none`. Smaller breakpoints inherit both settings.
-7. Save. Keep open while styling is a Builder helper: it is not saved and does not affect the frontend.
-
-![Builder with the header template open: the Offcanvas is selected with Direction Right, Width 86%, and No scroll (body) on. The Structure panel shows the Offcanvas with Content (Toggle (Close), Nav Menu, Contact) and Backdrop.](https://academy.bricksbuilder.io/assets/offcanvas-builder-mobile-menu.webp)
-
-<div className="screenshot screenshot--control-panel">
-
-![Toggle settings with the Offcanvas CSS ID pasted into CSS selector. Attribute and Value keep their defaults, class and brx-open.](https://academy.bricksbuilder.io/assets/offcanvas-toggle-css-selector.webp)
-
-</div>
-
-> **Note**
->
-> Without a CSS selector, a Toggle opens the first Offcanvas on the page. This includes the Toggles inside a [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/) when the page also has an Offcanvas, for example one in the header template. Give each Toggle a CSS selector when a page has more than one element to toggle.
-
-## Opening, closing, and keyboard focus
-
-A Toggle opens the Offcanvas by adding the class `brx-open` to it. While the Offcanvas is open:
-
-- Focus moves to the first focusable element inside it. Turn on **Disable auto focus** to skip this. If the close Toggle is the first element in Content, focus lands on it.
-- **Tab** and **Shift+Tab** stay inside the panel: from the last focusable element, Tab wraps back to the first.
-- With **No scroll (body)** on, the page behind the panel does not scroll.
-- The Toggle that opened it has `aria-expanded="true"`.
-
-The Offcanvas closes on a click on the backdrop, on **Esc**, or with a Toggle inside it. **Close on** limits this to the backdrop or Esc, or turns both off. When it closes, focus returns to the Toggle that opened it. While closed, the panel is hidden, so its links cannot be reached with Tab.
-
-> **Developer reference**
->
-> See the [Offcanvas Schema](https://academy.bricksbuilder.io/developer/schema/elements/offcanvas/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-pie-chart"></a>
-
-# Pie chart
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/pie-chart/
-
-*The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.*
-
-The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.
-
-## Settings
-
-- **Percentage** (number) - The percentage value to display (0-100). Default: 60.
-
-- **Chart size in px** (number) - Diameter of the chart in pixels. Default: 160.
-
-- **Line width in px** (number) - Thickness of the progress line. Default: 8.
-
-- **Line cap** (select) - Style of the line ends. Options: `butt`, `round`, `square`. Default: `square`.
-
-- **Content** (select) - What to display in the center. Options: `percent`, `icon`, `text`. Default: `percent`.
-
-- **Icon** (icon) - Icon to display in the center. Only shown when Content is set to "icon".
-
-- **Text** (text) - Custom text to display in the center. Only shown when Content is set to "text".
-
-- **Bar color** (color) - Color of the progress bar. Default: Primary theme color.
-
-- **Track color** (color) - Color of the background track. Default: Light background color.
-
-- **Scale length in px** (number) - Length of the scale marks.
-
-- **Scale color** (color) - Color of the scale marks. Only shown when Scale length is set.
-
-> **Developer reference**
->
-> See the [Pie Chart Schema](https://academy.bricksbuilder.io/developer/schema/elements/pie-chart/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-map"></a>
-
-# Map
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/map/
-
-*Display Google Maps, sync markers with a query loop, style the connected active item, and scroll it into view when a marker is selected.*
-
-The **Map** element in Bricks allows you to display Google Maps with a range of capabilities, from showing a single location to dynamically rendering multiple markers based on queries.
-
-You can get started quickly by adding a Google Maps API key. Follow this guide to set it up: [How to set up your Google Maps API key](https://academy.bricksbuilder.io/integrations/how-to-set-up-your-google-maps-api-key/).
-
-Without an API key, the Map element is still functional but limited to displaying **a single marker** only.
-
-![](https://academy.bricksbuilder.io/assets/map-without-google-maps-api.png)
-
-To ensure a marker is shown, simply enter a pair of coordinates (latitude and longitude, separated by a comma) in the **Address** field.
-
-## Choose how the map renders
-
-With an API key saved, **Render mode** lets you choose **Google Maps JavaScript API** (the default) or **Iframe embed**. Use Iframe embed when the map only needs a single address and you do not need API-only features such as multiple markers, clustering, query syncing, or custom Info Boxes. The iframe mode does not load the Google Maps JavaScript API for that map. Set its **Loading** option to `lazy` (the default) or `eager`.
-
-Without an API key, the map uses the single-address iframe mode automatically. The Render mode selector appears only when an API key is saved.
-
-## Displaying multiple addresses
-
-To unlock advanced features such as multiple locations, clustering, and custom Info Boxes, save a valid **Google Maps API key** and use the **Google Maps JavaScript API** render mode. You will then see more controls on the element.
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-addresses.png)
-
-Bricks supports three address input modes:
-
-### 1) Static
-
-Manually define multiple locations using the "Addresses" **Repeater** control of the Map element. This mode supports only the default Google Maps Info Box.
-
-### 2) Query loop
-
-Use this mode to populate map markers with addresses or coordinates from a query.
-
-For example, if you have a **custom post type** like "Properties" where each property contains an address, enabling the Query loop allows you to show markers of all property addresses on the map. `(@since 2.0)`
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-query-loop.png)
-
-You can also define a [custom Info Box](#info-box-popup-template) using a popup template.
-
-In our example above, we selected the custom post type `property`, where each address is stored in a custom field (ACF). Providing the latitude & longitude coordinates will be more accurate than a physical address.
-
-The map's own query only populates markers. To update markers through filters, pagination, or Load More, use a separate results loop containing [Map Connectors](#map-connector-element) and sync the map to it.
-
-### 3) Sync with query
-
-Ideal for use cases where the map is shown alongside a dynamic query loop such as a directory, Sync with query allows the map to update live with the query as users interact via **AJAX Pagination**, **Load More**, or **Query Filters**.
-
-This mode requires adding a [Map Connector](#map-connector-element) element inside the target query loop. Point filters, pagination, Load More, and any results summary at that loop.
-
-The builder previews the connected loop's markers. Test filtering and pagination on the frontend. [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#sync-with-query) also supports this workflow.
-
-It also supports [custom Info Boxes](#info-box-popup-template) using popup templates.
-
-**Example setup:** You want to display a query loop on the same page as your map and connect the two. If this query loop uses **AJAX Pagination**, **Query Filters**, or **Load More**, enabling Sync with query allows the map markers to update dynamically in real-time as users interact with those features.
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-sync-with-query.png)
-
-**Map markers update according to query results**:
-
-![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-sync-with-query-filters.png)
-
-### Geolocation filtering {#geolocation-filtering}
-
-Starting with **Bricks 2.5**, use a [Filter - Geolocation](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element) to search the connected listing within a radius of an address, device location, or map center. Target a Posts, Terms, or Users results loop containing Map Connectors, and select the same loop under **Addresses > Sync with query**. The map must use **Google Maps JavaScript API** rendering. Static maps and the map's own query are not filter targets.
-
-The filter reads saved coordinates from its configured data source. It does not geocode stored street addresses during indexing. Use matching location fields on the Map Connectors.
-
-One matching Geolocation filter and one synchronized map connect automatically. If several filters or maps use the query, select **Map (Optional)** on the filter. Each filter connects to one map, and each map can be controlled by one filter.
-
-The map shows the applied search origin and radius, including searches with no matching locations. Configure the origin marker and circle on the filter. Address search requires Maps JavaScript API and Geocoding API; autocomplete additionally requires Places API (New).
-
-Enable **Search on map drag** on the filter to use the map center after the visitor finishes panning. Dragging must be enabled on the map. **Visitor controlled** mode displays a **Search as I move the map** checkbox; **Automatic** mode searches after every qualifying drag. Zooming alone does not trigger a search. **Apply on: On submit** stages the new location until submitted.
-
-Under **Addresses**, use **No results text**, **No results typography**, and **No results position** to configure the empty-state message. Position it at the top or bottom to keep the origin marker visible.
-
-### Scroll the Active Item Into View {#scroll-active-item}
-
-Starting with **Bricks 2.5**, selecting a marker can scroll its connected query-loop item into view. This works when clicking a marker or selecting it through an **Open address (Map)** interaction, including markers without an Info Box.
-
-1. Save a Google Maps API key and use **Google Maps JavaScript API** render mode.
-2. Add a [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/) inside the target query loop and configure its location data.
-3. On the Map element, select the loop under **Addresses > Sync with query**.
-4. Enable **Scroll active item into view**. It is off by default.
-5. Choose the scrolling behavior and position, then save and test the frontend.
-
-| Setting | Options |
-| --- | --- |
-| Scroll behavior | **Follow site setting** (default) uses the scroll container's or page's CSS scroll behavior. **Smooth** animates scrolling. **Instant** scrolls immediately. |
-| Scroll position | **Nearest** (default) moves only as far as needed to bring the item into view. **Start** aligns its top with the scroll area. **Center** centers it vertically. |
-
-Bricks finds the connected loop item automatically and scrolls its nearest vertically scrollable parent. If there is no such parent, it scrolls the page. You do not need an interaction on each result, a target selector, or a scroll-container selector. With **Nearest**, an item already visible, or an oversized item spanning the scroll area, stays in place.
-
-<div className="screenshot screenshot--control-panel">
-
-![Map settings targeting the Publisher card query, with Scroll active item into view enabled, Smooth behavior, and Center positioning.](https://academy.bricksbuilder.io/assets/map-scroll-active-item-settings.webp)
-
-</div>
-
-## Markers
-
-![](https://academy.bricksbuilder.io/assets/markers-control.png)
-
-### Cluster markers
-
-Enable this option to automatically group nearby markers into a cluster. `(@since 2.0)`
-
-![](https://academy.bricksbuilder.io/assets/cluster-markers.png)
-
-## General Settings
-
-### Map ID
-
-![](https://academy.bricksbuilder.io/assets/map_id-control.png)
-
-Enter your **Google Maps ID** (available in your Google Cloud Console) to enable the latest Maps features `(@since 2.0)`  
-When set:
-
-- Bricks uses Google's modern `AdvancedMarker` API.
-- Map styles are managed via your Google Console (style settings in Bricks are disabled).
-- Deprecated browser console warnings are avoided.
-
-### Map Center
-
-![](https://academy.bricksbuilder.io/assets/map-center-control.png)
-
-Set the default center point of the map. With **Sync with query**, AJAX updates preserve the current view unless **Fit map on markers change** is enabled. When fitting is enabled and no locations remain, the map returns to its configured center and zoom. An active Geolocation search preserves its search origin and radius when there are no results.
-
-### Initial view and marker updates {#map-fitting}
-
-By default, the initial view centers a single marker at the configured zoom or fits multiple markers. Enable **Disable initial fit map** to retain the configured center and zoom on page load.
-
-**Fit map on markers change** separately controls whether the view adjusts after synced-query updates. It is off by default.
-
-### Others
-
-![](https://academy.bricksbuilder.io/assets/general-settings.png)
-
-## Map Connector (element)
-
-**The Map Connector element `(@since 2.0)` is required when using Sync with query.**
-
-Place it inside the target query loop that you want to sync with your map. It generates an invisible `<template>` node containing location data, which is then read by the map to dynamically render the markers.
-
-**Note:** It's strongly recommended to provide **latitude and longitude** values whenever available. If you rely solely on addresses and require geocoding every time markers are rendered, you may incur charges from the Google Maps Platform Geocoding API.
-
-![](https://academy.bricksbuilder.io/assets/map-connector.png)
-
-You can also define the Info Box (popup template) that should show when a marker is clicked. Make sure the selected popup template has the **"Info Box (Map)"** option enabled in its settings.
-
-## Info Box (Popup template)
-
-Introduced in version 2.0, the **Info Box (Map)** option is available in Popup template settings.
-
-![](https://academy.bricksbuilder.io/assets/infobox-popup.png)
-
-- Once enabled, the popup will display with a default width of 300px in the builder and remove the backdrop for preview.
-- You can customize the design of the Info Box in the builder.
-- Supports **Fetch content via AJAX**.
-- Supports **AJAX loader** animation when loading dynamically.
-- It is recommended to set **Populate Content** to the post or term being looped so dynamic data displays correctly in the builder.
-
-![](https://academy.bricksbuilder.io/assets/infobox-popup-preview.png)
-
-## Map Interactions
-
-Two new map interaction actions are introduced in Bricks 2.0:
-
-- Open address (Map)
-- Close address (Map)
-
-![](https://academy.bricksbuilder.io/assets/interaction.png)
-
-Use cases:
-
-- Use a button or element inside the query loop to **open** the Info Box for the corresponding marker.
-- Add a close icon inside the Info Box popup to allow users to manually **close** it.
-
-These interactions provide greater control and flexibility over how Info Boxes behave in dynamic mapping scenarios.
-
-When an Info Box opens, Bricks adds the `infobox-opened` class to the interaction elements associated with that marker. The class is removed when the Info Box closes. You can use this class to style the open state or a parent element that contains the interaction element:
-
-```css
-.looping-div:has(.infobox-opened) {
-  background-color: blue;
-}
-```
-
-### Style the Active Connected Item {#active-connected-item}
-
-Starting with **Bricks 2.5**, Bricks adds `map-marker-active` to the **Map Connector** associated with the selected marker. The class updates when a marker is clicked or selected through **Open address (Map)**, even if the marker has no Info Box. Bricks removes it when another marker is selected or the marker state is reset, including when query updates rebuild the markers.
-
-Because the connector is an invisible `<template>` node, style the visible loop item that contains it. For example, assign the `property-card` class to the repeated card and add:
-
-```css
-.property-card:has(.map-marker-active) {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-```
-
-The active connector class and **Scroll active item into view** work independently. Use `map-marker-active` to style the selected location's card. Continue using `infobox-opened` on interaction elements for the Info Box's open/close state.
-
-![Selecting a map marker scrolls the publisher list to Penguin Random House and outlines its connected card.](https://academy.bricksbuilder.io/assets/map-active-connected-item.webp)
-
-## Resolving Google Maps Script Conflicts with Other Plugins
-
-Starting with **Bricks 2.5**, Bricks reuses a Google Maps API runtime that another integration has loaded or is loading. It preserves that integration's key, language, and callbacks. A manual script-dequeue workaround is usually unnecessary.
-
-If the map or address search fails, check that the key used by the shared Google loader permits the APIs your page needs. A key configured by another plugin can have different service or website restrictions from the key saved in Bricks. Consent tools and script optimizers can also control when Google becomes available.
-
-After upgrading, review custom code that deregisters `bricks-google-maps` or starts the map on a fixed timer. Test the map and address search together on the frontend before removing an existing workaround.
-
-## Settings
-
-### Addresses
-
-- **Addresses** (repeater) - Add map locations. Each address has:
-  - **Latitude** (text) - Latitude coordinate. Placeholder: `52.5164154966524`.
-  - **Longitude** (text) - Longitude coordinate. Placeholder: `13.377643715349544`.
-  - **Address** (text) - Address for geocoding (alternative to coordinates). Placeholder: `Berlin, Germany`.
-  - **Info Box template** (select) - Template for infobox popup.
-  - **Title** (text) - Infobox title.
-  - **Subtitle** (text) - Infobox subtitle.
-  - **Content** (textarea) - Infobox content.
-  - **Images** (image-gallery) - Images for infobox.
-  - **Width** (number) - Infobox width. Placeholder: `300`.
-  - **Label** (text) - Screen reader label for accessibility.
-  - **Marker: Text** (text) - Text marker content. Placeholder: `Marker`.
-  - **Marker: Text (Active)** (text) - Active text marker content. Placeholder: `Marker`.
-  - **Marker: Image** (image) - Image marker.
-  - **Marker: Image (Active)** (image) - Active image marker.
-
-### Query loop
-
-- **Has loop** (checkbox) - Enable query loop for dynamic addresses.
-- **Query** (query) - Configure which posts to display.
-- **Info Box: Template** (select) - Template for infobox popup in query loop.
-
-### Sync with query
-
-- **Sync with query** (query-list) - Connect to existing query loop for dynamic markers.
-- **Text: No results** (text) - Message when no locations found. Placeholder: `No locations found`.
-- **Scroll active item into view** (checkbox, Bricks 2.5) - Scroll to the connected loop item when its marker is selected. Off by default. Requires a selected query and JavaScript API rendering.
-- **Scroll behavior** (select) - Follow site setting (default), Smooth, or Instant. Available when scrolling is enabled.
-- **Scroll position** (select) - Nearest (default), Start, or Center. Available when scrolling is enabled.
-
-### Markers
-
-- **Cluster: Markers** (checkbox) - Enable marker clustering.
-- **Cluster: Background color** (color) - Cluster background color.
-- **Cluster: Text color** (color) - Cluster text color.
-
-- **Marker** (separator) - Global marker settings.
-- **Type** (select) - Marker type. Options: `image`, `text`. Default: `image`.
-
-#### Marker: Text
-
-- **Max. width** (number with units) - Maximum text marker width.
-- **Typography** (typography) - Text marker font settings.
-- **Background color** (color) - Text marker background.
-- **Border** (border) - Text marker border styling.
-- **Box shadow** (box-shadow) - Text marker shadow.
-- **Padding** (spacing) - Text marker padding.
-
-#### Marker: Text (Active)
-
-- **Typography** (typography) - Active text marker font settings.
-- **Background color** (color) - Active text marker background.
-- **Border** (border) - Active text marker border styling.
-- **Box shadow** (box-shadow) - Active text marker shadow.
-- **Padding** (spacing) - Active text marker padding.
-
-#### Marker: Image
-
-- **Marker** (image) - Default marker image.
-- **Height** (number) - Marker height in pixels. Placeholder: `40`.
-- **Width** (number) - Marker width in pixels. Placeholder: `40`.
-- **Border** (border) - Marker border styling.
-- **Box shadow** (box-shadow) - Marker shadow.
-
-#### Marker: Image (Active)
-
-- **Marker (Active)** (image) - Active marker image.
-- **Height** (number) - Active marker height in pixels. Placeholder: `40`.
-- **Width** (number) - Active marker width in pixels. Placeholder: `40`.
-- **Border** (border) - Active marker border styling.
-- **Box shadow** (box-shadow) - Active marker shadow.
-
-### Map
-
-- **Map ID** (text) - Google Maps ID from Cloud Console for advanced features.
-- **Render mode** (select) - With an API key saved, choose Google Maps JavaScript API or Iframe embed. Default: Google Maps JavaScript API.
-- **Loading** (select) - For iframe rendering, choose `lazy` or `eager`. Default: `lazy`.
-
-#### Map center
-
-- **Latitude (Center)** (text) - Map center latitude. Placeholder: `52.5164154966524`.
-- **Longitude (Center)** (text) - Map center longitude. Placeholder: `13.377643715349544`.
-- **Address (Center)** (text) - Map center address. Placeholder: `Berlin, Germany`.
-
-#### General settings
-
-- **Height** (number with units) - Map container height. Placeholder: `300px`.
-- **Zoom level** (number) - Initial map zoom level. Range: 0-20. Placeholder: `12`.
-- **Map type** (select) - Map style. Options: `roadmap`, `satellite`, `hybrid`, `terrain`. Default: `roadmap`.
-- **Map style** (select) - Predefined map styles. Requires roadmap type.
-- **Custom map style** (code) - JSON code for custom styling from Snazzy Maps.
-- **Apply: Custom map style** (apply) - Apply custom style changes.
-- **Disable initial fit map** (checkbox) - Preserve the configured center and zoom on page load. Off by default.
-- **Fit map on markers change** (checkbox) - Adjust the view after synced query results change. Off by default.
-- **Scroll** (checkbox) - Enable scroll wheel zooming. Default: true.
-- **Draggable** (checkbox) - Enable map dragging. Default: true.
-- **Fullscreen Control** (checkbox) - Show fullscreen button.
-- **Map Type Control** (checkbox) - Show map type selector.
-- **Street View Control** (checkbox) - Show street view button. Default: true.
-- **Disable Default UI** (checkbox) - Hide all default controls.
-- **Disable clickable POI** (checkbox) - Disable clicking on points of interest.
-- **Zoom Control** (checkbox) - Show zoom controls. Default: true.
-- **Zoom level (Min)** (number) - Minimum zoom level.
-- **Zoom level (Max)** (number) - Maximum zoom level.
-
-### No API Key Mode
-
-When no Google Maps API key is configured, the element falls back to Google Maps Embed API with limited functionality:
-
-- **Address** (text) - Single address for embedded map. Placeholder: `Berlin, Germany`.
-- **Loading** (select) - Loading behavior. Options: `eager`, `lazy`. Default: `lazy`.
-
-> **Developer reference**
->
-> See the [Map (Google) Schema](https://academy.bricksbuilder.io/developer/schema/elements/map/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-icon-list"></a>
-
-# Icon list
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/icon-list/
-
-*The Icon List element creates a list of social media icons or custom icons with customizable styling, labels, and links.*
-
-The Icon List element creates a list of social media icons or custom icons with customizable styling, labels, and links.
-
-## Settings
-
-- **Icons** (repeater) - Add and configure icons. Each icon has:
-  - **Icon** (icon) - Icon selection. Default: `ion-logo-twitter`.
-  - **Icon: Color** (color) - Individual icon color.
-  - **Icon: Size** (number with units) - Individual icon size.
-  - **Label** (text) - Text label for the icon.
-  - **Label: Size** (number with units) - Label text size.
-  - **Color** (color) - Text color for the icon/label combination.
-  - **Background** (color) - Background color for the icon item.
-  - **Link** (link) - Link destination for the icon.
-
-- **Icon: Color** (color) - Global icon color for all icons.
-
-- **Icon: Size** (number with units) - Global icon size for all icons.
-
-### Alignment
-
-- **Direction** (direction) - Layout direction. Options: `row`, `column`.
-
-- **Align items** (align-items) - Vertical alignment of icons. Options: `flex-start`, `center`, `flex-end`, `baseline`.
-
-- **Justify content** (justify-content) - Horizontal alignment of icons. Options: `flex-start`, `center`, `flex-end`, `space-between`, `space-around`, `space-evenly`.
-
-- **Spacing (Items)** (number with units) - Spacing between icon items. Default: 0.
-
-- **Spacing (Item)** (number with units) - Internal spacing within each icon item. Default: 5px.
-
-> **Developer reference**
->
-> See the [Icon List Schema](https://academy.bricksbuilder.io/developer/schema/elements/social-icons/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-rating"></a>
-
-# Rating
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/rating/
-
-*The Rating element displays a numeric score as a row of icons (default: stars). It supports fractional values (e.g. 3.5 on a 5-point scale) by filling whole.*
-
-The **Rating** element displays a numeric score as a row of icons (default: stars). It supports **fractional** values (e.g. `3.5` on a 5-point scale) by filling whole icons, one partial icon with a width mask, and empty icons for the remainder.
-
-This is separate from [Product rating](https://academy.bricksbuilder.io/builder/elements/product/product-rating/) (WooCommerce). Use **Rating** for static or dynamic review scores anywhere on the site.
-
-## Settings
-
-- **Rating** (number) — Current score. Min `0`, step `0.1`. Supports dynamic data. Default: `3.5`.
-
-- **Max. rating** (number) — Scale maximum (e.g. `5`). Min `1`. Supports dynamic data.
-
-- **Gap** (number with units) — Space between icons (`gap` on the root).
-
-### Icon
-
-- **Icon** (icon) — Optional custom icon; default is the built-in star SVG.
-
-- **Icon color: Full** (color) — Filled / active portion.
-
-- **Icon color: Empty** (color) — Empty / inactive portion.
-
-- **Icon size** (number with units).
-
-### Schema
-
-Optional **schema.org** **Review** + **Rating** JSON-LD.
-
-- **Generate review schema** (checkbox).
-
-When enabled, the following are required:
-
-- **Required: Reviewed item type** (text) — e.g. `Product`, `Service`.
-
-- **Required: Reviewed item name** (text).
-
-Optional:
-
-- **Optional: Review author** (text).
-
-- **Additional item reviewed properties** (repeater) — `Property name`, `Property value`, `Value type` (`Text`, `Number`, `Nested object`).
-
-- **Additional review properties** (repeater) — Same shape; adds fields on the **Review** object (e.g. `reviewBody`, `datePublished`).
-
-The structured data maps your **Rating** and **Max. rating** into a `Rating` node with `bestRating` `5` (normalized from your scale).
-
-> **Developer reference**
->
-> See the [Rating Schema](https://academy.bricksbuilder.io/developer/schema/elements/rating/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-pricing-tables"></a>
-
-# Pricing tables
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/pricing-tables/
-
-*The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.*
-
-The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.
-
-## Settings
-
-- **Pricing tables** (repeater) - Configure multiple pricing tables. Each table includes:
-
-  - **Show under** (select) - Which tab to display the table under. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
-
-  - **Table background** (background) - Background styling for the table.
-
-  - **Table border** (border) - Border styling for the table.
-
-  - **Table box shadow** (box-shadow) - Shadow effect for the table.
-
-  ### Header
-
-  - **Title** (text) - Table title. Placeholder: `Title`.
-
-  - **Subtitle** (text) - Table subtitle. Placeholder: `Subtitle`.
-
-  - **Padding** (spacing) - Header padding.
-
-  - **Background color** (color) - Header background color.
-
-  - **Border** (border) - Header border styling.
-
-  - **Title typography** (typography) - Title font settings.
-
-  - **Subtitle typography** (typography) - Subtitle font settings.
-
-  ### Pricing
-
-  - **Padding** (spacing) - Pricing section padding.
-
-  - **Price prefix** (text) - Text before price (e.g., currency symbol).
-
-  - **Price** (text) - Main price amount.
-
-  - **Price suffix** (text) - Text after price.
-
-  - **Price meta** (text) - Additional pricing info (e.g., "per month").
-
-  - **Meta typography** (typography) - Price meta font settings.
-
-  - **Price typography** (typography) - Price font settings.
-
-  - **Background color** (color) - Pricing section background.
-
-  - **Border** (border) - Pricing section border.
-
-  - **Original price** (text) - Strikethrough original price.
-
-  - **Original price typography** (typography) - Original price font settings.
-
-  ### Features
-
-  - **Padding** (spacing) - Features section padding. Default: 10px top, 30px right, 10px bottom, 30px left.
-
-  - **Features** (textarea) - Feature list, one per line.
-
-  - **Alignment** (justify-content) - Feature text alignment. Default: `Center`.
-
-  - **Icon** (icon) - Icon for features.
-
-  - **Icon color** (color) - Feature icon color.
-
-  - **Icon size** (number with units) - Feature icon size.
-
-  - **Icon position** (select) - Icon placement. Options: `Right`, `Left`. Default: `Left`.
-
-  - **Background color** (color) - Features section background.
-
-  - **Border** (border) - Features section border.
-
-  - **Typography** (typography) - Features text font settings.
-
-  ### Footer
-
-  - **Padding** (spacing) - Footer padding.
-
-  - **Background color** (color) - Footer background color.
-
-  - **Border** (border) - Footer border styling.
-
-  ### Button
-
-  - **Button text** (text) - Call-to-action button text. Placeholder: `Button text`.
-
-  - **Link** (link) - Button destination. Placeholder: `https://yoursite.com`.
-
-  - **Width** (number with units) - Button width.
-
-  - **Size** (select) - Button size options.
-
-  - **Style** (select) - Button style. Default: `None`.
-
-  - **Background color** (color) - Button background color.
-
-  - **Border** (border) - Button border styling.
-
-  - **Typography** (typography) - Button text font settings.
-
-  ### Additional info
-
-  - **Additional info** (textarea) - Extra information below button.
-
-  - **Typography** (typography) - Additional info font settings.
-
-  ### Ribbon
-
-  - **Text** (text) - Ribbon label text.
-
-  - **Position** (select) - Ribbon placement. Options: `Left`, `Right`. Default: `Right`.
-
-  - **Background color** (color) - Ribbon background color.
-
-  - **Typography** (typography) - Ribbon text font settings.
-
-- **Columns** (number) - Number of columns for table layout. Minimum: 1.
-
-- **Spacing** (number with units) - Gap between tables. Default: 30px.
-
-- **Align tables** (align-items) - Vertical alignment of tables. Default: `Stretch`.
-
-## Tabs
-
-- **Show tabs** (checkbox) - Enable tabbed pricing layout.
-
-- **Tab 1 label** (text) - First tab label. Placeholder: `Monthly`.
-
-- **Tab 2 label** (text) - Second tab label. Placeholder: `Yearly`.
-
-- **Default tab** (select) - Initially active tab. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
-
-- **Alignment** (justify-content) - Tab alignment. Default: `Center`.
-
-- **Margin** (spacing) - Tabs container margin.
-
-- **Background** (color) - Tabs container background.
-
-- **Border** (border) - Tabs container border.
-
-- **Box shadow** (box-shadow) - Tabs container shadow.
-
-### Tab
-
-- **Width** (number with units) - Individual tab width.
-
-- **Margin** (spacing) - Individual tab margin.
-
-- **Padding** (spacing) - Individual tab padding.
-
-- **Background** (color) - Tab background color.
-
-- **Border** (border) - Tab border styling.
-
-- **Box shadow** (box-shadow) - Tab shadow.
-
-- **Typography** (typography) - Tab text font settings.
-
-- **Active background** (color) - Active tab background color.
-
-- **Active border** (border) - Active tab border styling.
-
-- **Active box shadow** (box-shadow) - Active tab shadow.
-
-- **Active typography** (typography) - Active tab text font settings.
-
-> **Developer reference**
->
-> See the [Pricing Tables Schema](https://academy.bricksbuilder.io/developer/schema/elements/pricing-tables/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-progress-bar"></a>
-
-# Progress bar
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/progress-bar/
-
-*The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.*
-
-The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.
-
-## Settings
-
-- **Bars** (repeater) - Add multiple progress bars. Each bar has:
-  - **Label** (text) - Text label for the progress bar.
-  - **Percentage** (number) - Progress percentage (0-100). Supports dynamic data.
-  - **Bar color** (color) - Color of the progress fill.
-
-- **Height** (number with units) - Height of the progress bars. Default: 8px.
-
-- **Spacing** (number with units) - Gap between progress bars. Default: 20px.
-
-- **Show percentage** (checkbox) - Display percentage values next to labels. Default: checked.
-
-- **Bar color** (color) - Default color for all progress bars.
-
-- **Bar background color** (color) - Background color of the progress bar tracks.
-
-- **Bar border** (border) - Border styling for the progress bars.
-
-- **Label typography** (typography) - Font settings for the labels.
-
-- **Percentage typography** (typography) - Font settings for the percentage values. Only shown when "Show percentage" is enabled.
-
-> **Developer reference**
->
-> See the [Progress Bar Schema](https://academy.bricksbuilder.io/developer/schema/elements/progress-bar/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-slot"></a>
-
-# Slot
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/slot/
-
-*The Slot element is used inside Bricks components as a placeholder: when you place a component instance on the canvas, the content you add into that instance is.*
-
-The **Slot** element is used **inside Bricks components** as a **placeholder**: when you place a component instance on the canvas, the content you add into that instance is rendered in place of each Slot.
-
-On the front end, the Slot outputs **nothing by itself**—it only renders the child elements assigned to that slot on the **component instance** (`slotChildren` for that Slot id). If there is no matching instance or no children, the Slot outputs nothing.
-
-The element shows a single **info** control explaining that it acts as a placeholder for instance content.
-
-> **Nestable**
->
-> Slot uses the nestable builder UI (`bricks-nestable`) but does not ship with default nested children; structure is defined in your **component** template.
-
-> **Developer reference**
->
-> See the [Slot Schema](https://academy.bricksbuilder.io/developer/schema/elements/slot/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-tabs-nested"></a>
-
-# Tabs (nestable)
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/tabs-nested/
-
-*Build tabbed content with nested elements and switch to an accordion layout at a chosen breakpoint.*
-
-The Tabs (nestable) element groups content into tabs. Each title and content pane contains editable Bricks elements. Since Bricks 2.5, the same content can switch to an accordion layout on smaller screens.
-
-## Settings
-
-- **Direction** (direction) - Layout direction of the tabs. Controls the `flex-direction` CSS property. Set "ID" on tab menu "Div" to open a tab via anchor link (no spaces, no pound sign).
-
-- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
-
-- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0. A matching custom ID set on a tab title opens that tab when used in the URL hash.
-
-- **Accordion layout at breakpoint** (select) - Switch to an accordion below the selected breakpoint width. Default: **None**. Choose from the site's configured [breakpoints](https://academy.bricksbuilder.io/builder/interface/responsive-editing/).
-
-## Accordion layout {#accordion-layout}
-
-Select the Tabs (nestable) element and choose **Accordion layout at breakpoint**. For example, choose **Mobile landscape** to keep a horizontal menu on wider screens and place each title directly above its content on narrower screens.
-
-![Tabs settings with Accordion layout at breakpoint set to Mobile landscape.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-accordion-settings.webp)
-
-![Strategy, Design, and Development shown as tabs on a wide screen.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-desktop.webp)
-
-The accordion applies strictly below the selected width. At that width and above, Bricks restores the tabs layout. For a breakpoint width of `767px`, the accordion appears below `767px`, and tabs appear at `767px` and above.
-
-![The same services arranged as an accordion on a narrow screen, with Design open.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-mobile.webp)
-
-Both layouts use the same titles and content. Selecting another title opens its pane and closes the previous one. The **Open tab index** sets the initial pane; you do not need to create separate mobile content.
-
-In accordion layout, use `TAB` to move between titles and `ENTER` or `SPACE` to open a pane. Titles configured to open on hover remain operable by click and keyboard. Links and form controls nested inside a title keep their own behavior.
-
-Keep the native **Tab menu** and **Tab content** structure, with matching title and pane counts. Panes must be direct children of Tab content for the accordion layout to work. Wrapping the panes in an extra element keeps the ordinary tabs layout.
-
-## Styling
-
-Title styles apply in both layouts. In accordion layout, **Content → Padding** applies inside each pane so it does not indent the titles.
-
-### Title
-
-- **Width** (number with units) - Width of tab titles. Default: `auto`.
-
-- **Margin** (spacing) - Margin around tab titles.
-
-- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
-
-- **Background** (color) - Background color of tab titles.
-
-- **Border** (border) - Border styling for tab titles.
-
-- **Typography** (typography) - Font styling for tab titles.
-
-#### Active
-
-- **Background color** (color) - Background color of active tab titles. Default: `#dddedf`.
-
-- **Border** (border) - Border styling for active tab titles.
-
-- **Typography** (typography) - Font styling for active tab titles.
-
-### Content
-
-- **Margin** (spacing) - Margin around tab content.
-
-- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
-
-- **Text color** (color) - Text color of tab content.
-
-- **Background color** (color) - Background color of tab content.
-
-- **Border** (border) - Border styling for tab content. Default: `1px solid` (all sides).
-
-> **Developer reference**
->
-> See the [Tabs (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs-nested/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-tabs"></a>
-
-# Tabs
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/tabs/
-
-*The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.*
-
-The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.
-
-## Settings
-
-- **Tabs** (repeater) - Add tab items. Each tab has:
-  - **Icon** (icon) - Optional icon for the tab.
-  - **Icon position** (select) - Position of the icon relative to text. Options from iconPosition control options. Default: `Left`. Requires icon to be set.
-  - **Title** (text) - The tab title.
-  - **ID** (text) - Anchor ID for linking to the tab.
-  - **Content** (editor) - The content shown when the tab is active.
-
-- **Layout** (select) - Tab orientation. Options: `horizontal`, `vertical`. Default: `horizontal`.
-
-- **Accordion layout at breakpoint** (select) - Switch to accordion layout below this breakpoint. Options from available breakpoints.
-
-- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
-
-- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0.
-
-### Title
-
-- **Stretch** (checkbox) - Make tab titles stretch to fill available space (horizontal layout only). Sets `flex-grow: 1` on `.tab-title`.
-
-- **Align** (justify-content) - Horizontal alignment of tab titles (horizontal layout only). Controls `justify-content` on `.tab-menu`.
-
-- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
-
-- **Background** (color) - Background color of tab titles.
-
-- **Border** (border) - Border styling for tab titles. Default: `1px solid #dedede` (top, right, left only, no bottom).
-
-- **Typography** (typography) - Font styling for tab titles.
-
-- **Active background** (color) - Background color of active tab titles.
-
-- **Active border** (border) - Border styling for active tab titles.
-
-- **Active typography** (typography) - Font styling for active tab titles.
-
-### Content
-
-- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
-
-- **Text align** (text-align) - Text alignment for tab content.
-
-- **Text color** (color) - Text color of tab content.
-
-- **Background color** (color) - Background color of tab content.
-
-- **Border** (border) - Border styling for tab content. Default: `1px solid #dedede` (all sides).
-
-> **Developer reference**
->
-> See the [Tabs Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-team-members"></a>
-
-# Team members
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/team-members/
-
-*The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.*
-
-The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.
-
-## Settings
-
-### Team members
-
-- **Team members** (repeater) - Add team member profiles. Each member has:
-  - **Image** (image) - Profile photo.
-  - **Title** (text) - Name of the team member.
-  - **Subtitle** (text) - Job title or role.
-  - **Content** (textarea) - Description or bio.
-
-### Layout
-
-- **Columns** (number) - Number of columns in the grid (1-6). Controls `grid-template-columns` with `repeat(%s, 1fr)`.
-
-- **Gap** (number with units) - Spacing between team member cards. Controls `gap` property. Default placeholder: `20`.
-
-- **Background** (color) - Background color of member cards. Applied to `.member` selector.
-
-- **Border** (border) - Border styling for member cards. Applied to `.member` selector.
-
-- **Box shadow** (box-shadow) - Shadow effect for member cards. Applied to `.member` selector.
-
-### Image
-
-- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `left`, `bottom`. Default: `top`.
-
-- **Image ratio** (select) - Aspect ratio for images. Options from swiper image ratio controls.
-
-- **Width** (number with units) - Width of the images. Applied to `.image` selector.
-
-- **Margin** (spacing) - Margin around the images. Applied to `.image` selector.
-
-- **Border** (border) - Border styling for images. Applied to `.image` selector.
-
-### Content
-
-- **Padding** (spacing) - Padding inside the content area. Applied to `.content` selector. Default placeholder: `15px` (top), `0px` (right, bottom, left).
-
-- **Text align** (text-align) - Text alignment for content. Applied to `.content` selector.
-
-- **Title tag** (select) - HTML tag for member titles. Options: `h2`, `h3`, `h4`, `h5`, `h6`, `p`, `div`. Default: `h4`.
-
-- **Title typography** (typography) - Font styling for member titles. Applied to `.title` selector.
-
-- **Subtitle typography** (typography) - Font styling for member subtitles. Applied to `.subtitle` selector.
-
-- **Description typography** (typography) - Font styling for member descriptions. Applied to `.description` selector.
-
-> **Developer reference**
->
-> See the [Team Members Schema](https://academy.bricksbuilder.io/developer/schema/elements/team-members/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-template"></a>
-
-# Template
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/template/
-
-*The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.*
-
-The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.
-
-## Settings
-
-- **Template** (select) - Select a published Bricks template to include. Options include section, content, and popup templates.
-
-- **Render without wrapper** (checkbox) - Render the template content directly without the outer div wrapper. Note: Style settings won't apply when this is enabled.
-
-> **Developer reference**
->
-> See the [Template Schema](https://academy.bricksbuilder.io/developer/schema/elements/template/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-testimonials"></a>
-
-# Testimonials
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/testimonials/
-
-*The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.*
-
-The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.
-
-## Settings
-
-### Testimonials
-
-- **Testimonials** (repeater) - Add testimonial entries. Each testimonial has:
-  - **Content** (textarea) - The testimonial text.
-  - **Name** (text) - Name of the person giving the testimonial.
-  - **Title** (text) - Job title or role of the person.
-  - **Image** (image) - Profile image of the person.
-
-### Settings
-
-- **Initial slide** (number) - Starting slide index. From swiper controls.
-
-- **Slides to show** (number) - Number of testimonials visible at once. From swiper controls.
-
-- **Slides to scroll** (number) - Number of slides to advance per swipe. From swiper controls.
-
-- **Gutter** (number with units) - Spacing between slides. From swiper controls.
-
-- **Align items** (justify-content) - Vertical alignment of testimonial items. Applied to `.repeater-item` selector. Excludes space options.
-
-- **Text align** (text-align) - Text alignment for testimonials.
-
-- **Effect** (select) - Transition effect. From swiper controls.
-
-- **Infinite** (checkbox) - Enable infinite loop. From swiper controls.
-
-- **Random order** (checkbox) - Display testimonials in random order.
-
-- **Center mode** (checkbox) - Center the active slide. From swiper controls.
-
-- **Disable lazy load** (checkbox) - Disable lazy loading of images. From swiper controls.
-
-- **Autoplay** (checkbox) - Enable autoplay. From swiper controls.
-
-- **Pause on hover** (checkbox) - Pause autoplay on hover. From swiper controls.
-
-- **Autoplay speed** (number) - Autoplay delay in milliseconds. From swiper controls.
-
-- **Speed** (number) - Transition speed in milliseconds. From swiper controls.
-
-### Image
-
-- **Image align** (align-items) - Vertical alignment of images. Applied to `.repeater-item` selector. Excludes stretch option.
-
-- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `bottom`, `left`. Default: `left`.
-
-- **Image size** (number with units) - Size of the images. Controls both `width` and `height` of `.image` selector. Default placeholder: `60`.
-
-- **Image border** (border) - Border styling for images. Applied to `.image` selector.
-
-- **Image box shadow** (box-shadow) - Shadow effect for images. Applied to `.image` selector.
-
-### Arrows
-
-- **Arrows** (checkbox) - Show navigation arrows. From swiper controls.
-
-- **Arrow height** (number with units) - Height of navigation arrows. From swiper controls.
-
-- **Arrow width** (number with units) - Width of navigation arrows. From swiper controls.
-
-- **Arrow background** (color) - Background color of navigation arrows. From swiper controls.
-
-- **Arrow border** (border) - Border styling for navigation arrows. From swiper controls.
-
-- **Arrow typography** (typography) - Font styling for navigation arrows. From swiper controls. Default color: body color.
-
-- **Previous arrow** (text) - Custom previous arrow icon. From swiper controls.
-
-- **Previous arrow position** - Top, right, bottom, left positioning for previous arrow. From swiper controls.
-
-- **Next arrow** (text) - Custom next arrow icon. From swiper controls.
-
-- **Next arrow position** - Top, right, bottom, left positioning for next arrow. From swiper controls.
-
-### Dots
-
-- **Dots** (checkbox) - Show pagination dots. From swiper controls.
-
-- **Dynamic dots** (checkbox) - Enable dynamic pagination bullets. From swiper controls.
-
-- **Vertical dots** (checkbox) - Display dots vertically. From swiper controls.
-
-- **Dots height** (number with units) - Height of pagination dots. From swiper controls.
-
-- **Dots width** (number with units) - Width of pagination dots. From swiper controls.
-
-- **Dots position** - Top, right, bottom, left positioning for dots. From swiper controls.
-
-- **Dots border** (border) - Border styling for pagination dots. From swiper controls.
-
-- **Dots color** (color) - Color of inactive pagination dots. From swiper controls.
-
-- **Active dots color** (color) - Color of active pagination dot. From swiper controls.
-
-- **Dots spacing** (number with units) - Spacing between pagination dots. From swiper controls.
-
-## Style
-
-- **Testimonial** (typography) - Font styling for testimonial content. Applied to `.testimonial-content-wrapper` selector.
-
-- **Name** (typography) - Font styling for testimonial names. Applied to `.testimonial-name` selector.
-
-- **Title** (typography) - Font styling for testimonial titles. Applied to `.testimonial-title` selector.
-
-> **Developer reference**
->
-> See the [Testimonials Schema](https://academy.bricksbuilder.io/developer/schema/elements/testimonials/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-toggle-mode"></a>
-
-# Toggle - Mode
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/toggle-mode/
-
-*The Toggle - Mode element (toggle-mode) lets visitors switch between light and dark color modes on the front end. It relies on dark variants defined in the.*
-
-The **Toggle - Mode** element (`toggle-mode`) lets visitors switch between **light** and **dark** color modes on the front end. It relies on **dark variants** defined in the Bricks **color manager**; if no dark colors exist, the builder toolbar sun/moon control does not appear, and the same idea applies to how the front end behaves.
-
-The element renders a **button** containing two icon areas (`.toggle.light` and `.toggle.dark`); CSS shows the correct icon for the active mode.
-
-## Settings
-
-An **info** control explains that in the **builder**, you switch light/dark using the toolbar icon when dark colors are configured.
-
-### Mode: Light
-
-- **Icon** (icon) — Optional; default is the built-in light-mode graphic.
-- **Color** (color) — Icon color/fill for the light icon.
-- **Size** (number with units) — Icon size for the light icon.
-
-### Mode: Dark
-
-- **Icon Dark** (icon) — Optional; default is the built-in dark-mode graphic.
-- **Color** (color) — Icon color/fill for the dark icon.
-- **Size** (number with units) — Icon size for the dark icon.
-
-### Accessibility
-
-- **aria-label** (text) — Defaults to “Toggle mode” if empty.
-
-> **Developer reference**
->
-> See the [Toggle Mode Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle-mode/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-general-toggle"></a>
-
-# Toggle
-
-Source: https://academy.bricksbuilder.io/builder/elements/general/toggle/
-
-*The Toggle element outputs a button used to open and close other UI—most often an Offcanvas menu. You can use a custom icon or the built-in animated “hamburger”.*
-
-The **Toggle** element outputs a **button** used to open and close other UI—most often an [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/) menu. You can use a **custom icon** or the built-in animated “hamburger” bars (with optional **Animation** presets).
-
-Bricks shows an inline hint: copy the **element ID** (or a valid CSS selector) of the target into **CSS selector**—for example `.brxe-offcanvas` for an Offcanvas.
-
-## Settings
-
-### Icon (optional)
-
-If you add an **Icon**, the bar animation is hidden and the icon is used instead.
-
-- **Icon** (icon)
-- **Color** (color) — Icon color/fill.
-- **Size** (number with units) — Icon size.
-
-### Toggle
-
-- **CSS selector** (text) — Target node to toggle (e.g. `.brxe-offcanvas`). Placeholder: `.brxe-offcanvas`.
-- **Attribute** (text) — HTML attribute to change (default behavior uses `class`). Placeholder: `class`.
-- **Value** (text) — Value applied when toggling (e.g. open-state class). Placeholder: `brx-open`.
-
-### Bar (when no custom icon)
-
-- **Animation** (select) — Preset hamburger animation: `close (x)`, `arrow`, `arrow-r`, `arrowalt`, `arrowalt-r`, `arrowturn`, `arrowturn-r`, `minus`, `spin`, `spring`, `squeeze`, `vortex`, or none.
-- **Scale** (number) — Bar scale via `--brxe-toggle-scale`.
-- **Height**, **Radius** (number with units) — Bar dimensions.
-- **Color** (color) — Bar color.
-
-### Accessibility
-
-- **aria-label** (text) — Defaults to “Open” (or “Close” when used as the nested close control inside certain structures such as Nav).
-
-> **Developer reference**
->
-> See the [Toggle Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -25009,108 +21601,6 @@ If the Logo element is inside a sticky header and **Logo inverse** is configured
 
 ---
 
-<a id="builder-elements-media-lottie"></a>
-
-# Lottie
-
-Source: https://academy.bricksbuilder.io/builder/elements/media/lottie/
-
-*Add Lottie JSON or .lottie animations and control playback on load, visibility, hover, click, scroll, or through interactions.*
-
-The **Lottie** element, available in Bricks 2.5, displays vector animations from Lottie JSON or `.lottie` files. Use it for an animated illustration or a small interaction such as an icon that plays when a card receives hover or keyboard focus.
-
-## Add an animation
-
-1. Add a **Lottie** element from the **Media** elements.
-2. Choose a **Source**:
-   - **File**: Select a Lottie JSON or `.lottie` attachment.
-   - **External URL**: Enter a public animation URL. The server must allow cross-origin requests. Leaving the URL empty shows the bundled sample animation.
-   - **Dynamic data**: Select media supplied by a dynamic-data tag.
-3. Set **Width** and **Height** if the animation needs a specific size.
-4. Choose when it should play, then save and check the frontend.
-
-For a `.lottie` file containing several animations, enter the manifest's **Animation ID**. Leave it empty to use the first animation. The setting has no effect on JSON files.
-
-Bricks enables JSON and `.lottie` uploads for users who can upload files in WordPress and have permission to add the Lottie element. Other site upload restrictions still apply. If an upload is rejected, check those permissions and the site’s allowed file types.
-
-A remote URL must return the animation file itself, rather than a web page containing a player.
-
-<div className="screenshot screenshot--control-panel">
-
-![Lottie settings with External URL selected, the empty URL showing the Sample animation placeholder, and Play set to None (Interactions).](https://academy.bricksbuilder.io/assets/builder/release-2.5/lottie-source-panel.webp)
-
-</div>
-
-## Choose when to play
-
-Use **Play** to choose the trigger:
-
-| Play setting            | Behavior                                                                                                                                  |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **On page load**        | Start after the animation loads.                                                                                                          |
-| **When visible**        | Play when the element enters the viewport. Choose **Reset and replay** or **Pause and resume** under **On leaving viewport**.             |
-| **On hover or focus**   | Play when the trigger receives pointer hover or keyboard focus. **On mouse leave** can reset, pause, reverse, or finish the current play. |
-| **On click**            | Choose **Play and pause**, **Play from start**, or **Play forward, then reverse**.                                                        |
-| **Sync with scroll**    | Advance through the animation as the element moves through the viewport.                                                                  |
-| **None (Interactions)** | Control playback through Bricks interactions.                                                                                             |
-
-**Delay (ms)** postpones playback for **On page load** and **When visible**. The default is `0`. With **Pause and resume**, the delay applies to the initial start, not resuming playback. Use **Delay between loops** to pause between repeats.
-
-For **When visible**, enable **Play once** to disable looping and automatic replay after completion until the page reloads.
-
-For hover and click, **Trigger element** can be **Self**, **Parent**, or **CSS selector**. A custom selector uses the closest matching ancestor first, then the first matching element on the page. Use **Parent** when an illustration should respond to its containing card.
-
-### Sync with scroll
-
-**Start (%)** controls where the element's top edge starts playback, measured from the bottom of the viewport (`0`) to the top (`100`). **End (%)** controls where its bottom edge finishes playback. The defaults are `0` and `100`.
-
-Scroll playback follows scroll progress. Loop, loop count, loop delay, and speed controls do not apply in this mode.
-
-## Playback settings
-
-- **Loop**: Repeat playback. Enabled by default.
-- **Loop count**: Number of plays. Leave empty for continuous looping.
-- **Delay between loops (ms)**: Pause between repeats.
-- **Speed**: Playback multiplier, from `0.1` to `10`. The default is `1`.
-- **Direction**: Play forward or in reverse.
-- **Start frame** and **End frame**: Limit playback to a section of the animation. Leave empty to use its full length.
-- **Frame when stopped**: Show the first or last frame before playback and after a reset.
-- **Lazy load**: Load the animation near the viewport. Enabled by default. Global or page-level **Disable lazy load** settings override it.
-
-## Control playback with interactions
-
-To play an animation from a separate Button:
-
-1. Set the Lottie element's **Play** to **None (Interactions)**.
-2. Add a **Click** interaction to the Button.
-3. Choose **Lottie: Playback** as the action.
-4. Choose **Play**, **Pause**, **Play and pause**, **Stop**, or **Play from start**.
-5. Target the Lottie element, or a wrapper containing it, through the interaction target controls.
-6. Save and test the Button on the frontend.
-
-Use separate play and pause controls if visitors need to control a repeating animation. See [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/) for trigger and target setup.
-
-<div className="screenshot screenshot--control-panel">
-
-![Button Click interaction using Lottie: Playback, Play and pause, and a CSS selector that targets the Lottie element.](https://academy.bricksbuilder.io/assets/builder/release-2.5/lottie-playback-panel.webp)
-
-</div>
-
-## Accessibility and reduced motion
-
-Add a **Text alternative** when the animation conveys information. Leave it empty for decorative animations. A Lottie element that uses itself as a hover or click trigger is keyboard focusable; give it a meaningful text alternative so its purpose is clear.
-
-When a visitor prefers reduced motion, Bricks shows the selected **Frame when stopped** instead of playing the animation. Keep essential text and actions outside the animation so they remain available in that state.
-
-## Troubleshooting
-
-- **Animation could not be loaded**: Check that the URL returns a supported JSON or `.lottie` file and that a remote host permits cross-origin requests.
-- **Wrong animation in a .lottie file**: Check **Animation ID** against the file's manifest.
-- **Animation starts only after scrolling**: Check **Lazy load** and the selected **Play** trigger.
-- **A card does not trigger playback**: Check **Trigger element** and the custom CSS selector. For a keyboard-triggered card, the card itself must be focusable.
-
----
-
 <a id="builder-elements-media-slider-nested"></a>
 
 # Slider (nestable)
@@ -25504,119 +21994,105 @@ Some security scanners may still fingerprint the underlying minified Swiper 8 co
 
 ---
 
-<a id="builder-elements-query-query-results-summary"></a>
+<a id="builder-elements-media-lottie"></a>
 
-# Query results summary
+# Lottie
 
-Source: https://academy.bricksbuilder.io/builder/elements/query/query-results-summary/
+Source: https://academy.bricksbuilder.io/builder/elements/media/lottie/
 
-*Display a query's reported starting position, ending position, and total result count, with updates for pagination, Load More, Infinite Scroll, and Query Filters.*
+*Add Lottie JSON or .lottie animations and control playback on load, visibility, hover, click, scroll, or through interactions.*
 
-The Query Results Summary element, introduced in version 1.12.2, allows you to display a dynamic count of results within a query, helping users understand which items they are currently viewing in relation to the total number of results. This is particularly useful for search results, archive pages, and paginated lists where users navigate through multiple pages of content. It can be found in the elements panel under the "Query" category.
+The **Lottie** element, available in Bricks 2.5, displays vector animations from Lottie JSON or `.lottie` files. Use it for an animated illustration or a small interaction such as an icon that plays when a card receives hover or keyboard focus.
 
-**Note:** If a third-party plugin disables Bricks Query history via the [`bricks/query/force_run`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-force_run/) hook, the results summary may display incorrect information.
+## Add an animation
 
-## Compatibility
+1. Add a **Lottie** element from the **Media** elements.
+2. Choose a **Source**:
+   - **File**: Select a Lottie JSON or `.lottie` attachment.
+   - **External URL**: Enter a public animation URL. The server must allow cross-origin requests. Leaving the URL empty shows the bundled sample animation.
+   - **Dynamic data**: Select media supplied by a dynamic-data tag.
+3. Set **Width** and **Height** if the animation needs a specific size.
+4. Choose when it should play, then save and check the frontend.
 
-The **Query Results Summary** element updates with Bricks' native AJAX actions, including:
+For a `.lottie` file containing several animations, enter the manifest's **Animation ID**. Leave it empty to use the first animation. The setting has no effect on JSON files.
 
-- AJAX Pagination
-- Load More
-- Infinite Scroll
-- Query Filters
+Bricks enables JSON and `.lottie` uploads for users who can upload files in WordPress and have permission to add the Lottie element. Other site upload restrictions still apply. If an upload is rejected, check those permissions and the site’s allowed file types.
 
-This ensures that the summary updates dynamically as users interact with query-based elements on the page.
+A remote URL must return the animation file itself, rather than a web page containing a player.
 
-Example:
+<div className="screenshot screenshot--control-panel">
 
-![](https://academy.bricksbuilder.io/assets/query-results-summary-element-example.png)
+![Lottie settings with External URL selected, the empty URL showing the Sample animation placeholder, and Play set to None (Interactions).](https://academy.bricksbuilder.io/assets/builder/release-2.5/lottie-source-panel.webp)
 
-## Settings
+</div>
 
-![](https://academy.bricksbuilder.io/assets/query-results-summary-element-controls.png)
+## Choose when to play
 
-### Query
+Use **Play** to choose the trigger:
 
-Select the **target query** for which the summary should be displayed.
+| Play setting            | Behavior                                                                                                                                  |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **On page load**        | Start after the animation loads.                                                                                                          |
+| **When visible**        | Play when the element enters the viewport. Choose **Reset and replay** or **Pause and resume** under **On leaving viewport**.             |
+| **On hover or focus**   | Play when the trigger receives pointer hover or keyboard focus. **On mouse leave** can reset, pause, reverse, or finish the current play. |
+| **On click**            | Choose **Play and pause**, **Play from start**, or **Play forward, then reverse**.                                                        |
+| **Sync with scroll**    | Advance through the animation as the element moves through the viewport.                                                                  |
+| **None (Interactions)** | Control playback through Bricks interactions.                                                                                             |
 
-For a listing with synced map markers, select the results loop containing [Map Connectors](https://academy.bricksbuilder.io/builder/elements/general/map-connector/). The summary describes that loop's results. See [map queries and interactive listings](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#map-queries).
+**Delay (ms)** postpones playback for **On page load** and **When visible**. The default is `0`. With **Pause and resume**, the delay applies to the initial start, not resuming playback. Use **Delay between loops** to pause between repeats.
 
-### Format
+For **When visible**, enable **Play once** to disable looping and automatic replay after completion until the page reloads.
 
-Customize the summary text using placeholders:
+For hover and click, **Trigger element** can be **Self**, **Parent**, or **CSS selector**. A custom selector uses the closest matching ancestor first, then the first matching element on the page. Use **Parent** when an illustration should respond to its containing card.
 
-- `%start%`: The numeric starting position reported by the query.
-- `%end%`: The numeric ending position reported by the query.
-- `%total%`: The total number of results.
+### Sync with scroll
 
-Default format: `Results: %start% - %end% of %total% posts`
+**Start (%)** controls where the element's top edge starts playback, measured from the bottom of the viewport (`0`) to the top (`100`). **End (%)** controls where its bottom edge finishes playback. The defaults are `0` and `100`.
 
-Example output: Results: 1 - 5 of 14 posts
+Scroll playback follows scroll progress. Loop, loop count, loop delay, and speed controls do not apply in this mode.
 
-Native post, term, and user queries normally report one-based positions. A query without a populated range, including a provider-backed ACF loop, can report `0` for the start or end position.
+## Playback settings
 
-Developers can override the reported positions with [`bricks/query/result_start`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-result_start/) and [`bricks/query/result_end`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-result_end/). These filters change summary metadata only. They do not skip or limit items, change the total count, or fetch another page.
+- **Loop**: Repeat playback. Enabled by default.
+- **Loop count**: Number of plays. Leave empty for continuous looping.
+- **Delay between loops (ms)**: Pause between repeats.
+- **Speed**: Playback multiplier, from `0.1` to `10`. The default is `1`.
+- **Direction**: Play forward or in reverse.
+- **Start frame** and **End frame**: Limit playback to a section of the animation. Leave empty to use its full length.
+- **Frame when stopped**: Show the first or last frame before playback and after a reset.
+- **Lazy load**: Load the animation near the viewport. Enabled by default. Global or page-level **Disable lazy load** settings override it.
 
-### Text: One Result
+## Control playback with interactions
 
-Define a custom message when the query returns exactly **one** result to handle singular/plural differences.
+To play an animation from a separate Button:
 
-Default text: One post found
+1. Set the Lottie element's **Play** to **None (Interactions)**.
+2. Add a **Click** interaction to the Button.
+3. Choose **Lottie: Playback** as the action.
+4. Choose **Play**, **Pause**, **Play and pause**, **Stop**, or **Play from start**.
+5. Target the Lottie element, or a wrapper containing it, through the interaction target controls.
+6. Save and test the Button on the frontend.
 
-### Text: No Results
+Use separate play and pause controls if visitors need to control a repeating animation. See [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/) for trigger and target setup.
 
-Specify a custom message when the query returns **zero** results.
+<div className="screenshot screenshot--control-panel">
 
-Default text: No posts found
+![Button Click interaction using Lottie: Playback, Play and pause, and a CSS selector that targets the Lottie element.](https://academy.bricksbuilder.io/assets/builder/release-2.5/lottie-playback-panel.webp)
 
-> **Developer reference**
->
-> See the [Query Results Summary Schema](https://academy.bricksbuilder.io/developer/schema/elements/query-results-summary/) for the full JSON schema of this element's settings and controls.
+</div>
 
----
+## Accessibility and reduced motion
 
-<a id="builder-elements-single-author"></a>
+Add a **Text alternative** when the animation conveys information. Leave it empty for decorative animations. A Lottie element that uses itself as a hover or click trigger is keyboard focusable; give it a meaningful text alternative so its purpose is clear.
 
-# Author
+When a visitor prefers reduced motion, Bricks shows the selected **Frame when stopped** instead of playing the animation. Keep essential text and actions outside the animation so they remain available in that state.
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/author/
+## Troubleshooting
 
-*Display the current post author in Bricks, including avatar, name, bio, and optional links to the author archive or website.*
-
-Displays information about the post author.
-
-## Settings
-
-### Avatar
-- **Show avatar** (checkbox) - Display author avatar. Default: true.
-- **Avatar size** (number) - Avatar dimensions. Default: 60px.
-- **Avatar position** (select) - Avatar placement. Options: Top, Right, Bottom, Left. Default: Left.
-- **Avatar border** (border) - Avatar border settings.
-- **Avatar box shadow** (box-shadow) - Avatar shadow settings.
-
-### Name
-- **Show name** (checkbox) - Display author name. Default: true.
-- **Link to website** (checkbox) - Make name link to author website. Default: true.
-- **Typography** (typography) - Name typography.
-- **HTML tag** (text) - HTML tag for name. Default: h2.
-
-### Bio
-- **Show bio** (checkbox) - Display author biography. Default: true.
-- **Typography** (typography) - Bio typography.
-
-### Posts
-- **Show link to author posts** (checkbox) - Display button linking to all author posts. Default: true.
-- **Padding** (spacing) - Button padding.
-- **Text** (text) - Button text. Default: "All author posts".
-- **Size** (select) - Button size.
-- **Style** (select) - Button style. Default: primary.
-- **Background** (color) - Button background color.
-- **Border** (border) - Button border.
-- **Typography** (typography) - Button typography.
-
-> **Developer reference**
->
-> See the [Author Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-author/) for the full JSON schema of this element's settings and controls.
+- **Animation could not be loaded**: Check that the URL returns a supported JSON or `.lottie` file and that a remote host permits cross-origin requests.
+- **Wrong animation in a .lottie file**: Check **Animation ID** against the file's manifest.
+- **Animation starts only after scrolling**: Check **Lazy load** and the selected **Play** trigger.
+- **A card does not trigger playback**: Check **Trigger element** and the custom CSS selector. For a keyboard-triggered card, the card itself must be focusable.
 
 ---
 
@@ -25686,539 +22162,3445 @@ This example uses `/` as the homepage URL and omits generated SVG IDs and classe
 
 ---
 
-<a id="builder-elements-single-comments"></a>
+<a id="builder-elements-general-accordion-nested"></a>
 
-# Comments
+# Accordion (nestable)
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/comments/
+Source: https://academy.bricksbuilder.io/builder/elements/general/accordion-nested/
 
-*The Comments element displays post comments and comment form. It offers two display modes: custom styling with full control over appearance, or default.*
+*The Nestable Accordion element allows creating hierarchical collapsible content with drag-and-drop nesting in the builder.*
 
-The Comments element displays post comments and comment form. It offers two display modes: custom styling with full control over appearance, or default WordPress styling.
-
-## Settings
-
-### Source
-
-- **Source** (select) - Choose comment display mode. Options: Bricks (custom styling), WordPress (WordPress default styling). Default: Bricks.
-
-### Custom styling controls
-
-When **Source** is set to "Bricks", the following controls are available for customizing the comment display and form:
-
-#### Title
-
-- **Show title** (checkbox) - Display comments section title. Default: true.
-
-- **HTML tag** (select) - HTML tag for title. Options: div, h1-h6. Default: h3. Only available when Show title is enabled.
-
-- **Typography** (typography) - Title typography. Controls `font` property for `.comments-title` selector. Only available when Show title is enabled.
-
-#### Avatar
-
-- **Show avatar** (checkbox) - Display commenter avatars. Default: true.
-
-- **Size** (number with units) - Avatar dimensions. Default: 60px. Triggers re-render.
-
-- **Border** (border) - Avatar border settings. Controls `border` property for `.avatar` selector.
-
-- **Box shadow** (box-shadow) - Avatar shadow settings. Controls `box-shadow` property for `.avatar` selector.
-
-#### Comment
-
-- **Author: HTML tag** (select) - HTML tag for commenter names. Options: div, h1-h6. Default: h5. Triggers re-render.
-
-- **Author: Typography** (typography) - Commenter name typography. Controls `font` property for `.comment-author .fn` selector.
-
-- **Meta: Typography** (typography) - Comment meta typography. Controls `font` property for `.comment-meta` selector.
-
-- **Content: Typography** (typography) - Comment content typography. Controls `font` property for `.comment-content` selector.
-
-#### Form
-
-##### Form title
-
-- **Show** (checkbox) - Display comment form title. Default: true.
-
-- **HTML tag** (select) - HTML tag for form title. Options: div, h1-h6. Default: h4. Triggers re-render. Only available when Show is enabled.
-
-- **Text** (text) - Form title text. Default placeholder: "Leave your comment". Only available when Show is enabled.
-
-##### Label
-
-- **Show** (checkbox) - Display form field labels. Default: true.
-
-- **Typography** (typography) - Label typography. Controls `font` property for `label` selector. Only available when Show is enabled.
-
-- **Placeholder typography** (typography) - Placeholder text typography. Controls `font` property for `::placeholder` selector. Only available when Show is enabled.
-
-##### Cookie consent
-
-- **Show** (checkbox) - Display cookie consent checkbox.
-
-- **Required** (checkbox) - Make cookie consent required. Only available when Show is enabled.
-
-- **Text** (text) - Cookie consent text. Only available when Show is enabled.
-
-##### Fields
-
-- **Fields** (select, multiple) - Form fields to display. Options: Name, Email, Website. Default: Name, Email, Website.
-
-##### Field styling
-
-- **Background color** (color) - Form field background color. Controls `background-color` property for `.form-group input` and `.form-group textarea` selectors.
-
-- **Border** (border) - Form field border settings. Controls `border` property for `.form-group input` and `.form-group textarea` selectors.
-
-- **Typography** (typography) - Form field typography. Controls `font` property for `.form-group input` and `.form-group textarea` selectors.
-
-- **Textarea: Resize** (select) - Textarea resize behavior. Options: None, Vertical, Horizontal, Both. Default: Vertical. Controls `resize` property for `.form-group textarea` selector.
-
-#### Submit button
-
-- **Text** (text) - Submit button text. Default placeholder: "Submit Comment". Supports dynamic data.
-
-- **Size** (select) - Button size. Options from button sizes control options. Default placeholder: "Default".
-
-- **Style** (select) - Button style. Options from styles control options. Default: primary.
-
-- **Background** (color) - Button background color. Controls `background-color` property for `.bricks-button` selector.
-
-- **Border** (border) - Button border settings. Controls `border` property for `.bricks-button` selector.
-
-- **Typography** (typography) - Button typography. Controls `font` property for `.bricks-button` selector.
-
-### WordPress default styling
-
-When **Source** is set to "WordPress", the element uses your theme's default comment styling and form layout. No additional styling controls are available - WordPress handles all comment display through the standard `comments_template()` function.
-
-> **Developer reference**
->
-> See the [Comments Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-comments/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-single-excerpt"></a>
-
-# Excerpt
-
-Source: https://academy.bricksbuilder.io/builder/elements/single/excerpt/
-
-*Displays the excerpt of the current post or page.*
-
-Displays the excerpt of the current post or page.
+The Nestable Accordion element allows creating hierarchical collapsible content with drag-and-drop nesting in the builder.
 
 ## Settings
 
-- **Excerpt length** (number) - Number of words to display. Default: 15.
-- **More text** (text) - Text to append when excerpt is truncated. Default: "...".
-- **Keep formatting** (checkbox) - Preserve HTML formatting in the excerpt.
+- **Children** (nestable) - Drag and drop elements to create accordion items. Each item can contain nested content. Set "ID" on items to open via anchor link (no spaces, no pound sign).
+
+- **Expand item indexes** (text) - Comma-separated indexes of items to expand on page load (starting at 0).
+
+- **Independent toggle** (checkbox) - Allow multiple items to be open simultaneously. Enable to open & close an item without toggling other items.
+
+- **Transition (ms)** (number) - Animation duration for expanding/collapsing in milliseconds. Default: 200.
+
+- **FAQ schema** (checkbox) - Generate FAQPage structured data (JSON-LD) for search engines.
+
+### Title
+
+- **Min. height** (number with units) - Minimum height for title areas. Default: 50px.
+
+- **Margin** (spacing) - Margin around title wrappers.
+
+- **Padding** (spacing) - Padding inside title wrappers.
+
+- **Background color** (color) - Background color for title wrappers.
+
+- **Border** (border) - Border styling for title wrappers.
+
+- **Typography** (typography) - Typography settings for title text and headings.
+
+#### Active Title
+
+- **Background color** (color) - Background color for active/expanded title wrappers.
+
+- **Border** (border) - Border styling for active/expanded title wrappers.
+
+- **Typography** (typography) - Typography settings for active/expanded title text and headings.
+
+### Content
+
+- **Margin** (spacing) - Margin around content wrappers.
+
+- **Padding** (spacing) - Padding inside content wrappers. Default: 15px top/bottom, 0px left/right.
+
+- **Background color** (color) - Background color for content wrappers.
+
+- **Border** (border) - Border styling for content wrappers.
+
+- **Typography** (typography) - Typography settings for content text.
 
 > **Developer reference**
 >
-> See the [Excerpt Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-excerpt/) for the full JSON schema of this element's settings and controls.
+> See the [Accordion (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/accordion-nested/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-<a id="builder-elements-single-meta-data"></a>
+<a id="builder-elements-general-accordion"></a>
 
-# Meta data
+# Accordion
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/meta-data/
+Source: https://academy.bricksbuilder.io/builder/elements/general/accordion/
 
-*Displays post meta information like author, date, comments, etc.*
+*The Accordion element creates collapsible content sections with titles and expandable content.*
 
-Displays post meta information like author, date, comments, etc.
+The Accordion element creates collapsible content sections with titles and expandable content.
 
 ## Settings
 
-- **Meta** (repeater) - Dynamic data fields to display. Default includes: `{author_name}`, `{post_date}`, `{post_comments}`.
-- **Direction** (direction) - Flex direction for meta items layout.
-- **Gap** (number) - Spacing between meta items. Default: 20px.
-- **Separator** (text) - Text to display between meta items.
-- **Separator color** (color) - Color of the separator text.
+- **Accordion** (repeater) - Add accordion items. Each item has:
+  - **Title** (text) - The clickable title of the accordion item.
+  - **ID** (text) - Anchor ID for linking to the item (no spaces, no pound sign).
+  - **Subtitle** (text) - Optional subtitle below the title.
+  - **Content** (rich text) - The expandable content of the item.
+
+- **Expand item indexes** (text) - Comma-separated indexes of items to expand on page load (starting at 0).
+
+- **Independent toggle** (checkbox) - Allow multiple items to be open simultaneously. Enable to open & close an item without toggling other items.
+
+- **Transition (ms)** (number) - Animation duration for expanding/collapsing in milliseconds. Default: 200.
+
+- **FAQ schema** (checkbox) - Generate FAQPage structured data (JSON-LD) for search engines.
+
+### Title
+
+- **HTML tag** (select) - HTML tag for titles. Options: `div`, `h1`-`h6`. Default: `h3`.
+
+- **Icon** (icon) - Icon for collapsed state. Default: right arrow (ion-ios-arrow-forward).
+
+- **Icon typography** (typography) - Font settings for the collapsed icon.
+
+- **Icon expanded** (icon) - Icon for expanded state. Default: down arrow (ion-ios-arrow-down).
+
+- **Icon expanded typography** (typography) - Font settings for the expanded icon.
+
+- **Icon position** (select) - Position of the icon relative to text. Default: Right.
+
+- **Icon rotate in °** (number) - Rotation angle for the icon in degrees. Icon rotation for expanded accordion.
+
+- **Margin** (spacing) - Margin around title wrappers.
+
+- **Padding** (spacing) - Padding inside title wrappers.
+
+- **Title typography** (typography) - Typography settings for title text.
+
+- **Subtitle typography** (typography) - Typography settings for subtitle text.
+
+- **Background color** (color) - Background color for title wrappers.
+
+- **Border** (border) - Border styling for title wrappers.
+
+- **Box shadow** (box-shadow) - Box shadow for title wrappers.
+
+- **Active typography** (typography) - Typography settings for active/expanded title text.
+
+- **Active background** (color) - Background color for active/expanded title wrappers.
+
+- **Active border** (border) - Border styling for active/expanded title wrappers.
+
+### Content
+
+- **Margin** (spacing) - Margin around content wrappers.
+
+- **Padding** (spacing) - Padding inside content wrappers.
+
+- **Content typography** (typography) - Typography settings for content text.
+
+- **Background color** (color) - Background color for content wrappers.
+
+- **Border** (border) - Border styling for content wrappers.
 
 > **Developer reference**
 >
-> See the [Meta Data Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-meta/) for the full JSON schema of this element's settings and controls.
+> See the [Accordion Schema](https://academy.bricksbuilder.io/developer/schema/elements/accordion/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-<a id="builder-elements-single-post-content"></a>
+<a id="builder-elements-general-animated-typing"></a>
 
-# Post content
+# Animated typing
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/post-content/
+Source: https://academy.bricksbuilder.io/builder/elements/general/animated-typing/
 
-*The Post Content element is a placeholder in the builder that tells Bricks to fetch the post content into the layout you're building.*
+*The Animated Typing element creates a typewriter effect that cycles through a list of strings with customizable timing and behavior.*
 
-The **Post Content** element is a placeholder in the builder that tells Bricks to fetch the post content into the layout you're building.
+The Animated Typing element creates a typewriter effect that cycles through a list of strings with customizable timing and behavior.
 
-Since Bricks 1.3.5 you can select the source from which to pull the content:
+## Settings
 
-- WordPress Editor (Gutenberg/Classic editor)
-- Bricks Data
+- **Tag** (select) - The HTML tag to use for the element. Options: `div`, `h1`, `h2`, `h3`, `h4`, `h5`, `h6`. Default: `div`.
 
-The **Data Source** control is only visible when the Post Content element is used in Bricks templates.
+- **Prefix** (text) - Text displayed before the animated strings. Default: "We ".
 
-If the **Post Content** element is placed in a Page/Post, etc. the WordPress content is fetched by default.
+- **Suffix** (text) - Text displayed after the animated strings. Default: " for you!".
 
-## How to use the Post Content element
+- **Strings** (repeater) - List of strings to cycle through. Each item has a **Text** field. Default: "design", "code", "launch".
 
-Inside the builder, go to the Elements panel and look for the **Post Content** element in the Single elements group or use the element search bar in the panel header. Click or drag the Post Content element onto the canvas.
+### Settings
 
-![](https://academy.bricksbuilder.io/assets/post-content-element.png)
+- **Type speed in ms** (number) - Speed of typing each character. Default: 55.
 
-If the element is inserted when editing a post or page, it will automatically show the WordPress editor content on the canvas unless there is no Page/Post content. That content is also shown on the front end.
+- **Back speed in ms** (number) - Speed of deleting each character. Default: 30.
 
-This is useful when creating a **Single Post template** in which you want to show the WordPress content (e.g. a single blog post).
+- **Start delay in ms** (number) - Delay before starting the animation. Default: 500.
 
-For Gutenberg posts containing [Bricks component blocks](https://academy.bricksbuilder.io/integrations/gutenberg/components-as-blocks/#frontend-styling), use the **WordPress** data source. This renders the blocks inside the template, including their required element styles when external CSS files are enabled.
+- **Back delay in ms** (number) - Delay before starting to delete. Default: 500.
 
-## Lightbox for Gutenberg images
+- **Cursor character** (text) - Character used as the cursor. Default: "|".
 
-Since Bricks 2.5, the **Lightbox** setting opens media-linked Gutenberg images in the Bricks lightbox. It is off by default and available when the Post Content element uses WordPress as its data source.
+- **Loop** (checkbox) - Repeat the animation indefinitely. Default: checked.
 
-1. In the WordPress block editor, link the images in your Image or Gallery blocks to **Media file**.
-2. In Bricks, select the **Post Content** element. If you are editing a template, set **Data source** to **WordPress**.
-3. Enable **Lightbox** in the element's **Content** tab, save, and check the images on the frontend.
+- **Shuffle** (checkbox) - Randomize the order of strings each cycle.
+
+> **Developer reference**
+>
+> See the [Anim. Typing Schema](https://academy.bricksbuilder.io/developer/schema/elements/animated-typing/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-alert"></a>
+
+# Alert
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/alert/
+
+*The Alert element displays informational messages with different types and optional dismiss functionality.*
+
+The Alert element displays informational messages with different types and optional dismiss functionality.
+
+## Settings
+
+- **Content** (rich text) - The alert message content. Supports dynamic data and rich text.
+
+- **Type** (select) - The alert style type. Options: `info`, `success`, `warning`, `danger`, `muted`. Default: `info`.
+
+- **Dismissable** (checkbox) - Adds a close button to allow users to dismiss the alert.
+
+> **Developer reference**
+>
+> See the [Alert Schema](https://academy.bricksbuilder.io/developer/schema/elements/alert/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-back-to-top"></a>
+
+# Back to Top
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/back-to-top/
+
+*The Back to Top element renders a button (default tag: button) that scrolls the visitor back to the top of the page. It is nestable: you typically place an Icon.*
+
+The **Back to Top** element renders a button (default tag: `button`) that scrolls the visitor back to the top of the page. It is **nestable**: you typically place an **Icon** and/or **Text** element inside it (the defaults use an up-arrow icon and the label “Back to Top”).
+
+## Settings
+
+- **HTML tag** (text) — Root element tag. Default: `button`.
+
+- **aria-label** (text) — Accessible name when the control has no visible descriptive text.
+
+### Position
+
+- **Position** (select) — CSS `position` (placeholder suggests `fixed`).
+- **Top**, **Right**, **Bottom**, **Left** (number with units) — Position offsets.
+
+### Misc
+
+Bricks surfaces **z-index**, **gap** (space between nested children), and **CSS transition** on this element (moved from the default tabs).
+
+- **Visible after** (number) — Show the button only after the user has scrolled this many pixels. If empty and **Visible on scroll up** is off, the button stays visible.
+- **Visible on scroll up** (checkbox) — Show the button when the user scrolls upward.
+- **Smooth scroll** (checkbox) — Smooth scroll to the top when activated.
+- **Move focus to top** (checkbox) — Move keyboard focus to the top of the page after activation (accessibility).
+
+> **Developer reference**
+>
+> See the [Back to Top Schema](https://academy.bricksbuilder.io/developer/schema/elements/back-to-top/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-breadcrumbs"></a>
+
+# Breadcrumbs
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/breadcrumbs/
+
+*Breadcrumbs are an essential part of website navigation, providing users with a clear path to navigate through the site hierarchy. They improve the overall user.*
+
+Breadcrumbs are an essential part of website navigation, providing users with a clear path to navigate through the site hierarchy. They improve the overall user experience by helping users know their location within the site and easily navigate back to previous pages.
+
+The Breadcrumbs element generates different breadcrumb items depending on the type of page being viewed.
+
+It supports various page types, including single posts or pages (`is_singular()`), the homepage (`is_home()`), categories (`is_category()`), taxonomies (`is_tax()`), post type archives (`is_post_type_archive()`), tags (`is_tag()`), date archives (`is_date()`), author pages (`is_author()`), search results (`is_search()`), and error pages (`is_404()`).
+
+![](https://academy.bricksbuilder.io/assets/breadcrumbs-element.png)
+
+## Settings
+
+- **Gap** (number with units) - Gap between breadcrumb items. Controls `gap` property.
+
+### Structure
+
+This section allows you to customize the structure of breadcrumb items. Currently it supports single pages and the date archive.
+
+#### Date archive structure
+
+![](https://academy.bricksbuilder.io/assets/date-archive-context.png)
+
+#### Single page structure
+
+![](https://academy.bricksbuilder.io/assets/breadcrumbs-structure-section.png)
+
+By default, Bricks displays breadcrumb items as follows:
+
+For posts:  
+`Home` > `Parent categories (if any)` > `Category (if any)` > `Post parents (if any)` > `Current post`
+
+For other post types:  
+`Home` > `Post archives` > `Post parents (if any)` > `Current post`  
+  
+You can customize the breadcrumb structure for different post types. You can also group multiple post types together if you want them to share the same structure. Any post type not specifically defined in your custom structures will automatically use the default structure.
+
+**Example 1:**  
+For the Tanks post type singular page, I want to display the post type archive and the custom taxonomy as breadcrumb items.
+
+![](https://academy.bricksbuilder.io/assets/structure-example-1.png)
+
+![](https://academy.bricksbuilder.io/assets/result-example-1.png)
+
+**Example 2:**  
+For the products singular page, I want to display custom taxonomy as breadcrumb items.
+
+![](https://academy.bricksbuilder.io/assets/structure-example-2.png)
+
+![](https://academy.bricksbuilder.io/assets/result-example-2.png)
+
+- **Post types** (repeater) - Define custom breadcrumb structures for specific post types.
+  - **Post types** (select, multiple) - Select post types to apply this structure to. Options: registered post types. Default: Posts.
+  - **Hide current post** (checkbox) - Hide the current post from breadcrumbs.
+  - **Show parent posts** (checkbox) - Show parent posts in hierarchy.
+  - **Show post type archive** (checkbox) - Show post type archive link.
+  - **Show taxonomy** (checkbox) - Show taxonomy in breadcrumbs.
+  - **Taxonomy slug** (text) - Taxonomy slug to display. Required when Show taxonomy is enabled. Default: "category".
+  - **Taxonomy info** (info) - Only the first assigned term will be displayed. Only shown when Show taxonomy is enabled.
+  - **Show parent terms** (checkbox) - Show parent terms in hierarchy. Only works if the first assigned term is a child term.
+
+- **Date** (separator) - Date-related breadcrumb settings.
+
+- **Add context** (checkbox) - Add context to dates on archive templates.
+
+### Home
+
+![](https://academy.bricksbuilder.io/assets/breadcrumbs-home-section.png)
+
+In this section, you can customize the root item (home) of the breadcrumb trail. Adjust the URL, change the label text, select an icon, and determine the icon's position.
+
+- **URL** (text) - Custom URL for home link. Default: home URL.
+
+- **Text** (text) - Label for home link. Default: "Home".
+
+- **Icon** (icon) - Icon for home link.
+
+- **Icon: Gap** (number with units) - Gap between home icon and label. Controls `gap` property for `.item:has(> svg), .item:has(> i)` selector. Only available when Icon is set.
+
+- **Icon: Position** (select) - Position of home icon. Options: Before, After. Default: Before. Only available when Icon is set.
+
+- **Hide label** (checkbox) - Hide home label when icon is present. Only available when Icon is set.
+
+### Separator
+
+![](https://academy.bricksbuilder.io/assets/breadcrumbs-separator-section.png)
+
+Here, you can modify the appearance and behavior of the separators between breadcrumb links, adjusting both display mode and styling.
+
+- **Separator** (select) - Separator type. Options: Text, Icon, None. Default: Text.
+
+- **Separator** (text) - Separator text. Default: "/". Only available when Separator is Text or empty.
+
+- **Icon** (icon) - Separator icon. Only available when Separator is Icon.
+
+- **Color** (color) - Separator color. Controls `color` property for `.separator` selector.
+
+- **Size** (number with units) - Separator size. Controls `font-size` property for `.separator` selector.
+
+### Item
+
+![](https://academy.bricksbuilder.io/assets/breadcrumbs-item-section.png)
+
+This section allows you to style each breadcrumb link.
+
+- **Padding** (spacing) - Padding for breadcrumb items. Controls `padding` property for `.item` selector.
+
+- **Background color** (color) - Background color for breadcrumb items. Controls `background-color` property for `.item` selector.
+
+- **Border** (border) - Border settings for breadcrumb items. Controls `border` property for `.item` selector.
+
+- **Typography** (typography) - Typography for breadcrumb items. Controls `font` property for `.item` selector.
+
+### Current
+
+![](https://academy.bricksbuilder.io/assets/breadcrumbs-current-section.png)
+
+Use these settings to style the last item in the breadcrumb trail, which represents the current page or post.
+
+- **Padding** (spacing) - Padding for current page item. Controls `padding` property for `.item[aria-current="page"]` selector.
+
+- **Background color** (color) - Background color for current page item. Controls `background-color` property for `.item[aria-current="page"]` selector.
+
+- **Border** (border) - Border settings for current page item. Controls `border` property for `.item[aria-current="page"]` selector.
+
+- **Typography** (typography) - Typography for current page item. Controls `font` property for `.item[aria-current="page"]` selector.
+
+> **Developer reference**
+>
+> See the [Breadcrumbs Schema](https://academy.bricksbuilder.io/developer/schema/elements/breadcrumbs/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-code"></a>
+
+# Code
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/code/
+
+*The Code element allows you to add and execute PHP, HTML, CSS, or JavaScript code with syntax highlighting and optional code execution.*
+
+The Code element allows you to add and execute PHP, HTML, CSS, or JavaScript code with syntax highlighting and optional code execution.
+
+## Settings
+
+### Code Execution
+
+Available only for users with code execution permissions:
+
+- **Execute code** (checkbox) - Run the code on your site instead of displaying it. Only add code you consider safe.
+
+- **Parse dynamic data** (checkbox) - Parse dynamic data tags within the code. Only available when execute code is enabled.
+
+- **Suppress PHP errors** (checkbox) - Hide caught PHP error diagnostics for this element. An authorized user can add `brx_code_errors=1` to the page URL to override suppression. This parameter does not grant permission to view diagnostics. Only available when execute code is enabled.
+
+- **Render without wrapper** (checkbox) - Render on the frontend without the div wrapper. Style tab settings won't apply when this is enabled. Only available when execute code is enabled.
+
+### Code Editors
+
+Use these editors to enter the code to display or execute:
+
+- **PHP & HTML** (code editor) - PHP and HTML code editor with syntax highlighting. Supports dynamic data and variables. Default example includes HTML heading and PHP date output.
+
+- **CSS** (code editor) - CSS code editor with syntax highlighting. CSS is automatically wrapped in style tags. Supports dynamic data and variables.
+
+- **JavaScript** (code editor) - JavaScript code editor with syntax highlighting. JavaScript is automatically wrapped in script tags. Supports dynamic data.
+
+### Syntax Highlighting
+
+Available when code execution is disabled:
+
+- **Theme** (select) - Code syntax highlighting theme. Options: `github` (light), `tomorrow` (light), `tomorrow-night` (dark), `tranquil-heart` (dark). Default: None. Can also be set globally via theme styles.
+
+## Inspect PHP execution errors {#php-errors}
+
+Since Bricks 2.5, a caught PHP exception, parse error, or PHP `Error` can appear as a red diagnostic on the affected Code element. The notice contains the error type and message.
+
+To inspect it, open the Builder or view the frontend while logged in with the Bricks **Execute code** capability and code execution enabled. Anonymous visitors and users without that permission do not receive these diagnostic details. This also applies to frontend AJAX and REST renders.
+
+If **Suppress PHP errors** is enabled, turn it off while diagnosing the element, or add `brx_code_errors=1` to the page URL. The URL parameter only overrides suppression after the permission check; it does not expose errors to an unauthorized visitor.
+
+Fix the PHP, sign the changed code, and render the element again. A successful evaluation clears the previous diagnostic. When execution fails, Bricks discards partial output from that evaluation rather than displaying it alongside the error. PHP warnings, notices, and deprecations are not converted into these caught-error diagnostics.
+
+For errors in a PHP Query Editor rather than a Code element, see [Query editor (PHP)](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#query-editor).
+
+## Component properties {#component-properties}
+
+Since Bricks 2.5, a Code element inside a component can display that instance's property values in its HTML output. Enable **Execute code** and **Parse dynamic data**, then use the copied property tag in the **PHP & HTML** editor:
+
+```html
+<p>Book {prop.title} today.</p>
+```
+
+Property tags are resolved in the rendered HTML after PHP execution. They are not substituted into PHP source, the CSS or JavaScript editors, script/style blocks, or executable HTML attributes. When code execution is disabled, the element displays the tag as part of the code snippet.
+
+For PHP logic, call `bricks_get_component_property()` with the reference key. It returns the typed value, or a `WP_Error` when the property cannot be resolved. Check the result and escape it for the output context:
+
+```php
+<?php
+$title = bricks_get_component_property( 'title' );
+
+if ( ! is_wp_error( $title ) && is_scalar( $title ) ) {
+    echo '<p>' . esc_html( (string) $title ) . '</p>';
+}
+?>
+```
+
+The PHP accessor requires **Execute code** and the usual code permissions and signature. It does not require **Parse dynamic data**. Both approaches need an active component instance. See [Properties as Dynamic Data](https://academy.bricksbuilder.io/builder/features/components/#property-dynamic-data) for reference keys and supported property fields.
+
+> **Developer reference**
+>
+> See the [Code Schema](https://academy.bricksbuilder.io/developer/schema/elements/code/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-counter"></a>
+
+# Counter
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/counter/
+
+*The Counter element animates a number from a starting value to an ending value with customizable prefix, suffix, and formatting.*
+
+The Counter element animates a number from a starting value to an ending value with customizable prefix, suffix, and formatting.
+
+## Settings
+
+- **Count from** (text) - The starting number for the animation. Default: 0.
+
+- **Count to** (text) - The ending number for the animation. Default: 1000.
+
+- **Animation in ms** (number) - Duration of the counting animation in milliseconds. Default: 1000.
+
+- **Typography** (typography) - Font settings for the counter number.
+
+### Prefix
+
+- **Prefix** (text) - Text displayed before the counter number.
+
+- **Typography** (typography) - Font settings for the prefix text.
+
+### Suffix
+
+- **Suffix** (text) - Text displayed after the counter number.
+
+- **Typography** (typography) - Font settings for the suffix text.
+
+### Separator
+
+- **Thousand separator** (checkbox) - Add thousand separators to the number.
+
+- **Separator** (text) - Character used as the thousand separator. Default: ",". Only shown when "Thousand separator" is enabled.
+
+> **Developer reference**
+>
+> See the [Counter Schema](https://academy.bricksbuilder.io/developer/schema/elements/counter/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-countdown"></a>
+
+# Countdown
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/countdown/
+
+*The Countdown element displays a countdown timer to a specified date with customizable fields and actions.*
+
+The Countdown element displays a countdown timer to a specified date with customizable fields and actions.
+
+## Settings
+
+- **Date** (datepicker) - The target date and time for the countdown.
+
+- **Time zone** (select) - The time zone for the countdown calculation. Options include various UTC offsets. Default: UTC+00:00.
+
+- **Date Reached** (select) - Action when the countdown reaches zero. Options: `countdown` (show countdown), `hide` (hide element), `text` (show custom text). Default: `countdown`.
+
+- **Date Reached: Custom text** (text) - Custom text to display when the date is reached. Only shown when "Date Reached" is set to "text".
+
+### Fields
+
+- **Fields** (repeater) - Configure the countdown display fields. Each field has:
+  - **Prefix** (text) - Text before the field value.
+  - **Format** (text) - Format string using %D (days), %H (hours), %M (minutes), %S (seconds). Lowercase removes leading zeros. Default: "%D days", "%H hours", "%M minutes", "%S seconds".
+  - **Suffix** (text) - Text after the field value.
+
+- **Direction** (direction) - Flex direction for the fields container.
+
+- **Align main axis** (justify-content) - Justify content alignment for fields.
+
+- **Align cross axis** (align-items) - Align items for fields.
+
+### Field
+
+- **Direction** (direction) - Flex direction for individual fields.
+
+- **Margin** (spacing) - Margin around individual fields. Default: 0 5px 0 0.
+
+## Dynamic target dates
+
+The Date control accepts a date returned by dynamic data. Bricks supports common date strings such as `YYYY-MM-DD HH:MM`, `YYYY-MM-DD`, and ISO 8601, plus Unix timestamps in seconds or milliseconds.
+
+The dynamic tag must resolve to a plain date or timestamp. Place the Countdown inside a query loop or template to let each post or product resolve its own target date.
+
+For a WooCommerce sale countdown, use the sale end date as the target. The Countdown tracks one date, so use element conditions when it should appear only after a sale starts or while a product is on sale. Bricks does not provide dedicated WooCommerce sale start and end date tags. Store the target in a custom field or provide it through a custom dynamic tag or helper that returns one of the supported formats.
+
+> **Developer reference**
+>
+> See the [Countdown Schema](https://academy.bricksbuilder.io/developer/schema/elements/countdown/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-dropdown"></a>
+
+# Dropdown
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/dropdown/
+
+*The Dropdown element is a nestable menu item: a toggle (link/text + optional icon button) with a dropdown panel (default inner structure is a Div with tag ul.*
+
+The **Dropdown** element is a **nestable** menu item: a toggle (link/text + optional icon button) with a **dropdown panel** (default inner structure is a **Div** with tag `ul` and class `brx-dropdown-content` containing links). Use it inside [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/) or similar structures.
+
+Default HTML tag for the root is **`li`**. The script `bricksSubmenuPosition` handles positioning.
+
+## Top-level
+
+- **HTML tag** (text) — Root tag; validated in the builder. Placeholder: `li`.
+
+- **Text** (text) — Label for the trigger. Default: “Dropdown”.
+
+- **Link to** (link) — Optional link around the text (lightbox fields excluded).
+
+- **Attribute: aria-label** (text) — Applied to the **toggle button** when an icon is present. Placeholder: “Toggle dropdown”.
+
+## Icon
+
+- **Icon** (icon) — If set, shown in the toggle **button** next to the text.
+
+- **Icon padding** (spacing) — On `.brx-submenu-toggle button`.
+
+- **Gap** (number with units) — Flex gap on `.brx-submenu-toggle`.
+
+- **Icon position** (select) — Uses flex direction (`row-reverse` when set to place icon on the **left**).
+
+- **Icon size** (number with units) — `font-size` on the button.
+
+- **Icon color** (color).
+
+- **Icon transform**, **Icon transform (Open)** (transform) — Default vs `aria-expanded="true"`.
+
+- **Icon transition** (text) — CSS `transition` on the button.
+
+## Caret
+
+Optional triangle on the dropdown root (adds class `caret` when **Size** is set):
+
+- **Size** (number with units) — `border-width` on `> .brx-dropdown-content::before`.
+
+- **Color** (color) — `border-bottom-color` (when size ≠ 0).
+
+- **Transform** (transform).
+
+- **Position** (dimensions).
+
+## Content
+
+- **Position: Static** (checkbox) — Keeps the panel in document flow (e.g. inside [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/)). Static dropdowns **always toggle on click**, not hover.
+
+- **Toggle on** (select) — `click`, `hover`, or `click or hover`. Hidden when **Static** is enabled (click only).
+
+- **Min. width** (number with units) — On `.brx-dropdown-content`.
+
+- **Transition** (text), **Transform**, **Transform (Open)** — Panel motion (`&.open > .brx-dropdown-content` for open state).
+
+- **Background** (background), **Border**, **Box shadow**, **Typography** — Panel chrome on `.brx-dropdown-content`.
+
+### Item
+
+Row styling for direct links and submenu toggles inside the panel:
+
+- **Justify content** (justify-content).
+
+- **Padding** (spacing).
+
+- **Background** (color), **Border** (border), **Typography**, **Transition** (text).
+
+### Active
+
+States matching `aria-current="page"` / `.aria-current`:
+
+- **Background**, **Border**, **Typography**.
+
+## Mega menu
+
+- **Enable** (checkbox) — Full-width style mega panel (`brx-has-megamenu`); “covers entire available width” by default.
+
+- **Width** (since Bricks 2.5) — Set the mega panel width directly, such as `900px`, `80%`, a CSS variable, or a `clamp()` value. Leave empty to use the full horizontal reference width. Percentages are measured against that reference.
+
+- **Alignment** (since Bricks 2.5) — Position a custom-width panel at the left, center, or right of the horizontal reference area. Default: Left.
+
+- **CSS selector (Horizontal)** (text) — Optional: choose the horizontal reference element. Leave empty to use the page body.
+
+- **CSS selector (Vertical)** (text) — Optional: vertical alignment reference.
+
+Width and alignment support responsive breakpoint values. See [Set a custom mega menu width](https://academy.bricksbuilder.io/builder/features/menu-builder/#mega-menu-width) for examples.
+
+## Multilevel
+
+- **Enable** (checkbox) — Shows one submenu level at a time; toggles on click; inner dropdowns inherit multilevel behavior.
+
+- **Back: Text** (text) — Back control label (default “Back”).
+
+- **Back: Typography**, **Back: Background** — `.brx-multilevel-back` styling.
+
+> **Developer reference**
+>
+> See the [Dropdown Schema](https://academy.bricksbuilder.io/developer/schema/elements/dropdown/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-facebook-page"></a>
+
+# Facebook page
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/facebook-page/
+
+*The Facebook Page element embeds a Facebook page plugin with customizable display options.*
+
+The Facebook Page element embeds a Facebook page plugin with customizable display options.
+
+## Settings
+
+- **Facebook page URL** (text) - The URL of the Facebook page to embed. Default: "https://facebook.com/facebook".
+
+- **Height (px)** (number) - Height of the embedded page in pixels. Minimum: 70, Maximum: 500. Default: 500.
+
+- **Width (px)** (number) - Width of the embedded page in pixels. Minimum: 180, Maximum: 500. Default: 340.
+
+- **Tabs** (select) - Tabs to display on the page plugin. Options: `timeline`, `events`, `messages`. Multiple selection allowed.
+
+- **Hide cover** (checkbox) - Hide the page cover photo.
+
+- **Show friends' photos** (checkbox) - Display profile photos of the page's friends.
+
+- **Hide CTA button** (checkbox) - Hide the call-to-action button.
+
+- **Small header** (checkbox) - Use a smaller header size.
+
+> **Developer reference**
+>
+> See the [Facebook Page Schema](https://academy.bricksbuilder.io/developer/schema/elements/facebook-page/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-form"></a>
+
+# Form
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/form/
+
+*Build forms, validate submissions, and run email, integration, authentication, post, and custom actions with the Form element.*
+
+The Form element lets you build custom forms with the following form field types:
+
+- Email
+- Text
+- Textarea
+- Rich text
+- Telephone
+- Number
+- URL
+- Image (Media library)
+- Gallery (Media library)
+- Checkbox
+- Select
+- Radio
+- Files
+- Datepicker
+- Password
+- Remember me
+- HTML
+- Hidden
+
+You can define **actions** triggered by form submissions like sending an email notification, redirecting to a certain page, communicating to SendGrid or Mailchimp servers, or user login/registration. If this is not enough, you can also develop your own actions.
+
+The form element also integrates with [Google reCaptcha V3](#spam), [hCaptcha](https://www.hcaptcha.com/), and [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) to protect your sites from fraudulent activities, spam, and abuse. Supports dynamic data, and [form validation](#form-validation) through a new action hook.
+
+https://youtu.be/UoNv7OECMvw
+
+## How the Form element is structured {#structure}
+
+A new Form element starts with three fields: **Name** (Text), **Email** (required), and **Message** (Textarea, required), plus a **Send** button. Labels are hidden by default and only the placeholders show. Enable **Show labels** under **Fields** to display them.
+
+The settings are split into control groups:
+
+- **Fields**: The form fields and their validation settings. Each field shows its unique six-character **ID** at the end of its settings.
+- **Submit button**: Text, style, and icon of the submit button.
+- **Actions**: What happens after a valid submission, the **Success message**, and optional action conditions.
+- **Notices**: When and how success and error messages close.
+- One group for each selected action, for example **Email**, **Confirmation email**, or **Save submission**.
+- **Spam protection**: reCAPTCHA, hCaptcha, Turnstile, and honeypot information.
+
+An action's control group only appears once the action is selected under **Actions**. A new form has **Email** selected, so the **Email** and **Confirmation email** groups are visible right away.
+
+> **Note**
+>
+> Form submissions only run on the frontend. Submitting a form inside the builder does nothing, so test your form on the live page.
+
+## Select fields {#select-fields}
+
+The **Select** field is a dropdown for choosing one option. It has no built-in multiple-selection setting. Use a **Checkbox** field when visitors need to choose several options without custom code.
+
+Starting with Bricks 2.5-beta, a Select field rejects submissions containing more than one value. Custom code or plugins that turn a Select field into a multi-select must explicitly allow multiple values for the intended form and field through the `bricks/form/select/allow_multiple` PHP filter. Adding a `multiple` attribute or a `name[]` suffix alone is insufficient.
+
+Bricks checks this before custom form validation and form actions. Normal single selections continue to work.
+
+## Auto-focus field (since 2.5) {#auto-focus-field}
+
+Use **Auto-focus field** to focus a field when the frontend page loads, so visitors can start typing without clicking it first.
+
+1. Select the Form element.
+2. Open **Content > Fields** and add the fields you need.
+3. In **Auto-focus field**, select the field to focus.
+4. Save the page and reload it on the frontend to check the focus.
+
+Leave the setting at **None** to keep the form from requesting initial focus. The dropdown includes **Email**, **Text**, **Textarea**, **Telephone**, **Number**, **URL**, **Select**, and **Password** fields. Honeypots and other field types are excluded.
 
 <div className="screenshot screenshot--control-panel">
 
-![Post Content settings with Lightbox enabled for media-linked Gutenberg images.](https://academy.bricksbuilder.io/assets/post-content-lightbox.webp)
+![Form Fields settings with Auto-focus field set to Username or email.](https://academy.bricksbuilder.io/assets/form-auto-focus-field.webp)
 
 </div>
 
-Images within each Gallery block are grouped together so visitors can navigate between them. Separate galleries stay in separate groups, and standalone Image blocks open individually.
+Bricks adds the native HTML `autofocus` attribute to the selected field on the frontend. It suppresses the attribute in Builder renders so the form does not take focus from the canvas or settings panel. If you delete the selected field or change it to an unsupported type or a honeypot, it no longer receives autofocus.
 
-The image must come from the WordPress Media Library and link to its full-size media file URL. Custom links, attachment-page links, and images without valid attachment dimensions keep their existing behavior. Unlinked images using WordPress's native **Expand on click** lightbox are unaffected.
+For a [login form](#login-registration), select the username or email field. When that field has focus, pressing Enter can submit the form through the browser's normal form behavior. Test this on the frontend with your browser's saved credentials; autofill and Enter behavior can vary between browsers and field types. Autofocus does not change the form's action mapping or validation.
 
-This setting changes the rendered output without rewriting your saved Gutenberg blocks. It does not apply when **Data source** is **Bricks**. For more on working with both editors, see [Gutenberg integration](https://academy.bricksbuilder.io/integrations/gutenberg/).
+> **Note**
+>
+> Use autofocus on only one field per page, including pages with multiple forms or repeated form instances. It can scroll the page to the field and open an on-screen keyboard on touch devices. For screen reader users, it can move focus past introductory content. See the [HTML autofocus reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/autofocus) before enabling it on a page where the form is not the main task.
 
-## Fetching Bricks Data with the Post Content element
+## Field descriptions {#field-descriptions}
 
-In certain scenarios, you'd like to edit each post with Bricks instead of using the WordPress editor such as when using more complex layouts that aren't possible with WordPress.
+Since Bricks 2.5, you can add a **Description** to each form field. Use it for instructions that visitors need while filling out the form, such as an accepted file format or an explanation of how you will use their email address.
 
-In this case, you need to set the **Data Source** to "Bricks" in the Post Content settings:
+### Add a description
 
-![](https://academy.bricksbuilder.io/assets/post-content-data-source.png)
+1. Select the Form element and open **Content > Fields**.
+2. Expand the field you want to describe.
+3. Enter your instructions in **Description**.
+4. Save the page and check the description on the frontend.
 
-## Creating different page layouts using the Post Content
+For example, add "Include your country code, such as +44." to a Telephone field. The instructions appear below the input and remain visible while the visitor types.
 
-When using a Bricks template as your page layout this template is rendered on the frontend instead of the individual page created with Bricks.
+<div className="screenshot screenshot--control-panel">
 
-If you use the **Post Content** element and set the **Data Source** to Bricks, you can design different page templates and still fetch each page content built with Bricks.
+![Telephone field settings with the label Telephone number and the description Include your country code, such as +44.](https://academy.bricksbuilder.io/assets/form-field-description.webp)
 
-A common use case would be to build a page template with two areas: the main area (which is populated with the page content), and a fixed sidebar for all the pages.
+</div>
 
-To get the Bricks-built content of each page, the Data Source of the Post Content element needs to be set to "Bricks":
+Descriptions appear after the field control. For Checkbox and Radio fields, one description appears below the whole list of options. The setting is available for all interactive field types, including Rich text, Datepicker, Files, Image, and Gallery. Hidden fields, HTML fields, and honeypots do not support descriptions.
 
-<figure>
+### Style descriptions
 
-![](https://academy.bricksbuilder.io/assets/page-template-post-content-element-1024x636.png)
+Under **Content > Fields**, below the field list, find the **Description** styling section. These settings apply to all field descriptions in that Form element.
+
+Descriptions take up the full width of their field. Bricks does not add description-specific font sizes, colors, or spacing by default, so configure these to suit your form.
+
+### Dynamic data and HTML
+
+The **Description** field supports [dynamic data](https://academy.bricksbuilder.io/builder/dynamic-content/dynamic-data/) and HTML, such as links or emphasis. Bricks resolves dynamic data when rendering the field and sanitizes the HTML using WordPress's allowed post-content markup.
+
+If the description is empty, or has no text after dynamic data is resolved and HTML is sanitized, Bricks outputs no description or accessibility association.
+
+### Accessibility
+
+Bricks automatically connects each field to its description using `aria-describedby`, making the instructions available to assistive technology. You do not need to create an ID or add the attribute manually.
+
+For Checkbox and Radio fields, each option is connected to the shared description. Image and Gallery descriptions are connected to the media picker button. Datepicker display inputs and Rich text editors retain the association when initialized on the frontend.
+
+Keep a clear field label as well. The label names the field; the description provides extra instructions. Descriptions do not replace [validation messages](#form-validation) or enforce requirements such as file types or a password length.
+
+## Actions {#actions}
+
+Form actions run after the form has been submitted successfully.
+
+You may set one or multiple actions for your form. Actions run in the sequence they have been selected, except for the "Redirect" action, which always runs at the very end.
+
+For each selected action, a separate control group appears.
+
+The **Success message** setting in the **Actions** group sets the text visitors see after a successful submission. Bricks shows it below the submit button and resets the form fields.
+
+![Bricks Form element - email action settings](https://academy.bricksbuilder.io/assets/form-mail-action.jpg)
 
 <figcaption>
 
-Bricks Page Template using a Post Content element to fetch page bricks data
+Form element: email action settings
 
 </figcaption>
 
-</figure>
+### Conditional actions (@since 2.4) {#conditional-actions}
 
-## Settings
+Use **Action conditions** to run a selected action only when submitted form data matches your rules. An action without an action rule always runs after a successful submission.
 
-- **Data source** (select) - Choose content source. Options: WordPress, Bricks. Default: WordPress. The select is only available for templates, since on pages it automatically uses WordPress as the source.
-- **Lightbox** (checkbox) - Open media-linked Gutenberg images in the Bricks lightbox. Default: Off. Available for the WordPress data source. Each Gallery block forms its own group.
+To add a rule:
 
-> **Developer reference**
+1. Select every action the form may run under **Actions after successful form submit**.
+2. Under **Action conditions**, click **Add action rule**.
+3. Choose the **Action** to control. The list only includes actions selected for the current form.
+4. Under **Run action if**, choose a form **Field** and a **Compare** operator.
+5. Enter a **Value** when the selected operator requires one.
+6. Add more conditions if needed, then set **Relation** to **And** or **Or**.
+
+<div className="screenshot screenshot--control-panel">
+
+![](https://academy.bricksbuilder.io/assets/form-action-conditions.webp)
+
+</div>
+
+The available comparison operators are:
+
+| Operator             | The condition matches when                    |
+| -------------------- | --------------------------------------------- |
+| **is**               | A submitted value exactly matches **Value**.  |
+| **is not**           | No submitted value exactly matches **Value**. |
+| **contains**         | A submitted value contains **Value**.         |
+| **does not contain** | No submitted value contains **Value**.        |
+| **is empty**         | The field has no submitted value.             |
+| **is not empty**     | The field has a submitted value.              |
+
+For fields that can submit multiple values, such as checkboxes, Bricks checks each submitted value. Use **is empty** or **is not empty** when the presence of a selection matters more than its exact value.
+
+#### Example: Subscribe only after consent
+
+A contact form can always send an enquiry email while subscribing only people who select a marketing consent checkbox:
+
+1. Add a checkbox field for marketing consent. Do not make it required if visitors must be able to submit the enquiry without subscribing.
+2. Select both **Email** and **Mailchimp** under **Actions after successful form submit**.
+3. Add an action rule and select **Mailchimp** as the action.
+4. Under **Run action if**, select the consent checkbox and set **Compare** to **is not empty**.
+
+The **Email** action has no rule, so it runs for every successful submission. **Mailchimp** runs only when the checkbox has a submitted value.
+
+> **Note**
 >
-> See the [Post Content Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-content/) for the full JSON schema of this element's settings and controls.
+> Within one action rule, **And** requires every condition to match, while **Or** requires at least one condition to match. If you add multiple action rules for the same action, every rule must pass.
+
+HTML fields are not available as condition fields because they do not submit values. File-field conditions include newly uploaded files and verified files retained by an **Update post** form. An incomplete rule, such as a missing field or required comparison value, does not run the action.
+
+### Email {#email}
+
+The email form action sends one email on form submission. By default, it is configured to send the email to the site administrator email containing all the form fields content.
+
+You may customize the form email action with the following settings:
+
+- **Subject**: The email subject
+- **Send to email address**: Fill in the email recipients. You may choose to send the email to the website administrator or to a custom email address (it accepts multiple email addresses, separated by a comma)
+- **BCC email address**: Additional recipients who receive a blind copy.
+- **From email address**: The email address that shows as the sender
+- **From name**: The name that shows as the sender. It is only used when **From email address** is set.
+- **Reply to email address**: In case the recipient replies to the email, this email will be used instead of the "From email address". If empty, Bricks uses the first email address from the submitted form.
+- **Email content**: In case you want to personalize the email content message. Leave this field empty to send all submitted fields, followed by the URL of the page the form was sent from.
+- **Error message**: The message that will be presented to the site's user if the email fails for some reason.
+- **HTML email**: Enabled by default. Disable it to send a plain text email.
+
+### Confirmation email {#confirmation-email}
+
+Let the person who submitted a form know that you have received their email by automatically sending out a custom confirmation email whenever the form is submitted.
+
+The **Confirmation email** group belongs to the **Email** action, so it is only available while **Email** is selected. The confirmation email is only sent when its **Email content** is filled in. By default it goes to the email address entered in the form.
+
+We highly recommend properly setting up SMTP to ensure the best possible email delivery from your website. There are plenty of free WordPress plugins available that let you configure this within a few minutes. A search for "WordPress SMTP" should bring up countless articles & plugins for it.
+
+If the "From name" & "From email address" you have set under the "Confirmation Email" settings inside the Form element aren't used, you have to check if any plugin and/or custom code is overwriting/forcing another name & email address.
+
+### Form dynamic fields {#dynamic-fields}
+
+![](https://academy.bricksbuilder.io/assets/form-fields-ids.jpg)
+
+<figcaption>
+
+Field ID
+
+</figcaption>
+
+In certain scenarios, it could be useful to get some of the submitted form fields' content to populate the email action settings.
+
+To use the submitted data in your form settings, you have copy & paste the unique field ID (which you'll find at the end of every form field) and wrap it in two curly brackets like this: `{{form_field_id}}`
+
+Use those dynamic fields in the "Subject", "Email address", "Email content", "From name", and "From email" settings.
+
+Regular Bricks dynamic data works in these settings as well. For example, a subject like `Enquiry: {post_title}` in a single post template includes the title of the post the form was submitted on.
+
+Use the `{{referrer_url}}` in the above fields to insert the URL of the page where the form was submitted.
+
+To render all submitted fields in the "Email content" use the `{{all_fields}}` placeholder.
+
+### User Login, Registration, Lost Password, and Reset Password {#login-registration}
+
+These four actions allow you to build custom authentication forms without coding.
+
+When selecting one of these actions, you have to map the form fields appropriately:
+
+- **User login**: Map the form fields to "Login", "Password", and optionally the new "Remember me" checkbox.
+- **User registration**: Map the form fields to "Email", "Password", "Username", and optionally "First/Last name". If you want to customize the default WordPress emails sent to the admin or new user upon registration, use the following hooks:
+  - [`wp_new_user_notification_email`](https://developer.wordpress.org/reference/hooks/wp_new_user_notification_email/): Modify the email sent to the user.
+  - [`wp_new_user_notification_email_admin`](https://developer.wordpress.org/reference/hooks/wp_new_user_notification_email_admin/): Modify the email sent to the site admin.
+- **Lost password**: Map the form field to "Email" or "Username" to send reset instructions. If you want to customize the email content for password reset instructions, use the [`retrieve_password_message`](https://developer.wordpress.org/reference/hooks/retrieve_password_message/) filter.
+- **Reset password**: Map the form field "password".
+
+> **Note**
+>
+> When using **Lost password** or **Reset password** actions, you **do not need to configure an Email Action**. WordPress automatically handles sending the necessary emails using its default methods.
+
+For detailed instructions on configuring custom authentication pages using the Form element, please visit the [Authentication Pages](https://academy.bricksbuilder.io/builder/features/custom-authentication-pages/) article.
+
+#### Confirm a password
+
+Since Bricks 2.4, a Password field can check that its value matches another Password field in the same form. Use this for registration or password reset forms:
+
+1. Add two **Password** fields, labeled **Password** and **Confirm password**.
+2. Copy the field ID shown at the end of the main Password field's settings.
+3. Open the Confirm password field and enable **Mark as confirmation password**.
+4. Paste the main field's ID into **Main password field ID**, without curly brackets or a `form-field-` prefix.
+5. Set **Password mismatch error message** if you want to replace the default "Passwords do not match" message.
+6. Map the authentication action's Password setting to the main field.
+
+Bricks checks the values when the form is submitted. A mismatch prevents the form actions from running. Leaving **Main password field ID** empty skips the comparison, so always link the confirmation field to the correct field ID.
+
+Matching and required-field validation are separate. Two empty optional fields pass the comparison. Enable **Required** on both fields when visitors must enter a password.
+
+### Redirect {#redirect}
+
+This form action redirects the user from the form page to a different page on your site. You may set the redirection to the admin area or to a custom URL and set the redirection to happen only after a specific period of time.
+
+The Redirect form action is only triggered after all the other actions run successfully.
+
+Since 1.10, Custom redirect URL field is supporting [Form dynamic field](#dynamic-fields) tag.
+
+### Unlock password protection {#unlock-password-protection}
+
+This form action is used to grant access to content protected by Bricks' password protection feature. You can map the relevant form field to “Password”, but if no field is mapped, the first password field in the form will be used by default.
+
+For more detailed instructions on setting up password protection with forms, please refer to the [Password Protection article](https://academy.bricksbuilder.io/builder/features/password-protection/).
+
+### Webhook (@since 2.0) {#webhook}
+
+The **Webhook** form action, available since version 2.0, sends submitted form data to one or more external URLs.
+
+Typical use cases include:
+
+- Sending leads to CRMs like **Zoho**, **Hubspot**, or **Salesforce**
+- Triggering **Zapier** or **Make** scenarios
+- Storing form data in **Google Sheets** or external databases
+- Notifying internal tools via a **custom API or Slack bot**
+
+A webhook is simply an HTTP request sent when the form is submitted. You can control what data is sent, how it’s formatted, and whether errors should stop the form.
+
+#### Setting: Endpoints
+
+You can set up multiple webhook endpoints. Each has these options:
+
+- **Name**: Label for this webhook (for your reference only)
+- **Endpoint URL**: The URL to send form data to
+- **Data format**: Choose how the data is sent:
+  `JSON` or `Form data` (x-www-form-urlencoded)
+- **Data**: Optional payload template using dynamic field tags
+  Leave empty to send all form fields. Example:
+
+```php
+{ "name": "{{43f295}}", "email": "{{a5c626}}" }
+```
+
+**Headers**: Optional custom headers in JSON format. Example:
+
+```php
+{ "Authorization": "Bearer token" }
+```
+
+#### Setting: Max payload size (KB)
+
+Set the max size of the request payload.
+Default: `1024` (1 MB)
+
+#### Setting: Rate limiting
+
+- **Rate limiting**
+  Enable to limit requests per hour
+- **Max requests per hour**
+  Set the limit (default: `60`)
+
+#### Setting: Error handling
+
+- **Continue on error**
+  If enabled, form submission succeeds even if the webhook fails
+- **Error message**
+  Message shown if the webhook fails and "Continue on error" is off
+
+**Example: Zapier**
+
+To trigger a Zap from a form submission, follow these steps:
+
+1. In [Zapier](https://zapier.com/), create a new Zap
+2. Choose **Webhooks by Zapier** as the trigger
+3. Select **Catch Hook**
+4. Copy the webhook URL Zapier gives you
+
+![](https://academy.bricksbuilder.io/assets/zapier-webhook-url.png)
+
+1. In Bricks, edit your form and add a **Webhook** action
+2. Paste the Zapier URL into the **Endpoint URL** field
+
+![](https://academy.bricksbuilder.io/assets/bricks-webhook-zapier-url.png)
+
+1. Set the **Data format** to `JSON` (recommended)
+2. Optionally define the payload or leave it empty to send all fields
+3. Save and test your form
+
+For full setup instructions, see [Zapier’s webhook guide](https://help.zapier.com/hc/en-us/articles/8496288690317-Trigger-Zaps-from-webhooks).
+
+### Create & update posts (@since 2.1)
+
+It is also possible to create powerful frontend forms with Bricks using the "Create post" and "Update post" actions.
+
+More information and examples can be found at [/builder/features/create-update-posts-on-the-frontend/](https://academy.bricksbuilder.io/builder/features/create-update-posts-on-the-frontend/)
+
+### Custom {#custom-action}
+
+The custom action will allow you to hook into the action `bricks/form/custom_action` and run your custom code.
+
+Please ensure you have included the **Custom** in the "Actions after successful form submit" field on your form element when using this hook.
+
+![](https://academy.bricksbuilder.io/assets/custom-action-form-element.png)
+
+The action callback will receive the `$form` object which exposes the following methods to get the form settings, the form fields, and the form uploaded files (if needed):
+
+**Settings**: `**$form->get_settings()**`
+
+This method exposes an associative array with the form settings (fields and actions settings) similar to this:
+
+```php
+Array
+(
+    [fields] => Array
+        (
+            [0] => Array
+                (
+                    [type] => text
+                    [label] => Name
+                    [placeholder] => Your Name
+                    [id] => 15bc57
+                )
+
+            [1] => Array
+                (
+                    [type] => email
+                    [label] => Email
+                    [placeholder] => Your Email
+                    [required] => 1
+                    [id] => 3db633
+                )
+
+            [2] => Array
+                (
+                    [type] => textarea
+                    [label] => Message
+                    [placeholder] => Your Message
+                    [required] => 1
+                    [id] => f65f2c
+                )
+            ...
+
+        )
+
+    [submitButtonStyle] => primary
+    [actions] => Array
+        (
+            [0] => email
+            ...
+        )
+
+    [successMessage] => Message successfully sent. We will get back to you as soon as possible.
+    [emailSubject] => Contact form request
+    [emailTo] => admin_email
+    [fromName] => bricks
+    [emailErrorMessage] => Submission failed. Please reload the page and try to submit the form again.
+    [htmlEmail] => 1
+    [mailchimpPendingMessage] => Please check your email to confirm your subscription.
+    [mailchimpErrorMessage] => Sorry, but we could not subscribe you.
+    [sendgridErrorMessage] => Sorry, but we could not subscribe you.
+    ...
+)
+
+```
+
+**Fields values**: `**$form->get_fields()**`
+
+This method exposes an associative array with the submitted values for each form field, together with the post Id and the form Id:
+
+```php
+Array
+(
+    [form-field-15bc57] => John Doe
+    [form-field-3db633] => john.doe@example.com
+    [form-field-f65f2c] => Thank you for using Bricks!
+    ...
+    [postId] => 167
+    [formId] => yrnkmt
+    ...
+    [referrer] => https://example.com/contact
+)
+```
+
+**Submitted files**: `**$form->get_uploaded_files()**`
+
+This method exposes an associative array with the properties of the submitted files, grouped by the form field Id:
+
+> **Note**
+>
+> ['file'] => Physical saved location
+> ['url'] => Might not be accessible if not save to media or save to custom directory.
+
+```php
+Array
+(
+    [form-field-sajbjc] => Array
+        (
+            [0] => Array
+                (
+                    [file] => /.../public/wp-content/uploads/2022/03/my-uploaded-file.png
+                    [url] => https://example.com/wp-content/uploads/2022/03/my-uploaded-file.png
+                    [type] => image/png
+                )
+
+            [1] => Array
+                (
+                    [file] => /.../public/wp-content/uploads/2022/03/my-other-file.png
+                    [url] => https://example.com/wp-content/uploads/2022/03/my-other-file.png
+                    [type] => image/png
+                )
+            ...
+
+        )
+
+)
+```
+
+**Example #1** Basic setup
+
+```php
+<?php
+function my_form_custom_action( $form ) {
+  // $fields = $form->get_fields();
+  // $formId = $fields['formId'];
+  // $postId = $fields['postId'];
+  // $settings = $form->get_settings();
+  // $files = $form->get_uploaded_files();
+
+  // Perform some logic here...
+
+  // Set result in case it fails
+  $form->set_result([
+    'action' => 'my_custom_action',
+    'type'    => 'success', // or 'error' or 'info'
+    'message' => esc_html__('Oh my custom action failed', 'bricks'),
+  ]);
+}
+add_action( 'bricks/form/custom_action', 'my_form_custom_action', 10, 1 );
+```
+
+**Example #2** Trigger a second email after the form is submitted.
+
+With the current Bricks version, you can only set one email notification. With this code snippet, you may trigger a second one.
+
+```php
+<?php
+function my_form_custom_action_sending_email( $form ) {
+  $fields = $form->get_fields();
+  // $formId = $fields['formId'];
+  // $postId = $fields['postId'];
+  $settings = $form->get_settings();
+  // $files = $form->get_uploaded_files();
+
+  $to = 'recipient@example.com'; // Replace this
+  $from = 'sender@example.com'; // Replace this
+  $subject = 'Your Subject'; // Replace this
+
+  if ( ! empty( $settings['emailContent'] ) ) {
+    $message = $form->render_data( $settings['emailContent'] );
+    $message = isset( $settings['htmlEmail'] ) ? nl2br( $message ) : $message;
+  } else {
+    $email = new Bricks\Integrations\Form\Actions\Email('email');
+    $message = $email->get_default_message( $settings, $fields );
+  }
+
+  $headers[] = 'From: Your Name <'.$from.'>';
+  $headers[] = 'Reply-to: '. $from;
+  if ( isset( $settings['htmlEmail'] ) ) {
+    $headers[] = 'Content-Type: text/html; charset=UTF-8' . "\r\n";
+  }
+
+  $result = wp_mail( $to, $subject, $message, $headers );
+
+  // $form->set_result([
+  //  'action' => 'my_custom_action',
+  //  'type'    => 'success', // or 'error' or 'info'
+  //  'message' => esc_html__('Oh my custom action failed', 'bricks'),
+  // ]);
+}
+add_action( 'bricks/form/custom_action', 'my_form_custom_action_sending_email', 10, 1 );
+```
+
+<span id="custom-redirect-to-hidden-field"></span>
+
+**Example #3** Custom redirect to a hidden field URL
+
+In certain cases, you would like to redirect user to a page based on certain URL parameter values. In such scenario, you are not able to use `{url_parameter:key}` on the Custom redirect URL field. This is because the form was submitted in AJAX and the current page URL param will not be sent along the AJAX call.
+
+**Method 1**
+Since 1.10, Ridirect action is supporting dynamic form field. You can choose Redirect action and configure like this.
+
+![](https://academy.bricksbuilder.io/assets/form-redirect-support-dynamic-field-tag.png)
+
+**Method 2**
+You can use Custom action with some PHP code for more complicated logic. You can first place the url parameter into a hidden field.
+
+![](https://academy.bricksbuilder.io/assets/store-url-param-into-hidden-field.png)
+
+<figcaption>
+
+Store url parameter into hidden key, and choose Custom action
+
+</figcaption>
+
+Then choose Custom action, and follow below code as an example
+
+```php
+<?php
+add_action( 'bricks/form/custom_action', 'redirect_to_my_key', 10, 1 );
+
+function redirect_to_my_key( $form ) {
+  $form_fields   = $form->get_fields();
+  $form_id       = $form_fields['formId'];
+
+  // Check if the form id is the one you want
+  if( $form_id !== 'cyrozb' ) return;
+
+  // oeckxw is the hidden field Id where I placed the {url_parameter:my_key}
+  $my_key = isset( $form_fields['form-field-oecdxz'] ) ? $form_fields['form-field-oecdxz'] : '';
+
+  if( $my_key ) {
+    // Now you get the hidden field value and redirect to the page you want, for example:
+    $redirect_to = get_site_url() . '/?key=' . $my_key;
+
+    // If the hidden field value is a URL, just redirect to it instead of following my code
+    // $redirect_to = $my_key;
+
+    $form->set_result(
+      [
+        'action'          => 'my_custom_redirect', // This is the action name, you can set it to anything you want
+        'type'            => 'redirect', // Must be set to 'redirect'
+        'redirectTo'      => $redirect_to,
+        'redirectTimeout' => 0 // Need to delay ? Set a timeout in milliseconds
+      ]
+    );
+  }
+}
+```
+
+### Custom form actions {#custom-form-actions}
+
+Since Bricks 1.12.2, you can extend the functionality of Bricks forms by adding multiple **custom form actions**. This allows seamless integration with external services like CRMs, email marketing providers, notification systems, or any custom workflows you require.
+
+To create custom actions, you use three key filters:
+
+- **[`bricks/elements/{element_name}/controls`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-elements-element_name-controls/)**: Add new actions and their settings to the form builder.
+- **[`bricks/elements/{element_name}/control_groups`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-elements-element_name-control_groups/)**: Group settings for better organization in the builder.
+- **[`bricks/form/action/{form_action}`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-form-action-form_action/)**: Handle the logic for the custom action when the form is submitted.
+
+These filters give you complete control over how custom actions are configured and executed.
+
+#### Example: Creating a custom Slack notification action
+
+**1 - Add the action to form actions setting:**
+
+```php
+add_filter(
+    'bricks/elements/form/controls',
+    function( $controls ) {
+        $controls['actions']['options']['slack-notification'] = esc_html__( 'Send to Slack', 'bricks' );
+
+        $controls['slackFields'] = [
+            'group'       => 'slack',
+            'label'       => esc_html__( 'Fields to include', 'bricks' ),
+            'type'        => 'select',
+            'multiple'    => true,
+            'options'     => [], // Auto-populated with form fields with 'map_fields' => true
+            'map_fields'  => true,
+            'description' => esc_html__( 'Select which form fields to include in the Slack notification', 'bricks' ),
+        ];
+
+        return $controls;
+    }
+);
+```
+
+**2 - Add a new control group:**
+
+```php
+add_filter(
+    'bricks/elements/form/control_groups',
+    function( $control_groups ) {
+        $control_groups['slack'] = [
+            'title' => esc_html__( 'Slack notification', 'bricks' ),
+            'required' => [ 'actions', '=', 'slack-notification' ],
+        ];
+
+        return $control_groups;
+    }
+);
+```
+
+1.
+
+**3 - Handle the action logic on form submission:**
+
+```php
+add_action(
+    'bricks/form/action/slack-notification',
+    function ( $form ) {
+        $settings = $form->get_settings();
+        $fields   = $form->get_fields();
+
+        // Custom Slack notification implementation
+    }
+);
+```
+
+## Form validation {#form-validation}
+
+Bricks 1.7.1 provides a new filter named `bricks/form/validate` that allows you to validate every form submission and return error messages if your custom validation fails. The first `$errors` param is an array with each item being an error message. And the second `$form` param is the instance of the form that has been submitted.
+
+The following code example validates the submitted email address for the form field ID `7e30aa`.
+
+If no user account with this email address exists on this site, the validation fails, an error message is displayed, and no email will be sent.
+
+```php
+add_filter( 'bricks/form/validate', function( $errors, $form ) {
+  $form_settings = $form->get_settings();
+  $form_fields   = $form->get_fields();
+  $form_id       = $form_fields['formId'];
+
+  // Skip validation: Form ID is not 'kfbqso'
+  if ( $form_id !== 'kfbqso' ) {
+    // Early return the $errors array if it's not target form
+    return $errors;
+  }
+
+  // Get submitted field value of form field ID '7e30aa'
+  $email_address = $form->get_field_value( '7e30aa' );
+
+  // Error: Email from registered user (show error message, and don't send email)
+  if ( ! email_exists( $email_address ) ) {
+    // Add error message to the $errors message array
+    $errors[] = esc_html__( 'This email address is not in our system, sorry.', 'bricks' );
+  }
+
+  // Make sure to always return the $errors array
+  return $errors;
+}, 10, 2 );.
+```
+
+## Immediate input validation {#input-validation}
+
+![](https://academy.bricksbuilder.io/assets/form-error-message-582x1024.png)
+
+<figcaption>
+
+Form field: Error message
+
+</figcaption>
+
+Bricks can show an error message directly below a field while the visitor types and when the field loses focus.
+
+To utilize this feature:
+
+1. Add an "Error Message" to a specific form field.
+2. On input and when the field loses focus, the form will evaluate the user input to determine if the "Error Message" should be displayed based on the following criteria:
+
+- **Required:** Checks if mandatory fields have data.
+- **Min/Max number:** Ensures entered numbers fall within a defined range.
+- **Email:** Confirms the correctness of the email format.
+- **URL:** Validates the structure of inputted URLs.
+
+Fields without an "Error Message" do not show this inline message. The browser's own validation message appears on submit instead, unless **Don't use browser validation** is enabled under **Fields**.
+
+### Disabling immediate input validation
+
+Sometimes, we don’t want error messages to appear immediately. Instead, we may want to display them only on specific events. This is now possible (@since 1.12) with the new **"Disable Form Validation"** control.
+
+You can choose to disable validation on input, on blur, or both. However, the form will still be validated upon submission.
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2024-12-17-at-11.38.32@2x.png)
+
+## Pattern attribute validation {#pattern-validation}
+
+With the new `pattern` attribute (`@since 2.0.2`), you can now validate form input natively before submission. Combined with the `title` attribute (also `@since 2.0.2`), you can display custom error messages directly from the browser. Make sure the "Don't use browser validation" toggle it not enabled.
+
+The `pattern` attribute works with the following field types: `text`, `tel`, `email`, `url`, and `password`.
+
+**Example:**
+To require a simple phone number in the `###-###-###` format, you can use the pattern `^\d{3}-\d{3}-\d{3}$`.
+Additionally, you can use the `title` attribute to guide users or show a helpful message if the input doesn’t match the pattern:
+
+![](https://academy.bricksbuilder.io/assets/CleanShot-2025-07-30-at-15.38.08@2x.png)
+
+## Spam protection (Google reCaptcha V3) {#spam}
+
+The Bricks form element supports the latest [Google reCaptcha V3](https://developers.google.com/recaptcha/docs/v3) mechanism. To enable it, first, [create](https://g.co/recaptcha/v3) a site key and a site secret key and then add both in your admin area under "Bricks > Settings > API keys".
+
+After adding the keys, enable the reCaptcha setting when editing the Form element in the builder under the "Spam Protection" control group.
+
+The reCAPTCHA, hCaptcha, and Turnstile settings only appear once their keys are saved. Until then, the **Spam protection** group shows a note that links to **Bricks > Settings > API keys**. A [honeypot field](#honeypot) needs no keys.
+
+If you still get a lot of spam, you might need to tweak the score threshold level. The threshold is configured to 0.5 by default. Google reCaptcha V3 API returns a value between 0.0 and 1.0, where 0.0 is very likely a bot, and 1.0 is very likely a human interaction. To increase the Bricks threshold, please use the following PHP snippet:
+
+```php
+add_filter( 'bricks/form/recaptcha_score_threshold', function( $score ) {
+    // Bricks default is 0.5
+    $score = 0.8;
+    return $score;
+}, 10, 1 );
+```
+
+Setting the threshold to 0.8 means Bricks will only accept form submissions with higher scores (more likely to be human interactions).
+
+## Spam protection (hCaptcha) {#hcaptcha}
+
+Bricks integrates with hCaptcha. To utilize it, add your hCaptcha Sitekey and hCaptcha Secret Key under "Bricks > Settings > API keys".
+
+After adding the keys, enable the hCaptcha setting when editing the Form element in the builder under the "Spam Protection" control group. You'll find options to select either "Invisible" or "Visible" hCaptcha. For the "Visible" hCaptcha:
+
+- **Theme:** Choose between a `dark` or `light` theme.
+- **Size:** Pick from `compact` or `normal`.
+
+For detailed setup instructions, refer to the [hCaptcha documentation](https://docs.hcaptcha.com/switch/#get-your-hcaptcha-sitekey-and-secret-key).
+
+### Automated form testing
+
+For automated tests on a staging or test site, use [hCaptcha's test keys](https://docs.hcaptcha.com/#integration-testing-test-keys). Test keys do not provide anti-bot protection and must not be used on a production form.
+
+Keep production monitoring separate from the public form, for example by testing the same setup on staging or using a dedicated protected monitoring form.
+
+## Spam Protection (Cloudflare Turnstile) {#turnstile}
+
+Beginning with version 1.9.2, Bricks has introduced support for Cloudflare Turnstile. To leverage its capabilities, first, add your Cloudflare Turnstile site key & secret key under "Bricks > Settings > API keys".
+
+After registering the necessary details, go to the Form element in the builder and look for the “Spam Protection” control group. Here, you can toggle the Cloudflare Turnstile setting on or off.
+
+Once enabled, you will have the ability to customize the following:
+
+- **Theme:** Select between a "dark", "light", or the default "auto" theme.
+- **Size:** Opt for either "compact" or "normal".
+
+For more details about getting your site key and secret key, refer to the [Cloudflare Turnstile documentation](https://developers.cloudflare.com/turnstile/get-started/).
+
+## Honeypot {#honeypot}
+
+![](https://academy.bricksbuilder.io/assets/bricks-1.12.2-form-field-honeypot.png)
+
+Another spam protection layer, available since Bricks 1.12.2 is the ability to turn any form field (except "Files", "Remember me", "HTML" and "Hidden") into a honeypot field. This won't affect or interrupt actual website visitors, but it'll prevent bot form submissions if they fill out any of your honeypot fields.
+
+## Date and time picker fields {#datepicker}
+
+Use a **Datepicker** field to let visitors select a date, a date with a time, or a time on its own. Bricks 2.5 adds **Disable calendar** for time-only selection and **24-hour time** to control the hour display in the picker.
+
+Select the Form element, open a field under **Fields**, and set **Type** to **Datepicker**.
+
+| Selection | Field settings |
+| --- | --- |
+| Date only | Leave **Enable time** off. |
+| Date and time | Turn **Enable time** on and leave **Disable calendar** off. |
+| Time only (Bricks 2.5) | Turn both **Enable time** and **Disable calendar** on. |
+
+Existing datepicker fields keep their date selection behavior unless you enable **Disable calendar**.
+
+### Time-only selection (@since 2.5) {#timepicker}
+
+To collect an appointment time separately from its date:
+
+1. Add a **Datepicker** field and give it a label such as `Appointment time`.
+2. Turn on **Enable time**.
+3. Turn on **Disable calendar**. This setting appears after you enable time.
+4. Set **24-hour time** to **Enabled** if you want hours from `00` to `23` without an AM/PM selector.
+5. Optionally enter **Min. time** and **Max. time**, such as `09:00` and `17:00`, to limit the times visitors can select in the picker.
+
+<div className="screenshot screenshot--control-panel">
+
+![Datepicker settings with Enable time and Disable calendar on, 24-hour time enabled, and time limits of 09:00 and 17:00.](https://academy.bricksbuilder.io/assets/form-timepicker-settings.webp)
+
+</div>
+
+<figcaption>
+
+Time-only field settings with 24-hour selection and time limits of 09:00 to 17:00.
+
+</figcaption>
+
+<div className="screenshot screenshot--control-panel">
+
+![Frontend appointment field showing 14:30 with a time picker open and no calendar.](https://academy.bricksbuilder.io/assets/form-timepicker-frontend.webp)
+
+</div>
+
+On the frontend, this field opens a time picker without a calendar. To collect the appointment date, add a second **Datepicker** field and leave **Enable time** off. Each field has its own value and field ID.
+
+### 24-hour time (@since 2.5) {#24-hour-time}
+
+The **24-hour time** setting appears when **Enable time** is on. It applies to both date-and-time and time-only pickers.
+
+| Setting | Picker behavior |
+| --- | --- |
+| **Default** | Uses the WordPress time format under **Settings > General** to choose the hour display. |
+| **Enabled** | Uses 24-hour selection without an AM/PM selector. |
+| **Disabled** | Uses 12-hour selection with an AM/PM selector. |
+
+This setting changes the controls inside the picker, not the format of the value shown in the form field or submitted with the form. A time-only field uses `H:i` (24-hour hours and minutes), so selecting `2:30 PM` still fills and submits `14:30`. A date-and-time field uses the WordPress date format followed by `H:i`.
+
+These are the built-in formats. Custom code using the [datepicker options filter](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-element-form-datepicker_options/) can override them.
+
+### Saving time values to post meta
+
+When mapping a time-only field through **Create post** or **Update post**, set **Sanitization method** to **Text (sanitize_text_field)** to preserve a value such as `14:30`. Integer or float sanitization will not preserve the full time string.
+
+With **Update post**, time-only fields bypass the date conversion used for datepicker fields that include a calendar. Those calendar fields still use the existing `Ymd` conversion when saving mapped post meta. For example, a date-only selection of October 15, 2026 is saved as `20261015`.
+
+See [Create & Update Posts on the Frontend](https://academy.bricksbuilder.io/builder/features/create-update-posts-on-the-frontend/#date-and-time-meta) for a mapping example and custom-field integration details.
+
+### Customize the picker options {#datepicker-options}
+
+Bricks uses the [Flatpickr](https://flatpickr.js.org/) JavaScript library for date and time selection. Extend or customize the picker using its [available options](https://flatpickr.js.org/options/).
+
+To change the library initialization options, use the `bricks/element/form/datepicker_options` filter, like so:
+
+```php
+add_filter( 'bricks/element/form/datepicker_options', function( $options, $element ) {
+    $options['locale'] = [
+        'firstDayOfWeek' => 1 // Set Monday as the first week day
+    ];
+
+    return $options;
+}, 10, 2 );
+```
+
+The filter callback function accepts two arguments:
+
+- $options - an array of [Flatpickr options](https://flatpickr.js.org/options/)
+- $element - the Bricks element object
+
+### Localize the date picker strings {#datepicker-l10n}
+
+Flatpickr supports [l10n](https://flatpickr.js.org/localization/) for a variety of languages. You would need to load the language package by placing the following instructions into the Bricks Settings > Custom Code > Body (footer) scripts:
+
+```php
+<script src="https://npmcdn.com/flatpickr/dist/l10n/XX.js"></script>
+
+<script>
+   window.flatpickr.localize(window.flatpickr.l10ns.XX)
+</script>
+```
+
+Replace the XX with the language code you need (e.g. **de** for German, **pt** for Portuguese, ...).
+
+If you need to adjust the language on a specific form, you would need to load the language package as explained in the first line of the code above but then you may use the Bricks filter to load the language for a specific form element
+
+```php
+add_filter( 'bricks/element/form/datepicker_options', function( $options, $element ) {
+    if ( $element->id === 'abcdef' ) {
+      // localize the form "abcdef" element
+      $options['locale'] = 'XX';
+    }
+
+    return $options;
+}, 10, 2 );
+```
+
+## Define options value & label {#options}
+
+Starting at Bricks 1.10.2 you can define the value & label for the checkbox, radio, and select field types by separating the option through a colon (:) like this:
+
+![](https://academy.bricksbuilder.io/assets/bricks-form-options-value-label.png)
+
+## Integrations {#integrations}
+
+The Form element integrates with Mailchimp & Sendgrid. Allowing you to add new contacts to your email lists. Make sure you've added your Mailchimp/Sendgrid API keys as described below.
+
+When editing your form element, you have to select Mailchimp or Sendgrid under "Actions" so the form knows to add the submitted email address to your list.
+
+Once you've selected the proper action, a new "Mailchimp" or "Sendgrid" control group should appear. There you have to select the list you want to add this new contact to and the "Email field" of your form that contains the email address.
+
+### Mailchimp {#mailchimp}
+
+The Mailchimp form action allows you to automatically communicate your form data (email, first name, and last name) to a Mailchimp list and group.
+
+To use the Mailchimp action, you need to create a Mailchimp account and then [get an API key](https://mailchimp.com/help/about-api-keys/).
+
+To use this form action, add the API key under "Bricks > Settings > API keys > Mailchimp API key".
+
+### SendGrid {#sendgrid}
+
+The SendGrid form action allows you to automatically communicate your form data (email, first name, and last name) to a SendGrid list.
+
+To use the SendGrid action, you need to create a SendGrid account and then [get an API key](https://docs.sendgrid.com/ui/account-and-settings/api-keys#creating-an-api-key).
+
+To use this form action, add the API key under "Bricks > Settings > API keys > SendGrid API key".
+
+## How to create a multi-column form {#multi-column}
+
+To create a multi-column form, we first need to set the "Width" of the form fields in percentage.
+
+**Example: Two-column layout**
+
+Creating a two-column form is as simple as setting the width of the individual form fields to 50%.
+
+To add some spacing between our form fields, let's set the "Width" of the first two form fields in our example to 49%. Those fields now take up 98% of the horizontal width. Creating a 2% gap between our columns. Set the bottom "Spacing" value to "2%" to apply the same spacing in all directions.
+
+Lastly, set the "Alignment" to "space-between" to ensure our fields horizontally align with the outer edges of our form.
+
+![](https://academy.bricksbuilder.io/assets/form-element-multi-column-layout-1024x539.png)
+
+<figcaption>
+
+Two-column form layout
+
+</figcaption>
 
 ---
 
-<a id="builder-elements-single-post-navigation"></a>
+<a id="builder-elements-general-html"></a>
 
-# Post navigation
+# HTML
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/post-navigation/
+Source: https://academy.bricksbuilder.io/builder/elements/general/html/
 
-*Displays navigation links to previous and next posts.*
+*The HTML element outputs raw HTML from a single code field. In the theme it is marked deprecated (deprecated flag): prefer the Code element, blocks, or native.*
 
-Displays navigation links to previous and next posts.
+The **HTML** element outputs **raw HTML** from a single code field. In the theme it is marked **deprecated** (`deprecated` flag): prefer the [Code](https://academy.bricksbuilder.io/builder/elements/general/code/) element, blocks, or native elements for new layouts so you keep validation, security, and editor consistency.
 
-The element uses WordPress adjacent-post navigation. **Previous** points to the previous post according to WordPress's post-date order, and **Next** points to the next one. This can look reversed when visitors arrive from a posts list sorted by date in descending order.
+It exists for **backward compatibility** and for the **Gutenberg** block mapping (`core/html`) when converting content.
 
 ## Settings
 
-- **Direction** (direction) - Layout direction for navigation items.
-- **Max. post width** (number) - Maximum width for post navigation items.
-- **In same term** (checkbox) - Navigate within same taxonomy term.
-- **Excluded terms** (select) - Terms to exclude from navigation.
-- **Taxonomy** (select) - Taxonomy for same term navigation. Default: category.
+- **Raw HTML** (code) — HTML source, editor mode `text/html`. Default includes a sample heading and paragraph.
 
-### Label
-- **Show label** (checkbox) - Display navigation labels. Default: true.
-- **Prev label** (text) - Label for previous post. Default: "Previous post".
-- **Next label** (text) - Label for next post. Default: "Next post".
-- **Label typography** (typography) - Typography for navigation labels.
-
-### Title
-- **Show title** (checkbox) - Display post titles in navigation. Default: true.
-- **Title tag** (text) - HTML tag for post titles. Default: h5.
-- **Title typography** (typography) - Typography for post titles.
-- **Alignment: Previous post** (justify-content) - Alignment for previous post section.
-- **Alignment: Next post** (justify-content) - Alignment for next post section.
-
-### Arrows
-- **Prev arrow** (icon) - Icon for previous post navigation.
-- **Next arrow** (icon) - Icon for next post navigation.
-- **Typography** (typography) - Typography for arrow icons.
-
-You can change the labels and arrows to match the wording used by your design. The element does not include a setting that reverses the underlying adjacent-post lookup. Changing that order requires custom PHP through WordPress's adjacent-post filters, or a custom navigation implementation.
-
-### Image
-- **Show image** (checkbox) - Display post featured images. Default: true.
-- **Size** (select) - WordPress image size. Default: Thumbnail.
-- **Height** (number) - Image height. Default: 60px.
-- **Width** (number) - Image width. Default: 60px.
-- **Border** (border) - Image border settings.
+If the field is empty, the element shows a “No HTML markup defined” placeholder on the front end.
 
 > **Developer reference**
 >
-> See the [Post Navigation Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-navigation/) for the full JSON schema of this element's settings and controls.
+> See the [HTML Schema](https://academy.bricksbuilder.io/developer/schema/elements/html/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-<a id="builder-elements-single-post-reading-progress-bar"></a>
+<a id="builder-elements-general-icon-box"></a>
 
-# Post reading progress bar
+# Icon box
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/post-reading-progress-bar/
+Source: https://academy.bricksbuilder.io/builder/elements/general/icon-box/
 
-*Shows a progress bar indicating how much of the post has been read.*
+*The Icon Box element combines an icon with content in a flexible layout.*
 
-Shows a progress bar indicating how much of the post has been read.
-
-## Settings
-
-- **Content** (select) - Choose the content to track reading progress for. Options: post_content, post_excerpt, custom_content. Default: post_content.
-- **Position** (select) - Position of the progress bar. Options: top, bottom. Default: top.
-- **Height** (number) - Height of the progress bar in pixels. Default: 4.
-- **Background color** (color) - Background color of the progress bar.
-- **Progress color** (color) - Color of the progress indicator.
-- **Show percentage** (checkbox) - Display the reading percentage as text.
-
-> **Developer reference**
->
-> See the [Reading Progress Bar Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-reading-progress-bar/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-single-post-reading-time"></a>
-
-# Post reading time
-
-Source: https://academy.bricksbuilder.io/builder/elements/single/post-reading-time/
-
-*Displays the estimated reading time for a post based on the selected content.*
-
-Displays the estimated reading time for a post based on the selected content.
+The Icon Box element combines an icon with content in a flexible layout.
 
 ## Settings
 
-- **Content** (select) - Choose the content to calculate reading time from. Options: post_content, post_excerpt, custom_content. Default: post_content.
-- **Prefix** (text) - Text to display before the reading time. Default: "Reading time:".
-- **Suffix** (text) - Text to display after the reading time. Default: "min".
-- **Words per minute** (number) - Average reading speed in words per minute. Default: 200.
-- **Calculation method** (select) - Method to use for calculation. Options: words, characters. Default: words.
+- **Direction** (direction) - Layout direction of the icon and content.
 
-> **Developer reference**
->
-> See the [Reading Time Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-reading-time/) for the full JSON schema of this element's settings and controls.
+- **Spacing** (number with units) - Gap between the icon and content.
 
----
+### Icon
 
-<a id="builder-elements-single-post-toc"></a>
+- **Icon** (icon) - The icon to display. Default: WordPress icon from Themify library.
 
-# Post table of contents
+- **Align** (align-items) - Vertical alignment of the icon.
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/post-toc/
+- **Link** (link) - Make the icon clickable with a link.
 
-*Generates a table of contents based on the headings in the post content.*
+- **Margin** (spacing) - Margin around the icon.
 
-Generates a table of contents based on the headings in the post content.
+- **Padding** (spacing) - Padding inside the icon container.
 
-## Settings
+- **Size** (number with units) - Font size of the icon.
 
-- **Content** (select) - Choose the content to generate table of contents from. Options: post_content, post_excerpt, custom_content. Default: post_content.
-- **Heading selectors** (text) - CSS selectors for headings to include. Default: "h1,h2,h3,h4,h5,h6".
-- **List style** (select) - Style for the list items. Options: none, disc, circle, square, decimal, decimal-leading-zero, lower-roman, upper-roman, lower-greek, lower-latin, upper-latin, armenian, georgian, lower-alpha, upper-alpha. Default: none.
-- **Item typography** (typography) - Typography settings for list items.
-- **Item padding** (dimensions) - Padding for list items.
-- **Item background color** (color) - Background color for list items.
-- **Item border** (border) - Border settings for list items.
-- **Active item typography** (typography) - Typography settings for active list items.
-- **Active item background color** (color) - Background color for active list items.
-- **Active item border** (border) - Border settings for active list items.
+- **Height** (number with units) - Height of the icon container.
 
-> **Developer reference**
->
-> See the [Table Of Contents Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-toc/) for the full JSON schema of this element's settings and controls.
+- **Width** (number with units) - Minimum width of the icon container.
 
----
+- **Color** (color) - Color of the icon.
 
-<a id="builder-elements-single-post-title"></a>
+- **Background color** (color) - Background color of the icon container.
 
-# Post title
+- **Border** (border) - Border styling for the icon container.
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/post-title/
-
-*Displays the title of the current post or page.*
-
-Displays the title of the current post or page.
-
-## Settings
-
-- **HTML tag** (select) - HTML tag for the title. Options: h1, h2, h3, h4, h5, h6. Default: h1.
-- **Type** (select) - Title type. Options: Hero, Lead.
-- **Style** (select) - Title style from theme styles.
-- **Link to post** (checkbox) - Make the title a link to the post.
-- **Add context** (checkbox) - Add context to title on archive/search templates (for template use only).
-
-### Prefix
-- **Prefix** (text) - Text to display before the title.
-- **Spacing** (number) - Spacing between prefix and title.
-- **Block** (checkbox) - Display prefix as block element.
-- **Typography** (typography) - Typography settings for prefix text.
-
-### Suffix
-- **Suffix** (text) - Text to display after the title.
-- **Spacing** (number) - Spacing between title and suffix.
-- **Block** (checkbox) - Display suffix as block element.
-- **Typography** (typography) - Typography settings for suffix text.
-
-> **Developer reference**
->
-> See the [Post Title Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-title/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-single-related-posts"></a>
-
-# Related posts
-
-Source: https://academy.bricksbuilder.io/builder/elements/single/related-posts/
-
-*Displays posts related to the current post based on shared taxonomies.*
-
-Displays posts related to the current post based on shared taxonomies.
-
-## Settings
-
-### Title
-- **Title** (text) - Section title text.
-- **HTML tag** (select) - HTML tag for title. Options: h2, h3, h4, h5, h6. Default: h2.
-- **Margin** (spacing) - Title margin.
-- **Typography** (typography) - Title typography.
-
-### Query
-- **Post type** (select) - Post type to query.
-- **Max. related posts** (number) - Maximum number of related posts. Default: 3.
-- **Order** (select) - Sort order. Default: Descending.
-- **Order by** (select) - Sort criteria. Default: Random.
-- **Common taxonomies** (select) - Taxonomies posts must share. Default: category, post_tag.
-
-### Layout
-- **Gap** (number) - Spacing between posts. Default: 30px.
-- **Posts per row** (number) - Number of posts per row. Default: 3.
-
-### Fields
-- **Content** (repeater) - Dynamic data fields to display. Default includes: `{post_title:link}`, `{post_date}`, `{post_excerpt:20}`.
-  - **Dynamic data** (text) - Dynamic data expression.
-  - **HTML tag** (select) - HTML tag for field. Default: div.
-  - **Margin** (spacing) - Field margin.
-  - **Padding** (spacing) - Field padding.
-  - **Background color** (color) - Field background color.
-  - **Border** (border) - Field border.
-  - **Typography** (typography) - Field typography.
-
-### Image
-- **Disable** (checkbox) - Hide post images.
-- **Aspect ratio** (text) - Image aspect ratio.
-- **Image size** (select) - WordPress image size.
-- **Position** (select) - Image position. Options: Top, Right, Bottom, Left. Default: Top.
-- **Height** (number) - Image height.
-- **Width** (number) - Image width.
-- **Margin** (spacing) - Image margin.
+- **Box shadow** (box-shadow) - Shadow effect for the icon container.
 
 ### Content
-- **Width** (number) - Content area width.
-- **Padding** (spacing) - Content area padding.
-- **Background color** (color) - Content area background color.
-- **Overlay content** (checkbox) - Overlay content on image.
-- **Horizontal alignment** (align-items) - Content horizontal alignment (overlay mode).
-- **Vertical alignment** (justify-content) - Content vertical alignment (overlay mode).
+
+- **Content** (rich text) - The text content to display alongside the icon. Supports rich text and dynamic data.
+
+- **Align** (align-items) - Vertical alignment of the content.
+
+- **Margin** (spacing) - Margin around the content.
+
+- **Padding** (spacing) - Padding inside the content container.
+
+- **Heading typography** (typography) - Font settings for heading elements (h1-h6) in the content.
+
+- **Body typography** (typography) - Font settings for the content text.
+
+- **Background** (color) - Background color of the content container.
+
+- **Border** (border) - Border styling for the content container.
+
+- **Box shadow** (box-shadow) - Shadow effect for the content container.
 
 > **Developer reference**
 >
-> See the [Related Posts Schema](https://academy.bricksbuilder.io/developer/schema/elements/related-posts/) for the full JSON schema of this element's settings and controls.
+> See the [Icon Box Schema](https://academy.bricksbuilder.io/developer/schema/elements/icon-box/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-<a id="builder-elements-single-social-sharing"></a>
+<a id="builder-elements-general-icon-list"></a>
 
-# Social sharing
+# Icon list
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/social-sharing/
+Source: https://academy.bricksbuilder.io/builder/elements/general/icon-list/
 
-*Displays social media sharing buttons for the current post.*
+*The Icon List element creates a list of social media icons or custom icons with customizable styling, labels, and links.*
 
-Displays social media sharing buttons for the current post.
+The Icon List element creates a list of social media icons or custom icons with customizable styling, labels, and links.
 
 ## Settings
 
-- **Share via** (repeater) - Social media services to include. Default includes: Facebook, X, LinkedIn, WhatsApp, Pinterest, Telegram, VKontakte, Bluesky, Viber (since Bricks 2.5), Email.
-  - **Service** (select) - Social media platform.
-  - **Excerpt** (checkbox) - Include post excerpt in share (WhatsApp only).
-  - **Icon** (icon) - Custom icon for the service.
-  - **Background** (color) - Button background color.
-  - **Color** (color) - Button text/icon color.
-- **Use brand colors** (checkbox) - Apply default brand colors to buttons. Default: true.
-- **Direction** (direction) - Layout direction for sharing buttons.
-- **Open in new tab** (checkbox) - Open sharing links in new tabs.
-- **Rel attribute** (text) - Link rel attribute. Default: "nofollow".
+- **Icons** (repeater) - Add and configure icons. Each icon has:
+  - **Icon** (icon) - Icon selection. Default: `ion-logo-twitter`.
+  - **Icon: Color** (color) - Individual icon color.
+  - **Icon: Size** (number with units) - Individual icon size.
+  - **Label** (text) - Text label for the icon.
+  - **Label: Size** (number with units) - Label text size.
+  - **Color** (color) - Text color for the icon/label combination.
+  - **Background** (color) - Background color for the icon item.
+  - **Link** (link) - Link destination for the icon.
+
+- **Icon: Color** (color) - Global icon color for all icons.
+
+- **Icon: Size** (number with units) - Global icon size for all icons.
+
+### Alignment
+
+- **Direction** (direction) - Layout direction. Options: `row`, `column`.
+
+- **Align items** (align-items) - Vertical alignment of icons. Options: `flex-start`, `center`, `flex-end`, `baseline`.
+
+- **Justify content** (justify-content) - Horizontal alignment of icons. Options: `flex-start`, `center`, `flex-end`, `space-between`, `space-around`, `space-evenly`.
+
+- **Spacing (Items)** (number with units) - Spacing between icon items. Default: 0.
+
+- **Spacing (Item)** (number with units) - Internal spacing within each icon item. Default: 5px.
 
 > **Developer reference**
 >
-> See the [Social Sharing Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-sharing/) for the full JSON schema of this element's settings and controls.
+> See the [Icon List Schema](https://academy.bricksbuilder.io/developer/schema/elements/social-icons/) for the full JSON schema of this element's settings and controls.
 
 ---
 
-<a id="builder-elements-single-taxonomy"></a>
+<a id="builder-elements-general-map-connector"></a>
 
-# Taxonomy
+# Map Connector
 
-Source: https://academy.bricksbuilder.io/builder/elements/single/taxonomy/
+Source: https://academy.bricksbuilder.io/builder/elements/general/map-connector/
 
-*Displays taxonomy terms for the current post.*
+*Connect query-loop items to Google or Leaflet map markers using coordinates, per-item marker settings, and Info Box templates.*
 
-Displays taxonomy terms for the current post.
+The **Map Connector** works with the Google [Map](https://academy.bricksbuilder.io/builder/elements/general/map/) element and, starting with **Bricks 2.5**, [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/) when **Sync with query** is enabled. Place **one Map Connector inside each item** of the query loop that should produce a marker.
+
+It renders an invisible **`<template>`** node that stores latitude, longitude, and/or address plus optional **Info Box** popup template data and **per-item marker overrides**. The Map reads these nodes to build markers when the query updates (pagination, filters, load more, etc.).
+
+See [Google Map: Sync with query](https://academy.bricksbuilder.io/builder/elements/general/map/#3-sync-with-query) or [Leaflet: Sync with query](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#sync-with-query) for setup. External controls target the results loop containing the connectors, rather than the map itself.
+
+Leaflet requires both **Latitude** and **Longitude**. It ignores address-only connectors. Google Maps can geocode an **Address** when coordinates are not supplied.
+
+For [Geolocation filtering](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element), the filter's data source must contain saved coordinates. Geocoding a connector's Address for a Google marker does not create coordinates in the filter index. Use the same location fields for the filter and connector so the radius search and markers agree.
+
+Both map types preview the connected loop's markers in the builder. Test filters and pagination on the frontend.
+
+## Active Marker State {#active-marker-state}
+
+Starting with **Bricks 2.5**, a connector synced to a **Google Map** or **Map (Leaflet)** receives `map-marker-active` when its marker is selected by a click or an **Open address (Map)** interaction. This works without an Info Box. The class is removed when another marker is selected or the marker state is reset.
+
+The connector itself is invisible. To highlight a card, assign a class such as `property-card` to the repeated item and use `.property-card:has(.map-marker-active)` in your CSS. See the [active connected item example](https://academy.bricksbuilder.io/builder/elements/general/map/#active-connected-item).
+
+Both Google Map and Map (Leaflet) support **Scroll active item into view** in Sync mode. Bricks finds the loop item and scroll container automatically. See the [Google Map scroll settings](https://academy.bricksbuilder.io/builder/elements/general/map/#scroll-active-item) or [Leaflet scroll settings](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#scroll-active-item).
+
+The `infobox-opened` class on interaction elements follows the Info Box's open/close state. Use `map-marker-active` on the connector to style the selected result independently of whether it has an Info Box.
 
 ## Settings
 
-- **Taxonomy** (select) - Taxonomy to display terms from. Default: post_tag.
-- **Disable link** (checkbox) - Remove links from taxonomy terms.
-- **Separator** (text) - Text to display between terms.
-- **Order by** (select) - Sort terms by criteria. Default: Name.
-- **Order** (select) - Sort direction. Default: Ascending.
-- **Size** (select) - Button size for terms.
-- **Style** (select) - Button style for terms. Default: dark.
-- **Spacing** (number) - Gap between terms. Default: 10px.
-- **Icon** (icon) - Icon to display with each term.
+- **Latitude** (text) - Use dynamic data from the looped post (placeholder shows Berlin-area example).
+
+- **Longitude** (text).
+
+- **Address** (text) - Google Maps only: alternative to coordinates, resolved through geocoding. Leaflet requires latitude and longitude.
+
+An error notice appears when all three fields are empty. For Leaflet, fill in both coordinate fields even if an Address is already set.
+
+### Info Box (Popup)
+
+- **Info Box: Template (Popup)** (select) - Popup template with **Template Settings > Popup > Info Box (Map)** enabled.
+
+- **Info** - Reminds you to enable the Info Box option on the popup template.
+
+### Markers
+
+An **info** control notes that **Marker: Type** (text vs image) is configured on the connected map element, while fields here **override** that map’s defaults for **this** loop item.
+
+Use the connector to set values for each loop item. Set global marker typography and image dimensions on the connected map element.
+
+- **Label** (text) - Screen reader label (`aria-label`) for the marker.
+
+- **Marker: Text** - Text for the default text marker.
+
+- **Marker: Text (Active)** - Text for the active text marker.
+
+- **Marker: Image** - Image for the default image marker.
+
+- **Marker: Image (Active)** - Image for the active image marker.
 
 > **Developer reference**
 >
-> See the [Taxonomy Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-taxonomy/) for the full JSON schema of this element's settings and controls.
+> See the [Map Connector Schema](https://academy.bricksbuilder.io/developer/schema/elements/map-connector/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-map-leaflet"></a>
+
+# Map (Leaflet)
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/
+
+*Display tile-based maps, populate markers from a query, or sync them with a filterable listing using Map Connectors.*
+
+**Map (Leaflet)** displays maps using tile layers such as OpenStreetMap. Configure the tile provider under **Layers**, add locations under **Markers**, and set the center, zoom, and interactions under **Map**. It does not require a Google Maps API key. Tile providers may have their own access and attribution requirements.
+
+Starting with **Bricks 2.5**, the element supports query-generated markers, **Sync with query**, clustering, text and image markers with active styles, and custom Info Boxes.
+
+## Layers
+
+Add a row to **Layers** for each tile source visitors should be able to select. Each row has:
+
+- **Name**: Label in the layer switcher.
+- **URL**: Tile URL template, such as `https://tile.openstreetmap.org/{z}/{x}/{y}.png`.
+- **Min Zoom** and **Max Zoom**: Zoom levels supported by the tile provider.
+- **Error Tile URL**: Fallback image for failed tiles.
+- **Attribution**: Credits required by the provider.
+
+The default layer uses OpenStreetMap. See the [Leaflet integration guide](https://academy.bricksbuilder.io/integrations/map-leaflet/#layers) for tile URL placeholders and provider examples.
+
+## Choose the marker source {#marker-source}
+
+| Mode | Use it for | Location data comes from |
+| --- | --- | --- |
+| Static | A fixed set of locations | Rows in the **Markers** repeater |
+| Query loop | Markers generated from posts, terms, or other query results | Dynamic data in the first marker row |
+| Sync with query | A map beside a listing that changes through filters, AJAX pagination, or Load More | Map Connectors inside a separate query loop |
+
+Leaflet requires latitude and longitude. It does not convert street addresses into coordinates. Address-only Map Connectors are ignored.
+
+### Static markers {#static-markers}
+
+Add a row under **Markers** for each location. Enter **Coordinates** as `latitude, longitude`, for example `52.5164, 13.3776`. Dynamic data is supported. Static and query markers with missing, nonnumeric, or out-of-range coordinates are skipped.
+
+Use **Label** to distinguish rows in the builder. It is separate from the screen reader **Label** in the marker settings. Add **Popup (Text)** for content shown when the marker is clicked. Each row can override the map's text or image marker defaults.
+
+### Query loop {#query-loop}
+
+Use the map's own query when you need markers without a separate visible results listing.
+
+1. Under **Markers**, enable **Query loop**.
+2. Open **Query** and choose the content to retrieve.
+3. In the first marker row, use dynamic data for **Coordinates** and any marker text, images, or **Popup (Text)** that should change for each result.
+4. For a custom popup design, select an **Info Box: Template (Popup)**. See [Info Boxes](#info-boxes).
+
+Bricks uses the first marker row as the template for every query result. The screenshots below use a Publisher terms query with an ACF Google Map field named `map_location`. Its **Coordinates** value is:
+
+```text
+{acf_map_location:array_value|lat}, {acf_map_location:array_value|lng}
+```
+
+<div className="screenshot screenshot--control-panel">
+
+![The first Leaflet marker row uses dynamic latitude and longitude from an ACF map field.](https://academy.bricksbuilder.io/assets/leaflet-query-marker-coordinates-2x.webp)
+
+</div>
+
+<div className="screenshot screenshot--control-panel">
+
+![Leaflet Query loop enabled with a Terms query targeting the Publishers taxonomy.](https://academy.bricksbuilder.io/assets/leaflet-query-source-settings-2x.webp)
+
+</div>
+
+To update markers through filters, pagination, or Load More, create a separate results loop and use [Sync with query](#sync-with-query).
+
+### Sync with query {#sync-with-query}
+
+Use this mode to keep markers connected to a visible listing, such as property cards beside a map.
+
+1. Create a [Query Loop](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/) on a layout element, such as a Block or Div.
+2. Place one [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/) inside the repeated item.
+3. Set the connector's **Latitude** and **Longitude** using dynamic data from each result. Add marker overrides or an Info Box template if needed.
+4. On Map (Leaflet), leave **Query loop** off. Under **Markers > Sync with query**, select the results loop.
+5. Point filters, AJAX Pagination, Load More, and any Query Results Summary at that same results loop.
+6. Enable **Map > Fit map on markers change** if the map should adjust its view after the results change.
+
+Markers refresh when the connected loop changes on the frontend. Set **Text: No results** under **Markers** to customize the message when there are no locations. The default is `No locations found`. **No results typography** styles the message, and **No results position** places it at the top, bottom, or center of the map.
+
+![Publisher cards beside Leaflet markers populated from the same Terms query.](https://academy.bricksbuilder.io/assets/leaflet-synced-publisher-list-2x.webp)
+
+The builder previews the connected loop's markers. Test visitor filtering, pagination, and Load More on the frontend.
+
+### Geolocation filtering {#geolocation-filtering}
+
+Starting with **Bricks 2.5**, a [Filter - Geolocation](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element) can limit the connected Posts, Terms, or Users listing to a radius around a location. Set its **Target query** to the results loop containing the Map Connectors, then select that same loop under the map's **Sync with query** control. The map's own query and static markers are not filter targets.
+
+The filter connects automatically when exactly one Geolocation filter and one matching map use the query. For multiple filters or maps, select **Map (Optional)** on the filter. Each filter connects to one map, and each map can be controlled by one filter.
+
+Device-location searches and **Search on map drag** work without Google APIs. Optional address search uses Google Maps JavaScript API and Geocoding API, and autocomplete additionally requires Places API (New). These services are separate from Leaflet's tile provider.
+
+The map shows the applied search origin and radius, including when no locations match. Configure their appearance on the filter. Enable **Search on map drag** on the filter to search around the map center after a visitor finishes panning. Dragging must be enabled on the map. In **Visitor controlled** mode, visitors choose whether to search using a **Search as I move the map** checkbox; **Automatic** mode searches after every qualifying drag. Zooming alone does not trigger a search. **Apply on: On submit** stages the new location until submitted.
+
+### Scroll the active item into view {#scroll-active-item}
+
+In Sync mode, enable **Scroll active item into view** under **Markers** to scroll to a marker's connected result when the marker is clicked or selected through an **Open address (Map)** interaction. This works even when the marker has no Info Box. It is off by default.
+
+- **Scroll behavior**: **Follow site setting** (default), **Smooth**, or **Instant**.
+- **Scroll position**: **Nearest** (default), **Start**, or **Center**.
+
+Bricks finds the result's nearest vertically scrollable parent, or scrolls the page when there is none. **Nearest** leaves an already visible item in place. No scroll-container selector is needed.
+
+The selected result's Map Connector also receives `map-marker-active`, including when no Info Box is configured. Use this class to [style the connected card](https://academy.bricksbuilder.io/builder/elements/general/map-connector/#active-marker-state).
+
+<div className="screenshot screenshot--control-panel">
+
+![Leaflet synced to Publishers (Terms), with Scroll active item into view enabled, Smooth behavior, and Center positioning.](https://academy.bricksbuilder.io/assets/leaflet-sync-query-settings-2x.webp)
+
+</div>
+
+## Marker appearance {#marker-appearance}
+
+Under **Markers > Marker**, choose **Type: Image** (default) or **Text**. Settings on individual marker rows or Map Connectors override the map's defaults.
+
+### Text markers
+
+Set the marker text and its active text, then style typography, background, border, box shadow, and padding for each state. **Max. width** limits the text marker's width. Dynamic data can display a property's price or a location's name.
+
+### Image markers
+
+Choose the normal and active marker images. Each state has height, width, border, and box shadow controls. Existing Leaflet **Icon** and **Marker (Default)** settings remain supported for saved maps.
+
+Use the marker's screen reader **Label** to describe its location or purpose.
+
+### Clustering
+
+Enable **Cluster: Markers** to group nearby markers. Set **Cluster: Background color** and **Cluster: Text color** to style the cluster icons. The clustering library loads only when clustering is enabled.
+
+![Publisher-name text markers and purple clusters showing marker counts on a Leaflet map.](https://academy.bricksbuilder.io/assets/leaflet-text-markers-clustering-2x.webp)
+
+## Info Boxes and interactions {#info-boxes}
+
+Static markers use **Popup (Text)**. Query and Sync modes support custom Bricks popup templates:
+
+1. Create a Popup template and enable **Template Settings > Popup > Info Box (Map)**.
+2. Design and publish the template. Use dynamic data for the current query result.
+3. In Query mode, select it under **Markers > Info Box: Template (Popup)** on the map. In Sync mode, select it on the Map Connector instead.
+
+Info Box templates support **Fetch content via AJAX** and its loader animation. See the [Info Box template guide](https://academy.bricksbuilder.io/builder/elements/general/map/#info-box-popup-template) for template setup.
+
+Use **Open address (Map)** on an element inside the connected result to select its marker and open its Info Box. Use **Close address (Map)** on a button or icon inside the Info Box to close it. These actions are available under [Interactions](https://academy.bricksbuilder.io/builder/features/interactions/#action).
+
+![A custom publisher Info Box showing Hachette Book Group, Saint Joseph, MO, a View publisher link, and a close button.](https://academy.bricksbuilder.io/assets/leaflet-custom-infobox-detail.webp)
+
+## Map view and behavior {#map-view}
+
+| Setting | Behavior |
+| --- | --- |
+| Height | Map height. The placeholder is `300px`. |
+| Map center | Center coordinates as `latitude, longitude`. |
+| Disable initial fit map | Keep the configured center and zoom on page load. Off by default. |
+| Fit map on markers change | Adjust the view after synced query results change. Off by default. |
+| Zoom level (Initial) | Starting zoom. Defaults to `13`. Used when centering a single marker automatically. |
+| Zoom level (Min) / (Max) | Constrain how far the map can zoom. |
+
+By default, the initial view centers a single marker at the configured zoom or fits multiple markers.
+
+**Disable initial fit map** and **Fit map on markers change** are independent. Enable the first to preserve the view on page load, and the second if later query updates should fit the current markers.
+
+An active Geolocation search keeps its origin and radius visible instead of fitting the view to the result markers. A successful search with no matching locations retains the search area.
+
+> **Existing Leaflet maps**
+>
+> Starting with Bricks 2.5, existing static Leaflet maps also use automatic initial fitting. To retain a manually configured center and zoom, enable **Map > Disable initial fit map**, including for maps with one marker.
+
+<div className="screenshot screenshot--control-panel">
+
+![Leaflet Map settings with Disable initial fit map enabled, Fit map on markers change disabled, and the center and zoom controls visible.](https://academy.bricksbuilder.io/assets/leaflet-initial-fit-settings-2x.webp)
+
+</div>
+
+The Map group also includes zoom snapping and increments, double-click and scroll wheel zoom, box zoom, zoom and attribution controls, closing popups on map clicks, dragging, and resize tracking. See [Leaflet's map options](https://leafletjs.com/reference.html#map) for the underlying behavior.
+
+> **Developer reference**
+>
+> See the [Map (Leaflet) Schema](https://academy.bricksbuilder.io/developer/schema/elements/map-leaflet/) for the element's settings and controls.
+
+---
+
+<a id="builder-elements-general-offcanvas"></a>
+
+# Offcanvas
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/offcanvas/
+
+*The Offcanvas element is a nestable panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding.*
+
+The **Offcanvas** element is a **nestable** panel that slides (or offsets) in from a chosen edge of the viewport. Typical use: mobile navigation. Bricks suggests adding a [Toggle](https://academy.bricksbuilder.io/builder/elements/general/toggle/) elsewhere on the page that targets this Offcanvas (see the in-element info link to the menu builder article).
+
+The default structure includes an inner **Block** (`.brx-offcanvas-inner`) for your content—often with starter **Text** and a **Toggle** labeled for closing—and a second **Block** acting as the **Backdrop** (`.brx-offcanvas-backdrop`), which you can remove if you do not want a backdrop.
+
+https://youtu.be/Lhyh52twZoE
+
+## Settings
+
+- **Direction** (select) — `top`, `right`, `bottom`, or `left`. Default: left.
+
+- **Effect** (select) — `slide` or `offset`.
+
+- **Close on** (select) — `backdrop` (click), `esc`, `none`, or default: backdrop and ESC.
+
+- **Width**, **Height** (number with units) — Size of the inner panel (`.brx-offcanvas-inner`).
+
+- **Transition: Duration** (number with units) — Open/close animation; set to `0s` to disable.
+
+- **Transition: Timing function** (text) — Easing, e.g. `cubic-bezier(0.25, 0, 0.25, 1)`.
+
+- **aria-label** (text) — Root dialog label; defaults to “Offcanvas”.
+
+- **Keep open while styling** (checkbox) — Builder helper class `brx-open` to keep the panel open while designing.
+
+- **No scroll (body)** (checkbox) — Prevents body scrolling while open.
+
+- **Scroll to top** (checkbox) — Scrolls to top when the Offcanvas opens.
+
+- **Disable auto focus** (checkbox) — Skips auto-focusing the first focusable element when opening.
+
+- **Open on page load** (checkbox) — Opens on the front end when the page loads (not applied in the builder).
+
+## Build a mobile menu
+
+This example replaces the menu element's built-in mobile menu with an Offcanvas, so the phone menu can have its own design and extra content such as contact details.
+
+1. Open the header template, select the header section, and add an **Offcanvas**. It is hidden on the canvas until you select it.
+2. Turn on **Keep open while styling**. Without it, the panel closes as soon as you select an element inside it.
+3. Set **Direction**, **Width**, and **No scroll (body)** to suit the design, for example `Right` and `86%`.
+4. Replace the starter Basic Text with your menu, for example a [Nav Menu](https://academy.bricksbuilder.io/builder/elements/wordpress/nav-menu/) element that uses the same WordPress menu as the desktop header. Set its **Show at breakpoint** to `Never`, so it always shows the links instead of its own menu button.
+5. Add a **Toggle** to the header. Select the Offcanvas, hover the **b** icon at the top of the panel, and click **#** (Copy: CSS ID). Paste the ID into the Toggle's **CSS selector**.
+6. On the Toggle's **Style** tab, set **Display** (Layout group) to `none` on desktop. Switch to the breakpoint where the menu should change, for example Tablet portrait, set the Toggle's Display to `flex`, and set the desktop menu's Display to `none`. Smaller breakpoints inherit both settings.
+7. Save. Keep open while styling is a Builder helper: it is not saved and does not affect the frontend.
+
+![Builder with the header template open: the Offcanvas is selected with Direction Right, Width 86%, and No scroll (body) on. The Structure panel shows the Offcanvas with Content (Toggle (Close), Nav Menu, Contact) and Backdrop.](https://academy.bricksbuilder.io/assets/offcanvas-builder-mobile-menu.webp)
+
+<div className="screenshot screenshot--control-panel">
+
+![Toggle settings with the Offcanvas CSS ID pasted into CSS selector. Attribute and Value keep their defaults, class and brx-open.](https://academy.bricksbuilder.io/assets/offcanvas-toggle-css-selector.webp)
+
+</div>
+
+> **Note**
+>
+> Without a CSS selector, a Toggle opens the first Offcanvas on the page. This includes the Toggles inside a [Nav (Nestable)](https://academy.bricksbuilder.io/builder/elements/general/nav-nested/) when the page also has an Offcanvas, for example one in the header template. Give each Toggle a CSS selector when a page has more than one element to toggle.
+
+## Opening, closing, and keyboard focus
+
+A Toggle opens the Offcanvas by adding the class `brx-open` to it. While the Offcanvas is open:
+
+- Focus moves to the first focusable element inside it. Turn on **Disable auto focus** to skip this. If the close Toggle is the first element in Content, focus lands on it.
+- **Tab** and **Shift+Tab** stay inside the panel: from the last focusable element, Tab wraps back to the first.
+- With **No scroll (body)** on, the page behind the panel does not scroll.
+- The Toggle that opened it has `aria-expanded="true"`.
+
+The Offcanvas closes on a click on the backdrop, on **Esc**, or with a Toggle inside it. **Close on** limits this to the backdrop or Esc, or turns both off. When it closes, focus returns to the Toggle that opened it. While closed, the panel is hidden, so its links cannot be reached with Tab.
+
+> **Developer reference**
+>
+> See the [Offcanvas Schema](https://academy.bricksbuilder.io/developer/schema/elements/offcanvas/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-map"></a>
+
+# Map
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/map/
+
+*Display Google Maps, sync markers with a query loop, style the connected active item, and scroll it into view when a marker is selected.*
+
+The **Map** element in Bricks allows you to display Google Maps with a range of capabilities, from showing a single location to dynamically rendering multiple markers based on queries.
+
+You can get started quickly by adding a Google Maps API key. Follow this guide to set it up: [How to set up your Google Maps API key](https://academy.bricksbuilder.io/integrations/how-to-set-up-your-google-maps-api-key/).
+
+Without an API key, the Map element is still functional but limited to displaying **a single marker** only.
+
+![](https://academy.bricksbuilder.io/assets/map-without-google-maps-api.png)
+
+To ensure a marker is shown, simply enter a pair of coordinates (latitude and longitude, separated by a comma) in the **Address** field.
+
+## Choose how the map renders
+
+With an API key saved, **Render mode** lets you choose **Google Maps JavaScript API** (the default) or **Iframe embed**. Use Iframe embed when the map only needs a single address and you do not need API-only features such as multiple markers, clustering, query syncing, or custom Info Boxes. The iframe mode does not load the Google Maps JavaScript API for that map. Set its **Loading** option to `lazy` (the default) or `eager`.
+
+Without an API key, the map uses the single-address iframe mode automatically. The Render mode selector appears only when an API key is saved.
+
+## Displaying multiple addresses
+
+To unlock advanced features such as multiple locations, clustering, and custom Info Boxes, save a valid **Google Maps API key** and use the **Google Maps JavaScript API** render mode. You will then see more controls on the element.
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-addresses.png)
+
+Bricks supports three address input modes:
+
+### 1) Static
+
+Manually define multiple locations using the "Addresses" **Repeater** control of the Map element. This mode supports only the default Google Maps Info Box.
+
+### 2) Query loop
+
+Use this mode to populate map markers with addresses or coordinates from a query.
+
+For example, if you have a **custom post type** like "Properties" where each property contains an address, enabling the Query loop allows you to show markers of all property addresses on the map. `(@since 2.0)`
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-query-loop.png)
+
+You can also define a [custom Info Box](#info-box-popup-template) using a popup template.
+
+In our example above, we selected the custom post type `property`, where each address is stored in a custom field (ACF). Providing the latitude & longitude coordinates will be more accurate than a physical address.
+
+The map's own query only populates markers. To update markers through filters, pagination, or Load More, use a separate results loop containing [Map Connectors](#map-connector-element) and sync the map to it.
+
+### 3) Sync with query
+
+Ideal for use cases where the map is shown alongside a dynamic query loop such as a directory, Sync with query allows the map to update live with the query as users interact via **AJAX Pagination**, **Load More**, or **Query Filters**.
+
+This mode requires adding a [Map Connector](#map-connector-element) element inside the target query loop. Point filters, pagination, Load More, and any results summary at that loop.
+
+The builder previews the connected loop's markers. Test filtering and pagination on the frontend. [Map (Leaflet)](https://academy.bricksbuilder.io/builder/elements/general/map-leaflet/#sync-with-query) also supports this workflow.
+
+It also supports [custom Info Boxes](#info-box-popup-template) using popup templates.
+
+**Example setup:** You want to display a query loop on the same page as your map and connect the two. If this query loop uses **AJAX Pagination**, **Query Filters**, or **Load More**, enabling Sync with query allows the map markers to update dynamically in real-time as users interact with those features.
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-sync-with-query.png)
+
+**Map markers update according to query results**:
+
+![](https://academy.bricksbuilder.io/assets/bricks-2.0-map-sync-with-query-filters.png)
+
+### Geolocation filtering {#geolocation-filtering}
+
+Starting with **Bricks 2.5**, use a [Filter - Geolocation](https://academy.bricksbuilder.io/builder/dynamic-content/query-filters/#filter-geolocation-element) to search the connected listing within a radius of an address, device location, or map center. Target a Posts, Terms, or Users results loop containing Map Connectors, and select the same loop under **Addresses > Sync with query**. The map must use **Google Maps JavaScript API** rendering. Static maps and the map's own query are not filter targets.
+
+The filter reads saved coordinates from its configured data source. It does not geocode stored street addresses during indexing. Use matching location fields on the Map Connectors.
+
+One matching Geolocation filter and one synchronized map connect automatically. If several filters or maps use the query, select **Map (Optional)** on the filter. Each filter connects to one map, and each map can be controlled by one filter.
+
+The map shows the applied search origin and radius, including searches with no matching locations. Configure the origin marker and circle on the filter. Address search requires Maps JavaScript API and Geocoding API; autocomplete additionally requires Places API (New).
+
+Enable **Search on map drag** on the filter to use the map center after the visitor finishes panning. Dragging must be enabled on the map. **Visitor controlled** mode displays a **Search as I move the map** checkbox; **Automatic** mode searches after every qualifying drag. Zooming alone does not trigger a search. **Apply on: On submit** stages the new location until submitted.
+
+Under **Addresses**, use **No results text**, **No results typography**, and **No results position** to configure the empty-state message. Position it at the top or bottom to keep the origin marker visible.
+
+### Scroll the Active Item Into View {#scroll-active-item}
+
+Starting with **Bricks 2.5**, selecting a marker can scroll its connected query-loop item into view. This works when clicking a marker or selecting it through an **Open address (Map)** interaction, including markers without an Info Box.
+
+1. Save a Google Maps API key and use **Google Maps JavaScript API** render mode.
+2. Add a [Map Connector](https://academy.bricksbuilder.io/builder/elements/general/map-connector/) inside the target query loop and configure its location data.
+3. On the Map element, select the loop under **Addresses > Sync with query**.
+4. Enable **Scroll active item into view**. It is off by default.
+5. Choose the scrolling behavior and position, then save and test the frontend.
+
+| Setting | Options |
+| --- | --- |
+| Scroll behavior | **Follow site setting** (default) uses the scroll container's or page's CSS scroll behavior. **Smooth** animates scrolling. **Instant** scrolls immediately. |
+| Scroll position | **Nearest** (default) moves only as far as needed to bring the item into view. **Start** aligns its top with the scroll area. **Center** centers it vertically. |
+
+Bricks finds the connected loop item automatically and scrolls its nearest vertically scrollable parent. If there is no such parent, it scrolls the page. You do not need an interaction on each result, a target selector, or a scroll-container selector. With **Nearest**, an item already visible, or an oversized item spanning the scroll area, stays in place.
+
+<div className="screenshot screenshot--control-panel">
+
+![Map settings targeting the Publisher card query, with Scroll active item into view enabled, Smooth behavior, and Center positioning.](https://academy.bricksbuilder.io/assets/map-scroll-active-item-settings.webp)
+
+</div>
+
+## Markers
+
+![](https://academy.bricksbuilder.io/assets/markers-control.png)
+
+### Cluster markers
+
+Enable this option to automatically group nearby markers into a cluster. `(@since 2.0)`
+
+![](https://academy.bricksbuilder.io/assets/cluster-markers.png)
+
+## General Settings
+
+### Map ID
+
+![](https://academy.bricksbuilder.io/assets/map_id-control.png)
+
+Enter your **Google Maps ID** (available in your Google Cloud Console) to enable the latest Maps features `(@since 2.0)`  
+When set:
+
+- Bricks uses Google's modern `AdvancedMarker` API.
+- Map styles are managed via your Google Console (style settings in Bricks are disabled).
+- Deprecated browser console warnings are avoided.
+
+### Map Center
+
+![](https://academy.bricksbuilder.io/assets/map-center-control.png)
+
+Set the default center point of the map. With **Sync with query**, AJAX updates preserve the current view unless **Fit map on markers change** is enabled. When fitting is enabled and no locations remain, the map returns to its configured center and zoom. An active Geolocation search preserves its search origin and radius when there are no results.
+
+### Initial view and marker updates {#map-fitting}
+
+By default, the initial view centers a single marker at the configured zoom or fits multiple markers. Enable **Disable initial fit map** to retain the configured center and zoom on page load.
+
+**Fit map on markers change** separately controls whether the view adjusts after synced-query updates. It is off by default.
+
+### Others
+
+![](https://academy.bricksbuilder.io/assets/general-settings.png)
+
+## Map Connector (element)
+
+**The Map Connector element `(@since 2.0)` is required when using Sync with query.**
+
+Place it inside the target query loop that you want to sync with your map. It generates an invisible `<template>` node containing location data, which is then read by the map to dynamically render the markers.
+
+**Note:** It's strongly recommended to provide **latitude and longitude** values whenever available. If you rely solely on addresses and require geocoding every time markers are rendered, you may incur charges from the Google Maps Platform Geocoding API.
+
+![](https://academy.bricksbuilder.io/assets/map-connector.png)
+
+You can also define the Info Box (popup template) that should show when a marker is clicked. Make sure the selected popup template has the **"Info Box (Map)"** option enabled in its settings.
+
+## Info Box (Popup template)
+
+Introduced in version 2.0, the **Info Box (Map)** option is available in Popup template settings.
+
+![](https://academy.bricksbuilder.io/assets/infobox-popup.png)
+
+- Once enabled, the popup will display with a default width of 300px in the builder and remove the backdrop for preview.
+- You can customize the design of the Info Box in the builder.
+- Supports **Fetch content via AJAX**.
+- Supports **AJAX loader** animation when loading dynamically.
+- It is recommended to set **Populate Content** to the post or term being looped so dynamic data displays correctly in the builder.
+
+![](https://academy.bricksbuilder.io/assets/infobox-popup-preview.png)
+
+## Map Interactions
+
+Two new map interaction actions are introduced in Bricks 2.0:
+
+- Open address (Map)
+- Close address (Map)
+
+![](https://academy.bricksbuilder.io/assets/interaction.png)
+
+Use cases:
+
+- Use a button or element inside the query loop to **open** the Info Box for the corresponding marker.
+- Add a close icon inside the Info Box popup to allow users to manually **close** it.
+
+These interactions provide greater control and flexibility over how Info Boxes behave in dynamic mapping scenarios.
+
+When an Info Box opens, Bricks adds the `infobox-opened` class to the interaction elements associated with that marker. The class is removed when the Info Box closes. You can use this class to style the open state or a parent element that contains the interaction element:
+
+```css
+.looping-div:has(.infobox-opened) {
+  background-color: blue;
+}
+```
+
+### Style the Active Connected Item {#active-connected-item}
+
+Starting with **Bricks 2.5**, Bricks adds `map-marker-active` to the **Map Connector** associated with the selected marker. The class updates when a marker is clicked or selected through **Open address (Map)**, even if the marker has no Info Box. Bricks removes it when another marker is selected or the marker state is reset, including when query updates rebuild the markers.
+
+Because the connector is an invisible `<template>` node, style the visible loop item that contains it. For example, assign the `property-card` class to the repeated card and add:
+
+```css
+.property-card:has(.map-marker-active) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+```
+
+The active connector class and **Scroll active item into view** work independently. Use `map-marker-active` to style the selected location's card. Continue using `infobox-opened` on interaction elements for the Info Box's open/close state.
+
+![Selecting a map marker scrolls the publisher list to Penguin Random House and outlines its connected card.](https://academy.bricksbuilder.io/assets/map-active-connected-item.webp)
+
+## Resolving Google Maps Script Conflicts with Other Plugins
+
+Starting with **Bricks 2.5**, Bricks reuses a Google Maps API runtime that another integration has loaded or is loading. It preserves that integration's key, language, and callbacks. A manual script-dequeue workaround is usually unnecessary.
+
+If the map or address search fails, check that the key used by the shared Google loader permits the APIs your page needs. A key configured by another plugin can have different service or website restrictions from the key saved in Bricks. Consent tools and script optimizers can also control when Google becomes available.
+
+After upgrading, review custom code that deregisters `bricks-google-maps` or starts the map on a fixed timer. Test the map and address search together on the frontend before removing an existing workaround.
+
+## Settings
+
+### Addresses
+
+- **Addresses** (repeater) - Add map locations. Each address has:
+  - **Latitude** (text) - Latitude coordinate. Placeholder: `52.5164154966524`.
+  - **Longitude** (text) - Longitude coordinate. Placeholder: `13.377643715349544`.
+  - **Address** (text) - Address for geocoding (alternative to coordinates). Placeholder: `Berlin, Germany`.
+  - **Info Box template** (select) - Template for infobox popup.
+  - **Title** (text) - Infobox title.
+  - **Subtitle** (text) - Infobox subtitle.
+  - **Content** (textarea) - Infobox content.
+  - **Images** (image-gallery) - Images for infobox.
+  - **Width** (number) - Infobox width. Placeholder: `300`.
+  - **Label** (text) - Screen reader label for accessibility.
+  - **Marker: Text** (text) - Text marker content. Placeholder: `Marker`.
+  - **Marker: Text (Active)** (text) - Active text marker content. Placeholder: `Marker`.
+  - **Marker: Image** (image) - Image marker.
+  - **Marker: Image (Active)** (image) - Active image marker.
+
+### Query loop
+
+- **Has loop** (checkbox) - Enable query loop for dynamic addresses.
+- **Query** (query) - Configure which posts to display.
+- **Info Box: Template** (select) - Template for infobox popup in query loop.
+
+### Sync with query
+
+- **Sync with query** (query-list) - Connect to existing query loop for dynamic markers.
+- **Text: No results** (text) - Message when no locations found. Placeholder: `No locations found`.
+- **Scroll active item into view** (checkbox, Bricks 2.5) - Scroll to the connected loop item when its marker is selected. Off by default. Requires a selected query and JavaScript API rendering.
+- **Scroll behavior** (select) - Follow site setting (default), Smooth, or Instant. Available when scrolling is enabled.
+- **Scroll position** (select) - Nearest (default), Start, or Center. Available when scrolling is enabled.
+
+### Markers
+
+- **Cluster: Markers** (checkbox) - Enable marker clustering.
+- **Cluster: Background color** (color) - Cluster background color.
+- **Cluster: Text color** (color) - Cluster text color.
+
+- **Marker** (separator) - Global marker settings.
+- **Type** (select) - Marker type. Options: `image`, `text`. Default: `image`.
+
+#### Marker: Text
+
+- **Max. width** (number with units) - Maximum text marker width.
+- **Typography** (typography) - Text marker font settings.
+- **Background color** (color) - Text marker background.
+- **Border** (border) - Text marker border styling.
+- **Box shadow** (box-shadow) - Text marker shadow.
+- **Padding** (spacing) - Text marker padding.
+
+#### Marker: Text (Active)
+
+- **Typography** (typography) - Active text marker font settings.
+- **Background color** (color) - Active text marker background.
+- **Border** (border) - Active text marker border styling.
+- **Box shadow** (box-shadow) - Active text marker shadow.
+- **Padding** (spacing) - Active text marker padding.
+
+#### Marker: Image
+
+- **Marker** (image) - Default marker image.
+- **Height** (number) - Marker height in pixels. Placeholder: `40`.
+- **Width** (number) - Marker width in pixels. Placeholder: `40`.
+- **Border** (border) - Marker border styling.
+- **Box shadow** (box-shadow) - Marker shadow.
+
+#### Marker: Image (Active)
+
+- **Marker (Active)** (image) - Active marker image.
+- **Height** (number) - Active marker height in pixels. Placeholder: `40`.
+- **Width** (number) - Active marker width in pixels. Placeholder: `40`.
+- **Border** (border) - Active marker border styling.
+- **Box shadow** (box-shadow) - Active marker shadow.
+
+### Map
+
+- **Map ID** (text) - Google Maps ID from Cloud Console for advanced features.
+- **Render mode** (select) - With an API key saved, choose Google Maps JavaScript API or Iframe embed. Default: Google Maps JavaScript API.
+- **Loading** (select) - For iframe rendering, choose `lazy` or `eager`. Default: `lazy`.
+
+#### Map center
+
+- **Latitude (Center)** (text) - Map center latitude. Placeholder: `52.5164154966524`.
+- **Longitude (Center)** (text) - Map center longitude. Placeholder: `13.377643715349544`.
+- **Address (Center)** (text) - Map center address. Placeholder: `Berlin, Germany`.
+
+#### General settings
+
+- **Height** (number with units) - Map container height. Placeholder: `300px`.
+- **Zoom level** (number) - Initial map zoom level. Range: 0-20. Placeholder: `12`.
+- **Map type** (select) - Map style. Options: `roadmap`, `satellite`, `hybrid`, `terrain`. Default: `roadmap`.
+- **Map style** (select) - Predefined map styles. Requires roadmap type.
+- **Custom map style** (code) - JSON code for custom styling from Snazzy Maps.
+- **Apply: Custom map style** (apply) - Apply custom style changes.
+- **Disable initial fit map** (checkbox) - Preserve the configured center and zoom on page load. Off by default.
+- **Fit map on markers change** (checkbox) - Adjust the view after synced query results change. Off by default.
+- **Scroll** (checkbox) - Enable scroll wheel zooming. Default: true.
+- **Draggable** (checkbox) - Enable map dragging. Default: true.
+- **Fullscreen Control** (checkbox) - Show fullscreen button.
+- **Map Type Control** (checkbox) - Show map type selector.
+- **Street View Control** (checkbox) - Show street view button. Default: true.
+- **Disable Default UI** (checkbox) - Hide all default controls.
+- **Disable clickable POI** (checkbox) - Disable clicking on points of interest.
+- **Zoom Control** (checkbox) - Show zoom controls. Default: true.
+- **Zoom level (Min)** (number) - Minimum zoom level.
+- **Zoom level (Max)** (number) - Maximum zoom level.
+
+### No API Key Mode
+
+When no Google Maps API key is configured, the element falls back to Google Maps Embed API with limited functionality:
+
+- **Address** (text) - Single address for embedded map. Placeholder: `Berlin, Germany`.
+- **Loading** (select) - Loading behavior. Options: `eager`, `lazy`. Default: `lazy`.
+
+> **Developer reference**
+>
+> See the [Map (Google) Schema](https://academy.bricksbuilder.io/developer/schema/elements/map/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-nav-nested"></a>
+
+# Nav (Nestable)
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/nav-nested/
+
+*The Nav (Nestable) element creates hierarchical navigation menus with dropdown functionality, multilevel support, and mobile-responsive behavior. It supports.*
+
+The Nav (Nestable) element creates hierarchical navigation menus with dropdown functionality, multilevel support, and mobile-responsive behavior. It supports nested menu structures and can be used to build complex navigation systems.
+
+## Settings
+
+### HTML Tag & Accessibility
+
+- **HTML tag** (text) - HTML tag for the navigation element. Supports dynamic data. Default placeholder: `nav`. Validates HTML tag format.
+
+- **aria-label** (text) - Accessibility label for the navigation. Supports dynamic data. Default placeholder: "Menu".
+
+### Top Level (Item)
+
+- **Gap** (number with units) - Gap between top-level navigation items. Controls `gap` property for `.brx-nav-nested-items` selector.
+
+- **Justify content** (justify-content) - Horizontal alignment of top-level items. Deprecated since version 1.10. Description suggests using "Align items" under "Mobile menu" instead. Direction: row. Excludes space options.
+
+- **Padding** (spacing) - Padding for top-level navigation items. Controls `padding` property for multiple selectors including `.brx-nav-nested-items > li > a`, text links, icons, SVG elements, and submenu toggles.
+
+- **Background color** (color) - Background color for top-level items. Controls `background-color` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Border** (border) - Border styling for top-level items. Controls `border` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Typography** (typography) - Typography settings for top-level items. Controls `font` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Transform** (transform) - Transform settings for top-level items. Controls `transform` property for links, text links, icons, SVG elements, and submenu toggles.
+
+- **Transition** (text) - Transition settings for top-level items. Supports dynamic data. Controls `transition` property for list items, links, text links, icons, SVG elements, submenu toggles, and submenu toggle children.
+
+#### Active State
+
+- **Active** (separator) - Visual separator for active state controls.
+
+- **Background color** (color) - Background color for active/current page items. Controls `background-color` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current` selectors.
+
+- **Border** (border) - Border styling for active items. Controls `border` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current` selectors.
+
+- **Typography** (typography) - Typography settings for active items. Controls `font` property for `[aria-current="page"]` and `.brx-submenu-toggle.aria-current > *` selectors.
+
+#### Dropdown (Top Level Only)
+
+- **Dropdown** (separator) - Separator for top-level dropdown controls. Description: "Only applies to top level dropdown elements."
+
+- **Text padding** (spacing) - Padding for dropdown text. Controls `padding` property for `.brx-nav-nested-items > li > .brx-submenu-toggle > span` selector.
+
+- **Icon padding** (spacing) - Padding for dropdown icons. Controls `padding` property for `.brx-nav-nested-items > li > .brx-submenu-toggle button` selector.
+
+- **Gap** (number with units) - Gap between text and icon in dropdown toggles. Controls `gap` property for `.brx-nav-nested-items > li > .brx-submenu-toggle` selector.
+
+### Dropdown
+
+#### Text
+
+- **Text** (separator) - Separator for dropdown text controls. Description: "Control dropdown element text."
+
+- **Text padding** (spacing) - Padding for dropdown text. Controls `padding` property for `.brx-submenu-toggle span` selector (applies to all dropdowns).
+
+#### Icon
+
+- **Icon** (separator) - Separator for dropdown icon controls. Description: "Edit dropdown to set icon individually."
+
+- **Icon padding** (spacing) - Padding for dropdown icons. Controls `padding` property for `.brx-submenu-toggle button` selector.
+
+- **Gap** (number with units) - Gap between text and icon in dropdown toggles. Controls `gap` property for `.brx-submenu-toggle` selector.
+
+- **Icon position** (select) - Position of the dropdown icon. Options from icon position control options. Default placeholder: "Right". Controls `flex-direction` property for `.brx-submenu-toggle` selector (sets to `row-reverse` when left).
+
+- **Icon size** (number with units) - Size of the dropdown icon. Controls `font-size` property for `.brx-submenu-toggle button` selector.
+
+- **Icon color** (color) - Color of the dropdown icon. Controls `color` property for `.brx-submenu-toggle button` selector.
+
+- **Icon transform** (transform) - Transform settings for dropdown icons. Controls `transform` property for `.brx-submenu-toggle button > *` selector (targets icon only).
+
+- **Icon transform (Open)** (transform) - Transform settings for dropdown icons when open. Controls `transform` property for `.brx-submenu-toggle button[aria-expanded="true"] > *` selector (targets icon only).
+
+- **Icon transition** (text) - Transition settings for dropdown icons. Supports dynamic data. Controls `transition` property for `.brx-submenu-toggle button[aria-expanded] > *` selector (targets icon only). Uses `!important` to override other transitions.
+
+#### Content
+
+- **Content** (separator) - Separator for dropdown content controls. Description: "Sub menu, mega menu, or multilevel area."
+
+- **Min. width** (number with units) - Minimum width for dropdown content. Controls `min-width` property for `.brx-dropdown-content` selector. Triggers re-render.
+
+- **Background color** (color) - Background color for dropdown content. Controls `background-color` property for `.brx-dropdown-content` selector.
+
+- **Border** (border) - Border styling for dropdown content. Controls `border` property for `.brx-dropdown-content` selector.
+
+- **Box shadow** (box-shadow) - Box shadow for dropdown content. Controls `box-shadow` property for `.brx-dropdown-content` selector.
+
+- **Typography** (typography) - Typography settings for dropdown content. Controls `font` property for `.brx-dropdown-content` selector.
+
+- **Transform** (transform) - Transform settings for dropdown content. Controls `transform` property for `.brx-nav-nested-items > .brxe-dropdown > .brx-dropdown-content` selector.
+
+- **Transform (Open)** (transform) - Transform settings for dropdown content when open. Controls `transform` property for `.brx-nav-nested-items > .brxe-dropdown.open > .brx-dropdown-content` selector.
+
+- **Transition** (text) - Transition settings for dropdown content. Supports dynamic data. Controls `transition` property for `.brx-dropdown-content` selector.
+
+- **Z-index** (number) - Z-index for dropdown elements. Controls `z-index` property for `.brxe-dropdown` selector. Default placeholder: 1001.
+
+#### Item
+
+- **Item** (separator) - Separator for dropdown item controls.
+
+- **Padding** (spacing) - Padding for dropdown items. Controls `padding` property for `.brx-dropdown-content > li > a` and `.brx-dropdown-content :where(.brx-submenu-toggle > *)` selectors.
+
+- **Background** (color) - Background color for dropdown items. Controls `background-color` property for `.brx-dropdown-content > li` and `.brx-dropdown-content .brx-submenu-toggle` selectors.
+
+- **Border** (border) - Border styling for dropdown items. Controls `border` property for `.brx-dropdown-content > li:not(.brxe-dropdown)` and `.brx-dropdown-content .brx-submenu-toggle` selectors.
+
+- **Typography** (typography) - Typography settings for dropdown items. Controls `font` property for `.brx-dropdown-content > li > a` and `.brx-dropdown-content .brx-submenu-toggle > *` selectors.
+
+- **Transition** (text) - Transition settings for dropdown items. Supports dynamic data. Controls `transition` property for dropdown content items, links, submenu toggles, and megamenu elements.
+
+#### Multilevel
+
+- **Multilevel** (separator) - Separator for multilevel controls. Description: "Show only active dropdown. Toggle on click. Inner dropdowns inherit multilevel."
+
+- **Enable** (checkbox) - Enable multilevel dropdown functionality.
+
+- **Back: Text** (text) - Text for the back button in multilevel navigation. Only available when multilevel is enabled.
+
+- **Back: Typography** (typography) - Typography settings for the back button. Only available when multilevel is enabled. Controls `font` property for `.brx-multilevel-back` selector.
+
+- **Back: Background** (color) - Background color for the back button. Only available when multilevel is enabled. Controls `background-color` property for `.brx-multilevel-back` selector.
+
+### Mobile Menu
+
+- **Mobile menu** (separator) - Separator for mobile menu controls. Description: "Insert "Toggle" element after "Nav items" to show/hide your mobile menu."
+
+- **Keep open while styling** (checkbox) - Keep mobile menu open during styling in the builder. Adds `brx-open` class. Not saved as setting.
+
+- **Hide at breakpoint** / **Show at breakpoint** (select) - Breakpoint at which to show/hide mobile menu. Options include all breakpoints plus "Always" and "Never". Default placeholder: "Mobile landscape". Triggers re-render.
+
+- **Width** (number with units) - Width of the mobile menu. Controls `width` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Height** (number with units) - Height of the mobile menu. Controls `height` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Padding (Dropdown)** (spacing) - Padding for dropdown content in mobile view. Controls padding for `&.brx-open .brx-dropdown-content > *` selector. Description: "Used to create visual hierarchy between nested dropdowns."
+
+- **Align items** (align-items) - Vertical alignment of mobile menu items. Controls `align-items` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Justify content** (justify-content) - Horizontal alignment of mobile menu items. Controls `justify-content` property for `&.brx-open .brx-nav-nested-items` selector.
+
+- **Position** (dimensions) - Position settings for the mobile menu. Controls multiple position properties.
+
+- **Background color** (color) - Background color for the mobile menu. Controls `background-color` property for mobile menu selectors.
+
+#### Item
+
+- **Item** (separator) - Separator for mobile menu item controls.
+
+- **Align items** (align-items) - Vertical alignment of mobile menu items. Excludes `stretch` option. Controls `align-items` property for various mobile menu item selectors.
+
+> **Developer reference**
+>
+> See the [Nav (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/nav-nested/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-pie-chart"></a>
+
+# Pie chart
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/pie-chart/
+
+*The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.*
+
+The Pie Chart element displays a circular progress chart with customizable percentage, colors, and content.
+
+## Settings
+
+- **Percentage** (number) - The percentage value to display (0-100). Default: 60.
+
+- **Chart size in px** (number) - Diameter of the chart in pixels. Default: 160.
+
+- **Line width in px** (number) - Thickness of the progress line. Default: 8.
+
+- **Line cap** (select) - Style of the line ends. Options: `butt`, `round`, `square`. Default: `square`.
+
+- **Content** (select) - What to display in the center. Options: `percent`, `icon`, `text`. Default: `percent`.
+
+- **Icon** (icon) - Icon to display in the center. Only shown when Content is set to "icon".
+
+- **Text** (text) - Custom text to display in the center. Only shown when Content is set to "text".
+
+- **Bar color** (color) - Color of the progress bar. Default: Primary theme color.
+
+- **Track color** (color) - Color of the background track. Default: Light background color.
+
+- **Scale length in px** (number) - Length of the scale marks.
+
+- **Scale color** (color) - Color of the scale marks. Only shown when Scale length is set.
+
+> **Developer reference**
+>
+> See the [Pie Chart Schema](https://academy.bricksbuilder.io/developer/schema/elements/pie-chart/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-pricing-tables"></a>
+
+# Pricing tables
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/pricing-tables/
+
+*The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.*
+
+The Pricing Tables element creates responsive pricing table layouts with customizable headers, pricing information, feature lists, and call-to-action buttons.
+
+## Settings
+
+- **Pricing tables** (repeater) - Configure multiple pricing tables. Each table includes:
+
+  - **Show under** (select) - Which tab to display the table under. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
+
+  - **Table background** (background) - Background styling for the table.
+
+  - **Table border** (border) - Border styling for the table.
+
+  - **Table box shadow** (box-shadow) - Shadow effect for the table.
+
+  ### Header
+
+  - **Title** (text) - Table title. Placeholder: `Title`.
+
+  - **Subtitle** (text) - Table subtitle. Placeholder: `Subtitle`.
+
+  - **Padding** (spacing) - Header padding.
+
+  - **Background color** (color) - Header background color.
+
+  - **Border** (border) - Header border styling.
+
+  - **Title typography** (typography) - Title font settings.
+
+  - **Subtitle typography** (typography) - Subtitle font settings.
+
+  ### Pricing
+
+  - **Padding** (spacing) - Pricing section padding.
+
+  - **Price prefix** (text) - Text before price (e.g., currency symbol).
+
+  - **Price** (text) - Main price amount.
+
+  - **Price suffix** (text) - Text after price.
+
+  - **Price meta** (text) - Additional pricing info (e.g., "per month").
+
+  - **Meta typography** (typography) - Price meta font settings.
+
+  - **Price typography** (typography) - Price font settings.
+
+  - **Background color** (color) - Pricing section background.
+
+  - **Border** (border) - Pricing section border.
+
+  - **Original price** (text) - Strikethrough original price.
+
+  - **Original price typography** (typography) - Original price font settings.
+
+  ### Features
+
+  - **Padding** (spacing) - Features section padding. Default: 10px top, 30px right, 10px bottom, 30px left.
+
+  - **Features** (textarea) - Feature list, one per line.
+
+  - **Alignment** (justify-content) - Feature text alignment. Default: `Center`.
+
+  - **Icon** (icon) - Icon for features.
+
+  - **Icon color** (color) - Feature icon color.
+
+  - **Icon size** (number with units) - Feature icon size.
+
+  - **Icon position** (select) - Icon placement. Options: `Right`, `Left`. Default: `Left`.
+
+  - **Background color** (color) - Features section background.
+
+  - **Border** (border) - Features section border.
+
+  - **Typography** (typography) - Features text font settings.
+
+  ### Footer
+
+  - **Padding** (spacing) - Footer padding.
+
+  - **Background color** (color) - Footer background color.
+
+  - **Border** (border) - Footer border styling.
+
+  ### Button
+
+  - **Button text** (text) - Call-to-action button text. Placeholder: `Button text`.
+
+  - **Link** (link) - Button destination. Placeholder: `https://yoursite.com`.
+
+  - **Width** (number with units) - Button width.
+
+  - **Size** (select) - Button size options.
+
+  - **Style** (select) - Button style. Default: `None`.
+
+  - **Background color** (color) - Button background color.
+
+  - **Border** (border) - Button border styling.
+
+  - **Typography** (typography) - Button text font settings.
+
+  ### Additional info
+
+  - **Additional info** (textarea) - Extra information below button.
+
+  - **Typography** (typography) - Additional info font settings.
+
+  ### Ribbon
+
+  - **Text** (text) - Ribbon label text.
+
+  - **Position** (select) - Ribbon placement. Options: `Left`, `Right`. Default: `Right`.
+
+  - **Background color** (color) - Ribbon background color.
+
+  - **Typography** (typography) - Ribbon text font settings.
+
+- **Columns** (number) - Number of columns for table layout. Minimum: 1.
+
+- **Spacing** (number with units) - Gap between tables. Default: 30px.
+
+- **Align tables** (align-items) - Vertical alignment of tables. Default: `Stretch`.
+
+## Tabs
+
+- **Show tabs** (checkbox) - Enable tabbed pricing layout.
+
+- **Tab 1 label** (text) - First tab label. Placeholder: `Monthly`.
+
+- **Tab 2 label** (text) - Second tab label. Placeholder: `Yearly`.
+
+- **Default tab** (select) - Initially active tab. Options: `Tab 1`, `Tab 2`. Default: `Tab 1`.
+
+- **Alignment** (justify-content) - Tab alignment. Default: `Center`.
+
+- **Margin** (spacing) - Tabs container margin.
+
+- **Background** (color) - Tabs container background.
+
+- **Border** (border) - Tabs container border.
+
+- **Box shadow** (box-shadow) - Tabs container shadow.
+
+### Tab
+
+- **Width** (number with units) - Individual tab width.
+
+- **Margin** (spacing) - Individual tab margin.
+
+- **Padding** (spacing) - Individual tab padding.
+
+- **Background** (color) - Tab background color.
+
+- **Border** (border) - Tab border styling.
+
+- **Box shadow** (box-shadow) - Tab shadow.
+
+- **Typography** (typography) - Tab text font settings.
+
+- **Active background** (color) - Active tab background color.
+
+- **Active border** (border) - Active tab border styling.
+
+- **Active box shadow** (box-shadow) - Active tab shadow.
+
+- **Active typography** (typography) - Active tab text font settings.
+
+> **Developer reference**
+>
+> See the [Pricing Tables Schema](https://academy.bricksbuilder.io/developer/schema/elements/pricing-tables/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-progress-bar"></a>
+
+# Progress bar
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/progress-bar/
+
+*The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.*
+
+The Progress Bar element displays animated progress bars with customizable labels, percentages, and styling.
+
+## Settings
+
+- **Bars** (repeater) - Add multiple progress bars. Each bar has:
+  - **Label** (text) - Text label for the progress bar.
+  - **Percentage** (number) - Progress percentage (0-100). Supports dynamic data.
+  - **Bar color** (color) - Color of the progress fill.
+
+- **Height** (number with units) - Height of the progress bars. Default: 8px.
+
+- **Spacing** (number with units) - Gap between progress bars. Default: 20px.
+
+- **Show percentage** (checkbox) - Display percentage values next to labels. Default: checked.
+
+- **Bar color** (color) - Default color for all progress bars.
+
+- **Bar background color** (color) - Background color of the progress bar tracks.
+
+- **Bar border** (border) - Border styling for the progress bars.
+
+- **Label typography** (typography) - Font settings for the labels.
+
+- **Percentage typography** (typography) - Font settings for the percentage values. Only shown when "Show percentage" is enabled.
+
+> **Developer reference**
+>
+> See the [Progress Bar Schema](https://academy.bricksbuilder.io/developer/schema/elements/progress-bar/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-rating"></a>
+
+# Rating
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/rating/
+
+*The Rating element displays a numeric score as a row of icons (default: stars). It supports fractional values (e.g. 3.5 on a 5-point scale) by filling whole.*
+
+The **Rating** element displays a numeric score as a row of icons (default: stars). It supports **fractional** values (e.g. `3.5` on a 5-point scale) by filling whole icons, one partial icon with a width mask, and empty icons for the remainder.
+
+This is separate from [Product rating](https://academy.bricksbuilder.io/builder/elements/product/product-rating/) (WooCommerce). Use **Rating** for static or dynamic review scores anywhere on the site.
+
+## Settings
+
+- **Rating** (number) — Current score. Min `0`, step `0.1`. Supports dynamic data. Default: `3.5`.
+
+- **Max. rating** (number) — Scale maximum (e.g. `5`). Min `1`. Supports dynamic data.
+
+- **Gap** (number with units) — Space between icons (`gap` on the root).
+
+### Icon
+
+- **Icon** (icon) — Optional custom icon; default is the built-in star SVG.
+
+- **Icon color: Full** (color) — Filled / active portion.
+
+- **Icon color: Empty** (color) — Empty / inactive portion.
+
+- **Icon size** (number with units).
+
+### Schema
+
+Optional **schema.org** **Review** + **Rating** JSON-LD.
+
+- **Generate review schema** (checkbox).
+
+When enabled, the following are required:
+
+- **Required: Reviewed item type** (text) — e.g. `Product`, `Service`.
+
+- **Required: Reviewed item name** (text).
+
+Optional:
+
+- **Optional: Review author** (text).
+
+- **Additional item reviewed properties** (repeater) — `Property name`, `Property value`, `Value type` (`Text`, `Number`, `Nested object`).
+
+- **Additional review properties** (repeater) — Same shape; adds fields on the **Review** object (e.g. `reviewBody`, `datePublished`).
+
+The structured data maps your **Rating** and **Max. rating** into a `Rating` node with `bestRating` `5` (normalized from your scale).
+
+> **Developer reference**
+>
+> See the [Rating Schema](https://academy.bricksbuilder.io/developer/schema/elements/rating/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-slot"></a>
+
+# Slot
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/slot/
+
+*The Slot element is used inside Bricks components as a placeholder: when you place a component instance on the canvas, the content you add into that instance is.*
+
+The **Slot** element is used **inside Bricks components** as a **placeholder**: when you place a component instance on the canvas, the content you add into that instance is rendered in place of each Slot.
+
+On the front end, the Slot outputs **nothing by itself**—it only renders the child elements assigned to that slot on the **component instance** (`slotChildren` for that Slot id). If there is no matching instance or no children, the Slot outputs nothing.
+
+The element shows a single **info** control explaining that it acts as a placeholder for instance content.
+
+> **Nestable**
+>
+> Slot uses the nestable builder UI (`bricks-nestable`) but does not ship with default nested children; structure is defined in your **component** template.
+
+> **Developer reference**
+>
+> See the [Slot Schema](https://academy.bricksbuilder.io/developer/schema/elements/slot/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-tabs-nested"></a>
+
+# Tabs (nestable)
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/tabs-nested/
+
+*Build tabbed content with nested elements and switch to an accordion layout at a chosen breakpoint.*
+
+The Tabs (nestable) element groups content into tabs. Each title and content pane contains editable Bricks elements. Since Bricks 2.5, the same content can switch to an accordion layout on smaller screens.
+
+## Settings
+
+- **Direction** (direction) - Layout direction of the tabs. Controls the `flex-direction` CSS property. Set "ID" on tab menu "Div" to open a tab via anchor link (no spaces, no pound sign).
+
+- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
+
+- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0. A matching custom ID set on a tab title opens that tab when used in the URL hash.
+
+- **Accordion layout at breakpoint** (select) - Switch to an accordion below the selected breakpoint width. Default: **None**. Choose from the site's configured [breakpoints](https://academy.bricksbuilder.io/builder/interface/responsive-editing/).
+
+## Accordion layout {#accordion-layout}
+
+Select the Tabs (nestable) element and choose **Accordion layout at breakpoint**. For example, choose **Mobile landscape** to keep a horizontal menu on wider screens and place each title directly above its content on narrower screens.
+
+![Tabs settings with Accordion layout at breakpoint set to Mobile landscape.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-accordion-settings.webp)
+
+![Strategy, Design, and Development shown as tabs on a wide screen.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-desktop.webp)
+
+The accordion applies strictly below the selected width. At that width and above, Bricks restores the tabs layout. For a breakpoint width of `767px`, the accordion appears below `767px`, and tabs appear at `767px` and above.
+
+![The same services arranged as an accordion on a narrow screen, with Design open.](https://academy.bricksbuilder.io/assets/builder/release-2.5/tabs-mobile.webp)
+
+Both layouts use the same titles and content. Selecting another title opens its pane and closes the previous one. The **Open tab index** sets the initial pane; you do not need to create separate mobile content.
+
+In accordion layout, use `TAB` to move between titles and `ENTER` or `SPACE` to open a pane. Titles configured to open on hover remain operable by click and keyboard. Links and form controls nested inside a title keep their own behavior.
+
+Keep the native **Tab menu** and **Tab content** structure, with matching title and pane counts. Panes must be direct children of Tab content for the accordion layout to work. Wrapping the panes in an extra element keeps the ordinary tabs layout.
+
+## Styling
+
+Title styles apply in both layouts. In accordion layout, **Content → Padding** applies inside each pane so it does not indent the titles.
+
+### Title
+
+- **Width** (number with units) - Width of tab titles. Default: `auto`.
+
+- **Margin** (spacing) - Margin around tab titles.
+
+- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
+
+- **Background** (color) - Background color of tab titles.
+
+- **Border** (border) - Border styling for tab titles.
+
+- **Typography** (typography) - Font styling for tab titles.
+
+#### Active
+
+- **Background color** (color) - Background color of active tab titles. Default: `#dddedf`.
+
+- **Border** (border) - Border styling for active tab titles.
+
+- **Typography** (typography) - Font styling for active tab titles.
+
+### Content
+
+- **Margin** (spacing) - Margin around tab content.
+
+- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
+
+- **Text color** (color) - Text color of tab content.
+
+- **Background color** (color) - Background color of tab content.
+
+- **Border** (border) - Border styling for tab content. Default: `1px solid` (all sides).
+
+> **Developer reference**
+>
+> See the [Tabs (Nestable) Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs-nested/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-tabs"></a>
+
+# Tabs
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/tabs/
+
+*The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.*
+
+The Tabs element creates tabbed content with horizontal or vertical layouts and responsive accordion fallback.
+
+## Settings
+
+- **Tabs** (repeater) - Add tab items. Each tab has:
+  - **Icon** (icon) - Optional icon for the tab.
+  - **Icon position** (select) - Position of the icon relative to text. Options from iconPosition control options. Default: `Left`. Requires icon to be set.
+  - **Title** (text) - The tab title.
+  - **ID** (text) - Anchor ID for linking to the tab.
+  - **Content** (editor) - The content shown when the tab is active.
+
+- **Layout** (select) - Tab orientation. Options: `horizontal`, `vertical`. Default: `horizontal`.
+
+- **Accordion layout at breakpoint** (select) - Switch to accordion layout below this breakpoint. Options from available breakpoints.
+
+- **Open tab on** (select) - Trigger for opening tabs. Options: `click`, `hover`. Default: `click`.
+
+- **Open tab index** (text) - Index of the tab to expand on page load, starting at 0. Default: 0.
+
+### Title
+
+- **Stretch** (checkbox) - Make tab titles stretch to fill available space (horizontal layout only). Sets `flex-grow: 1` on `.tab-title`.
+
+- **Align** (justify-content) - Horizontal alignment of tab titles (horizontal layout only). Controls `justify-content` on `.tab-menu`.
+
+- **Padding** (spacing) - Padding inside tab titles. Default: `20px` (top, right, bottom, left).
+
+- **Background** (color) - Background color of tab titles.
+
+- **Border** (border) - Border styling for tab titles. Default: `1px solid #dedede` (top, right, left only, no bottom).
+
+- **Typography** (typography) - Font styling for tab titles.
+
+- **Active background** (color) - Background color of active tab titles.
+
+- **Active border** (border) - Border styling for active tab titles.
+
+- **Active typography** (typography) - Font styling for active tab titles.
+
+### Content
+
+- **Padding** (spacing) - Padding inside tab content. Default: `20px` (top, right, bottom, left).
+
+- **Text align** (text-align) - Text alignment for tab content.
+
+- **Text color** (color) - Text color of tab content.
+
+- **Background color** (color) - Background color of tab content.
+
+- **Border** (border) - Border styling for tab content. Default: `1px solid #dedede` (all sides).
+
+> **Developer reference**
+>
+> See the [Tabs Schema](https://academy.bricksbuilder.io/developer/schema/elements/tabs/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-team-members"></a>
+
+# Team members
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/team-members/
+
+*The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.*
+
+The Team Members element displays a responsive grid of team member profiles with images, names, titles, and descriptions.
+
+## Settings
+
+### Team members
+
+- **Team members** (repeater) - Add team member profiles. Each member has:
+  - **Image** (image) - Profile photo.
+  - **Title** (text) - Name of the team member.
+  - **Subtitle** (text) - Job title or role.
+  - **Content** (textarea) - Description or bio.
+
+### Layout
+
+- **Columns** (number) - Number of columns in the grid (1-6). Controls `grid-template-columns` with `repeat(%s, 1fr)`.
+
+- **Gap** (number with units) - Spacing between team member cards. Controls `gap` property. Default placeholder: `20`.
+
+- **Background** (color) - Background color of member cards. Applied to `.member` selector.
+
+- **Border** (border) - Border styling for member cards. Applied to `.member` selector.
+
+- **Box shadow** (box-shadow) - Shadow effect for member cards. Applied to `.member` selector.
+
+### Image
+
+- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `left`, `bottom`. Default: `top`.
+
+- **Image ratio** (select) - Aspect ratio for images. Options from swiper image ratio controls.
+
+- **Width** (number with units) - Width of the images. Applied to `.image` selector.
+
+- **Margin** (spacing) - Margin around the images. Applied to `.image` selector.
+
+- **Border** (border) - Border styling for images. Applied to `.image` selector.
+
+### Content
+
+- **Padding** (spacing) - Padding inside the content area. Applied to `.content` selector. Default placeholder: `15px` (top), `0px` (right, bottom, left).
+
+- **Text align** (text-align) - Text alignment for content. Applied to `.content` selector.
+
+- **Title tag** (select) - HTML tag for member titles. Options: `h2`, `h3`, `h4`, `h5`, `h6`, `p`, `div`. Default: `h4`.
+
+- **Title typography** (typography) - Font styling for member titles. Applied to `.title` selector.
+
+- **Subtitle typography** (typography) - Font styling for member subtitles. Applied to `.subtitle` selector.
+
+- **Description typography** (typography) - Font styling for member descriptions. Applied to `.description` selector.
+
+> **Developer reference**
+>
+> See the [Team Members Schema](https://academy.bricksbuilder.io/developer/schema/elements/team-members/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-template"></a>
+
+# Template
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/template/
+
+*The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.*
+
+The Template element allows including reusable Bricks templates (sections, content, or popups) within a page.
+
+## Settings
+
+- **Template** (select) - Select a published Bricks template to include. Options include section, content, and popup templates.
+
+- **Render without wrapper** (checkbox) - Render the template content directly without the outer div wrapper. Note: Style settings won't apply when this is enabled.
+
+> **Developer reference**
+>
+> See the [Template Schema](https://academy.bricksbuilder.io/developer/schema/elements/template/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-testimonials"></a>
+
+# Testimonials
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/testimonials/
+
+*The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.*
+
+The Testimonials element displays testimonials in a swipeable carousel with images, names, titles, and content.
+
+## Settings
+
+### Testimonials
+
+- **Testimonials** (repeater) - Add testimonial entries. Each testimonial has:
+  - **Content** (textarea) - The testimonial text.
+  - **Name** (text) - Name of the person giving the testimonial.
+  - **Title** (text) - Job title or role of the person.
+  - **Image** (image) - Profile image of the person.
+
+### Settings
+
+- **Initial slide** (number) - Starting slide index. From swiper controls.
+
+- **Slides to show** (number) - Number of testimonials visible at once. From swiper controls.
+
+- **Slides to scroll** (number) - Number of slides to advance per swipe. From swiper controls.
+
+- **Gutter** (number with units) - Spacing between slides. From swiper controls.
+
+- **Align items** (justify-content) - Vertical alignment of testimonial items. Applied to `.repeater-item` selector. Excludes space options.
+
+- **Text align** (text-align) - Text alignment for testimonials.
+
+- **Effect** (select) - Transition effect. From swiper controls.
+
+- **Infinite** (checkbox) - Enable infinite loop. From swiper controls.
+
+- **Random order** (checkbox) - Display testimonials in random order.
+
+- **Center mode** (checkbox) - Center the active slide. From swiper controls.
+
+- **Disable lazy load** (checkbox) - Disable lazy loading of images. From swiper controls.
+
+- **Autoplay** (checkbox) - Enable autoplay. From swiper controls.
+
+- **Pause on hover** (checkbox) - Pause autoplay on hover. From swiper controls.
+
+- **Autoplay speed** (number) - Autoplay delay in milliseconds. From swiper controls.
+
+- **Speed** (number) - Transition speed in milliseconds. From swiper controls.
+
+### Image
+
+- **Image align** (align-items) - Vertical alignment of images. Applied to `.repeater-item` selector. Excludes stretch option.
+
+- **Image position** (select) - Position of the image relative to content. Options: `top`, `right`, `bottom`, `left`. Default: `left`.
+
+- **Image size** (number with units) - Size of the images. Controls both `width` and `height` of `.image` selector. Default placeholder: `60`.
+
+- **Image border** (border) - Border styling for images. Applied to `.image` selector.
+
+- **Image box shadow** (box-shadow) - Shadow effect for images. Applied to `.image` selector.
+
+### Arrows
+
+- **Arrows** (checkbox) - Show navigation arrows. From swiper controls.
+
+- **Arrow height** (number with units) - Height of navigation arrows. From swiper controls.
+
+- **Arrow width** (number with units) - Width of navigation arrows. From swiper controls.
+
+- **Arrow background** (color) - Background color of navigation arrows. From swiper controls.
+
+- **Arrow border** (border) - Border styling for navigation arrows. From swiper controls.
+
+- **Arrow typography** (typography) - Font styling for navigation arrows. From swiper controls. Default color: body color.
+
+- **Previous arrow** (text) - Custom previous arrow icon. From swiper controls.
+
+- **Previous arrow position** - Top, right, bottom, left positioning for previous arrow. From swiper controls.
+
+- **Next arrow** (text) - Custom next arrow icon. From swiper controls.
+
+- **Next arrow position** - Top, right, bottom, left positioning for next arrow. From swiper controls.
+
+### Dots
+
+- **Dots** (checkbox) - Show pagination dots. From swiper controls.
+
+- **Dynamic dots** (checkbox) - Enable dynamic pagination bullets. From swiper controls.
+
+- **Vertical dots** (checkbox) - Display dots vertically. From swiper controls.
+
+- **Dots height** (number with units) - Height of pagination dots. From swiper controls.
+
+- **Dots width** (number with units) - Width of pagination dots. From swiper controls.
+
+- **Dots position** - Top, right, bottom, left positioning for dots. From swiper controls.
+
+- **Dots border** (border) - Border styling for pagination dots. From swiper controls.
+
+- **Dots color** (color) - Color of inactive pagination dots. From swiper controls.
+
+- **Active dots color** (color) - Color of active pagination dot. From swiper controls.
+
+- **Dots spacing** (number with units) - Spacing between pagination dots. From swiper controls.
+
+## Style
+
+- **Testimonial** (typography) - Font styling for testimonial content. Applied to `.testimonial-content-wrapper` selector.
+
+- **Name** (typography) - Font styling for testimonial names. Applied to `.testimonial-name` selector.
+
+- **Title** (typography) - Font styling for testimonial titles. Applied to `.testimonial-title` selector.
+
+> **Developer reference**
+>
+> See the [Testimonials Schema](https://academy.bricksbuilder.io/developer/schema/elements/testimonials/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-toggle-mode"></a>
+
+# Toggle - Mode
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/toggle-mode/
+
+*The Toggle - Mode element (toggle-mode) lets visitors switch between light and dark color modes on the front end. It relies on dark variants defined in the.*
+
+The **Toggle - Mode** element (`toggle-mode`) lets visitors switch between **light** and **dark** color modes on the front end. It relies on **dark variants** defined in the Bricks **color manager**; if no dark colors exist, the builder toolbar sun/moon control does not appear, and the same idea applies to how the front end behaves.
+
+The element renders a **button** containing two icon areas (`.toggle.light` and `.toggle.dark`); CSS shows the correct icon for the active mode.
+
+## Settings
+
+An **info** control explains that in the **builder**, you switch light/dark using the toolbar icon when dark colors are configured.
+
+### Mode: Light
+
+- **Icon** (icon) — Optional; default is the built-in light-mode graphic.
+- **Color** (color) — Icon color/fill for the light icon.
+- **Size** (number with units) — Icon size for the light icon.
+
+### Mode: Dark
+
+- **Icon Dark** (icon) — Optional; default is the built-in dark-mode graphic.
+- **Color** (color) — Icon color/fill for the dark icon.
+- **Size** (number with units) — Icon size for the dark icon.
+
+### Accessibility
+
+- **aria-label** (text) — Defaults to “Toggle mode” if empty.
+
+> **Developer reference**
+>
+> See the [Toggle Mode Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle-mode/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-general-toggle"></a>
+
+# Toggle
+
+Source: https://academy.bricksbuilder.io/builder/elements/general/toggle/
+
+*The Toggle element outputs a button used to open and close other UI—most often an Offcanvas menu. You can use a custom icon or the built-in animated “hamburger”.*
+
+The **Toggle** element outputs a **button** used to open and close other UI—most often an [Offcanvas](https://academy.bricksbuilder.io/builder/elements/general/offcanvas/) menu. You can use a **custom icon** or the built-in animated “hamburger” bars (with optional **Animation** presets).
+
+Bricks shows an inline hint: copy the **element ID** (or a valid CSS selector) of the target into **CSS selector**—for example `.brxe-offcanvas` for an Offcanvas.
+
+## Settings
+
+### Icon (optional)
+
+If you add an **Icon**, the bar animation is hidden and the icon is used instead.
+
+- **Icon** (icon)
+- **Color** (color) — Icon color/fill.
+- **Size** (number with units) — Icon size.
+
+### Toggle
+
+- **CSS selector** (text) — Target node to toggle (e.g. `.brxe-offcanvas`). Placeholder: `.brxe-offcanvas`.
+- **Attribute** (text) — HTML attribute to change (default behavior uses `class`). Placeholder: `class`.
+- **Value** (text) — Value applied when toggling (e.g. open-state class). Placeholder: `brx-open`.
+
+### Bar (when no custom icon)
+
+- **Animation** (select) — Preset hamburger animation: `close (x)`, `arrow`, `arrow-r`, `arrowalt`, `arrowalt-r`, `arrowturn`, `arrowturn-r`, `minus`, `spin`, `spring`, `squeeze`, `vortex`, or none.
+- **Scale** (number) — Bar scale via `--brxe-toggle-scale`.
+- **Height**, **Radius** (number with units) — Bar dimensions.
+- **Color** (color) — Bar color.
+
+### Accessibility
+
+- **aria-label** (text) — Defaults to “Open” (or “Close” when used as the nested close control inside certain structures such as Nav).
+
+> **Developer reference**
+>
+> See the [Toggle Schema](https://academy.bricksbuilder.io/developer/schema/elements/toggle/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -26256,31 +25638,6 @@ Single Product templates (or product preview context).
 
 ---
 
-<a id="builder-elements-product-product-content"></a>
-
-# Product content
-
-Source: https://academy.bricksbuilder.io/builder/elements/product/product-content/
-
-*Displays the full product description (main content) from the product editor.*
-
-Displays the full product description (main content) from the product editor.
-
-## Where this element works
-
-Single Product templates (or product preview context).
-
-## Key settings
-
-- This element uses standard WooCommerce output and inherited style controls.
-
-## Usage tips
-
-- Use this element inside a Single Product template to guarantee a valid product context.
-- Combine it with Product title, Product price, and Product gallery for complete product detail layouts.
-
----
-
 <a id="builder-elements-product-product-additional-information"></a>
 
 # Product additional information
@@ -26300,6 +25657,31 @@ Single Product templates (or product preview context).
 - **Heading** (text)
 - **Typography** (typography)
 - **Width** (number)
+
+## Usage tips
+
+- Use this element inside a Single Product template to guarantee a valid product context.
+- Combine it with Product title, Product price, and Product gallery for complete product detail layouts.
+
+---
+
+<a id="builder-elements-product-product-content"></a>
+
+# Product content
+
+Source: https://academy.bricksbuilder.io/builder/elements/product/product-content/
+
+*Displays the full product description (main content) from the product editor.*
+
+Displays the full product description (main content) from the product editor.
+
+## Where this element works
+
+Single Product templates (or product preview context).
+
+## Key settings
+
+- This element uses standard WooCommerce output and inherited style controls.
 
 ## Usage tips
 
@@ -26343,30 +25725,6 @@ Displays the WooCommerce product gallery with main product image and thumbnail n
 
 ---
 
-<a id="builder-elements-product-product-price"></a>
-
-# Product price
-
-Source: https://academy.bricksbuilder.io/builder/elements/product/product-price/
-
-*Displays the WooCommerce product price, including regular price, sale price, and price range for variable products.*
-
-Displays the WooCommerce product price, including regular price, sale price, and price range for variable products.
-
-## Selected variation price (since 2.5) {#variation-price}
-
-On a variable product, the Product price element updates to the selected variation's price as soon as a customer picks a variation. Clearing the selection shows the original price or price range again. This also works for products inside query loops and quick views.
-
-If all variations have the same price, WooCommerce doesn't provide a separate variation price, so the element keeps showing the original price.
-
-## Settings
-
-- **Hide regular price** (checkbox) - Hide the regular price when a sale price is active.
-- **Regular price typography** (typography) - Typography settings for the regular price text.
-- **Sale price typography** (typography) - Typography settings for the sale price text.
-
----
-
 <a id="builder-elements-product-product-meta"></a>
 
 # Product meta
@@ -26389,40 +25747,6 @@ Single Product templates (or product preview context).
 - **Separator color** (color)
 - **Typography** (typography)
 - **Fields** (repeater)
-
-## Usage tips
-
-- Use this element inside a Single Product template to guarantee a valid product context.
-- Combine it with Product title, Product price, and Product gallery for complete product detail layouts.
-
----
-
-<a id="builder-elements-product-product-related"></a>
-
-# Related products
-
-Source: https://academy.bricksbuilder.io/builder/elements/product/product-related/
-
-*Displays related products based on the current product context.*
-
-Displays related products based on the current product context.
-
-## Where this element works
-
-Single Product templates (or product preview context).
-
-## Key settings
-
-- **Heading** (text)
-- **Heading typography** (typography)
-- **Max. products** (number)
-- **Columns** (number)
-- **Order by** (select)
-- **Order** (select)
-- **Gap** (number)
-- **Align** (text-align)
-- **Image height** (number)
-- **Padding** (spacing)
 
 ## Usage tips
 
@@ -26454,6 +25778,64 @@ Single Product templates (or product preview context).
 - **Text** (text)
 - **No ratings** (separator)
 - **Show empty stars** (checkbox)
+
+## Usage tips
+
+- Use this element inside a Single Product template to guarantee a valid product context.
+- Combine it with Product title, Product price, and Product gallery for complete product detail layouts.
+
+---
+
+<a id="builder-elements-product-product-price"></a>
+
+# Product price
+
+Source: https://academy.bricksbuilder.io/builder/elements/product/product-price/
+
+*Displays the WooCommerce product price, including regular price, sale price, and price range for variable products.*
+
+Displays the WooCommerce product price, including regular price, sale price, and price range for variable products.
+
+## Selected variation price (since 2.5) {#variation-price}
+
+On a variable product, the Product price element updates to the selected variation's price as soon as a customer picks a variation. Clearing the selection shows the original price or price range again. This also works for products inside query loops and quick views.
+
+If all variations have the same price, WooCommerce doesn't provide a separate variation price, so the element keeps showing the original price.
+
+## Settings
+
+- **Hide regular price** (checkbox) - Hide the regular price when a sale price is active.
+- **Regular price typography** (typography) - Typography settings for the regular price text.
+- **Sale price typography** (typography) - Typography settings for the sale price text.
+
+---
+
+<a id="builder-elements-product-product-related"></a>
+
+# Related products
+
+Source: https://academy.bricksbuilder.io/builder/elements/product/product-related/
+
+*Displays related products based on the current product context.*
+
+Displays related products based on the current product context.
+
+## Where this element works
+
+Single Product templates (or product preview context).
+
+## Key settings
+
+- **Heading** (text)
+- **Heading typography** (typography)
+- **Max. products** (number)
+- **Columns** (number)
+- **Order by** (select)
+- **Order** (select)
+- **Gap** (number)
+- **Align** (text-align)
+- **Image height** (number)
+- **Padding** (spacing)
 
 ## Usage tips
 
@@ -26621,6 +26003,658 @@ Single Product templates (or product preview context).
 
 ---
 
+<a id="builder-elements-query-query-results-summary"></a>
+
+# Query results summary
+
+Source: https://academy.bricksbuilder.io/builder/elements/query/query-results-summary/
+
+*Display a query's reported starting position, ending position, and total result count, with updates for pagination, Load More, Infinite Scroll, and Query Filters.*
+
+The Query Results Summary element, introduced in version 1.12.2, allows you to display a dynamic count of results within a query, helping users understand which items they are currently viewing in relation to the total number of results. This is particularly useful for search results, archive pages, and paginated lists where users navigate through multiple pages of content. It can be found in the elements panel under the "Query" category.
+
+**Note:** If a third-party plugin disables Bricks Query history via the [`bricks/query/force_run`](https://academy.bricksbuilder.io/developer/hooks/filters/filter-bricks-query-force_run/) hook, the results summary may display incorrect information.
+
+## Compatibility
+
+The **Query Results Summary** element updates with Bricks' native AJAX actions, including:
+
+- AJAX Pagination
+- Load More
+- Infinite Scroll
+- Query Filters
+
+This ensures that the summary updates dynamically as users interact with query-based elements on the page.
+
+Example:
+
+![](https://academy.bricksbuilder.io/assets/query-results-summary-element-example.png)
+
+## Settings
+
+![](https://academy.bricksbuilder.io/assets/query-results-summary-element-controls.png)
+
+### Query
+
+Select the **target query** for which the summary should be displayed.
+
+For a listing with synced map markers, select the results loop containing [Map Connectors](https://academy.bricksbuilder.io/builder/elements/general/map-connector/). The summary describes that loop's results. See [map queries and interactive listings](https://academy.bricksbuilder.io/builder/dynamic-content/query-loop/#map-queries).
+
+### Format
+
+Customize the summary text using placeholders:
+
+- `%start%`: The numeric starting position reported by the query.
+- `%end%`: The numeric ending position reported by the query.
+- `%total%`: The total number of results.
+
+Default format: `Results: %start% - %end% of %total% posts`
+
+Example output: Results: 1 - 5 of 14 posts
+
+Native post, term, and user queries normally report one-based positions. A query without a populated range, including a provider-backed ACF loop, can report `0` for the start or end position.
+
+Developers can override the reported positions with [`bricks/query/result_start`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-result_start/) and [`bricks/query/result_end`](https://academy.bricksbuilder.io/developer/hooks/filters/bricks-query-result_end/). These filters change summary metadata only. They do not skip or limit items, change the total count, or fetch another page.
+
+### Text: One Result
+
+Define a custom message when the query returns exactly **one** result to handle singular/plural differences.
+
+Default text: One post found
+
+### Text: No Results
+
+Specify a custom message when the query returns **zero** results.
+
+Default text: No posts found
+
+> **Developer reference**
+>
+> See the [Query Results Summary Schema](https://academy.bricksbuilder.io/developer/schema/elements/query-results-summary/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-author"></a>
+
+# Author
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/author/
+
+*Display the current post author in Bricks, including avatar, name, bio, and optional links to the author archive or website.*
+
+Displays information about the post author.
+
+## Settings
+
+### Avatar
+- **Show avatar** (checkbox) - Display author avatar. Default: true.
+- **Avatar size** (number) - Avatar dimensions. Default: 60px.
+- **Avatar position** (select) - Avatar placement. Options: Top, Right, Bottom, Left. Default: Left.
+- **Avatar border** (border) - Avatar border settings.
+- **Avatar box shadow** (box-shadow) - Avatar shadow settings.
+
+### Name
+- **Show name** (checkbox) - Display author name. Default: true.
+- **Link to website** (checkbox) - Make name link to author website. Default: true.
+- **Typography** (typography) - Name typography.
+- **HTML tag** (text) - HTML tag for name. Default: h2.
+
+### Bio
+- **Show bio** (checkbox) - Display author biography. Default: true.
+- **Typography** (typography) - Bio typography.
+
+### Posts
+- **Show link to author posts** (checkbox) - Display button linking to all author posts. Default: true.
+- **Padding** (spacing) - Button padding.
+- **Text** (text) - Button text. Default: "All author posts".
+- **Size** (select) - Button size.
+- **Style** (select) - Button style. Default: primary.
+- **Background** (color) - Button background color.
+- **Border** (border) - Button border.
+- **Typography** (typography) - Button typography.
+
+> **Developer reference**
+>
+> See the [Author Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-author/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-meta-data"></a>
+
+# Meta data
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/meta-data/
+
+*Displays post meta information like author, date, comments, etc.*
+
+Displays post meta information like author, date, comments, etc.
+
+## Settings
+
+- **Meta** (repeater) - Dynamic data fields to display. Default includes: `{author_name}`, `{post_date}`, `{post_comments}`.
+- **Direction** (direction) - Flex direction for meta items layout.
+- **Gap** (number) - Spacing between meta items. Default: 20px.
+- **Separator** (text) - Text to display between meta items.
+- **Separator color** (color) - Color of the separator text.
+
+> **Developer reference**
+>
+> See the [Meta Data Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-meta/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-comments"></a>
+
+# Comments
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/comments/
+
+*The Comments element displays post comments and comment form. It offers two display modes: custom styling with full control over appearance, or default.*
+
+The Comments element displays post comments and comment form. It offers two display modes: custom styling with full control over appearance, or default WordPress styling.
+
+## Settings
+
+### Source
+
+- **Source** (select) - Choose comment display mode. Options: Bricks (custom styling), WordPress (WordPress default styling). Default: Bricks.
+
+### Custom styling controls
+
+When **Source** is set to "Bricks", the following controls are available for customizing the comment display and form:
+
+#### Title
+
+- **Show title** (checkbox) - Display comments section title. Default: true.
+
+- **HTML tag** (select) - HTML tag for title. Options: div, h1-h6. Default: h3. Only available when Show title is enabled.
+
+- **Typography** (typography) - Title typography. Controls `font` property for `.comments-title` selector. Only available when Show title is enabled.
+
+#### Avatar
+
+- **Show avatar** (checkbox) - Display commenter avatars. Default: true.
+
+- **Size** (number with units) - Avatar dimensions. Default: 60px. Triggers re-render.
+
+- **Border** (border) - Avatar border settings. Controls `border` property for `.avatar` selector.
+
+- **Box shadow** (box-shadow) - Avatar shadow settings. Controls `box-shadow` property for `.avatar` selector.
+
+#### Comment
+
+- **Author: HTML tag** (select) - HTML tag for commenter names. Options: div, h1-h6. Default: h5. Triggers re-render.
+
+- **Author: Typography** (typography) - Commenter name typography. Controls `font` property for `.comment-author .fn` selector.
+
+- **Meta: Typography** (typography) - Comment meta typography. Controls `font` property for `.comment-meta` selector.
+
+- **Content: Typography** (typography) - Comment content typography. Controls `font` property for `.comment-content` selector.
+
+#### Form
+
+##### Form title
+
+- **Show** (checkbox) - Display comment form title. Default: true.
+
+- **HTML tag** (select) - HTML tag for form title. Options: div, h1-h6. Default: h4. Triggers re-render. Only available when Show is enabled.
+
+- **Text** (text) - Form title text. Default placeholder: "Leave your comment". Only available when Show is enabled.
+
+##### Label
+
+- **Show** (checkbox) - Display form field labels. Default: true.
+
+- **Typography** (typography) - Label typography. Controls `font` property for `label` selector. Only available when Show is enabled.
+
+- **Placeholder typography** (typography) - Placeholder text typography. Controls `font` property for `::placeholder` selector. Only available when Show is enabled.
+
+##### Cookie consent
+
+- **Show** (checkbox) - Display cookie consent checkbox.
+
+- **Required** (checkbox) - Make cookie consent required. Only available when Show is enabled.
+
+- **Text** (text) - Cookie consent text. Only available when Show is enabled.
+
+##### Fields
+
+- **Fields** (select, multiple) - Form fields to display. Options: Name, Email, Website. Default: Name, Email, Website.
+
+##### Field styling
+
+- **Background color** (color) - Form field background color. Controls `background-color` property for `.form-group input` and `.form-group textarea` selectors.
+
+- **Border** (border) - Form field border settings. Controls `border` property for `.form-group input` and `.form-group textarea` selectors.
+
+- **Typography** (typography) - Form field typography. Controls `font` property for `.form-group input` and `.form-group textarea` selectors.
+
+- **Textarea: Resize** (select) - Textarea resize behavior. Options: None, Vertical, Horizontal, Both. Default: Vertical. Controls `resize` property for `.form-group textarea` selector.
+
+#### Submit button
+
+- **Text** (text) - Submit button text. Default placeholder: "Submit Comment". Supports dynamic data.
+
+- **Size** (select) - Button size. Options from button sizes control options. Default placeholder: "Default".
+
+- **Style** (select) - Button style. Options from styles control options. Default: primary.
+
+- **Background** (color) - Button background color. Controls `background-color` property for `.bricks-button` selector.
+
+- **Border** (border) - Button border settings. Controls `border` property for `.bricks-button` selector.
+
+- **Typography** (typography) - Button typography. Controls `font` property for `.bricks-button` selector.
+
+### WordPress default styling
+
+When **Source** is set to "WordPress", the element uses your theme's default comment styling and form layout. No additional styling controls are available - WordPress handles all comment display through the standard `comments_template()` function.
+
+> **Developer reference**
+>
+> See the [Comments Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-comments/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-excerpt"></a>
+
+# Excerpt
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/excerpt/
+
+*Displays the excerpt of the current post or page.*
+
+Displays the excerpt of the current post or page.
+
+## Settings
+
+- **Excerpt length** (number) - Number of words to display. Default: 15.
+- **More text** (text) - Text to append when excerpt is truncated. Default: "...".
+- **Keep formatting** (checkbox) - Preserve HTML formatting in the excerpt.
+
+> **Developer reference**
+>
+> See the [Excerpt Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-excerpt/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-post-navigation"></a>
+
+# Post navigation
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/post-navigation/
+
+*Displays navigation links to previous and next posts.*
+
+Displays navigation links to previous and next posts.
+
+The element uses WordPress adjacent-post navigation. **Previous** points to the previous post according to WordPress's post-date order, and **Next** points to the next one. This can look reversed when visitors arrive from a posts list sorted by date in descending order.
+
+## Settings
+
+- **Direction** (direction) - Layout direction for navigation items.
+- **Max. post width** (number) - Maximum width for post navigation items.
+- **In same term** (checkbox) - Navigate within same taxonomy term.
+- **Excluded terms** (select) - Terms to exclude from navigation.
+- **Taxonomy** (select) - Taxonomy for same term navigation. Default: category.
+
+### Label
+- **Show label** (checkbox) - Display navigation labels. Default: true.
+- **Prev label** (text) - Label for previous post. Default: "Previous post".
+- **Next label** (text) - Label for next post. Default: "Next post".
+- **Label typography** (typography) - Typography for navigation labels.
+
+### Title
+- **Show title** (checkbox) - Display post titles in navigation. Default: true.
+- **Title tag** (text) - HTML tag for post titles. Default: h5.
+- **Title typography** (typography) - Typography for post titles.
+- **Alignment: Previous post** (justify-content) - Alignment for previous post section.
+- **Alignment: Next post** (justify-content) - Alignment for next post section.
+
+### Arrows
+- **Prev arrow** (icon) - Icon for previous post navigation.
+- **Next arrow** (icon) - Icon for next post navigation.
+- **Typography** (typography) - Typography for arrow icons.
+
+You can change the labels and arrows to match the wording used by your design. The element does not include a setting that reverses the underlying adjacent-post lookup. Changing that order requires custom PHP through WordPress's adjacent-post filters, or a custom navigation implementation.
+
+### Image
+- **Show image** (checkbox) - Display post featured images. Default: true.
+- **Size** (select) - WordPress image size. Default: Thumbnail.
+- **Height** (number) - Image height. Default: 60px.
+- **Width** (number) - Image width. Default: 60px.
+- **Border** (border) - Image border settings.
+
+> **Developer reference**
+>
+> See the [Post Navigation Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-navigation/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-post-reading-progress-bar"></a>
+
+# Post reading progress bar
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/post-reading-progress-bar/
+
+*Shows a progress bar indicating how much of the post has been read.*
+
+Shows a progress bar indicating how much of the post has been read.
+
+## Settings
+
+- **Content** (select) - Choose the content to track reading progress for. Options: post_content, post_excerpt, custom_content. Default: post_content.
+- **Position** (select) - Position of the progress bar. Options: top, bottom. Default: top.
+- **Height** (number) - Height of the progress bar in pixels. Default: 4.
+- **Background color** (color) - Background color of the progress bar.
+- **Progress color** (color) - Color of the progress indicator.
+- **Show percentage** (checkbox) - Display the reading percentage as text.
+
+> **Developer reference**
+>
+> See the [Reading Progress Bar Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-reading-progress-bar/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-post-content"></a>
+
+# Post content
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/post-content/
+
+*The Post Content element is a placeholder in the builder that tells Bricks to fetch the post content into the layout you're building.*
+
+The **Post Content** element is a placeholder in the builder that tells Bricks to fetch the post content into the layout you're building.
+
+Since Bricks 1.3.5 you can select the source from which to pull the content:
+
+- WordPress Editor (Gutenberg/Classic editor)
+- Bricks Data
+
+The **Data Source** control is only visible when the Post Content element is used in Bricks templates.
+
+If the **Post Content** element is placed in a Page/Post, etc. the WordPress content is fetched by default.
+
+## How to use the Post Content element
+
+Inside the builder, go to the Elements panel and look for the **Post Content** element in the Single elements group or use the element search bar in the panel header. Click or drag the Post Content element onto the canvas.
+
+![](https://academy.bricksbuilder.io/assets/post-content-element.png)
+
+If the element is inserted when editing a post or page, it will automatically show the WordPress editor content on the canvas unless there is no Page/Post content. That content is also shown on the front end.
+
+This is useful when creating a **Single Post template** in which you want to show the WordPress content (e.g. a single blog post).
+
+For Gutenberg posts containing [Bricks component blocks](https://academy.bricksbuilder.io/integrations/gutenberg/components-as-blocks/#frontend-styling), use the **WordPress** data source. This renders the blocks inside the template, including their required element styles when external CSS files are enabled.
+
+## Lightbox for Gutenberg images
+
+Since Bricks 2.5, the **Lightbox** setting opens media-linked Gutenberg images in the Bricks lightbox. It is off by default and available when the Post Content element uses WordPress as its data source.
+
+1. In the WordPress block editor, link the images in your Image or Gallery blocks to **Media file**.
+2. In Bricks, select the **Post Content** element. If you are editing a template, set **Data source** to **WordPress**.
+3. Enable **Lightbox** in the element's **Content** tab, save, and check the images on the frontend.
+
+<div className="screenshot screenshot--control-panel">
+
+![Post Content settings with Lightbox enabled for media-linked Gutenberg images.](https://academy.bricksbuilder.io/assets/post-content-lightbox.webp)
+
+</div>
+
+Images within each Gallery block are grouped together so visitors can navigate between them. Separate galleries stay in separate groups, and standalone Image blocks open individually.
+
+The image must come from the WordPress Media Library and link to its full-size media file URL. Custom links, attachment-page links, and images without valid attachment dimensions keep their existing behavior. Unlinked images using WordPress's native **Expand on click** lightbox are unaffected.
+
+This setting changes the rendered output without rewriting your saved Gutenberg blocks. It does not apply when **Data source** is **Bricks**. For more on working with both editors, see [Gutenberg integration](https://academy.bricksbuilder.io/integrations/gutenberg/).
+
+## Fetching Bricks Data with the Post Content element
+
+In certain scenarios, you'd like to edit each post with Bricks instead of using the WordPress editor such as when using more complex layouts that aren't possible with WordPress.
+
+In this case, you need to set the **Data Source** to "Bricks" in the Post Content settings:
+
+![](https://academy.bricksbuilder.io/assets/post-content-data-source.png)
+
+## Creating different page layouts using the Post Content
+
+When using a Bricks template as your page layout this template is rendered on the frontend instead of the individual page created with Bricks.
+
+If you use the **Post Content** element and set the **Data Source** to Bricks, you can design different page templates and still fetch each page content built with Bricks.
+
+A common use case would be to build a page template with two areas: the main area (which is populated with the page content), and a fixed sidebar for all the pages.
+
+To get the Bricks-built content of each page, the Data Source of the Post Content element needs to be set to "Bricks":
+
+<figure>
+
+![](https://academy.bricksbuilder.io/assets/page-template-post-content-element-1024x636.png)
+
+<figcaption>
+
+Bricks Page Template using a Post Content element to fetch page bricks data
+
+</figcaption>
+
+</figure>
+
+## Settings
+
+- **Data source** (select) - Choose content source. Options: WordPress, Bricks. Default: WordPress. The select is only available for templates, since on pages it automatically uses WordPress as the source.
+- **Lightbox** (checkbox) - Open media-linked Gutenberg images in the Bricks lightbox. Default: Off. Available for the WordPress data source. Each Gallery block forms its own group.
+
+> **Developer reference**
+>
+> See the [Post Content Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-content/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-post-reading-time"></a>
+
+# Post reading time
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/post-reading-time/
+
+*Displays the estimated reading time for a post based on the selected content.*
+
+Displays the estimated reading time for a post based on the selected content.
+
+## Settings
+
+- **Content** (select) - Choose the content to calculate reading time from. Options: post_content, post_excerpt, custom_content. Default: post_content.
+- **Prefix** (text) - Text to display before the reading time. Default: "Reading time:".
+- **Suffix** (text) - Text to display after the reading time. Default: "min".
+- **Words per minute** (number) - Average reading speed in words per minute. Default: 200.
+- **Calculation method** (select) - Method to use for calculation. Options: words, characters. Default: words.
+
+> **Developer reference**
+>
+> See the [Reading Time Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-reading-time/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-post-title"></a>
+
+# Post title
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/post-title/
+
+*Displays the title of the current post or page.*
+
+Displays the title of the current post or page.
+
+## Settings
+
+- **HTML tag** (select) - HTML tag for the title. Options: h1, h2, h3, h4, h5, h6. Default: h1.
+- **Type** (select) - Title type. Options: Hero, Lead.
+- **Style** (select) - Title style from theme styles.
+- **Link to post** (checkbox) - Make the title a link to the post.
+- **Add context** (checkbox) - Add context to title on archive/search templates (for template use only).
+
+### Prefix
+- **Prefix** (text) - Text to display before the title.
+- **Spacing** (number) - Spacing between prefix and title.
+- **Block** (checkbox) - Display prefix as block element.
+- **Typography** (typography) - Typography settings for prefix text.
+
+### Suffix
+- **Suffix** (text) - Text to display after the title.
+- **Spacing** (number) - Spacing between title and suffix.
+- **Block** (checkbox) - Display suffix as block element.
+- **Typography** (typography) - Typography settings for suffix text.
+
+> **Developer reference**
+>
+> See the [Post Title Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-title/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-related-posts"></a>
+
+# Related posts
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/related-posts/
+
+*Displays posts related to the current post based on shared taxonomies.*
+
+Displays posts related to the current post based on shared taxonomies.
+
+## Settings
+
+### Title
+- **Title** (text) - Section title text.
+- **HTML tag** (select) - HTML tag for title. Options: h2, h3, h4, h5, h6. Default: h2.
+- **Margin** (spacing) - Title margin.
+- **Typography** (typography) - Title typography.
+
+### Query
+- **Post type** (select) - Post type to query.
+- **Max. related posts** (number) - Maximum number of related posts. Default: 3.
+- **Order** (select) - Sort order. Default: Descending.
+- **Order by** (select) - Sort criteria. Default: Random.
+- **Common taxonomies** (select) - Taxonomies posts must share. Default: category, post_tag.
+
+### Layout
+- **Gap** (number) - Spacing between posts. Default: 30px.
+- **Posts per row** (number) - Number of posts per row. Default: 3.
+
+### Fields
+- **Content** (repeater) - Dynamic data fields to display. Default includes: `{post_title:link}`, `{post_date}`, `{post_excerpt:20}`.
+  - **Dynamic data** (text) - Dynamic data expression.
+  - **HTML tag** (select) - HTML tag for field. Default: div.
+  - **Margin** (spacing) - Field margin.
+  - **Padding** (spacing) - Field padding.
+  - **Background color** (color) - Field background color.
+  - **Border** (border) - Field border.
+  - **Typography** (typography) - Field typography.
+
+### Image
+- **Disable** (checkbox) - Hide post images.
+- **Aspect ratio** (text) - Image aspect ratio.
+- **Image size** (select) - WordPress image size.
+- **Position** (select) - Image position. Options: Top, Right, Bottom, Left. Default: Top.
+- **Height** (number) - Image height.
+- **Width** (number) - Image width.
+- **Margin** (spacing) - Image margin.
+
+### Content
+- **Width** (number) - Content area width.
+- **Padding** (spacing) - Content area padding.
+- **Background color** (color) - Content area background color.
+- **Overlay content** (checkbox) - Overlay content on image.
+- **Horizontal alignment** (align-items) - Content horizontal alignment (overlay mode).
+- **Vertical alignment** (justify-content) - Content vertical alignment (overlay mode).
+
+> **Developer reference**
+>
+> See the [Related Posts Schema](https://academy.bricksbuilder.io/developer/schema/elements/related-posts/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-post-toc"></a>
+
+# Post table of contents
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/post-toc/
+
+*Generates a table of contents based on the headings in the post content.*
+
+Generates a table of contents based on the headings in the post content.
+
+## Settings
+
+- **Content** (select) - Choose the content to generate table of contents from. Options: post_content, post_excerpt, custom_content. Default: post_content.
+- **Heading selectors** (text) - CSS selectors for headings to include. Default: "h1,h2,h3,h4,h5,h6".
+- **List style** (select) - Style for the list items. Options: none, disc, circle, square, decimal, decimal-leading-zero, lower-roman, upper-roman, lower-greek, lower-latin, upper-latin, armenian, georgian, lower-alpha, upper-alpha. Default: none.
+- **Item typography** (typography) - Typography settings for list items.
+- **Item padding** (dimensions) - Padding for list items.
+- **Item background color** (color) - Background color for list items.
+- **Item border** (border) - Border settings for list items.
+- **Active item typography** (typography) - Typography settings for active list items.
+- **Active item background color** (color) - Background color for active list items.
+- **Active item border** (border) - Border settings for active list items.
+
+> **Developer reference**
+>
+> See the [Table Of Contents Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-toc/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-taxonomy"></a>
+
+# Taxonomy
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/taxonomy/
+
+*Displays taxonomy terms for the current post.*
+
+Displays taxonomy terms for the current post.
+
+## Settings
+
+- **Taxonomy** (select) - Taxonomy to display terms from. Default: post_tag.
+- **Disable link** (checkbox) - Remove links from taxonomy terms.
+- **Separator** (text) - Text to display between terms.
+- **Order by** (select) - Sort terms by criteria. Default: Name.
+- **Order** (select) - Sort direction. Default: Ascending.
+- **Size** (select) - Button size for terms.
+- **Style** (select) - Button style for terms. Default: dark.
+- **Spacing** (number) - Gap between terms. Default: 10px.
+- **Icon** (icon) - Icon to display with each term.
+
+> **Developer reference**
+>
+> See the [Taxonomy Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-taxonomy/) for the full JSON schema of this element's settings and controls.
+
+---
+
+<a id="builder-elements-single-social-sharing"></a>
+
+# Social sharing
+
+Source: https://academy.bricksbuilder.io/builder/elements/single/social-sharing/
+
+*Displays social media sharing buttons for the current post.*
+
+Displays social media sharing buttons for the current post.
+
+## Settings
+
+- **Share via** (repeater) - Social media services to include. Default includes: Facebook, X, LinkedIn, WhatsApp, Pinterest, Telegram, VKontakte, Bluesky, Viber (since Bricks 2.5), Email.
+  - **Service** (select) - Social media platform.
+  - **Excerpt** (checkbox) - Include post excerpt in share (WhatsApp only).
+  - **Icon** (icon) - Custom icon for the service.
+  - **Background** (color) - Button background color.
+  - **Color** (color) - Button text/icon color.
+- **Use brand colors** (checkbox) - Apply default brand colors to buttons. Default: true.
+- **Direction** (direction) - Layout direction for sharing buttons.
+- **Open in new tab** (checkbox) - Open sharing links in new tabs.
+- **Rel attribute** (text) - Link rel attribute. Default: "nofollow".
+
+> **Developer reference**
+>
+> See the [Social Sharing Schema](https://academy.bricksbuilder.io/developer/schema/elements/post-sharing/) for the full JSON schema of this element's settings and controls.
+
+---
+
 <a id="builder-elements-wordpress-pagination"></a>
 
 # Pagination
@@ -26707,6 +26741,75 @@ Independent pagination works with or without Query Filters enabled. Test the lin
 
 ---
 
+<a id="builder-elements-wordpress-search"></a>
+
+# Search
+
+Source: https://academy.bricksbuilder.io/builder/elements/wordpress/search/
+
+*Display an inline search form or an icon that opens a search overlay, with separate input, submit, and close controls.*
+
+The Search element displays a search form or an icon that opens a search overlay. Set **Type** to **Input** for an inline form or **Icon & Overlay** for an overlay. **Input** is the default.
+
+## Settings
+
+- **Action URL**: Where the form submits. Leave it empty to use your site's home URL.
+- **Additional parameters**: Add hidden fields to the submitted search request.
+
+In Bricks 2.5, the controls are grouped by the part of the search form they affect. The overlay's opening icon, submit button, and close button have separate controls.
+
+<div className="screenshot screenshot--control-panel">
+
+![Search controls in Icon & Overlay mode, with Keep open while styling enabled and separate Icon, Input, Overlay, Submit button, and Close button groups.](https://academy.bricksbuilder.io/assets/builder/release-2.5/search-controls-panel.webp)
+
+</div>
+
+## Input
+
+Use **Input** to style the search field in either mode. Set its height, width, placeholder, background, border, box shadow, and typography. The default placeholder is “Search ...”.
+
+Enable **Show label** to display a label above the field, then set **Label text** and **Label typography**.
+
+## Inline submit button
+
+With **Type** set to **Input**, open **Submit button** to set the button's text, icon, size, spacing, colors, border, box shadow, and typography.
+
+If the button uses an icon without visible text, provide an **aria-label** that describes its action, such as `Search`.
+
+## Icon and overlay
+
+With **Type** set to **Icon & Overlay**, choose the opening icon under **Icon**. Its **aria-label**, such as `Open search`, names the button for screen-reader users.
+
+Enable **Keep open while styling** to keep the overlay visible in the Builder while adjusting its controls. This preview setting does not force the overlay open on the frontend.
+
+![The Search overlay visible on the Builder canvas with a Search Atelier North title, search field, submit button, and close icon.](https://academy.bricksbuilder.io/assets/builder/release-2.5/search-overlay-builder.webp)
+
+### Overlay layout and title
+
+Under **Overlay**, set the form direction, gap, title, title tag, title typography, and background.
+
+The default title is **Search site**, using an `h4` tag. Enable **Hide title** to remove the visible title. The overlay and search field keep their accessible names when the title is hidden.
+
+### Overlay submit button
+
+Open **Submit button** to set the overlay form's submit text, icon, **aria-label**, and styling. These controls affect the button inside the overlay, separately from the icon that opens it.
+
+For example, use a magnifying-glass icon to open the overlay and a text button labelled `Search` to submit the form.
+
+### Close button
+
+Open **Close button** to choose its icon, **aria-label**, size, spacing, colors, background, border, and box shadow. Bricks uses a close icon and the accessible name **Close search** when you leave those settings empty.
+
+### Existing search elements
+
+Existing opening icons and button styles retain their saved values. After updating to Bricks 2.5, review any custom CSS targeting the search form, especially rules that style every button in the overlay. Use the separate control groups when each button needs different styling.
+
+> **Developer reference**
+>
+> See the [Search Schema](https://academy.bricksbuilder.io/developer/schema/elements/search/) for the full JSON schema of this element's settings and controls.
+
+---
+
 <a id="builder-elements-wordpress-posts"></a>
 
 # Posts
@@ -26790,32 +26893,6 @@ The Posts element displays a list or grid of posts with customizable query, layo
 > **Developer reference**
 >
 > See the [Posts Schema](https://academy.bricksbuilder.io/developer/schema/elements/posts/) for the full JSON schema of this element's settings and controls.
-
----
-
-<a id="builder-elements-wordpress-shortcode"></a>
-
-# Shortcode
-
-Source: https://academy.bricksbuilder.io/builder/elements/wordpress/shortcode/
-
-*The Shortcode element executes WordPress shortcodes within your Bricks pages.*
-
-The Shortcode element executes WordPress shortcodes within your Bricks pages.
-
-## Settings
-
-- **Shortcode** (textarea) - Enter the shortcode to execute, including the square brackets (e.g., `[gallery ids="72,73,74,75" columns="3"]`). Supports dynamic data.
-
-- **Don't render in builder** (checkbox) - Show a placeholder instead of rendering the shortcode in the builder. Useful for shortcodes that slow down the builder or cause conflicts.
-
-- **Placeholder: Width** (number with units) - Width of the placeholder when "Don't render in builder" is enabled.
-
-- **Placeholder: Height** (number with units) - Height of the placeholder when "Don't render in builder" is enabled.
-
-> **Developer reference**
->
-> See the [Shortcode Schema](https://academy.bricksbuilder.io/developer/schema/elements/shortcode/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -27079,72 +27156,29 @@ The Nav Menu element displays WordPress navigation menus with customizable styli
 
 ---
 
-<a id="builder-elements-wordpress-search"></a>
+<a id="builder-elements-wordpress-shortcode"></a>
 
-# Search
+# Shortcode
 
-Source: https://academy.bricksbuilder.io/builder/elements/wordpress/search/
+Source: https://academy.bricksbuilder.io/builder/elements/wordpress/shortcode/
 
-*Display an inline search form or an icon that opens a search overlay, with separate input, submit, and close controls.*
+*The Shortcode element executes WordPress shortcodes within your Bricks pages.*
 
-The Search element displays a search form or an icon that opens a search overlay. Set **Type** to **Input** for an inline form or **Icon & Overlay** for an overlay. **Input** is the default.
+The Shortcode element executes WordPress shortcodes within your Bricks pages.
 
 ## Settings
 
-- **Action URL**: Where the form submits. Leave it empty to use your site's home URL.
-- **Additional parameters**: Add hidden fields to the submitted search request.
+- **Shortcode** (textarea) - Enter the shortcode to execute, including the square brackets (e.g., `[gallery ids="72,73,74,75" columns="3"]`). Supports dynamic data.
 
-In Bricks 2.5, the controls are grouped by the part of the search form they affect. The overlay's opening icon, submit button, and close button have separate controls.
+- **Don't render in builder** (checkbox) - Show a placeholder instead of rendering the shortcode in the builder. Useful for shortcodes that slow down the builder or cause conflicts.
 
-<div className="screenshot screenshot--control-panel">
+- **Placeholder: Width** (number with units) - Width of the placeholder when "Don't render in builder" is enabled.
 
-![Search controls in Icon & Overlay mode, with Keep open while styling enabled and separate Icon, Input, Overlay, Submit button, and Close button groups.](https://academy.bricksbuilder.io/assets/builder/release-2.5/search-controls-panel.webp)
-
-</div>
-
-## Input
-
-Use **Input** to style the search field in either mode. Set its height, width, placeholder, background, border, box shadow, and typography. The default placeholder is “Search ...”.
-
-Enable **Show label** to display a label above the field, then set **Label text** and **Label typography**.
-
-## Inline submit button
-
-With **Type** set to **Input**, open **Submit button** to set the button's text, icon, size, spacing, colors, border, box shadow, and typography.
-
-If the button uses an icon without visible text, provide an **aria-label** that describes its action, such as `Search`.
-
-## Icon and overlay
-
-With **Type** set to **Icon & Overlay**, choose the opening icon under **Icon**. Its **aria-label**, such as `Open search`, names the button for screen-reader users.
-
-Enable **Keep open while styling** to keep the overlay visible in the Builder while adjusting its controls. This preview setting does not force the overlay open on the frontend.
-
-![The Search overlay visible on the Builder canvas with a Search Atelier North title, search field, submit button, and close icon.](https://academy.bricksbuilder.io/assets/builder/release-2.5/search-overlay-builder.webp)
-
-### Overlay layout and title
-
-Under **Overlay**, set the form direction, gap, title, title tag, title typography, and background.
-
-The default title is **Search site**, using an `h4` tag. Enable **Hide title** to remove the visible title. The overlay and search field keep their accessible names when the title is hidden.
-
-### Overlay submit button
-
-Open **Submit button** to set the overlay form's submit text, icon, **aria-label**, and styling. These controls affect the button inside the overlay, separately from the icon that opens it.
-
-For example, use a magnifying-glass icon to open the overlay and a text button labelled `Search` to submit the form.
-
-### Close button
-
-Open **Close button** to choose its icon, **aria-label**, size, spacing, colors, background, border, and box shadow. Bricks uses a close icon and the accessible name **Close search** when you leave those settings empty.
-
-### Existing search elements
-
-Existing opening icons and button styles retain their saved values. After updating to Bricks 2.5, review any custom CSS targeting the search form, especially rules that style every button in the overlay. Use the separate control groups when each button needs different styling.
+- **Placeholder: Height** (number with units) - Height of the placeholder when "Don't render in builder" is enabled.
 
 > **Developer reference**
 >
-> See the [Search Schema](https://academy.bricksbuilder.io/developer/schema/elements/search/) for the full JSON schema of this element's settings and controls.
+> See the [Shortcode Schema](https://academy.bricksbuilder.io/developer/schema/elements/shortcode/) for the full JSON schema of this element's settings and controls.
 
 ---
 
@@ -27307,6 +27341,40 @@ My Account templates and My Account endpoint views.
 
 ---
 
+<a id="builder-elements-woocommerce-account-downloads"></a>
+
+# Account - Downloads
+
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/account-downloads/
+
+*Displays customer downloadable products inside My Account.*
+
+Displays customer downloadable products inside My Account.
+
+## Where this element works
+
+My Account templates and My Account endpoint views.
+
+## Key settings
+
+- **Table** (separator)
+- **Head** (separator)
+- **Body** (separator)
+- **Links** (separator)
+- **Button** (separator)
+- **Background color** (color)
+- **Border** (border)
+- **Box shadow** (box-shadow)
+- **Typography** (typography)
+- **Padding** (spacing)
+
+## Usage tips
+
+- Use these elements in My Account templates or endpoint-specific templates.
+- Verify each endpoint (orders, downloads, addresses, payment methods) so navigation and forms stay consistent.
+
+---
+
 <a id="builder-elements-woocommerce-account-form-edit-account"></a>
 
 # Account - Edit account
@@ -27366,40 +27434,6 @@ My Account templates and My Account endpoint views.
 - **Label typography** (typography)
 - **Placeholder typography** (typography)
 - **Field** (separator)
-
-## Usage tips
-
-- Use these elements in My Account templates or endpoint-specific templates.
-- Verify each endpoint (orders, downloads, addresses, payment methods) so navigation and forms stay consistent.
-
----
-
-<a id="builder-elements-woocommerce-account-downloads"></a>
-
-# Account - Downloads
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/account-downloads/
-
-*Displays customer downloadable products inside My Account.*
-
-Displays customer downloadable products inside My Account.
-
-## Where this element works
-
-My Account templates and My Account endpoint views.
-
-## Key settings
-
-- **Table** (separator)
-- **Head** (separator)
-- **Body** (separator)
-- **Links** (separator)
-- **Button** (separator)
-- **Background color** (color)
-- **Border** (border)
-- **Box shadow** (box-shadow)
-- **Typography** (typography)
-- **Padding** (spacing)
 
 ## Usage tips
 
@@ -27578,6 +27612,40 @@ My Account templates and My Account endpoint views.
 
 ---
 
+<a id="builder-elements-woocommerce-account-page"></a>
+
+# Account - Page
+
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page/
+
+*Displays the full My Account layout including navigation and endpoint content.*
+
+Displays the full My Account layout including navigation and endpoint content.
+
+## Where this element works
+
+My Account templates and My Account endpoint views.
+
+## Key settings
+
+- **Direction** (direction)
+- **Gap** (number)
+- **Disable navigation** (checkbox)
+- **Align items** (align-items)
+- **Justify content** (justify-content)
+- **Background** (color)
+- **Border** (border)
+- **Box shadow** (box-shadow)
+- **Item** (separator)
+- **Padding** (spacing)
+
+## Usage tips
+
+- Use these elements in My Account templates or endpoint-specific templates.
+- Verify each endpoint (orders, downloads, addresses, payment methods) so navigation and forms stay consistent.
+
+---
+
 <a id="builder-elements-woocommerce-account-page-v2"></a>
 
 # Account - Page v2
@@ -27717,40 +27785,6 @@ See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.
 - Floating labels are available for the account forms in the Edit address, Edit account, Login, Lost password, Reset password, and Order withdrawal states. The Edit account and Edit address forms generated by the Woo Setup Wizard have them turned on.
 - WooCommerce form buttons, such as **Save changes**, **Log in**, and **Register**, do not pick up your theme's button styles. Style them in the element settings or with a global class.
 - Use the classic [WooCommerce Account Builder](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-account-builder/) workflow if you prefer separate endpoint templates.
-
----
-
-<a id="builder-elements-woocommerce-account-page"></a>
-
-# Account - Page
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/account-page/
-
-*Displays the full My Account layout including navigation and endpoint content.*
-
-Displays the full My Account layout including navigation and endpoint content.
-
-## Where this element works
-
-My Account templates and My Account endpoint views.
-
-## Key settings
-
-- **Direction** (direction)
-- **Gap** (number)
-- **Disable navigation** (checkbox)
-- **Align items** (align-items)
-- **Justify content** (justify-content)
-- **Background** (color)
-- **Border** (border)
-- **Box shadow** (box-shadow)
-- **Item** (separator)
-- **Padding** (spacing)
-
-## Usage tips
-
-- Use these elements in My Account templates or endpoint-specific templates.
-- Verify each endpoint (orders, downloads, addresses, payment methods) so navigation and forms stay consistent.
 
 ---
 
@@ -28052,43 +28086,6 @@ See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.
 
 ---
 
-<a id="builder-elements-woocommerce-checkout-login"></a>
-
-# Checkout login
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-login/
-
-*Displays the returning customer login prompt on Checkout.*
-
-Displays the returning customer login prompt on Checkout.
-
-## Where this element works
-
-Checkout templates (and order-received context for thank-you flows).
-
-## Key settings
-
-- **Location** (select)
-- **Toggleable form** (checkbox)
-- **Text** (text)
-- **Justify content** (justify-content)
-- **Gap** (number)
-- **Button** (separator)
-- **Disable text** (checkbox)
-- **Icon** (icon)
-- **Icon typography** (typography)
-- **Icon expanded** (icon, since 2.5) - Alternate icon while the toggleable form is open.
-- **Icon expanded typography** (typography, since 2.5) - Styling for the expanded icon.
-- **Transition (ms)** (number, since 2.5) - Opening and closing duration when **Toggleable form** is enabled. Set `0` for an immediate change.
-- **Disable login message** (checkbox)
-
-## Usage tips
-
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
 <a id="builder-elements-woocommerce-checkout-coupon"></a>
 
 # Checkout coupon
@@ -28118,6 +28115,40 @@ Checkout templates (and order-received context for thank-you flows).
 - **Icon expanded typography** (typography, since 2.5) - Styling for the expanded icon.
 - **Transition (ms)** (number, since 2.5) - Opening and closing duration when **Toggleable form** is enabled. Set `0` for an immediate change.
 - **Disable coupon message** (checkbox)
+
+## Usage tips
+
+- Use checkout elements only in Checkout templates so forms and order data render correctly.
+- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
+
+---
+
+<a id="builder-elements-woocommerce-checkout-customer-details"></a>
+
+# Checkout customer details
+
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-customer-details/
+
+*Displays billing and shipping customer detail fields on Checkout.*
+
+Displays billing and shipping customer detail fields on Checkout.
+
+## Where this element works
+
+Checkout templates (and order-received context for thank-you flows).
+
+## Key settings
+
+- **Remove billing fields** (select)
+- **Remove shipping fields** (select)
+- **Title** (separator)
+- **Hide** (checkbox)
+- **Typography** (typography)
+- **Labels** (separator)
+- **Margin** (spacing)
+- **Fields** (separator)
+- **Placeholder typography** (typography)
+- **Hide additional information** (checkbox)
 
 ## Usage tips
 
@@ -28160,6 +28191,43 @@ Checkout templates (and order-received context for thank-you flows).
 
 ---
 
+<a id="builder-elements-woocommerce-checkout-login"></a>
+
+# Checkout login
+
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-login/
+
+*Displays the returning customer login prompt on Checkout.*
+
+Displays the returning customer login prompt on Checkout.
+
+## Where this element works
+
+Checkout templates (and order-received context for thank-you flows).
+
+## Key settings
+
+- **Location** (select)
+- **Toggleable form** (checkbox)
+- **Text** (text)
+- **Justify content** (justify-content)
+- **Gap** (number)
+- **Button** (separator)
+- **Disable text** (checkbox)
+- **Icon** (icon)
+- **Icon typography** (typography)
+- **Icon expanded** (icon, since 2.5) - Alternate icon while the toggleable form is open.
+- **Icon expanded typography** (typography, since 2.5) - Styling for the expanded icon.
+- **Transition (ms)** (number, since 2.5) - Opening and closing duration when **Toggleable form** is enabled. Set `0` for an immediate change.
+- **Disable login message** (checkbox)
+
+## Usage tips
+
+- Use checkout elements only in Checkout templates so forms and order data render correctly.
+- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
+
+---
+
 <a id="builder-elements-woocommerce-checkout-order-review"></a>
 
 # Checkout order review
@@ -28186,40 +28254,6 @@ Checkout templates (and order-received context for thank-you flows).
 - **Border** (border)
 - **Margin** (spacing)
 - **Background** (color)
-
-## Usage tips
-
-- Use checkout elements only in Checkout templates so forms and order data render correctly.
-- Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
-<a id="builder-elements-woocommerce-checkout-customer-details"></a>
-
-# Checkout customer details
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/checkout-customer-details/
-
-*Displays billing and shipping customer detail fields on Checkout.*
-
-Displays billing and shipping customer detail fields on Checkout.
-
-## Where this element works
-
-Checkout templates (and order-received context for thank-you flows).
-
-## Key settings
-
-- **Remove billing fields** (select)
-- **Remove shipping fields** (select)
-- **Title** (separator)
-- **Hide** (checkbox)
-- **Typography** (typography)
-- **Labels** (separator)
-- **Margin** (spacing)
-- **Fields** (separator)
-- **Placeholder typography** (typography)
-- **Hide additional information** (checkbox)
 
 ## Usage tips
 
@@ -28288,91 +28322,6 @@ Checkout templates (and order-received context for thank-you flows).
 
 - Use checkout elements only in Checkout templates so forms and order data render correctly.
 - Test logged-in and guest checkout flows after styling changes to ensure all states remain usable.
-
----
-
-<a id="builder-elements-woocommerce-dynamic-fragment"></a>
-
-# Dynamic fragment
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/dynamic-fragment/
-
-*Re-renders WooCommerce cart-dependent content after cart changes.*
-
-Re-renders WooCommerce cart-dependent content after cart changes.
-
-https://youtu.be/Q6wYRAvVN0Y
-
-> **Note**
->
-> This element requires **Bricks > Settings > WooCommerce > Enable advanced modular elements**.
-
-## Where this element works
-
-WooCommerce-aware Bricks layouts, such as page content, headers, and footers that need to update after cart changes.
-
-## Key settings
-
-- **Insert a structure** (select) - Choose a generated starter structure.
-- **Generate** (button) - Adds the selected structure to the element.
-
-## Generated structures
-
-- **Mini cart**
-- **Free shipping progress**
-
-Generated structures are appended to the current content and do not overwrite existing content.
-
-![](https://academy.bricksbuilder.io/assets/dynamic-fragment-states.png)
-
-## Usage tips
-
-- Use Dynamic fragment for cart-dependent content outside the main Cart page, such as a [custom mini cart](https://academy.bricksbuilder.io/integrations/woocommerce/create-custom-mini-cart-dynamic-fragment/), free shipping progress, or cart totals.
-- Keep the fragment focused on content that needs to refresh after add-to-cart, remove-from-cart, or quantity changes.
-- Keep the Dynamic fragment wrapper outside other query loops. A cart loop can be placed inside the fragment.
-
-## Free shipping progress
-
-The **Free shipping progress** structure adds a Progress Bar that shows how much more the cart needs for free shipping. Place the Dynamic fragment where shoppers see it on every page, for example a bar at the top of the header template, so it updates as products are added.
-
-- **Minimum amount:** Bricks reads it from WooCommerce. It is the **Minimum order amount** of the **Free shipping** method in the shipping zone that matches the cart, with **Free shipping requires** set to a minimum order amount (alone or combined with a coupon). Change it in **WooCommerce > Settings > Shipping**, not in Bricks. If several free shipping methods match, Bricks uses the one with the smallest remaining amount.
-- **Cart amount:** the cart subtotal minus coupon discounts, unless **Apply minimum order rule before coupon discount** is enabled on the free shipping method.
-- **Label:** `Add {woo_free_shipping_remaining} more for free shipping`.
-- **Value:** `{woo_free_shipping_progress:value}`, a number from 0 to 100 (the percentage of the minimum the cart has reached).
-- **Conditions:** the bar only renders while a minimum exists (`{woo_free_shipping_min_amount:value}` is not 0) and the cart is below it (`{woo_free_shipping_progress:value}` is less than 100).
-
-Once the cart reaches the minimum, the bar is hidden. The structure has no message for that state. To show one, add an element such as Basic Text inside the same Dynamic fragment and give it the condition **Dynamic data** `{woo_free_shipping_progress:value}` `==` `100`.
-
-![Builder showing a Dynamic fragment in the header template with the generated Free shipping progress bar and a Basic Text "Your order ships free" with a condition that shows it when the free shipping progress equals 100.](https://academy.bricksbuilder.io/assets/dynamic-fragment-free-shipping-reached-condition.webp)
-
-The Builder canvas previews a sample cart, so the bar can show "Add $0.00 more" and the conditions are not applied there. Check the real amounts on the frontend with products in the cart.
-
-## Custom mini cart
-
-For a mini cart, add a Dynamic fragment inside an Offcanvas in the header template and generate the **Mini cart** structure. A second Dynamic fragment in the header holds the cart icon and item count, so the count updates too. [Create a custom mini cart with Dynamic fragment](https://academy.bricksbuilder.io/integrations/woocommerce/create-custom-mini-cart-dynamic-fragment/) walks through the full setup, including the interactions that open the panel.
-
-See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the cart tags you can use inside the fragment.
-
-## Refresh behavior
-
-Dynamic fragment refreshes after WooCommerce cart, coupon, and checkout events such as add to cart, remove from cart, cart emptied, cart totals updated, checkout updated, and coupon apply/remove events.
-
-After a refresh, Bricks reruns frontend functions and dispatches:
-
-```js
-document.body.addEventListener('bricks/woocommerce/fragments/refreshed', (event) => {
-  console.log(event.detail.fragments)
-})
-```
-
-This refresh event also covers initial synchronization and checkout recalculations that do not change cart items. For a custom success notice or popup, use the [Bricks cart contents changed](https://academy.bricksbuilder.io/builder/features/interactions/#cart-contents-changed) interaction trigger, available since Bricks 2.4. It runs after a confirmed AJAX addition, removal, or quantity change and the related UI updates finish.
-
-## Limitations
-
-- Dynamic fragment is frontend-only.
-- Do not place the Dynamic fragment wrapper inside a query loop.
-- Component instances are not supported.
-- The source area must be header, content, or footer.
 
 ---
 
@@ -28593,6 +28542,91 @@ See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.
 
 ---
 
+<a id="builder-elements-woocommerce-dynamic-fragment"></a>
+
+# Dynamic fragment
+
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/dynamic-fragment/
+
+*Re-renders WooCommerce cart-dependent content after cart changes.*
+
+Re-renders WooCommerce cart-dependent content after cart changes.
+
+https://youtu.be/Q6wYRAvVN0Y
+
+> **Note**
+>
+> This element requires **Bricks > Settings > WooCommerce > Enable advanced modular elements**.
+
+## Where this element works
+
+WooCommerce-aware Bricks layouts, such as page content, headers, and footers that need to update after cart changes.
+
+## Key settings
+
+- **Insert a structure** (select) - Choose a generated starter structure.
+- **Generate** (button) - Adds the selected structure to the element.
+
+## Generated structures
+
+- **Mini cart**
+- **Free shipping progress**
+
+Generated structures are appended to the current content and do not overwrite existing content.
+
+![](https://academy.bricksbuilder.io/assets/dynamic-fragment-states.png)
+
+## Usage tips
+
+- Use Dynamic fragment for cart-dependent content outside the main Cart page, such as a [custom mini cart](https://academy.bricksbuilder.io/integrations/woocommerce/create-custom-mini-cart-dynamic-fragment/), free shipping progress, or cart totals.
+- Keep the fragment focused on content that needs to refresh after add-to-cart, remove-from-cart, or quantity changes.
+- Keep the Dynamic fragment wrapper outside other query loops. A cart loop can be placed inside the fragment.
+
+## Free shipping progress
+
+The **Free shipping progress** structure adds a Progress Bar that shows how much more the cart needs for free shipping. Place the Dynamic fragment where shoppers see it on every page, for example a bar at the top of the header template, so it updates as products are added.
+
+- **Minimum amount:** Bricks reads it from WooCommerce. It is the **Minimum order amount** of the **Free shipping** method in the shipping zone that matches the cart, with **Free shipping requires** set to a minimum order amount (alone or combined with a coupon). Change it in **WooCommerce > Settings > Shipping**, not in Bricks. If several free shipping methods match, Bricks uses the one with the smallest remaining amount.
+- **Cart amount:** the cart subtotal minus coupon discounts, unless **Apply minimum order rule before coupon discount** is enabled on the free shipping method.
+- **Label:** `Add {woo_free_shipping_remaining} more for free shipping`.
+- **Value:** `{woo_free_shipping_progress:value}`, a number from 0 to 100 (the percentage of the minimum the cart has reached).
+- **Conditions:** the bar only renders while a minimum exists (`{woo_free_shipping_min_amount:value}` is not 0) and the cart is below it (`{woo_free_shipping_progress:value}` is less than 100).
+
+Once the cart reaches the minimum, the bar is hidden. The structure has no message for that state. To show one, add an element such as Basic Text inside the same Dynamic fragment and give it the condition **Dynamic data** `{woo_free_shipping_progress:value}` `==` `100`.
+
+![Builder showing a Dynamic fragment in the header template with the generated Free shipping progress bar and a Basic Text "Your order ships free" with a condition that shows it when the free shipping progress equals 100.](https://academy.bricksbuilder.io/assets/dynamic-fragment-free-shipping-reached-condition.webp)
+
+The Builder canvas previews a sample cart, so the bar can show "Add $0.00 more" and the conditions are not applied there. Check the real amounts on the frontend with products in the cart.
+
+## Custom mini cart
+
+For a mini cart, add a Dynamic fragment inside an Offcanvas in the header template and generate the **Mini cart** structure. A second Dynamic fragment in the header holds the cart icon and item count, so the count updates too. [Create a custom mini cart with Dynamic fragment](https://academy.bricksbuilder.io/integrations/woocommerce/create-custom-mini-cart-dynamic-fragment/) walks through the full setup, including the interactions that open the panel.
+
+See [WooCommerce v2 query loops and dynamic tags](https://academy.bricksbuilder.io/integrations/woocommerce/woocommerce-v2-query-loops-dynamic-tags/) for the cart tags you can use inside the fragment.
+
+## Refresh behavior
+
+Dynamic fragment refreshes after WooCommerce cart, coupon, and checkout events such as add to cart, remove from cart, cart emptied, cart totals updated, checkout updated, and coupon apply/remove events.
+
+After a refresh, Bricks reruns frontend functions and dispatches:
+
+```js
+document.body.addEventListener('bricks/woocommerce/fragments/refreshed', (event) => {
+  console.log(event.detail.fragments)
+})
+```
+
+This refresh event also covers initial synchronization and checkout recalculations that do not change cart items. For a custom success notice or popup, use the [Bricks cart contents changed](https://academy.bricksbuilder.io/builder/features/interactions/#cart-contents-changed) interaction trigger, available since Bricks 2.4. It runs after a confirmed AJAX addition, removal, or quantity change and the related UI updates finish.
+
+## Limitations
+
+- Dynamic fragment is frontend-only.
+- Do not place the Dynamic fragment wrapper inside a query loop.
+- Component instances are not supported.
+- The source area must be header, content, or footer.
+
+---
+
 <a id="builder-elements-woocommerce-mini-cart"></a>
 
 # Mini cart
@@ -28728,6 +28762,38 @@ Displays the description for WooCommerce product archives (shop page, categories
 
 ---
 
+<a id="builder-elements-woocommerce-products-filter"></a>
+
+# Products filter
+
+Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-filter/
+
+*Displays product filters for WooCommerce product listings.*
+
+Displays product filters for WooCommerce product listings.
+
+## Settings
+
+- **Filters** (repeater) - Product filter configurations.
+  - **Filter type** (select) - Type of filter. Options: Taxonomy, Product attribute, Other.
+  - **Filter by** (select) - Specific filter to apply (depends on type).
+  - **Filter input** (select) - Input type. Options: Dropdown, Checkbox, Radio list, Text list, Box list.
+  - **Any option text** (text) - Text for "any" option. Default: "Any".
+  - **Only parent terms** (checkbox) - Show only parent terms.
+  - **Show empty terms** (checkbox) - Include terms with no products.
+  - **Filter title** (text) - Title for the filter.
+  - **Hide title** (checkbox) - Hide filter title.
+  - **Collapse** (checkbox) - Make filter collapsible.
+- **Spacing** (number) - Gap between filters. Default: 30px.
+
+### Title
+- **Margin** (spacing) - Title margin. Default: 0 0 15px 0.
+- **Padding** (spacing) - Title padding.
+- **Typography** (typography) - Title typography.
+- **Background color** (color) - Title background color.
+
+---
+
 <a id="builder-elements-woocommerce-products-orderby"></a>
 
 # Products orderby
@@ -28802,38 +28868,6 @@ Displays WooCommerce products in a grid layout with customizable fields and widg
 - **Show Before Grid** (select) - Widgets to show before products grid. Options: Pagination, Result Count, Order by. Multiple selection.
 - **Show After Grid** (select) - Widgets to show after products grid. Options: Pagination, Result Count, Order by. Multiple selection.
 - **Sort by options** (select) - Available sorting options. Default: Default sorting. Multiple selection.
-
----
-
-<a id="builder-elements-woocommerce-products-filter"></a>
-
-# Products filter
-
-Source: https://academy.bricksbuilder.io/builder/elements/woocommerce/products-filter/
-
-*Displays product filters for WooCommerce product listings.*
-
-Displays product filters for WooCommerce product listings.
-
-## Settings
-
-- **Filters** (repeater) - Product filter configurations.
-  - **Filter type** (select) - Type of filter. Options: Taxonomy, Product attribute, Other.
-  - **Filter by** (select) - Specific filter to apply (depends on type).
-  - **Filter input** (select) - Input type. Options: Dropdown, Checkbox, Radio list, Text list, Box list.
-  - **Any option text** (text) - Text for "any" option. Default: "Any".
-  - **Only parent terms** (checkbox) - Show only parent terms.
-  - **Show empty terms** (checkbox) - Include terms with no products.
-  - **Filter title** (text) - Title for the filter.
-  - **Hide title** (checkbox) - Hide filter title.
-  - **Collapse** (checkbox) - Make filter collapsible.
-- **Spacing** (number) - Gap between filters. Default: 30px.
-
-### Title
-- **Margin** (spacing) - Title margin. Default: 0 0 15px 0.
-- **Padding** (spacing) - Title padding.
-- **Typography** (typography) - Title typography.
-- **Background color** (color) - Title background color.
 
 ---
 

@@ -38,7 +38,7 @@ The connection has three parts:
 | Bricks abilities      | Bricks           | Registers Bricks actions with the WordPress Abilities API.                                               |
 | Bricks skills         | AI client        | Adds optional Bricks workflow guidance for clients that support skills, rules, or reusable instructions. |
 
-Bricks generates MCP config that runs `npx -y @automattic/mcp-wordpress-remote@latest` locally. That command connects the AI client to the WordPress MCP endpoint and authenticates with a WordPress application password.
+Your AI client can connect to the WordPress MCP Adapter directly over Streamable HTTP or through a local proxy. Both options use the same endpoint and WordPress application password.
 
 Every request uses the WordPress user behind that application password. Bricks then checks that user's WordPress capabilities, builder access, and builder permissions before abilities can read or write.
 
@@ -157,6 +157,40 @@ For shared local or staging environments, create a dedicated WordPress user for 
 
 ### 4. Connect your AI client
 
+If your client supports Streamable HTTP and can send an `Authorization` header, connect directly. You can skip installing Node.js and npm. You still need the active WordPress MCP Adapter, enabled Bricks abilities, and the credential from step 3.
+
+#### Connect directly with ChatGPT desktop or Codex
+
+The ChatGPT desktop app, Codex CLI, and Codex IDE extension share [MCP settings](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) on the same host. ChatGPT web and remote environments may need separate setup and network access to your WordPress site.
+
+1. Copy the full HTTPS endpoint from `Bricks > AI > Configuration`.
+2. On your computer, Base64-encode the WordPress username and application password together as `username:application-password`. Include the colon and omit any trailing newline. On Windows, run these lines in PowerShell and enter the credentials when prompted.
+
+   ```powershell
+   $credential = Get-Credential -Message "Enter your WordPress username and application password"
+   $pair = $credential.UserName + ":" + $credential.GetNetworkCredential().Password
+   [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($pair))
+   ```
+
+3. In ChatGPT desktop, open `Settings > MCP servers > Add server`, enter a name, choose `Streamable HTTP`, and paste the endpoint. Add a header named `Authorization` with the value `Basic YOUR_BASE64_VALUE`. Replace the placeholder with the output from step 2. Keep the space after `Basic`. An empty `Basic` header cannot authenticate.
+4. Save the server and select `Restart`. Type `/mcp` in the composer to check the connection.
+
+If you use the CLI or IDE, or your desktop app has no header field, add the same settings to `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows). Replace the example URL and Base64 value, then restart the client. If the site already has a proxy entry, replace that entire entry, including its `.env` section.
+
+```toml
+[mcp_servers.example-com]
+url = "https://example.com/wp-json/mcp/mcp-adapter-default-server"
+http_headers = { Authorization = "Basic YOUR_BASE64_VALUE" }
+```
+
+Base64 is reversible. Keep the encoded value as private as the application password. Avoid online encoders, shared config files, screenshots, and chat prompts.
+
+For local HTTPS, make sure your client trusts the site's certificate. Once connected, continue to [Test the connection](#5-test-the-connection).
+
+#### Connect through the local proxy
+
+Use the [WordPress MCP proxy](https://github.com/Automattic/mcp-wordpress-remote#when-to-use-this-proxy) if your client only supports stdio, cannot send the required authentication header, or needs a proxy feature such as custom timeouts. This option requires Node.js and `npx`.
+
 Under `Connect AI client to MCP`, choose the client you use. Bricks shows a config block, a command, or a prompt depending on the client.
 
 Use `Paste config` when the client supports config files. It keeps the setup explicit and keeps credentials out of the chat prompt.
@@ -226,9 +260,9 @@ Many clients use a JSON config shape like this:
 
 Use the exact file path and wrapper key shown in `Bricks > AI`, because each client names its MCP config differently.
 
-> **Local HTTPS**
+> **Local HTTPS with the Node.js proxy**
 >
-> For local domains such as `.local`, `.test`, `.localhost`, `.ddev.site`, `localhost`, or `127.0.0.1`, Bricks may add `NODE_TLS_REJECT_UNAUTHORIZED=0` to the generated MCP server environment. Keep that setting scoped to this MCP server only. Do not set it globally.
+> For local domains such as `.local`, `.test`, `.localhost`, `.ddev.site`, `localhost`, or `127.0.0.1`, Bricks may add `NODE_TLS_REJECT_UNAUTHORIZED=0` to the generated MCP server environment. This disables certificate verification for the proxy process. Keep it scoped to that local server only.
 
 ### 5. Test the connection
 
@@ -473,7 +507,7 @@ Recommended defaults:
 | The client only shows `mcp-adapter-*` tools                | Bricks direct tools are not loaded or the ability is outside the fast path | Use `mcp-adapter-discover-abilities`, call long-tail abilities through `mcp-adapter-execute-ability`, and check `bricks-list-ability-status`. |
 | A Bricks ability returns disabled                          | The ability is off in `Bricks > AI > Abilities`                            | Enable the ability or reset abilities to defaults.                                                                                            |
 | `bricks/execute-php` is unavailable                        | `BRICKS_ENABLE_PHP_ABILITIES` is missing, a required permission is missing, code execution is disabled, or code signatures are locked | Open `Bricks > AI > Abilities`, select `View setup` for `bricks/execute-php`, and follow the blocked requirement shown there. |
-| Local HTTPS fails                                          | The local certificate is not trusted by the local `npx` process            | Use the scoped `NODE_TLS_REJECT_UNAUTHORIZED=0` generated by Bricks for local development, or trust the local certificate.                    |
+| Local HTTPS fails                                          | The client or proxy does not trust the local certificate | Trust the local certificate in the client for direct HTTP or in Node.js for the proxy.                    |
 | The AI client keeps asking for approval on every tool call | The client has per-tool approval settings                                  | Approve the Bricks MCP server or adjust that client's MCP approval settings if you trust the workflow.                                        |
 
 ### Upload or conversion exceeds a size limit

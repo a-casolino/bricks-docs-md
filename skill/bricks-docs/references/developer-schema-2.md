@@ -1,24 +1,33 @@
-# Container Schema
+# Countdown Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/container/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/countdown/
 
-*Schema for Bricks Container element*
+*Schema for Bricks Countdown element*
 
 | Property | Value |
 |---|---|
-| `name` | container |
-| `category` | layout |
+| `name` | countdown |
+| `category` | general |
 | `tag` | div |
-| `nestable` | true |
+| `nestable` | false |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `disableLazyLoad` | checkbox | Disable lazy load | — |
-| `link` | link | Link | — |
-| `tag` | select | HTML tag | — |
-| `customTag` | text | Custom tag | — |
+| `date` | datepicker | Date | — |
+| `timezone` | select | Time zone | — |
+| `action` | select | Date Reached | — |
+| `actionText` | text | Date Reached | — |
+| `fields` | repeater | Prefix | — |
+| `flexDirectionFields` | direction | Direction | `flex-direction` |
+| `justifyContent` | justify-content | Align main axis | `justify-content` |
+| `alignItems` | align-items | Align cross axis | `align-items` |
+| `flexDirection` | direction | Direction | `flex-direction` on `.field` |
+| `gutter` | spacing | Margin | `margin` on `.field` |
+| `typography` | typography | Typography | `font` |
+| `typographyPrefix` | typography | Typography | `font` on `.prefix` |
+| `typographySuffix` | typography | Typography | `font` on `.suffix` |
 
 ## Inherited CSS controls
 
@@ -26,31 +35,6 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `_gridItemColumnSpan` | text | Grid column | `grid-column` |
-| `_gridItemRowSpan` | text | Grid row | `grid-row` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
-| `_display` | select | Display | `display`, `align-items` |
-| `_gridGap` | number | Gap | `gap` |
-| `_columnGap` | number | Column gap | `column-gap` |
-| `_rowGap` | number | Row gap | `row-gap` |
-| `_gridTemplateColumns` | text | Grid template columns | `grid-template-columns` |
-| `_gridTemplateRows` | text | Grid template rows | `grid-template-rows` |
-| `_gridAutoColumns` | text | Grid auto columns | `grid-auto-columns` |
-| `_gridAutoRows` | text | Grid auto rows | `grid-auto-rows` |
-| `_gridAutoFlow` | select | Grid auto flow | `grid-auto-flow` |
-| `_justifyItemsGrid` | justify-content | Justify items | `justify-items` |
-| `_alignItemsGrid` | align-items | Align items | `align-items` |
-| `_justifyContentGrid` | justify-content | Justify content | `justify-content` |
-| `_alignContentGrid` | align-items | Align content | `align-content` |
-| `_flexWrap` | select | Flex wrap | `flex-wrap` |
-| `_direction` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
-| `_order` | number | _order | `order` |
 | `_content` | text | Content | `content` |
 | `_margin` | spacing | Margin | `margin` |
 | `_padding` | spacing | Padding | `padding` |
@@ -79,7 +63,10 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_insetBlockStart` | number | Inset block start | `inset-block-start` |
 | `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
 | `_zIndex` | number | Z-index | `z-index` |
+| `_order` | number | _order | `order` |
+| `_display` | select | Display | `display`, `align-items` |
 | `_columns` | text | Columns | `columns` |
+| `_columnGap` | number | Column gap | `column-gap` |
 | `_visibility` | select | Visibility | `visibility` |
 | `_overflow` | text | Overflow | `overflow` |
 | `_opacity` | number | Opacity | `opacity` |
@@ -89,8 +76,15 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_pointerEvents` | text | Pointer events | `pointer-events` |
 | `_perspective` | number | Perspective | `perspective` |
 | `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
 | `_flexDirection` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
 | `_gap` | number | Gap | `gap` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
 | `_useMasonry` | checkbox | %s layout | — |
 | `_masonryColumn` | number | Columns | `--columns` |
 | `_masonryGutter` | number | Spacing | `--gutter` |
@@ -123,16 +117,16 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Countdown Schema
+# Carousel Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/countdown/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/carousel/
 
-*Schema for Bricks Countdown element*
+*Schema for Bricks Carousel element*
 
 | Property | Value |
 |---|---|
-| `name` | countdown |
-| `category` | general |
+| `name` | carousel |
+| `category` | media |
 | `tag` | div |
 | `nestable` | false |
 
@@ -140,19 +134,66 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/countdown/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `date` | datepicker | Date | — |
-| `timezone` | select | Time zone | — |
-| `action` | select | Date Reached | — |
-| `actionText` | text | Date Reached | — |
-| `fields` | repeater | Prefix | — |
-| `flexDirectionFields` | direction | Direction | `flex-direction` |
-| `justifyContent` | justify-content | Align main axis | `justify-content` |
-| `alignItems` | align-items | Align cross axis | `align-items` |
-| `flexDirection` | direction | Direction | `flex-direction` on `.field` |
-| `gutter` | spacing | Margin | `margin` on `.field` |
-| `typography` | typography | Typography | `font` |
-| `typographyPrefix` | typography | Typography | `font` on `.prefix` |
-| `typographySuffix` | typography | Typography | `font` on `.suffix` |
+| `type` | select | Type | — |
+| `items` | image-gallery | Images | — |
+| `query` | query | Query | — |
+| `adaptiveHeight` | checkbox | Adaptive height | — |
+| `height` | number | Height | `height` on `.image`, `height` on `.overlay-wrapper` |
+| `gutter` | number | Spacing (px) | — |
+| `initialSlide` | number | Initial slide | — |
+| `slidesToShow` | number | Items to show | — |
+| `slidesToScroll` | number | Items to scroll | — |
+| `effect` | select | Effect | — |
+| `alignItems` | align-items | Align items | `align-items` on `.swiper-wrapper` |
+| `infinite` | checkbox | Loop | — |
+| `centerMode` | checkbox | Center mode | — |
+| `disableLazyLoad` | checkbox | Disable lazy load | — |
+| `autoplay` | checkbox | Autoplay | — |
+| `pauseOnHover` | checkbox | Pause on hover | — |
+| `stopOnLastSlide` | checkbox | Stop on last slide | — |
+| `autoplaySpeed` | number | Autoplay delay in ms | — |
+| `speed` | number | Animation speed in ms | — |
+| `imageDisable` | checkbox | Hide image | — |
+| `imageSize` | select | Image size | — |
+| `imageLightbox` | checkbox | Link to lightbox | — |
+| `imageLightboxSize` | select | Image size | — |
+| `lightboxImageClick` | select | Image click action | — |
+| `lightboxAnimationType` | select | Animation | — |
+| `lightboxCaption` | checkbox | Caption | — |
+| `lightboxCaptionPosition` | select | Caption position | — |
+| `lightboxThumbnails` | checkbox | Thumbnail navigation | — |
+| `lightboxThumbnailSize` | number | Thumbnail size | — |
+| `lightboxPadding` | dimensions | Padding | — |
+| `lightboxId` | text | Lightbox | — |
+| `arrows` | checkbox | Show arrows | — |
+| `arrowHeight` | number | Height | `height` on `.swiper-button` |
+| `arrowWidth` | number | Width | `width` on `.swiper-button` |
+| `arrowBackground` | color | Background | `background-color` on `.swiper-button` |
+| `arrowBorder` | border | Border | `border` on `.swiper-button` |
+| `arrowTypography` | typography | Typography | `font` on `.swiper-button` |
+| `prevArrow` | icon | Prev arrow | `—` on `.bricks-swiper-button-prev > *` |
+| `prevArrowTop` | number | Top | `top` on `.bricks-swiper-button-prev` |
+| `prevArrowRight` | number | Right | `right` on `.bricks-swiper-button-prev` |
+| `prevArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-prev` |
+| `prevArrowLeft` | number | Left | `left` on `.bricks-swiper-button-prev` |
+| `nextArrow` | icon | Next arrow | `—` on `.bricks-swiper-button-next > *` |
+| `nextArrowTop` | number | Top | `top` on `.bricks-swiper-button-next` |
+| `nextArrowRight` | number | Right | `right` on `.bricks-swiper-button-next` |
+| `nextArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-next` |
+| `nextArrowLeft` | number | Left | `left` on `.bricks-swiper-button-next` |
+| `dots` | checkbox | Show dots | — |
+| `dotsDynamic` | checkbox | Dynamic dots | — |
+| `dotsVertical` | checkbox | Vertical | `flex-direction` on `.swiper-pagination-bullets` |
+| `dotsHeight` | number | Height | `height` on `.swiper-pagination-bullet` |
+| `dotsWidth` | number | Width | `width` on `.swiper-pagination-bullet` |
+| `dotsTop` | number | Top | `top` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsRight` | number | Right | `right` on `.bricks-swiper-container + .swiper-pagination-bullets`, `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsBottom` | number | Bottom | `bottom` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsLeft` | number | Left | `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsBorder` | border | Border | `border` on `.swiper-pagination-bullet` |
+| `dotsColor` | color | Color | `background-color` on `.swiper-pagination-bullet`, `color` on `.swiper-pagination-bullet` |
+| `dotsActiveColor` | color | Active color | `background-color` on `.swiper-pagination-bullet-active`, `color` on `.swiper-pagination-bullet-active` |
+| `dotsSpacing` | spacing | Margin | `margin` on `.swiper-pagination-bullet` |
 
 ## Inherited CSS controls
 
@@ -1432,15 +1473,15 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-# Filter - Geolocation Schema
+# Filter - Radio Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-geolocation/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-radio/
 
-*Schema for Bricks Filter - Geolocation element*
+*Schema for Bricks Filter - Radio element*
 
 | Property | Value |
 |---|---|
-| `name` | filter-geolocation |
+| `name` | filter-radio |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -1449,111 +1490,73 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-geoloc
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `sourceFieldType` | select | Object type | — |
+| `filterQueryId` | query-list | Target query | — |
+| `filterDefinitionId` | filter-definition-manager | Global filter | — |
+| `filterNiceName` | text | URL parameter | — |
+| `filterApplyOn` | select | Apply on | — |
+| `filterAction` | select | Action | — |
+| `filterSource` | select | Source | — |
+| `sourceFieldType` | select | Field type | — |
 | `fieldProvider` | select | Provider | — |
-| `customFieldKey` | text | Location field | — |
-| `geoCoordinateSource` | select | Coordinate format | — |
-| `geoLatitudeKey` | text | Latitude meta key | — |
-| `geoLongitudeKey` | text | Longitude meta key | — |
-| `geoCoordinatesKey` | text | Coordinates meta key | — |
-| `geoOrderByDistance` | checkbox | Sort results by distance | — |
-| `geoPersistUrl` | checkbox | Save location in URL | — |
-| `geoUseDefaultLocation` | checkbox | Use default location | — |
-| `geoSearchByAddress` | checkbox | Search by address | — |
-| `geoLabel` | text | Label | — |
-| `geoHideLabel` | checkbox | Hide label | — |
-| `geoAddressPlaceholder` | text | Address placeholder | — |
-| `geoAddressAutocomplete` | checkbox | Address autocomplete | — |
-| `geoAutocompleteCountryCodes` | text | Country codes | — |
-| `geoAutocompleteAreaMode` | select | Autocomplete map area | — |
-| `geoHideSearchButton` | checkbox | Hide search button | — |
-| `geoSearchButtonText` | text | Search button text | — |
-| `geoSearchByDeviceLocation` | checkbox | Search by device location | — |
-| `geoLocateButtonDisplay` | select | Button content | — |
-| `geoLocateButtonText` | text | Button text | — |
-| `geoLocateClearText` | text | Clear button text | — |
-| `geoLocateButtonIcon` | icon | Location icon | — |
-| `geoLocateClearIcon` | icon | Clear icon | — |
-| `geoLocateIconPosition` | select | Icon position | — |
-| `geoDefaultRadius` | number | Default radius | — |
-| `geoUnit` | select | Distance unit | — |
-| `geoUnitLabelFormat` | select | Unit label format | — |
-| `geoEnableRadiusSelect` | checkbox | Radius dropdown | — |
-| `geoRadiusLabel` | text | Radius label | — |
-| `geoHideRadiusLabel` | checkbox | Hide radius label | — |
-| `geoRadiusOptions` | repeater | Radius options | — |
-| `choicesJs` | checkbox | Enhanced radius dropdown | — |
-| `choicesPosition` | select | Dropdown position | — |
-| `geoMapId` | query-list | Map | — |
-| `geoSearchOnDrag` | checkbox | Search on map drag | — |
-| `geoSearchOnDragMode` | select | Map search behavior | — |
-| `geoSearchOnDragDefault` | checkbox | Checked by default | — |
-| `geoSearchOnDragLabel` | text | Checkbox label | — |
-| `geoSearchOnDragPosition` | select | Checkbox position | — |
-| `geoSearchOnDragDelay` | number | Search delay | — |
-| `geoRadiusFillColor` | color | Radius fill color | `--brx-geo-radius-fill-color` |
-| `geoRadiusStrokeColor` | color | Radius border color | `--brx-geo-radius-stroke-color` |
-| `geoMarkerColor` | color | Origin marker color | `--brx-geo-marker-color` |
-| `geoMarkerImage` | image | Origin marker image | — |
-| `geoMarkerWidth` | number | Marker width | — |
-| `geoMarkerHeight` | number | Marker height | — |
-| `geoControlsDirection` | direction | Direction | `flex-direction` on `.brx-filter-geolocation__controls` |
-| `geoControlsWrap` | select | Wrap | `flex-wrap` on `.brx-filter-geolocation__controls` |
-| `geoControlsAlignItems` | align-items | Align items | `align-items` on `.brx-filter-geolocation__controls` |
-| `geoGap` | number | Gap | `gap` on `.brx-filter-geolocation__controls` |
-| `geoLabelTypography` | typography | Typography | `font` on `.brx-filter-geolocation__label` |
-| `geoLabelSpacing` | number | Spacing | `margin-bottom` on `.brx-filter-geolocation__label` |
-| `geoAddressWidth` | number | Width | `width` on `.brx-filter-geolocation__address-wrap` |
-| `geoAddressMinHeight` | number | Min. height | `min-height` |
-| `geoAddressPadding` | dimensions | Padding | `padding` on `.brx-filter-geolocation__address`, `padding` on `.brx-filter-geolocation__autocomplete::part(input)` |
-| `geoAddressBackground` | background | Background | `background` |
-| `geoAddressBorder` | border | Border | `border` |
-| `geoAddressBoxShadow` | box-shadow | Box shadow | `box-shadow` |
-| `geoAddressTypography` | typography | Typography | `font`, `font` on `.brx-filter-geolocation__autocomplete::part(input)` |
-| `geoAddressPlaceholderTypography` | typography | Placeholder typography | `font` on `.brx-filter-geolocation__address::placeholder, .brx-filter-geolocation__autocomplete::part(input)::placeholder` |
-| `geoClearIcon` | icon | Icon | — |
-| `geoClearIconColor` | color | Icon color | `color` on `.brx-filter-geolocation__clear-icon` |
-| `geoClearIconSize` | number | Icon size | `font-size` on `.brx-filter-geolocation__clear-icon` |
-| `geoClearIconInset` | number | Icon inset | `inset-inline-end` on `.brx-filter-geolocation__clear-icon` |
-| `geoSearchWidth` | number | Width | `width` on `.brx-filter-geolocation__search` |
-| `geoSearchPadding` | dimensions | Padding | `padding` on `.brx-filter-geolocation__search` |
-| `geoSearchBackground` | background | Background | `background` on `.brx-filter-geolocation__search` |
-| `geoSearchBorder` | border | Border | `border` on `.brx-filter-geolocation__search` |
-| `geoSearchBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.brx-filter-geolocation__search` |
-| `geoSearchTypography` | typography | Typography | `font` on `.brx-filter-geolocation__search` |
-| `geoRadiusWidth` | number | Width | `width` on `.brx-filter-geolocation__radius-wrap` |
-| `geoRadiusPadding` | dimensions | Padding | `padding` on `.brx-filter-geolocation__radius` |
-| `geoRadiusBackground` | background | Background | `background` on `.brx-filter-geolocation__radius` |
-| `geoRadiusBorder` | border | Border | `border` on `.brx-filter-geolocation__radius` |
-| `geoRadiusBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.brx-filter-geolocation__radius` |
-| `geoRadiusTypography` | typography | Typography | `font` on `.brx-filter-geolocation__radius` |
-| `geoLocateWidth` | number | Width | `width` on `.brx-filter-geolocation__locate` |
-| `geoLocatePadding` | dimensions | Padding | `padding` on `.brx-filter-geolocation__locate` |
-| `geoLocateBackground` | background | Background | `background` on `.brx-filter-geolocation__locate` |
-| `geoLocateBorder` | border | Border | `border` on `.brx-filter-geolocation__locate` |
-| `geoLocateBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.brx-filter-geolocation__locate` |
-| `geoLocateTypography` | typography | Typography | `font` on `.brx-filter-geolocation__locate` |
-| `geoLocateIconColor` | color | Icon color | `color` on `.brx-filter-geolocation__locate .icon` |
-| `geoLocateIconSize` | number | Icon size | `font-size` on `.brx-filter-geolocation__locate .icon` |
-| `geoLocateIconGap` | number | Icon gap | `gap` on `.brx-filter-geolocation__locate` |
-| `geoDisableStatusMessages` | checkbox | Hide status messages | — |
-| `geoStatusTypography` | typography | Typography | `font` on `.brx-filter-geolocation__status` |
-| `geoStatusMargin` | spacing | Margin | `margin` on `.brx-filter-geolocation__status:not(:empty):not(.screen-reader-text)` |
-| `geoStatusPadding` | spacing | Padding | `padding` on `.brx-filter-geolocation__status:not(:empty):not(.screen-reader-text)` |
-| `choicesPadding` | text | Padding | `--choices-inner-padding` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesBackgroundColor` | color | Background | `--choices-bg-color` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesBorderBase` | text | Border (Base) | `--choices-base-border` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesBorderColor` | color | Border color | `--choices-keyline-color` on `.brx-filter-geolocation__radius-wrap`, `border-color` on `.bricks-choices__inner, .bricks-choices__list--dropdown`, `border-color` on `.bricks-choices.is-focused .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__list--dropdown` |
-| `choicesBorderRadius` | number | Border radius | `--choices-border-radius` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesFontSize` | number | Font size | `--choices-font-size` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesTextColor` | color | Text color | `--choices-brx-text-color` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesArrowColor` | color | Arrow color | `--choices-text-color` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesItemPadding` | text | Padding | `--choices-dropdown-item-padding` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesDropdownBackground` | color | Background | `--choices-bg-color-dropdown` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesHighlightBackground` | color | Highlight: Background | `--choices-highlighted-color` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesHighlightTextColor` | color | Highlight: Text color | `--choices-brx-highlighted-text-color` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesDisabledBackground` | color | Disabled: Background | `--choices-brx-bg-color-disabled` on `.brx-filter-geolocation__radius-wrap` |
-| `choicesDisabledTextColor` | color | Disabled: Text color | `--choices-brx-text-color-disabled` on `.brx-filter-geolocation__radius-wrap` |
+| `customFieldKey` | text | Meta key | — |
+| `fieldCompareOperator` | select | Compare | — |
+| `fieldCompareType` | select | Compare type | — |
+| `wpPostField` | select | Field | — |
+| `wpUserField` | select | Field | — |
+| `wpTermField` | select | Field | — |
+| `filterTaxonomy` | select | Taxonomy | — |
+| `filterTaxonomyOrderBy` | select | Order by | — |
+| `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
+| `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
+| `filterTermInclude` | select | filterTermInclude | — |
+| `filterTermExclude` | select | filterTermExclude | — |
+| `filterTermTopLevel` | checkbox | Top level terms only | — |
+| `filterIncludeChildrenCount` | checkbox | Count | — |
+| `filterHierarchical` | checkbox | Hierarchical | — |
+| `filterChildIndentation` | text | Indent | — |
+| `filterChildIndentationGap` | number | Indent | `margin-inline-start` on `[class*="depth-"]:not([class*="depth-0"])` |
+| `filterGroupLabel` | text | Group label | — |
+| `filterHideEmpty` | checkbox | Hide empty | — |
+| `filterHideCount` | checkbox | Hide count | — |
+| `filterCountNoBracket` | checkbox | Hide count bracket | — |
+| `filterHideAllOption` | checkbox | Hide "All" option | — |
+| `filterLabelAll` | text | Label | — |
+| `labelMapping` | select | Label | — |
+| `customLabelMapping` | repeater | Label | — |
+| `populatedOptionsOrderBy` | select | Order by | — |
+| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
+| `sortOptions` | repeater | Sort options | — |
+| `perPageOptions` | text | Options | — |
+| `displayMode` | select | Mode | — |
+| `optionsGap` | number | Option | `--brx-options-gap` |
+| `buttonOptionsGap` | number | Option | `--brx-btn-options-gap` |
+| `optionsTypography` | typography | Option | `font` on `.brx-option-text` |
+| `countAlignEnd` | checkbox | Count | — |
+| `countTypography` | typography | Count | `font` on `.brx-option-count` |
+| `buttonSize` | select | Size | — |
+| `buttonStyle` | select | Style | — |
+| `buttonCircle` | checkbox | Circle | — |
+| `buttonOutline` | checkbox | Outline | — |
+| `buttonBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button` |
+| `buttonBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button` |
+| `buttonTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button` |
+| `buttonActiveBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `buttonActiveBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `buttonActiveTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `filterActivePrefix` | text | Prefix | — |
+| `filterActiveSuffix` | text | Suffix | — |
+| `filterActiveTitle` | text | Title | — |
+| `limitOptions` | number | Visible options limit | — |
+| `showMoreText` | text | Show more | — |
+| `showLessText` | text | Show less | — |
+| `showMoreButtonSize` | select | Size | — |
+| `showMoreButtonStyle` | select | Style | — |
+| `showMoreButtonCircle` | checkbox | Circle | — |
+| `showMoreButtonOutline` | checkbox | Outline | — |
+| `showMoreButtonBackgroundColor` | color | Background color | `background-color` on `.brx-show-more-less-button` |
+| `showMoreButtonBorder` | border | Border | `border-color` on `.brx-show-more-less-button` |
+| `showMoreButtonTypography` | typography | Typography | `font` on `.bricks-button.brx-show-more-less-button` |
+| `filterDefaultValue` | text | Default value | — |
 
 ## Inherited CSS controls
 
