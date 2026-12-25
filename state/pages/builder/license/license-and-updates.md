@@ -64,8 +64,9 @@ Bricks checks the hostname only. It matches complete parts of the hostname separ
 
 **Staging URLs:**
 
-- `dev` or `test` as a complete subdomain label, as in `dev.yoursite.com` or `test.yoursite.com`. A domain like `mydev.com` does not qualify.
+- `dev`, `test`, or `stage` as a complete subdomain label, as in `dev.yoursite.com`, `test.yoursite.com`, or `stage.yoursite.com`. A domain like `mydev.com` does not qualify.
 - `staging` as a complete label anywhere in the hostname, as in `shop.staging.yoursite.com`
+- Numbered copies of `dev`, `test`, `stage`, and `staging`, as many hosts create them: the label followed by one to three digits, with or without a hyphen, as in `staging2.yoursite.com`, `staging-2.yoursite.com`, `dev3.yoursite.com`, or `test-1.yoursite.com`. The numbered label must be a subdomain of your domain, so `dev2.com` does not qualify. Other text after the label does not qualify either: `staging-shop.yoursite.com`, `staging2024.yoursite.com`, and `devops.yoursite.com` count as live sites.
 - BlogVault: `.wpstage.net`
 - Cloudways: `.cloudwaysapps.com` & `.cloudwayssites.com`
 - DreamHost / DreamPress: `.stage.site`, `.dream.press`, and subdomains of `dreamhosters.com`

@@ -1,7 +1,7 @@
 # Bricks Builder Documentation: Schema (Bricks Data Model)
 
-<!-- content-sha256: 67971f3c75ac08c92bb11fe9d9620c3d037cc25d1884033bd8a7732d131770e9 -->
-<!-- content last changed: 2026-12-23 07:12 UTC -->
+<!-- content-sha256: f1da6a7cc4a9dfd6081119f4e5729df212c136a24b32071caa084701717d9872 -->
+<!-- content last changed: 2026-12-25 07:45 UTC -->
 
 Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricksbuilder.io/), refreshed daily. Content © Bricks. 234 pages.
 
@@ -10,32 +10,32 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
   - [Bricks Data Model](#developer-schema)
       - [Align Items Control Schema](#developer-schema-controls-align-items)
       - [Audio Control Schema](#developer-schema-controls-audio)
-      - [Border Control Schema](#developer-schema-controls-border)
       - [Background Control Schema](#developer-schema-controls-background)
-      - [Button Control Schema](#developer-schema-controls-button)
-      - [Code Control Schema](#developer-schema-controls-code)
-      - [Checkbox Control Schema](#developer-schema-controls-checkbox)
+      - [Border Control Schema](#developer-schema-controls-border)
       - [Box Shadow Control Schema](#developer-schema-controls-box-shadow)
+      - [Button Control Schema](#developer-schema-controls-button)
+      - [Checkbox Control Schema](#developer-schema-controls-checkbox)
+      - [Code Control Schema](#developer-schema-controls-code)
       - [Datepicker Control Schema](#developer-schema-controls-datepicker)
       - [Color Control Schema](#developer-schema-controls-color)
       - [Dimensions Control Schema](#developer-schema-controls-dimensions)
       - [Direction Control Schema](#developer-schema-controls-direction)
-      - [Editor Control Schema](#developer-schema-controls-editor)
       - [File Control Schema](#developer-schema-controls-file)
-      - [Filters Control Schema](#developer-schema-controls-filters)
+      - [Editor Control Schema](#developer-schema-controls-editor)
       - [Filter Definition Manager Control Schema](#developer-schema-controls-filter-definition-manager)
-      - [Image Gallery Control Schema](#developer-schema-controls-image-gallery)
       - [Icon Control Schema](#developer-schema-controls-icon)
+      - [Filters Control Schema](#developer-schema-controls-filters)
+      - [Image Gallery Control Schema](#developer-schema-controls-image-gallery)
       - [Image Control Schema](#developer-schema-controls-image)
       - [Justify Content Control Schema](#developer-schema-controls-justify-content)
       - [Link Control Schema](#developer-schema-controls-link)
       - [Number Control Schema](#developer-schema-controls-number)
+      - [Query List Control Schema](#developer-schema-controls-query-list)
       - [Radio Control Schema](#developer-schema-controls-radio)
       - [Query Control Schema](#developer-schema-controls-query)
-      - [Query List Control Schema](#developer-schema-controls-query-list)
+      - [Select Control Schema](#developer-schema-controls-select)
       - [Repeater Control Schema](#developer-schema-controls-repeater)
       - [Spacing Control Schema](#developer-schema-controls-spacing)
-      - [Select Control Schema](#developer-schema-controls-select)
       - [Text Align Control Schema](#developer-schema-controls-text-align)
       - [Svg Control Schema](#developer-schema-controls-svg)
       - [Text Shadow Control Schema](#developer-schema-controls-text-shadow)
@@ -44,8 +44,8 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Transform Control Schema](#developer-schema-controls-transform)
       - [Typography Control Schema](#developer-schema-controls-typography)
       - [Video Control Schema](#developer-schema-controls-video)
-      - [Accordion Schema](#developer-schema-elements-accordion)
       - [Accordion (Nestable) Schema](#developer-schema-elements-accordion-nested)
+      - [Accordion Schema](#developer-schema-elements-accordion)
       - [Alert Schema](#developer-schema-elements-alert)
       - [Anim. Typing Schema](#developer-schema-elements-animated-typing)
       - [Audio Schema](#developer-schema-elements-audio)
@@ -53,37 +53,37 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Block Schema](#developer-schema-elements-block)
       - [Breadcrumbs Schema](#developer-schema-elements-breadcrumbs)
       - [Button Schema](#developer-schema-elements-button)
-      - [Code Schema](#developer-schema-elements-code)
+      - [Carousel Schema](#developer-schema-elements-carousel)
       - [Container Schema](#developer-schema-elements-container)
       - [Countdown Schema](#developer-schema-elements-countdown)
-      - [Carousel Schema](#developer-schema-elements-carousel)
+      - [Code Schema](#developer-schema-elements-code)
       - [Counter Schema](#developer-schema-elements-counter)
       - [Div Schema](#developer-schema-elements-div)
       - [Divider Schema](#developer-schema-elements-divider)
       - [Dropdown Schema](#developer-schema-elements-dropdown)
       - [Facebook Page Schema](#developer-schema-elements-facebook-page)
-      - [File Schema](#developer-schema-elements-file)
       - [Filter - Active Filters Schema](#developer-schema-elements-filter-active-filters)
+      - [File Schema](#developer-schema-elements-file)
       - [Filter - Checkbox Schema](#developer-schema-elements-filter-checkbox)
       - [Filter - Datepicker Schema](#developer-schema-elements-filter-datepicker)
-      - [Filter - Radio Schema](#developer-schema-elements-filter-radio)
       - [Filter - Geolocation Schema](#developer-schema-elements-filter-geolocation)
+      - [Filter - Radio Schema](#developer-schema-elements-filter-radio)
       - [Filter - Range Schema](#developer-schema-elements-filter-range)
       - [Filter - Search Schema](#developer-schema-elements-filter-search)
+      - [Filter - Select Schema](#developer-schema-elements-filter-select)
       - [Filter - Submit / Reset Schema](#developer-schema-elements-filter-submit)
       - [Form - Checkbox Schema](#developer-schema-elements-form-checkbox)
-      - [Filter - Select Schema](#developer-schema-elements-filter-select)
       - [Form Schema](#developer-schema-elements-form)
       - [Heading Schema](#developer-schema-elements-heading)
-      - [HTML Schema](#developer-schema-elements-html)
       - [Icon Box Schema](#developer-schema-elements-icon-box)
+      - [HTML Schema](#developer-schema-elements-html)
       - [Icon Schema](#developer-schema-elements-icon)
       - [Image Gallery Schema](#developer-schema-elements-image-gallery)
       - [Image Schema](#developer-schema-elements-image)
       - [Instagram Feed Schema](#developer-schema-elements-instagram-feed)
       - [List Schema](#developer-schema-elements-list)
-      - [Logo Schema](#developer-schema-elements-logo)
       - [Lottie Schema](#developer-schema-elements-lottie)
+      - [Logo Schema](#developer-schema-elements-logo)
       - [Map Connector Schema](#developer-schema-elements-map-connector)
       - [Map (Leaflet) Schema](#developer-schema-elements-map-leaflet)
       - [Map (Google) Schema](#developer-schema-elements-map)
@@ -91,9 +91,9 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Nav (Nestable) Schema](#developer-schema-elements-nav-nested)
       - [Offcanvas Schema](#developer-schema-elements-offcanvas)
       - [Pagination Schema](#developer-schema-elements-pagination)
-      - [Author Schema](#developer-schema-elements-post-author)
-      - [Pie Chart Schema](#developer-schema-elements-pie-chart)
       - [Comments Schema](#developer-schema-elements-post-comments)
+      - [Pie Chart Schema](#developer-schema-elements-pie-chart)
+      - [Author Schema](#developer-schema-elements-post-author)
       - [Post Content Schema](#developer-schema-elements-post-content)
       - [Excerpt Schema](#developer-schema-elements-post-excerpt)
       - [Meta Data Schema](#developer-schema-elements-post-meta)
@@ -101,11 +101,11 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Reading Progress Bar Schema](#developer-schema-elements-post-reading-progress-bar)
       - [Reading Time Schema](#developer-schema-elements-post-reading-time)
       - [Social Sharing Schema](#developer-schema-elements-post-sharing)
-      - [Taxonomy Schema](#developer-schema-elements-post-taxonomy)
       - [Post Title Schema](#developer-schema-elements-post-title)
+      - [Taxonomy Schema](#developer-schema-elements-post-taxonomy)
       - [Table Of Contents Schema](#developer-schema-elements-post-toc)
-      - [Pricing Tables Schema](#developer-schema-elements-pricing-tables)
       - [Posts Schema](#developer-schema-elements-posts)
+      - [Pricing Tables Schema](#developer-schema-elements-pricing-tables)
       - [Add To Cart Schema](#developer-schema-elements-product-add-to-cart)
       - [Product Additional Information Schema](#developer-schema-elements-product-additional-information)
       - [Product Content Schema](#developer-schema-elements-product-content)
@@ -116,19 +116,19 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Related Products Schema](#developer-schema-elements-product-related)
       - [Product Reviews Schema](#developer-schema-elements-product-reviews)
       - [Product Short Description Schema](#developer-schema-elements-product-short-description)
-      - [Product Tabs Schema](#developer-schema-elements-product-tabs)
       - [Product Stock Schema](#developer-schema-elements-product-stock)
+      - [Product Tabs Schema](#developer-schema-elements-product-tabs)
       - [Product Title Schema](#developer-schema-elements-product-title)
       - [Product Up/Cross-Sells Schema](#developer-schema-elements-product-upsells)
       - [Progress Bar Schema](#developer-schema-elements-progress-bar)
       - [Query Results Summary Schema](#developer-schema-elements-query-results-summary)
       - [Rating Schema](#developer-schema-elements-rating)
       - [Related Posts Schema](#developer-schema-elements-related-posts)
-      - [Section Schema](#developer-schema-elements-section)
       - [Search Schema](#developer-schema-elements-search)
+      - [Section Schema](#developer-schema-elements-section)
       - [Shortcode Schema](#developer-schema-elements-shortcode)
-      - [Sidebar Schema](#developer-schema-elements-sidebar)
       - [Slider (Nestable) Schema](#developer-schema-elements-slider-nested)
+      - [Sidebar Schema](#developer-schema-elements-sidebar)
       - [Slidercarousel Elementbricks Schema](#developer-schema-elements-slider)
       - [Slot Schema](#developer-schema-elements-slot)
       - [Icon List Schema](#developer-schema-elements-social-icons)
@@ -136,19 +136,19 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Tabs (Nestable) Schema](#developer-schema-elements-tabs-nested)
       - [Tabs Schema](#developer-schema-elements-tabs)
       - [Team Members Schema](#developer-schema-elements-team-members)
-      - [Template Schema](#developer-schema-elements-template)
       - [Testimonials Schema](#developer-schema-elements-testimonials)
+      - [Template Schema](#developer-schema-elements-template)
       - [Basic Text Schema](#developer-schema-elements-text-basic)
       - [Text Link Schema](#developer-schema-elements-text-link)
       - [Rich Text Schema](#developer-schema-elements-text)
-      - [Toggle - Mode Schema](#developer-schema-elements-toggle-mode)
       - [Toggle Schema](#developer-schema-elements-toggle)
+      - [Toggle - Mode Schema](#developer-schema-elements-toggle-mode)
       - [Video Schema](#developer-schema-elements-video)
       - [Account - Add Payment Method Schema](#developer-schema-elements-woocommerce-account-add-payment-method)
       - [Account - Addresses Schema](#developer-schema-elements-woocommerce-account-addresses)
       - [Account - Downloads Schema](#developer-schema-elements-woocommerce-account-downloads)
-      - [Account Edit Account Form Schema](#developer-schema-elements-woocommerce-account-edit-account-form)
       - [Account Edit Address Form Schema](#developer-schema-elements-woocommerce-account-edit-address-form)
+      - [Account Edit Account Form Schema](#developer-schema-elements-woocommerce-account-edit-account-form)
       - [Account - Edit Account Schema](#developer-schema-elements-woocommerce-account-form-edit-account)
       - [Account - Edit Address Schema](#developer-schema-elements-woocommerce-account-form-edit-address)
       - [Account - Login Form Schema](#developer-schema-elements-woocommerce-account-form-login)
@@ -184,11 +184,11 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Cart Totals Schema](#developer-schema-elements-woocommerce-cart-collaterals)
       - [Cart Coupon Schema](#developer-schema-elements-woocommerce-cart-coupon)
       - [Cart Form Schema](#developer-schema-elements-woocommerce-cart-form)
-      - [Cart Items Schema](#developer-schema-elements-woocommerce-cart-items)
       - [Cart Item Data Schema](#developer-schema-elements-woocommerce-cart-item-data)
-      - [Cart Quantity Schema](#developer-schema-elements-woocommerce-cart-quantity)
+      - [Cart Items Schema](#developer-schema-elements-woocommerce-cart-items)
       - [Filled Cart (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-cart-v2-state-cart)
       - [Empty Cart (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-cart-v2-state-empty)
+      - [Cart Quantity Schema](#developer-schema-elements-woocommerce-cart-quantity)
       - [Cart (V2) Schema](#developer-schema-elements-woocommerce-cart-v2)
       - [Checkout Account Fields Schema](#developer-schema-elements-woocommerce-checkout-account-fields)
       - [Checkout Billing Address Schema](#developer-schema-elements-woocommerce-checkout-billing-address)
@@ -202,13 +202,13 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Checkout Place Order Schema](#developer-schema-elements-woocommerce-checkout-place-order)
       - [Checkout Shipping Address Schema](#developer-schema-elements-woocommerce-checkout-shipping-address)
       - [Checkout Step Nav Item Schema](#developer-schema-elements-woocommerce-checkout-step-nav-item)
-      - [Checkout Step Schema](#developer-schema-elements-woocommerce-checkout-step)
       - [Checkout Steps Navigation Schema](#developer-schema-elements-woocommerce-checkout-steps-nav)
       - [Checkout Thank You Schema](#developer-schema-elements-woocommerce-checkout-thankyou)
+      - [Checkout Step Schema](#developer-schema-elements-woocommerce-checkout-step)
       - [Checkout (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-checkout-v2-state-checkout)
       - [Login Required (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-checkout-v2-state-login)
-      - [Pay (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-checkout-v2-state-pay)
       - [Order Receipt (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-checkout-v2-state-receipt)
+      - [Pay (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-checkout-v2-state-pay)
       - [Thank You (StateWooCommerce Template Statebricks) Schema](#developer-schema-elements-woocommerce-checkout-v2-state-thankyou)
       - [Checkout (V2) Schema](#developer-schema-elements-woocommerce-checkout-v2)
       - [Dynamic Fragment Schema](#developer-schema-elements-woocommerce-dynamic-fragment)
@@ -227,8 +227,8 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Products Schema](#developer-schema-elements-woocommerce-products)
       - [Shipping Options Schema](#developer-schema-elements-woocommerce-shipping-options)
       - [WooCommerce Template Hook Schema](#developer-schema-elements-woocommerce-template-hook)
-      - [WordPress Schema](#developer-schema-elements-wordpress)
       - [Content Area Schema](#developer-schema-general-content-area)
+      - [WordPress Schema](#developer-schema-elements-wordpress)
       - [Breakpoints Schema](#developer-schema-global-breakpoints)
       - [Color Palettes Schema](#developer-schema-global-color-palettes)
       - [Components Schema](#developer-schema-global-components)
@@ -236,10 +236,10 @@ Unofficial Markdown export of the Bricks Builder Academy (https://academy.bricks
       - [Global Variables Schema](#developer-schema-global-global-variables)
       - [Pseudo-Classes Schema](#developer-schema-global-pseudo-classes)
       - [Page Settings Schema](#developer-schema-settings-page)
-        - [Element Schema](#developer-schema-elements-common-element)
+      - [Theme Styles Schema](#developer-schema-global-theme-styles)
       - [Template Settings Schema](#developer-schema-settings-template)
         - [Element Conditions Schema](#developer-schema-elements-common-conditions)
-      - [Theme Styles Schema](#developer-schema-global-theme-styles)
+        - [Element Schema](#developer-schema-elements-common-element)
         - [Element Interactions Schema](#developer-schema-elements-common-interactions)
 
 ---
@@ -707,25 +707,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/audio/
 
 ---
 
-<a id="developer-schema-controls-border"></a>
-
-# Border Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/border/
-
-*Value schema for border control type*
-
-## Properties
-
-| Property | Type | Description |
-|---|---|---|
-| `width` | object | Spacing value with directional properties |
-| `style` | string | One of: `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` |
-| `color` | any | Color value in various formats |
-| `radius` | object | Spacing value with directional properties |
-
----
-
 <a id="developer-schema-controls-background"></a>
 
 # Background Control Schema
@@ -748,33 +729,22 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/background/
 
 ---
 
-<a id="developer-schema-controls-button"></a>
+<a id="developer-schema-controls-border"></a>
 
-# Button Control Schema
+# Border Control Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/controls/button/
+Source: https://academy.bricksbuilder.io/developer/schema/controls/border/
 
-*UI-only control, no stored value*
+*Value schema for border control type*
 
----
+## Properties
 
-<a id="developer-schema-controls-code"></a>
-
-# Code Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/code/
-
-*Value schema for code control type*
-
----
-
-<a id="developer-schema-controls-checkbox"></a>
-
-# Checkbox Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/checkbox/
-
-*Value schema for checkbox control type*
+| Property | Type | Description |
+|---|---|---|
+| `width` | object | Spacing value with directional properties |
+| `style` | string | One of: `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` |
+| `color` | any | Color value in various formats |
+| `radius` | object | Spacing value with directional properties |
 
 ---
 
@@ -791,6 +761,36 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/box-shadow/
 | Property | Type | Description |
 |---|---|---|
 | `values` | array | — |
+
+---
+
+<a id="developer-schema-controls-button"></a>
+
+# Button Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/button/
+
+*UI-only control, no stored value*
+
+---
+
+<a id="developer-schema-controls-checkbox"></a>
+
+# Checkbox Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/checkbox/
+
+*Value schema for checkbox control type*
+
+---
+
+<a id="developer-schema-controls-code"></a>
+
+# Code Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/code/
+
+*Value schema for code control type*
 
 ---
 
@@ -843,16 +843,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/direction/
 
 ---
 
-<a id="developer-schema-controls-editor"></a>
-
-# Editor Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/editor/
-
-*Rich text/HTML content*
-
----
-
 <a id="developer-schema-controls-file"></a>
 
 # File Control Schema
@@ -867,6 +857,44 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/file/
 |---|---|---|
 | `id` | string \| integer | — |
 | `url` | string | — |
+
+---
+
+<a id="developer-schema-controls-editor"></a>
+
+# Editor Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/editor/
+
+*Rich text/HTML content*
+
+---
+
+<a id="developer-schema-controls-filter-definition-manager"></a>
+
+# Filter Definition Manager Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/filter-definition-manager/
+
+*Global filter ID, or an empty string for a local filter*
+
+---
+
+<a id="developer-schema-controls-icon"></a>
+
+# Icon Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/icon/
+
+*Value schema for icon control type*
+
+## Properties
+
+| Property | Type | Description |
+|---|---|---|
+| `library` | string | — |
+| `icon` | string | — |
+| `svg` | object | — |
 
 ---
 
@@ -894,16 +922,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/filters/
 
 ---
 
-<a id="developer-schema-controls-filter-definition-manager"></a>
-
-# Filter Definition Manager Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/filter-definition-manager/
-
-*Global filter ID, or an empty string for a local filter*
-
----
-
 <a id="developer-schema-controls-image-gallery"></a>
 
 # Image Gallery Control Schema
@@ -917,24 +935,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/image-gallery
 | Property | Type | Description |
 |---|---|---|
 | `images` | array | — |
-
----
-
-<a id="developer-schema-controls-icon"></a>
-
-# Icon Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/icon/
-
-*Value schema for icon control type*
-
-## Properties
-
-| Property | Type | Description |
-|---|---|---|
-| `library` | string | — |
-| `icon` | string | — |
-| `svg` | object | — |
 
 ---
 
@@ -1000,6 +1000,16 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/link/
 Source: https://academy.bricksbuilder.io/developer/schema/controls/number/
 
 *Value schema for number control type*
+
+---
+
+<a id="developer-schema-controls-query-list"></a>
+
+# Query List Control Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/controls/query-list/
+
+*Element ID of the target query loop*
 
 ---
 
@@ -1069,13 +1079,13 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/query/
 
 ---
 
-<a id="developer-schema-controls-query-list"></a>
+<a id="developer-schema-controls-select"></a>
 
-# Query List Control Schema
+# Select Control Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/controls/query-list/
+Source: https://academy.bricksbuilder.io/developer/schema/controls/select/
 
-*Element ID of the target query loop*
+*Value schema for select control type*
 
 ---
 
@@ -1105,16 +1115,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/spacing/
 | `right` | string | Right spacing value with unit |
 | `bottom` | string | Bottom spacing value with unit |
 | `left` | string | Left spacing value with unit |
-
----
-
-<a id="developer-schema-controls-select"></a>
-
-# Select Control Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/controls/select/
-
-*Value schema for select control type*
 
 ---
 
@@ -1265,52 +1265,43 @@ Source: https://academy.bricksbuilder.io/developer/schema/controls/video/
 
 ---
 
-<a id="developer-schema-elements-accordion"></a>
+<a id="developer-schema-elements-accordion-nested"></a>
 
-# Accordion Schema
+# Accordion (Nestable) Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/accordion/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/accordion-nested/
 
-*Schema for Bricks Accordion element*
+*Schema for Bricks Accordion (Nestable) element*
 
 | Property | Value |
 |---|---|
-| `name` | accordion |
+| `name` | accordion-nested |
 | `category` | general |
 | `tag` | div |
-| `nestable` | false |
+| `nestable` | true |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `accordions` | repeater | Title | — |
 | `expandItem` | text | Expand item indexes | — |
 | `independentToggle` | checkbox | Independent toggle | — |
 | `transition` | number | Transition | — |
 | `faqSchema` | checkbox | FAQ schema | — |
-| `titleTag` | select | HTML tag | — |
-| `icon` | icon | Icon | — |
-| `iconTypography` | typography | Icon typography | `font` on `.accordion-title\{pseudo\} .icon` |
-| `iconExpanded` | icon | Icon expanded | — |
-| `iconExpandedTypography` | typography | Icon expanded typography | `font` on `.accordion-title\{pseudo\} .icon.expanded` |
-| `iconPosition` | select | Icon position | — |
-| `iconRotate` | number | Icon rotate in ° | `transform:rotate` on `.brx-open .title + .icon` |
+| `titleHeight` | number | Min. height | `min-height` on `.accordion-title-wrapper` |
 | `titleMargin` | spacing | Margin | `margin` on `.accordion-title-wrapper` |
 | `titlePadding` | spacing | Padding | `padding` on `.accordion-title-wrapper` |
-| `titleTypography` | typography | Title typography | `font` on `.accordion-title\{pseudo\} .title` |
-| `subtitleTypography` | typography | Subtitle typography | `font` on `.accordion-subtitle` |
 | `titleBackgroundColor` | color | Background color | `background-color` on `.accordion-title-wrapper` |
 | `titleBorder` | border | Border | `border` on `.accordion-title-wrapper` |
-| `titleActiveBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.accordion-title-wrapper` |
-| `titleActiveTypography` | typography | Active typography | `font` on `.brx-open .title` |
-| `titleActiveBackgroundColor` | color | Active background | `background-color` on `.brx-open .accordion-title-wrapper` |
-| `titleActiveBorder` | border | Active border | `border` on `.brx-open .accordion-title-wrapper` |
+| `titleTypography` | typography | Typography | `font` on `.accordion-title-wrapper`, `font` on `.accordion-title-wrapper .brxe-heading` |
+| `titleActiveBackgroundColor` | color | Background color | `background-color` on `.brx-open .accordion-title-wrapper` |
+| `titleActiveBorder` | border | Border | `border` on `.brx-open .accordion-title-wrapper` |
+| `titleActiveTypography` | typography | Typography | `font` on `.brx-open .accordion-title-wrapper`, `font` on `.brx-open .accordion-title-wrapper .brxe-heading` |
 | `contentMargin` | spacing | Margin | `margin` on `.accordion-content-wrapper` |
 | `contentPadding` | spacing | Padding | `padding` on `.accordion-content-wrapper` |
-| `contentTypography` | typography | Content typography | `font` on `.accordion-content-wrapper` |
 | `contentBackgroundColor` | color | Background color | `background-color` on `.accordion-content-wrapper` |
 | `contentBorder` | border | Border | `border` on `.accordion-content-wrapper` |
+| `contentTypography` | typography | Typography | `font` on `.accordion-content-wrapper` |
 
 ## Inherited CSS controls
 
@@ -1400,43 +1391,52 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-accordion-nested"></a>
+<a id="developer-schema-elements-accordion"></a>
 
-# Accordion (Nestable) Schema
+# Accordion Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/accordion-nested/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/accordion/
 
-*Schema for Bricks Accordion (Nestable) element*
+*Schema for Bricks Accordion element*
 
 | Property | Value |
 |---|---|
-| `name` | accordion-nested |
+| `name` | accordion |
 | `category` | general |
 | `tag` | div |
-| `nestable` | true |
+| `nestable` | false |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
+| `accordions` | repeater | Title | — |
 | `expandItem` | text | Expand item indexes | — |
 | `independentToggle` | checkbox | Independent toggle | — |
 | `transition` | number | Transition | — |
 | `faqSchema` | checkbox | FAQ schema | — |
-| `titleHeight` | number | Min. height | `min-height` on `.accordion-title-wrapper` |
+| `titleTag` | select | HTML tag | — |
+| `icon` | icon | Icon | — |
+| `iconTypography` | typography | Icon typography | `font` on `.accordion-title\{pseudo\} .icon` |
+| `iconExpanded` | icon | Icon expanded | — |
+| `iconExpandedTypography` | typography | Icon expanded typography | `font` on `.accordion-title\{pseudo\} .icon.expanded` |
+| `iconPosition` | select | Icon position | — |
+| `iconRotate` | number | Icon rotate in ° | `transform:rotate` on `.brx-open .title + .icon` |
 | `titleMargin` | spacing | Margin | `margin` on `.accordion-title-wrapper` |
 | `titlePadding` | spacing | Padding | `padding` on `.accordion-title-wrapper` |
+| `titleTypography` | typography | Title typography | `font` on `.accordion-title\{pseudo\} .title` |
+| `subtitleTypography` | typography | Subtitle typography | `font` on `.accordion-subtitle` |
 | `titleBackgroundColor` | color | Background color | `background-color` on `.accordion-title-wrapper` |
 | `titleBorder` | border | Border | `border` on `.accordion-title-wrapper` |
-| `titleTypography` | typography | Typography | `font` on `.accordion-title-wrapper`, `font` on `.accordion-title-wrapper .brxe-heading` |
-| `titleActiveBackgroundColor` | color | Background color | `background-color` on `.brx-open .accordion-title-wrapper` |
-| `titleActiveBorder` | border | Border | `border` on `.brx-open .accordion-title-wrapper` |
-| `titleActiveTypography` | typography | Typography | `font` on `.brx-open .accordion-title-wrapper`, `font` on `.brx-open .accordion-title-wrapper .brxe-heading` |
+| `titleActiveBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.accordion-title-wrapper` |
+| `titleActiveTypography` | typography | Active typography | `font` on `.brx-open .title` |
+| `titleActiveBackgroundColor` | color | Active background | `background-color` on `.brx-open .accordion-title-wrapper` |
+| `titleActiveBorder` | border | Active border | `border` on `.brx-open .accordion-title-wrapper` |
 | `contentMargin` | spacing | Margin | `margin` on `.accordion-content-wrapper` |
 | `contentPadding` | spacing | Padding | `padding` on `.accordion-content-wrapper` |
+| `contentTypography` | typography | Content typography | `font` on `.accordion-content-wrapper` |
 | `contentBackgroundColor` | color | Background color | `background-color` on `.accordion-content-wrapper` |
 | `contentBorder` | border | Border | `border` on `.accordion-content-wrapper` |
-| `contentTypography` | typography | Typography | `font` on `.accordion-content-wrapper` |
 
 ## Inherited CSS controls
 
@@ -2372,18 +2372,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-code"></a>
+<a id="developer-schema-elements-carousel"></a>
 
-# Code Schema
+# Carousel Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/code/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/carousel/
 
-*Schema for Bricks Code element*
+*Schema for Bricks Carousel element*
 
 | Property | Value |
 |---|---|
-| `name` | code |
-| `category` | general |
+| `name` | carousel |
+| `category` | media |
 | `tag` | div |
 | `nestable` | false |
 
@@ -2391,14 +2391,66 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/code/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `executeCode` | checkbox | Execute code | — |
-| `parseDynamicData` | checkbox | Parse dynamic data | — |
-| `supressPhpErrors` | checkbox | Suppress PHP errors | — |
-| `noRoot` | checkbox | Render without wrapper | — |
-| `code` | code | code | — |
-| `cssCode` | code | cssCode | — |
-| `javascriptCode` | code | javascriptCode | — |
-| `prettify` | select | Theme | — |
+| `type` | select | Type | — |
+| `items` | image-gallery | Images | — |
+| `query` | query | Query | — |
+| `adaptiveHeight` | checkbox | Adaptive height | — |
+| `height` | number | Height | `height` on `.image`, `height` on `.overlay-wrapper` |
+| `gutter` | number | Spacing (px) | — |
+| `initialSlide` | number | Initial slide | — |
+| `slidesToShow` | number | Items to show | — |
+| `slidesToScroll` | number | Items to scroll | — |
+| `effect` | select | Effect | — |
+| `alignItems` | align-items | Align items | `align-items` on `.swiper-wrapper` |
+| `infinite` | checkbox | Loop | — |
+| `centerMode` | checkbox | Center mode | — |
+| `disableLazyLoad` | checkbox | Disable lazy load | — |
+| `autoplay` | checkbox | Autoplay | — |
+| `pauseOnHover` | checkbox | Pause on hover | — |
+| `stopOnLastSlide` | checkbox | Stop on last slide | — |
+| `autoplaySpeed` | number | Autoplay delay in ms | — |
+| `speed` | number | Animation speed in ms | — |
+| `imageDisable` | checkbox | Hide image | — |
+| `imageSize` | select | Image size | — |
+| `imageLightbox` | checkbox | Link to lightbox | — |
+| `imageLightboxSize` | select | Image size | — |
+| `lightboxImageClick` | select | Image click action | — |
+| `lightboxAnimationType` | select | Animation | — |
+| `lightboxCaption` | checkbox | Caption | — |
+| `lightboxCaptionPosition` | select | Caption position | — |
+| `lightboxThumbnails` | checkbox | Thumbnail navigation | — |
+| `lightboxThumbnailSize` | number | Thumbnail size | — |
+| `lightboxPadding` | dimensions | Padding | — |
+| `lightboxId` | text | Lightbox | — |
+| `arrows` | checkbox | Show arrows | — |
+| `arrowHeight` | number | Height | `height` on `.swiper-button` |
+| `arrowWidth` | number | Width | `width` on `.swiper-button` |
+| `arrowBackground` | color | Background | `background-color` on `.swiper-button` |
+| `arrowBorder` | border | Border | `border` on `.swiper-button` |
+| `arrowTypography` | typography | Typography | `font` on `.swiper-button` |
+| `prevArrow` | icon | Prev arrow | `—` on `.bricks-swiper-button-prev > *` |
+| `prevArrowTop` | number | Top | `top` on `.bricks-swiper-button-prev` |
+| `prevArrowRight` | number | Right | `right` on `.bricks-swiper-button-prev` |
+| `prevArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-prev` |
+| `prevArrowLeft` | number | Left | `left` on `.bricks-swiper-button-prev` |
+| `nextArrow` | icon | Next arrow | `—` on `.bricks-swiper-button-next > *` |
+| `nextArrowTop` | number | Top | `top` on `.bricks-swiper-button-next` |
+| `nextArrowRight` | number | Right | `right` on `.bricks-swiper-button-next` |
+| `nextArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-next` |
+| `nextArrowLeft` | number | Left | `left` on `.bricks-swiper-button-next` |
+| `dots` | checkbox | Show dots | — |
+| `dotsDynamic` | checkbox | Dynamic dots | — |
+| `dotsVertical` | checkbox | Vertical | `flex-direction` on `.swiper-pagination-bullets` |
+| `dotsHeight` | number | Height | `height` on `.swiper-pagination-bullet` |
+| `dotsWidth` | number | Width | `width` on `.swiper-pagination-bullet` |
+| `dotsTop` | number | Top | `top` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsRight` | number | Right | `right` on `.bricks-swiper-container + .swiper-pagination-bullets`, `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsBottom` | number | Bottom | `bottom` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsLeft` | number | Left | `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsBorder` | border | Border | `border` on `.swiper-pagination-bullet` |
+| `dotsColor` | color | Color | `background-color` on `.swiper-pagination-bullet`, `color` on `.swiper-pagination-bullet` |
+| `dotsActiveColor` | color | Active color | `background-color` on `.swiper-pagination-bullet-active`, `color` on `.swiper-pagination-bullet-active` |
+| `dotsSpacing` | spacing | Margin | `margin` on `.swiper-pagination-bullet` |
 
 ## Inherited CSS controls
 
@@ -2736,18 +2788,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-carousel"></a>
+<a id="developer-schema-elements-code"></a>
 
-# Carousel Schema
+# Code Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/carousel/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/code/
 
-*Schema for Bricks Carousel element*
+*Schema for Bricks Code element*
 
 | Property | Value |
 |---|---|
-| `name` | carousel |
-| `category` | media |
+| `name` | code |
+| `category` | general |
 | `tag` | div |
 | `nestable` | false |
 
@@ -2755,66 +2807,14 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/carousel/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `type` | select | Type | — |
-| `items` | image-gallery | Images | — |
-| `query` | query | Query | — |
-| `adaptiveHeight` | checkbox | Adaptive height | — |
-| `height` | number | Height | `height` on `.image`, `height` on `.overlay-wrapper` |
-| `gutter` | number | Spacing (px) | — |
-| `initialSlide` | number | Initial slide | — |
-| `slidesToShow` | number | Items to show | — |
-| `slidesToScroll` | number | Items to scroll | — |
-| `effect` | select | Effect | — |
-| `alignItems` | align-items | Align items | `align-items` on `.swiper-wrapper` |
-| `infinite` | checkbox | Loop | — |
-| `centerMode` | checkbox | Center mode | — |
-| `disableLazyLoad` | checkbox | Disable lazy load | — |
-| `autoplay` | checkbox | Autoplay | — |
-| `pauseOnHover` | checkbox | Pause on hover | — |
-| `stopOnLastSlide` | checkbox | Stop on last slide | — |
-| `autoplaySpeed` | number | Autoplay delay in ms | — |
-| `speed` | number | Animation speed in ms | — |
-| `imageDisable` | checkbox | Hide image | — |
-| `imageSize` | select | Image size | — |
-| `imageLightbox` | checkbox | Link to lightbox | — |
-| `imageLightboxSize` | select | Image size | — |
-| `lightboxImageClick` | select | Image click action | — |
-| `lightboxAnimationType` | select | Animation | — |
-| `lightboxCaption` | checkbox | Caption | — |
-| `lightboxCaptionPosition` | select | Caption position | — |
-| `lightboxThumbnails` | checkbox | Thumbnail navigation | — |
-| `lightboxThumbnailSize` | number | Thumbnail size | — |
-| `lightboxPadding` | dimensions | Padding | — |
-| `lightboxId` | text | Lightbox | — |
-| `arrows` | checkbox | Show arrows | — |
-| `arrowHeight` | number | Height | `height` on `.swiper-button` |
-| `arrowWidth` | number | Width | `width` on `.swiper-button` |
-| `arrowBackground` | color | Background | `background-color` on `.swiper-button` |
-| `arrowBorder` | border | Border | `border` on `.swiper-button` |
-| `arrowTypography` | typography | Typography | `font` on `.swiper-button` |
-| `prevArrow` | icon | Prev arrow | `—` on `.bricks-swiper-button-prev > *` |
-| `prevArrowTop` | number | Top | `top` on `.bricks-swiper-button-prev` |
-| `prevArrowRight` | number | Right | `right` on `.bricks-swiper-button-prev` |
-| `prevArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-prev` |
-| `prevArrowLeft` | number | Left | `left` on `.bricks-swiper-button-prev` |
-| `nextArrow` | icon | Next arrow | `—` on `.bricks-swiper-button-next > *` |
-| `nextArrowTop` | number | Top | `top` on `.bricks-swiper-button-next` |
-| `nextArrowRight` | number | Right | `right` on `.bricks-swiper-button-next` |
-| `nextArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-next` |
-| `nextArrowLeft` | number | Left | `left` on `.bricks-swiper-button-next` |
-| `dots` | checkbox | Show dots | — |
-| `dotsDynamic` | checkbox | Dynamic dots | — |
-| `dotsVertical` | checkbox | Vertical | `flex-direction` on `.swiper-pagination-bullets` |
-| `dotsHeight` | number | Height | `height` on `.swiper-pagination-bullet` |
-| `dotsWidth` | number | Width | `width` on `.swiper-pagination-bullet` |
-| `dotsTop` | number | Top | `top` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsRight` | number | Right | `right` on `.bricks-swiper-container + .swiper-pagination-bullets`, `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsBottom` | number | Bottom | `bottom` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsLeft` | number | Left | `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsBorder` | border | Border | `border` on `.swiper-pagination-bullet` |
-| `dotsColor` | color | Color | `background-color` on `.swiper-pagination-bullet`, `color` on `.swiper-pagination-bullet` |
-| `dotsActiveColor` | color | Active color | `background-color` on `.swiper-pagination-bullet-active`, `color` on `.swiper-pagination-bullet-active` |
-| `dotsSpacing` | spacing | Margin | `margin` on `.swiper-pagination-bullet` |
+| `executeCode` | checkbox | Execute code | — |
+| `parseDynamicData` | checkbox | Parse dynamic data | — |
+| `supressPhpErrors` | checkbox | Suppress PHP errors | — |
+| `noRoot` | checkbox | Render without wrapper | — |
+| `code` | code | code | — |
+| `cssCode` | code | cssCode | — |
+| `javascriptCode` | code | javascriptCode | — |
+| `prettify` | select | Theme | — |
 
 ## Inherited CSS controls
 
@@ -3538,18 +3538,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-file"></a>
+<a id="developer-schema-elements-filter-active-filters"></a>
 
-# File Schema
+# Filter - Active Filters Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/file/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-active-filters/
 
-*Schema for Bricks File element*
+*Schema for Bricks Filter - Active filters element*
 
 | Property | Value |
 |---|---|
-| `name` | file |
-| `category` | media |
+| `name` | filter-active-filters |
+| `category` | general |
 | `tag` | div |
 | `nestable` | false |
 
@@ -3557,26 +3557,23 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/file/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `source` | select | Source | — |
-| `file` | file | file | — |
-| `external` | text | external | — |
-| `useDynamicData` | text | useDynamicData | — |
-| `hideFileName` | checkbox | Hide file name | — |
-| `customFileName` | text | Custom file name | — |
-| `openInNewTab` | checkbox | Open in new tab | — |
-| `hideDownloadButton` | checkbox | Hide download button | — |
-| `downloadButtonText` | text | Text | — |
+| `filterQueryId` | query-list | Target query | — |
+| `filterDefinitionId` | filter-definition-manager | Global filter | — |
+| `excludeIds` | text | Exclude filter IDs | — |
+| `buttonPadding` | spacing | Padding | `padding` on `.bricks-button` |
+| `buttonGap` | number | Gap | `gap` |
 | `buttonSize` | select | Size | — |
 | `buttonStyle` | select | Style | — |
 | `buttonCircle` | checkbox | Circle | — |
 | `buttonOutline` | checkbox | Outline | — |
-| `hidePdfPreview` | checkbox | Hide PDF preview | — |
-| `previewTitle` | text | Preview title | — |
-| `previewHeight` | number | Height | `height` on `.file-preview-wrap` |
-| `previewDisplay` | select | Display | — |
-| `previewHideBreakpoint` | select | Hide at breakpoint | — |
-| `previewLoadOnInteraction` | checkbox | Load PDF on click | — |
-| `previewImage` | image | Preview image | — |
+| `buttonBackgroundColor` | color | Background color | `background-color` on `.bricks-button` |
+| `buttonBorder` | border | Border | `border-color` on `.bricks-button` |
+| `buttonTypography` | typography | Typography | `font` on `.bricks-button` |
+| `icon` | icon | Icon | — |
+| `iconColor` | color | Color | `color` on `.bricks-button i`, `fill` on `.bricks-button svg path` |
+| `iconSize` | number | Size | `font-size` on `.bricks-button .icon` |
+| `iconGap` | number | Gap | `gap` on `.bricks-button` |
+| `iconPosition` | select | Position | — |
 
 ## Inherited CSS controls
 
@@ -3666,18 +3663,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-filter-active-filters"></a>
+<a id="developer-schema-elements-file"></a>
 
-# Filter - Active Filters Schema
+# File Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-active-filters/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/file/
 
-*Schema for Bricks Filter - Active filters element*
+*Schema for Bricks File element*
 
 | Property | Value |
 |---|---|
-| `name` | filter-active-filters |
-| `category` | general |
+| `name` | file |
+| `category` | media |
 | `tag` | div |
 | `nestable` | false |
 
@@ -3685,23 +3682,26 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-active
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `filterQueryId` | query-list | Target query | — |
-| `filterDefinitionId` | filter-definition-manager | Global filter | — |
-| `excludeIds` | text | Exclude filter IDs | — |
-| `buttonPadding` | spacing | Padding | `padding` on `.bricks-button` |
-| `buttonGap` | number | Gap | `gap` |
+| `source` | select | Source | — |
+| `file` | file | file | — |
+| `external` | text | external | — |
+| `useDynamicData` | text | useDynamicData | — |
+| `hideFileName` | checkbox | Hide file name | — |
+| `customFileName` | text | Custom file name | — |
+| `openInNewTab` | checkbox | Open in new tab | — |
+| `hideDownloadButton` | checkbox | Hide download button | — |
+| `downloadButtonText` | text | Text | — |
 | `buttonSize` | select | Size | — |
 | `buttonStyle` | select | Style | — |
 | `buttonCircle` | checkbox | Circle | — |
 | `buttonOutline` | checkbox | Outline | — |
-| `buttonBackgroundColor` | color | Background color | `background-color` on `.bricks-button` |
-| `buttonBorder` | border | Border | `border-color` on `.bricks-button` |
-| `buttonTypography` | typography | Typography | `font` on `.bricks-button` |
-| `icon` | icon | Icon | — |
-| `iconColor` | color | Color | `color` on `.bricks-button i`, `fill` on `.bricks-button svg path` |
-| `iconSize` | number | Size | `font-size` on `.bricks-button .icon` |
-| `iconGap` | number | Gap | `gap` on `.bricks-button` |
-| `iconPosition` | select | Position | — |
+| `hidePdfPreview` | checkbox | Hide PDF preview | — |
+| `previewTitle` | text | Preview title | — |
+| `previewHeight` | number | Height | `height` on `.file-preview-wrap` |
+| `previewDisplay` | select | Display | — |
+| `previewHideBreakpoint` | select | Hide at breakpoint | — |
+| `previewLoadOnInteraction` | checkbox | Load PDF on click | — |
+| `previewImage` | image | Preview image | — |
 
 ## Inherited CSS controls
 
@@ -4112,181 +4112,6 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-filter-radio"></a>
-
-# Filter - Radio Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-radio/
-
-*Schema for Bricks Filter - Radio element*
-
-| Property | Value |
-|---|---|
-| `name` | filter-radio |
-| `category` | general |
-| `tag` | div |
-| `nestable` | false |
-
-## Controls
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `filterQueryId` | query-list | Target query | — |
-| `filterDefinitionId` | filter-definition-manager | Global filter | — |
-| `filterNiceName` | text | URL parameter | — |
-| `filterApplyOn` | select | Apply on | — |
-| `filterAction` | select | Action | — |
-| `filterSource` | select | Source | — |
-| `sourceFieldType` | select | Field type | — |
-| `fieldProvider` | select | Provider | — |
-| `customFieldKey` | text | Meta key | — |
-| `fieldCompareOperator` | select | Compare | — |
-| `fieldCompareType` | select | Compare type | — |
-| `wpPostField` | select | Field | — |
-| `wpUserField` | select | Field | — |
-| `wpTermField` | select | Field | — |
-| `filterTaxonomy` | select | Taxonomy | — |
-| `filterTaxonomyOrderBy` | select | Order by | — |
-| `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
-| `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
-| `filterTermInclude` | select | filterTermInclude | — |
-| `filterTermExclude` | select | filterTermExclude | — |
-| `filterTermTopLevel` | checkbox | Top level terms only | — |
-| `filterIncludeChildrenCount` | checkbox | Count | — |
-| `filterHierarchical` | checkbox | Hierarchical | — |
-| `filterChildIndentation` | text | Indent | — |
-| `filterChildIndentationGap` | number | Indent | `margin-inline-start` on `[class*="depth-"]:not([class*="depth-0"])` |
-| `filterGroupLabel` | text | Group label | — |
-| `filterHideEmpty` | checkbox | Hide empty | — |
-| `filterHideCount` | checkbox | Hide count | — |
-| `filterCountNoBracket` | checkbox | Hide count bracket | — |
-| `filterHideAllOption` | checkbox | Hide "All" option | — |
-| `filterLabelAll` | text | Label | — |
-| `labelMapping` | select | Label | — |
-| `customLabelMapping` | repeater | Label | — |
-| `populatedOptionsOrderBy` | select | Order by | — |
-| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
-| `sortOptions` | repeater | Sort options | — |
-| `perPageOptions` | text | Options | — |
-| `displayMode` | select | Mode | — |
-| `optionsGap` | number | Option | `--brx-options-gap` |
-| `buttonOptionsGap` | number | Option | `--brx-btn-options-gap` |
-| `optionsTypography` | typography | Option | `font` on `.brx-option-text` |
-| `countAlignEnd` | checkbox | Count | — |
-| `countTypography` | typography | Count | `font` on `.brx-option-count` |
-| `buttonSize` | select | Size | — |
-| `buttonStyle` | select | Style | — |
-| `buttonCircle` | checkbox | Circle | — |
-| `buttonOutline` | checkbox | Outline | — |
-| `buttonBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button` |
-| `buttonBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button` |
-| `buttonTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button` |
-| `buttonActiveBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
-| `buttonActiveBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
-| `buttonActiveTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button.brx-option-active` |
-| `filterActivePrefix` | text | Prefix | — |
-| `filterActiveSuffix` | text | Suffix | — |
-| `filterActiveTitle` | text | Title | — |
-| `limitOptions` | number | Visible options limit | — |
-| `showMoreText` | text | Show more | — |
-| `showLessText` | text | Show less | — |
-| `showMoreButtonSize` | select | Size | — |
-| `showMoreButtonStyle` | select | Style | — |
-| `showMoreButtonCircle` | checkbox | Circle | — |
-| `showMoreButtonOutline` | checkbox | Outline | — |
-| `showMoreButtonBackgroundColor` | color | Background color | `background-color` on `.brx-show-more-less-button` |
-| `showMoreButtonBorder` | border | Border | `border-color` on `.brx-show-more-less-button` |
-| `showMoreButtonTypography` | typography | Typography | `font` on `.bricks-button.brx-show-more-less-button` |
-| `filterDefaultValue` | text | Default value | — |
-
-## Inherited CSS controls
-
-Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `_content` | text | Content | `content` |
-| `_margin` | spacing | Margin | `margin` |
-| `_padding` | spacing | Padding | `padding` |
-| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
-| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
-| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
-| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
-| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
-| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
-| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
-| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
-| `_width` | number | Width | `width` |
-| `_widthMin` | number | Min. width | `min-width` |
-| `_widthMax` | number | Max. width | `max-width` |
-| `_height` | number | Height | `height` |
-| `_heightMin` | number | Min. height | `min-height` |
-| `_heightMax` | number | Max. height | `max-height` |
-| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
-| `_position` | select | Position | `position` |
-| `_top` | number | _top | `top` |
-| `_right` | number | Right | `right` |
-| `_bottom` | number | Bottom | `bottom` |
-| `_left` | number | Left | `left` |
-| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
-| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
-| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
-| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
-| `_zIndex` | number | Z-index | `z-index` |
-| `_order` | number | _order | `order` |
-| `_display` | select | Display | `display`, `align-items` |
-| `_columns` | text | Columns | `columns` |
-| `_columnGap` | number | Column gap | `column-gap` |
-| `_visibility` | select | Visibility | `visibility` |
-| `_overflow` | text | Overflow | `overflow` |
-| `_opacity` | number | Opacity | `opacity` |
-| `_cursor` | select | Cursor | `cursor` |
-| `_isolation` | select | Isolation | `isolation` |
-| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
-| `_pointerEvents` | text | Pointer events | `pointer-events` |
-| `_perspective` | number | Perspective | `perspective` |
-| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
-| `_flexDirection` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
-| `_gap` | number | Gap | `gap` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
-| `_useMasonry` | checkbox | %s layout | — |
-| `_masonryColumn` | number | Columns | `--columns` |
-| `_masonryGutter` | number | Spacing | `--gutter` |
-| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
-| `_masonryTransitionDuration` | number | Transition | — |
-| `_masonryTransitionMode` | select | Reveal animation | — |
-| `_typography` | typography | _typography | `font` |
-| `_background` | background | _background | `background` |
-| `_shapeDividers` | repeater | Custom shape | — |
-| `_gradient` | gradient | _gradient | `background-image` |
-| `_border` | border | Border | `border` |
-| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
-| `_transform` | transform | Transform | `transform` |
-| `_transformOrigin` | text | Transform origin | `transform-origin` |
-| `_motionElementParallax` | checkbox | Element parallax | — |
-| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
-| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
-| `_motionBackgroundParallax` | checkbox | Background parallax | — |
-| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
-| `_motionStartVisiblePercent` | number | Parallax start point | — |
-| `_cssCustom` | code | Custom CSS | — |
-| `_cssClasses` | text | CSS classes | — |
-| `_cssId` | text | CSS ID | — |
-| `_cssFilters` | filters | CSS Filters | `filter` |
-| `_cssTransition` | text | Transition | `transition` |
-| `_attributes` | repeater | Name | — |
-| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
-
----
-
 <a id="developer-schema-elements-filter-geolocation"></a>
 
 # Filter - Geolocation Schema
@@ -4411,6 +4236,181 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-geoloc
 | `choicesHighlightTextColor` | color | Highlight: Text color | `--choices-brx-highlighted-text-color` on `.brx-filter-geolocation__radius-wrap` |
 | `choicesDisabledBackground` | color | Disabled: Background | `--choices-brx-bg-color-disabled` on `.brx-filter-geolocation__radius-wrap` |
 | `choicesDisabledTextColor` | color | Disabled: Text color | `--choices-brx-text-color-disabled` on `.brx-filter-geolocation__radius-wrap` |
+
+## Inherited CSS controls
+
+Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `_content` | text | Content | `content` |
+| `_margin` | spacing | Margin | `margin` |
+| `_padding` | spacing | Padding | `padding` |
+| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
+| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
+| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
+| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
+| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
+| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
+| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
+| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
+| `_width` | number | Width | `width` |
+| `_widthMin` | number | Min. width | `min-width` |
+| `_widthMax` | number | Max. width | `max-width` |
+| `_height` | number | Height | `height` |
+| `_heightMin` | number | Min. height | `min-height` |
+| `_heightMax` | number | Max. height | `max-height` |
+| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
+| `_position` | select | Position | `position` |
+| `_top` | number | _top | `top` |
+| `_right` | number | Right | `right` |
+| `_bottom` | number | Bottom | `bottom` |
+| `_left` | number | Left | `left` |
+| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
+| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
+| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
+| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
+| `_zIndex` | number | Z-index | `z-index` |
+| `_order` | number | _order | `order` |
+| `_display` | select | Display | `display`, `align-items` |
+| `_columns` | text | Columns | `columns` |
+| `_columnGap` | number | Column gap | `column-gap` |
+| `_visibility` | select | Visibility | `visibility` |
+| `_overflow` | text | Overflow | `overflow` |
+| `_opacity` | number | Opacity | `opacity` |
+| `_cursor` | select | Cursor | `cursor` |
+| `_isolation` | select | Isolation | `isolation` |
+| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
+| `_pointerEvents` | text | Pointer events | `pointer-events` |
+| `_perspective` | number | Perspective | `perspective` |
+| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
+| `_flexDirection` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
+| `_gap` | number | Gap | `gap` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
+| `_useMasonry` | checkbox | %s layout | — |
+| `_masonryColumn` | number | Columns | `--columns` |
+| `_masonryGutter` | number | Spacing | `--gutter` |
+| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
+| `_masonryTransitionDuration` | number | Transition | — |
+| `_masonryTransitionMode` | select | Reveal animation | — |
+| `_typography` | typography | _typography | `font` |
+| `_background` | background | _background | `background` |
+| `_shapeDividers` | repeater | Custom shape | — |
+| `_gradient` | gradient | _gradient | `background-image` |
+| `_border` | border | Border | `border` |
+| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
+| `_transform` | transform | Transform | `transform` |
+| `_transformOrigin` | text | Transform origin | `transform-origin` |
+| `_motionElementParallax` | checkbox | Element parallax | — |
+| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
+| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
+| `_motionBackgroundParallax` | checkbox | Background parallax | — |
+| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
+| `_motionStartVisiblePercent` | number | Parallax start point | — |
+| `_cssCustom` | code | Custom CSS | — |
+| `_cssClasses` | text | CSS classes | — |
+| `_cssId` | text | CSS ID | — |
+| `_cssFilters` | filters | CSS Filters | `filter` |
+| `_cssTransition` | text | Transition | `transition` |
+| `_attributes` | repeater | Name | — |
+| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
+
+---
+
+<a id="developer-schema-elements-filter-radio"></a>
+
+# Filter - Radio Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-radio/
+
+*Schema for Bricks Filter - Radio element*
+
+| Property | Value |
+|---|---|
+| `name` | filter-radio |
+| `category` | general |
+| `tag` | div |
+| `nestable` | false |
+
+## Controls
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `filterQueryId` | query-list | Target query | — |
+| `filterDefinitionId` | filter-definition-manager | Global filter | — |
+| `filterNiceName` | text | URL parameter | — |
+| `filterApplyOn` | select | Apply on | — |
+| `filterAction` | select | Action | — |
+| `filterSource` | select | Source | — |
+| `sourceFieldType` | select | Field type | — |
+| `fieldProvider` | select | Provider | — |
+| `customFieldKey` | text | Meta key | — |
+| `fieldCompareOperator` | select | Compare | — |
+| `fieldCompareType` | select | Compare type | — |
+| `wpPostField` | select | Field | — |
+| `wpUserField` | select | Field | — |
+| `wpTermField` | select | Field | — |
+| `filterTaxonomy` | select | Taxonomy | — |
+| `filterTaxonomyOrderBy` | select | Order by | — |
+| `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
+| `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
+| `filterTermInclude` | select | filterTermInclude | — |
+| `filterTermExclude` | select | filterTermExclude | — |
+| `filterTermTopLevel` | checkbox | Top level terms only | — |
+| `filterIncludeChildrenCount` | checkbox | Count | — |
+| `filterHierarchical` | checkbox | Hierarchical | — |
+| `filterChildIndentation` | text | Indent | — |
+| `filterChildIndentationGap` | number | Indent | `margin-inline-start` on `[class*="depth-"]:not([class*="depth-0"])` |
+| `filterGroupLabel` | text | Group label | — |
+| `filterHideEmpty` | checkbox | Hide empty | — |
+| `filterHideCount` | checkbox | Hide count | — |
+| `filterCountNoBracket` | checkbox | Hide count bracket | — |
+| `filterHideAllOption` | checkbox | Hide "All" option | — |
+| `filterLabelAll` | text | Label | — |
+| `labelMapping` | select | Label | — |
+| `customLabelMapping` | repeater | Label | — |
+| `populatedOptionsOrderBy` | select | Order by | — |
+| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
+| `sortOptions` | repeater | Sort options | — |
+| `perPageOptions` | text | Options | — |
+| `displayMode` | select | Mode | — |
+| `optionsGap` | number | Option | `--brx-options-gap` |
+| `buttonOptionsGap` | number | Option | `--brx-btn-options-gap` |
+| `optionsTypography` | typography | Option | `font` on `.brx-option-text` |
+| `countAlignEnd` | checkbox | Count | — |
+| `countTypography` | typography | Count | `font` on `.brx-option-count` |
+| `buttonSize` | select | Size | — |
+| `buttonStyle` | select | Style | — |
+| `buttonCircle` | checkbox | Circle | — |
+| `buttonOutline` | checkbox | Outline | — |
+| `buttonBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button` |
+| `buttonBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button` |
+| `buttonTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button` |
+| `buttonActiveBackgroundColor` | color | Background color | `background-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `buttonActiveBorder` | border | Border | `border-color` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `buttonActiveTypography` | typography | Typography | `font` on `&[data-mode="button"] .bricks-button.brx-option-active` |
+| `filterActivePrefix` | text | Prefix | — |
+| `filterActiveSuffix` | text | Suffix | — |
+| `filterActiveTitle` | text | Title | — |
+| `limitOptions` | number | Visible options limit | — |
+| `showMoreText` | text | Show more | — |
+| `showLessText` | text | Show less | — |
+| `showMoreButtonSize` | select | Size | — |
+| `showMoreButtonStyle` | select | Style | — |
+| `showMoreButtonCircle` | checkbox | Circle | — |
+| `showMoreButtonOutline` | checkbox | Outline | — |
+| `showMoreButtonBackgroundColor` | color | Background color | `background-color` on `.brx-show-more-less-button` |
+| `showMoreButtonBorder` | border | Border | `border-color` on `.brx-show-more-less-button` |
+| `showMoreButtonTypography` | typography | Typography | `font` on `.bricks-button.brx-show-more-less-button` |
+| `filterDefaultValue` | text | Default value | — |
 
 ## Inherited CSS controls
 
@@ -4820,6 +4820,183 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
+<a id="developer-schema-elements-filter-select"></a>
+
+# Filter - Select Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-select/
+
+*Schema for Bricks Filter - Select element*
+
+| Property | Value |
+|---|---|
+| `name` | filter-select |
+| `category` | general |
+| `tag` | div |
+| `nestable` | false |
+
+## Controls
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `filterQueryId` | query-list | Target query | — |
+| `filterDefinitionId` | filter-definition-manager | Global filter | — |
+| `filterNiceName` | text | URL parameter | — |
+| `filterApplyOn` | select | Apply on | — |
+| `filterAction` | select | Action | — |
+| `filterSource` | select | Source | — |
+| `sourceFieldType` | select | Field type | — |
+| `fieldProvider` | select | Provider | — |
+| `customFieldKey` | text | Meta key | — |
+| `fieldCompareOperator` | select | Compare | — |
+| `fieldCompareType` | select | Compare type | — |
+| `wpPostField` | select | Field | — |
+| `wpUserField` | select | Field | — |
+| `wpTermField` | select | Field | — |
+| `filterTaxonomy` | select | Taxonomy | — |
+| `filterTaxonomyOrderBy` | select | Order by | — |
+| `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
+| `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
+| `filterTermInclude` | select | filterTermInclude | — |
+| `filterTermExclude` | select | filterTermExclude | — |
+| `filterTermTopLevel` | checkbox | Top level terms only | — |
+| `filterIncludeChildrenCount` | checkbox | Count | — |
+| `filterHierarchical` | checkbox | Hierarchical | — |
+| `filterChildIndentation` | text | Indent | — |
+| `filterMultiLogic` | select | Multiple options | — |
+| `filterHideEmpty` | checkbox | Hide empty | — |
+| `filterHideCount` | checkbox | Hide count | — |
+| `filterLabelAll` | text | Label | — |
+| `labelMapping` | select | Label | — |
+| `customLabelMapping` | repeater | Label | — |
+| `populatedOptionsOrderBy` | select | Order by | — |
+| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
+| `sortOptions` | repeater | Sort options | — |
+| `perPageOptions` | text | Options | — |
+| `filterActivePrefix` | text | Prefix | — |
+| `filterActiveSuffix` | text | Suffix | — |
+| `filterActiveTitle` | text | Title | — |
+| `filterDefaultValue` | text | Default value | — |
+| `placeholder` | text | Selection placeholder | — |
+| `choicesJs` | checkbox | Enhanced select | — |
+| `choicesPosition` | select | Dropdown position | — |
+| `choicesSearch` | checkbox | Enable search | — |
+| `choicesSearchBackground` | color | Background color | `background-color` on `input[type="search"]` |
+| `choicesSearchPlaceholder` | text | Search placeholder | — |
+| `choicesSearchInputTypography` | typography | Input | `font` on `.bricks-choices__input` |
+| `choicesSearchInputPadding` | text | Input | `--choices-brx-search-input-padding` |
+| `choicesNoResultsText` | text | No results | — |
+| `choicesNoChoicesText` | text | No choices | — |
+| `enableMultiple` | checkbox | Multiple options | — |
+| `choicesPillGap` | number | Pill | `--choices-multiple-item-margin` |
+| `choicesPillBackground` | color | Pill | `--choices-primary-color` |
+| `choicesPillBorder` | border | Pill | `border` on `.bricks-choices__list--multiple .bricks-choices__item` |
+| `choicesPillTypography` | typography | Pill | `font` on `.bricks-choices__list--multiple .bricks-choices__item` |
+| `choicesPadding` | text | Padding | `--choices-inner-padding` |
+| `choicesBackgroundColor` | color | Background | `--choices-bg-color` |
+| `choicesBorderBase` | text | Border (Base) | `--choices-base-border` |
+| `choicesBorderColor` | color | Border color | `--choices-keyline-color`, `border-color` on `.bricks-choices__inner, .bricks-choices__list--dropdown`, `border-color` on `.bricks-choices.is-focused .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__list--dropdown` |
+| `choicesBorderRadius` | number | Border radius | `--choices-border-radius` |
+| `choicesFontSize` | number | Font size | `--choices-font-size` |
+| `choicesTextColor` | color | Text color | `--choices-brx-text-color` |
+| `choicesArrowColor` | color | Arrow color | `--choices-text-color` |
+| `choicesItemPadding` | text | Padding | `--choices-dropdown-item-padding` |
+| `choicesDropdownBackground` | color | Background | `--choices-bg-color-dropdown` |
+| `choicesHighlightBackground` | color | Highlight: Background | `--choices-highlighted-color` |
+| `choicesHighlightTextColor` | color | Highlight: Text color | `--choices-brx-highlighted-text-color` |
+| `choicesDisabledBackground` | color | Disabled: Background | `--choices-brx-bg-color-disabled` |
+| `choicesDisabledTextColor` | color | Disabled: Text color | `--choices-brx-text-color-disabled` |
+| `choicesSearchTypography` | typography | Placeholder: Typography | `font` on `.bricks-choices__placeholder`, `font` on `.bricks-choices__input::placeholder` |
+| `choicesPlaceholderOpacity` | number | Placeholder: Opacity | `--choices-placeholder-opacity` |
+
+## Inherited CSS controls
+
+Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `_content` | text | Content | `content` |
+| `_margin` | spacing | Margin | `margin` |
+| `_padding` | spacing | Padding | `padding` |
+| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
+| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
+| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
+| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
+| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
+| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
+| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
+| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
+| `_width` | number | Width | `width` |
+| `_widthMin` | number | Min. width | `min-width` |
+| `_widthMax` | number | Max. width | `max-width` |
+| `_height` | number | Height | `height` |
+| `_heightMin` | number | Min. height | `min-height` |
+| `_heightMax` | number | Max. height | `max-height` |
+| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
+| `_position` | select | Position | `position` |
+| `_top` | number | _top | `top` |
+| `_right` | number | Right | `right` |
+| `_bottom` | number | Bottom | `bottom` |
+| `_left` | number | Left | `left` |
+| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
+| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
+| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
+| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
+| `_zIndex` | number | Z-index | `z-index` |
+| `_order` | number | _order | `order` |
+| `_display` | select | Display | `display`, `align-items` |
+| `_columns` | text | Columns | `columns` |
+| `_columnGap` | number | Column gap | `column-gap` |
+| `_visibility` | select | Visibility | `visibility` |
+| `_overflow` | text | Overflow | `overflow` |
+| `_opacity` | number | Opacity | `opacity` |
+| `_cursor` | select | Cursor | `cursor` |
+| `_isolation` | select | Isolation | `isolation` |
+| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
+| `_pointerEvents` | text | Pointer events | `pointer-events` |
+| `_perspective` | number | Perspective | `perspective` |
+| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
+| `_flexDirection` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
+| `_gap` | number | Gap | `gap` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
+| `_useMasonry` | checkbox | %s layout | — |
+| `_masonryColumn` | number | Columns | `--columns` |
+| `_masonryGutter` | number | Spacing | `--gutter` |
+| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
+| `_masonryTransitionDuration` | number | Transition | — |
+| `_masonryTransitionMode` | select | Reveal animation | — |
+| `_typography` | typography | _typography | `font` |
+| `_background` | background | _background | `background` |
+| `_shapeDividers` | repeater | Custom shape | — |
+| `_gradient` | gradient | _gradient | `background-image` |
+| `_border` | border | Border | `border` |
+| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
+| `_transform` | transform | Transform | `transform` |
+| `_transformOrigin` | text | Transform origin | `transform-origin` |
+| `_motionElementParallax` | checkbox | Element parallax | — |
+| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
+| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
+| `_motionBackgroundParallax` | checkbox | Background parallax | — |
+| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
+| `_motionStartVisiblePercent` | number | Parallax start point | — |
+| `_cssCustom` | code | Custom CSS | — |
+| `_cssClasses` | text | CSS classes | — |
+| `_cssId` | text | CSS ID | — |
+| `_cssFilters` | filters | CSS Filters | `filter` |
+| `_cssTransition` | text | Transition | `transition` |
+| `_attributes` | repeater | Name | — |
+| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
+
+---
+
 <a id="developer-schema-elements-filter-submit"></a>
 
 # Filter - Submit / Reset Schema
@@ -4993,183 +5170,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/form-checkbox
 | `indicatorCheckedColor` | color | Color | `--brx-indicator-check-color-checked` |
 | `indicatorCheckedBackgroundColor` | color | Background color | `--brx-indicator-bg-checked` |
 | `indicatorCheckedBorderColor` | color | Border color | `--brx-indicator-border-color-checked` |
-
-## Inherited CSS controls
-
-Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `_content` | text | Content | `content` |
-| `_margin` | spacing | Margin | `margin` |
-| `_padding` | spacing | Padding | `padding` |
-| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
-| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
-| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
-| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
-| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
-| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
-| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
-| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
-| `_width` | number | Width | `width` |
-| `_widthMin` | number | Min. width | `min-width` |
-| `_widthMax` | number | Max. width | `max-width` |
-| `_height` | number | Height | `height` |
-| `_heightMin` | number | Min. height | `min-height` |
-| `_heightMax` | number | Max. height | `max-height` |
-| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
-| `_position` | select | Position | `position` |
-| `_top` | number | _top | `top` |
-| `_right` | number | Right | `right` |
-| `_bottom` | number | Bottom | `bottom` |
-| `_left` | number | Left | `left` |
-| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
-| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
-| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
-| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
-| `_zIndex` | number | Z-index | `z-index` |
-| `_order` | number | _order | `order` |
-| `_display` | select | Display | `display`, `align-items` |
-| `_columns` | text | Columns | `columns` |
-| `_columnGap` | number | Column gap | `column-gap` |
-| `_visibility` | select | Visibility | `visibility` |
-| `_overflow` | text | Overflow | `overflow` |
-| `_opacity` | number | Opacity | `opacity` |
-| `_cursor` | select | Cursor | `cursor` |
-| `_isolation` | select | Isolation | `isolation` |
-| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
-| `_pointerEvents` | text | Pointer events | `pointer-events` |
-| `_perspective` | number | Perspective | `perspective` |
-| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
-| `_flexDirection` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
-| `_gap` | number | Gap | `gap` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
-| `_useMasonry` | checkbox | %s layout | — |
-| `_masonryColumn` | number | Columns | `--columns` |
-| `_masonryGutter` | number | Spacing | `--gutter` |
-| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
-| `_masonryTransitionDuration` | number | Transition | — |
-| `_masonryTransitionMode` | select | Reveal animation | — |
-| `_typography` | typography | _typography | `font` |
-| `_background` | background | _background | `background` |
-| `_shapeDividers` | repeater | Custom shape | — |
-| `_gradient` | gradient | _gradient | `background-image` |
-| `_border` | border | Border | `border` |
-| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
-| `_transform` | transform | Transform | `transform` |
-| `_transformOrigin` | text | Transform origin | `transform-origin` |
-| `_motionElementParallax` | checkbox | Element parallax | — |
-| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
-| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
-| `_motionBackgroundParallax` | checkbox | Background parallax | — |
-| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
-| `_motionStartVisiblePercent` | number | Parallax start point | — |
-| `_cssCustom` | code | Custom CSS | — |
-| `_cssClasses` | text | CSS classes | — |
-| `_cssId` | text | CSS ID | — |
-| `_cssFilters` | filters | CSS Filters | `filter` |
-| `_cssTransition` | text | Transition | `transition` |
-| `_attributes` | repeater | Name | — |
-| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
-
----
-
-<a id="developer-schema-elements-filter-select"></a>
-
-# Filter - Select Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/filter-select/
-
-*Schema for Bricks Filter - Select element*
-
-| Property | Value |
-|---|---|
-| `name` | filter-select |
-| `category` | general |
-| `tag` | div |
-| `nestable` | false |
-
-## Controls
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `filterQueryId` | query-list | Target query | — |
-| `filterDefinitionId` | filter-definition-manager | Global filter | — |
-| `filterNiceName` | text | URL parameter | — |
-| `filterApplyOn` | select | Apply on | — |
-| `filterAction` | select | Action | — |
-| `filterSource` | select | Source | — |
-| `sourceFieldType` | select | Field type | — |
-| `fieldProvider` | select | Provider | — |
-| `customFieldKey` | text | Meta key | — |
-| `fieldCompareOperator` | select | Compare | — |
-| `fieldCompareType` | select | Compare type | — |
-| `wpPostField` | select | Field | — |
-| `wpUserField` | select | Field | — |
-| `wpTermField` | select | Field | — |
-| `filterTaxonomy` | select | Taxonomy | — |
-| `filterTaxonomyOrderBy` | select | Order by | — |
-| `filterTaxonomyOrderMetaKey` | text | Order meta key | — |
-| `filterTaxonomyOrder` | select | filterTaxonomyOrder | — |
-| `filterTermInclude` | select | filterTermInclude | — |
-| `filterTermExclude` | select | filterTermExclude | — |
-| `filterTermTopLevel` | checkbox | Top level terms only | — |
-| `filterIncludeChildrenCount` | checkbox | Count | — |
-| `filterHierarchical` | checkbox | Hierarchical | — |
-| `filterChildIndentation` | text | Indent | — |
-| `filterMultiLogic` | select | Multiple options | — |
-| `filterHideEmpty` | checkbox | Hide empty | — |
-| `filterHideCount` | checkbox | Hide count | — |
-| `filterLabelAll` | text | Label | — |
-| `labelMapping` | select | Label | — |
-| `customLabelMapping` | repeater | Label | — |
-| `populatedOptionsOrderBy` | select | Order by | — |
-| `populatedOptionsOrder` | select | populatedOptionsOrder | — |
-| `sortOptions` | repeater | Sort options | — |
-| `perPageOptions` | text | Options | — |
-| `filterActivePrefix` | text | Prefix | — |
-| `filterActiveSuffix` | text | Suffix | — |
-| `filterActiveTitle` | text | Title | — |
-| `filterDefaultValue` | text | Default value | — |
-| `placeholder` | text | Selection placeholder | — |
-| `choicesJs` | checkbox | Enhanced select | — |
-| `choicesPosition` | select | Dropdown position | — |
-| `choicesSearch` | checkbox | Enable search | — |
-| `choicesSearchBackground` | color | Background color | `background-color` on `input[type="search"]` |
-| `choicesSearchPlaceholder` | text | Search placeholder | — |
-| `choicesSearchInputTypography` | typography | Input | `font` on `.bricks-choices__input` |
-| `choicesSearchInputPadding` | text | Input | `--choices-brx-search-input-padding` |
-| `choicesNoResultsText` | text | No results | — |
-| `choicesNoChoicesText` | text | No choices | — |
-| `enableMultiple` | checkbox | Multiple options | — |
-| `choicesPillGap` | number | Pill | `--choices-multiple-item-margin` |
-| `choicesPillBackground` | color | Pill | `--choices-primary-color` |
-| `choicesPillBorder` | border | Pill | `border` on `.bricks-choices__list--multiple .bricks-choices__item` |
-| `choicesPillTypography` | typography | Pill | `font` on `.bricks-choices__list--multiple .bricks-choices__item` |
-| `choicesPadding` | text | Padding | `--choices-inner-padding` |
-| `choicesBackgroundColor` | color | Background | `--choices-bg-color` |
-| `choicesBorderBase` | text | Border (Base) | `--choices-base-border` |
-| `choicesBorderColor` | color | Border color | `--choices-keyline-color`, `border-color` on `.bricks-choices__inner, .bricks-choices__list--dropdown`, `border-color` on `.bricks-choices.is-focused .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__inner, .bricks-choices.is-open .bricks-choices__list--dropdown` |
-| `choicesBorderRadius` | number | Border radius | `--choices-border-radius` |
-| `choicesFontSize` | number | Font size | `--choices-font-size` |
-| `choicesTextColor` | color | Text color | `--choices-brx-text-color` |
-| `choicesArrowColor` | color | Arrow color | `--choices-text-color` |
-| `choicesItemPadding` | text | Padding | `--choices-dropdown-item-padding` |
-| `choicesDropdownBackground` | color | Background | `--choices-bg-color-dropdown` |
-| `choicesHighlightBackground` | color | Highlight: Background | `--choices-highlighted-color` |
-| `choicesHighlightTextColor` | color | Highlight: Text color | `--choices-brx-highlighted-text-color` |
-| `choicesDisabledBackground` | color | Disabled: Background | `--choices-brx-bg-color-disabled` |
-| `choicesDisabledTextColor` | color | Disabled: Text color | `--choices-brx-text-color-disabled` |
-| `choicesSearchTypography` | typography | Placeholder: Typography | `font` on `.bricks-choices__placeholder`, `font` on `.bricks-choices__input::placeholder` |
-| `choicesPlaceholderOpacity` | number | Placeholder: Opacity | `--choices-placeholder-opacity` |
 
 ## Inherited CSS controls
 
@@ -5624,17 +5624,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-html"></a>
+<a id="developer-schema-elements-icon-box"></a>
 
-# HTML Schema
+# Icon Box Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/html/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/icon-box/
 
-*Schema for Bricks HTML element*
+*Schema for Bricks Icon Box element*
 
 | Property | Value |
 |---|---|
-| `name` | html |
+| `name` | icon-box |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -5643,7 +5643,29 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/html/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `html` | code | Raw HTML | — |
+| `direction` | direction | Direction | `flex-direction` |
+| `gap` | number | Spacing | `gap` |
+| `icon` | icon | Icon | — |
+| `verticalAlign` | align-items | Align | `align-self` on `.icon` |
+| `link` | link | Link | — |
+| `iconMargin` | spacing | Margin | `margin` on `.icon` |
+| `iconPadding` | spacing | Padding | `padding` on `.icon` |
+| `iconSize` | number | Size | `font-size` on `.icon i` |
+| `iconHeight` | number | Height | `height` on `.icon`, `line-height` on `.icon` |
+| `iconWidth` | number | Width | `min-width` on `.icon` |
+| `iconColor` | color | Color | `color` on `.icon`, `color` on `.icon a` |
+| `iconBackgroundColor` | color | Background color | `background-color` on `.icon` |
+| `iconBorder` | border | Border | `border` on `.icon` |
+| `iconBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.icon` |
+| `content` | editor | content | — |
+| `contentMargin` | spacing | Margin | `margin` on `.content` |
+| `contentPadding` | spacing | Padding | `padding` on `.content` |
+| `contentAlign` | align-items | Align | `align-self` on `.content` |
+| `typographyHeading` | typography | Heading typography | `font` on `h1`, `font` on `h2`, `font` on `h3`, `font` on `h4`, `font` on `h5`, `font` on `h6` |
+| `typographyBody` | typography | Body typography | `font` on `.content` |
+| `contentBackgroundColor` | color | Background | `background-color` on `.content` |
+| `contentBorder` | border | Border | `border` on `.content` |
+| `contentBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.content` |
 
 ## Inherited CSS controls
 
@@ -5733,17 +5755,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-icon-box"></a>
+<a id="developer-schema-elements-html"></a>
 
-# Icon Box Schema
+# HTML Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/icon-box/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/html/
 
-*Schema for Bricks Icon Box element*
+*Schema for Bricks HTML element*
 
 | Property | Value |
 |---|---|
-| `name` | icon-box |
+| `name` | html |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -5752,29 +5774,7 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/icon-box/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `direction` | direction | Direction | `flex-direction` |
-| `gap` | number | Spacing | `gap` |
-| `icon` | icon | Icon | — |
-| `verticalAlign` | align-items | Align | `align-self` on `.icon` |
-| `link` | link | Link | — |
-| `iconMargin` | spacing | Margin | `margin` on `.icon` |
-| `iconPadding` | spacing | Padding | `padding` on `.icon` |
-| `iconSize` | number | Size | `font-size` on `.icon i` |
-| `iconHeight` | number | Height | `height` on `.icon`, `line-height` on `.icon` |
-| `iconWidth` | number | Width | `min-width` on `.icon` |
-| `iconColor` | color | Color | `color` on `.icon`, `color` on `.icon a` |
-| `iconBackgroundColor` | color | Background color | `background-color` on `.icon` |
-| `iconBorder` | border | Border | `border` on `.icon` |
-| `iconBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.icon` |
-| `content` | editor | content | — |
-| `contentMargin` | spacing | Margin | `margin` on `.content` |
-| `contentPadding` | spacing | Padding | `padding` on `.content` |
-| `contentAlign` | align-items | Align | `align-self` on `.content` |
-| `typographyHeading` | typography | Heading typography | `font` on `h1`, `font` on `h2`, `font` on `h3`, `font` on `h4`, `font` on `h5`, `font` on `h6` |
-| `typographyBody` | typography | Body typography | `font` on `.content` |
-| `contentBackgroundColor` | color | Background | `background-color` on `.content` |
-| `contentBorder` | border | Border | `border` on `.content` |
-| `contentBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.content` |
+| `html` | code | Raw HTML | — |
 
 ## Inherited CSS controls
 
@@ -6543,18 +6543,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-logo"></a>
+<a id="developer-schema-elements-lottie"></a>
 
-# Logo Schema
+# Lottie Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/logo/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/lottie/
 
-*Schema for Bricks Logo element*
+*Schema for Bricks Lottie element*
 
 | Property | Value |
 |---|---|
-| `name` | logo |
-| `category` | general |
+| `name` | lottie |
+| `category` | media |
 | `tag` | div |
 | `nestable` | false |
 
@@ -6562,14 +6562,33 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/logo/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `logo` | image | Logo | — |
-| `logoInverse` | image | Logo inverse | — |
-| `logoDark` | image | Logo dark mode | — |
-| `logoHeight` | number | Height | `height` on `.bricks-site-logo` |
-| `logoWidth` | number | Width | `width` on `.bricks-site-logo` |
-| `logoText` | text | Text | — |
-| `logoLoading` | select | Loading | — |
-| `logoUrl` | link | Link to | — |
+| `source` | select | Source | — |
+| `file` | file | Lottie file | — |
+| `external` | text | URL | — |
+| `useDynamicData` | text | Dynamic data | — |
+| `animationId` | text | Animation ID | — |
+| `width` | number | Width | `width` |
+| `height` | number | Height | `height` |
+| `trigger` | select | Play | — |
+| `viewportExit` | select | On leaving viewport | — |
+| `playOnce` | checkbox | Play once | — |
+| `triggerElement` | select | Trigger element | — |
+| `triggerSelector` | text | CSS selector | — |
+| `hoverOut` | select | On mouse leave | — |
+| `clickAction` | select | On click | — |
+| `scrollStart` | number | Start | — |
+| `scrollEnd` | number | End | — |
+| `delay` | number | Delay | — |
+| `loop` | checkbox | Loop | — |
+| `loopCount` | number | Loop count | — |
+| `loopDelay` | number | Delay between loops | — |
+| `speed` | number | Speed | — |
+| `direction` | select | Direction | — |
+| `startFrame` | number | Start frame | — |
+| `endFrame` | number | End frame | — |
+| `idleFrame` | select | Frame when stopped | — |
+| `lazyLoad` | checkbox | Lazy load | — |
+| `description` | text | Text alternative | — |
 
 ## Inherited CSS controls
 
@@ -6659,18 +6678,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-lottie"></a>
+<a id="developer-schema-elements-logo"></a>
 
-# Lottie Schema
+# Logo Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/lottie/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/logo/
 
-*Schema for Bricks Lottie element*
+*Schema for Bricks Logo element*
 
 | Property | Value |
 |---|---|
-| `name` | lottie |
-| `category` | media |
+| `name` | logo |
+| `category` | general |
 | `tag` | div |
 | `nestable` | false |
 
@@ -6678,33 +6697,14 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/lottie/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `source` | select | Source | — |
-| `file` | file | Lottie file | — |
-| `external` | text | URL | — |
-| `useDynamicData` | text | Dynamic data | — |
-| `animationId` | text | Animation ID | — |
-| `width` | number | Width | `width` |
-| `height` | number | Height | `height` |
-| `trigger` | select | Play | — |
-| `viewportExit` | select | On leaving viewport | — |
-| `playOnce` | checkbox | Play once | — |
-| `triggerElement` | select | Trigger element | — |
-| `triggerSelector` | text | CSS selector | — |
-| `hoverOut` | select | On mouse leave | — |
-| `clickAction` | select | On click | — |
-| `scrollStart` | number | Start | — |
-| `scrollEnd` | number | End | — |
-| `delay` | number | Delay | — |
-| `loop` | checkbox | Loop | — |
-| `loopCount` | number | Loop count | — |
-| `loopDelay` | number | Delay between loops | — |
-| `speed` | number | Speed | — |
-| `direction` | select | Direction | — |
-| `startFrame` | number | Start frame | — |
-| `endFrame` | number | End frame | — |
-| `idleFrame` | select | Frame when stopped | — |
-| `lazyLoad` | checkbox | Lazy load | — |
-| `description` | text | Text alternative | — |
+| `logo` | image | Logo | — |
+| `logoInverse` | image | Logo inverse | — |
+| `logoDark` | image | Logo dark mode | — |
+| `logoHeight` | number | Height | `height` on `.bricks-site-logo` |
+| `logoWidth` | number | Width | `width` on `.bricks-site-logo` |
+| `logoText` | text | Text | — |
+| `logoLoading` | select | Loading | — |
+| `logoUrl` | link | Link to | — |
 
 ## Inherited CSS controls
 
@@ -7817,17 +7817,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-post-author"></a>
+<a id="developer-schema-elements-post-comments"></a>
 
-# Author Schema
+# Comments Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/post-author/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/post-comments/
 
-*Schema for Bricks Author element*
+*Schema for Bricks Comments element*
 
 | Property | Value |
 |---|---|
-| `name` | post-author |
+| `name` | post-comments |
 | `category` | single |
 | `tag` | div |
 | `nestable` | false |
@@ -7836,25 +7836,38 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/post-author/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
+| `source` | select | Source | — |
+| `title` | checkbox | Show title | — |
+| `titleTag` | select | HTML tag | — |
+| `titleTypography` | typography | Typography | `font` on `.comments-title` |
 | `avatar` | checkbox | Show avatar | — |
-| `avatarSize` | number | Avatar size | `height` on `.avatar`, `width` on `.avatar` |
-| `avatarPosition` | select | Avatar position | — |
-| `avatarBorder` | border | Avatar border | `border` on `.avatar` |
-| `avatarBoxShadow` | box-shadow | Avatar box shadow | `box-shadow` on `.avatar` |
-| `name` | checkbox | Show name | — |
-| `website` | checkbox | Link to website | — |
-| `nameTypography` | typography | Typography | `font` on `.author-name` |
-| `nameTag` | text | HTML tag | — |
-| `bio` | checkbox | Show bio | — |
-| `bioTypography` | typography | Typography | `font` on `.author-bio` |
-| `postsLink` | checkbox | Show link to author posts | — |
-| `postsPadding` | spacing | Padding | `padding` on `.bricks-button` |
-| `postsText` | text | Text | — |
-| `postsSize` | select | Size | — |
-| `postsStyle` | select | Style | — |
-| `postsBackgroundColor` | color | Background | `background-color` on `.bricks-button` |
-| `postsBorder` | border | Border | `border` on `.bricks-button` |
-| `postsTypography` | typography | Typography | `font` on `.bricks-button` |
+| `avatarSize` | number | Size | `height` on `.avatar`, `width` on `.avatar`, `margin-left` on `.depth-2`, `margin-left` on `.depth-3` |
+| `avatarBorder` | border | Border | `border` on `.avatar` |
+| `avatarBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.avatar` |
+| `commentAuthorTag` | select | Author | — |
+| `commentAuthorTypography` | typography | Author | `font` on `.comment-author .fn` |
+| `commentMetaTypography` | typography | Meta | `font` on `.comment-meta` |
+| `commentContentTypography` | typography | Content | `font` on `.comment-content` |
+| `formTitle` | checkbox | Show | — |
+| `formTitleTag` | select | HTML tag | — |
+| `formTitleText` | text | Text | — |
+| `label` | checkbox | Show | — |
+| `labelTypography` | typography | Typography | `font` on `label` |
+| `placeholderTypography` | typography | Placeholder typography | `font` on `::placeholder` |
+| `cookies` | checkbox | Show | — |
+| `cookiesRequired` | checkbox | Required | — |
+| `cookiesText` | text | Text | — |
+| `fieldKeys` | select | fieldKeys | — |
+| `fieldBackgroundColor` | color | Background color | `background-color` on `.form-group input`, `background-color` on `.form-group textarea` |
+| `fieldBorder` | border | Border | `border` on `.form-group input`, `border` on `.form-group textarea` |
+| `fieldTypography` | typography | Typography | `font` on `.form-group input`, `font` on `.form-group textarea` |
+| `fieldResize` | select | Textarea | `resize` on `.form-group textarea` |
+| `submitButtonText` | text | Text | — |
+| `submitButtonSize` | select | Size | — |
+| `submitButtonStyle` | select | Style | — |
+| `submitButtonBackgroundColor` | color | Background | `background-color` on `.bricks-button` |
+| `submitButtonBorder` | border | Border | `border` on `.bricks-button` |
+| `submitButtonTypography` | typography | Typography | `font` on `.bricks-button` |
 
 ## Inherited CSS controls
 
@@ -8063,17 +8076,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-post-comments"></a>
+<a id="developer-schema-elements-post-author"></a>
 
-# Comments Schema
+# Author Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/post-comments/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/post-author/
 
-*Schema for Bricks Comments element*
+*Schema for Bricks Author element*
 
 | Property | Value |
 |---|---|
-| `name` | post-comments |
+| `name` | post-author |
 | `category` | single |
 | `tag` | div |
 | `nestable` | false |
@@ -8082,38 +8095,25 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/post-comments
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `source` | select | Source | — |
-| `title` | checkbox | Show title | — |
-| `titleTag` | select | HTML tag | — |
-| `titleTypography` | typography | Typography | `font` on `.comments-title` |
 | `avatar` | checkbox | Show avatar | — |
-| `avatarSize` | number | Size | `height` on `.avatar`, `width` on `.avatar`, `margin-left` on `.depth-2`, `margin-left` on `.depth-3` |
-| `avatarBorder` | border | Border | `border` on `.avatar` |
-| `avatarBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.avatar` |
-| `commentAuthorTag` | select | Author | — |
-| `commentAuthorTypography` | typography | Author | `font` on `.comment-author .fn` |
-| `commentMetaTypography` | typography | Meta | `font` on `.comment-meta` |
-| `commentContentTypography` | typography | Content | `font` on `.comment-content` |
-| `formTitle` | checkbox | Show | — |
-| `formTitleTag` | select | HTML tag | — |
-| `formTitleText` | text | Text | — |
-| `label` | checkbox | Show | — |
-| `labelTypography` | typography | Typography | `font` on `label` |
-| `placeholderTypography` | typography | Placeholder typography | `font` on `::placeholder` |
-| `cookies` | checkbox | Show | — |
-| `cookiesRequired` | checkbox | Required | — |
-| `cookiesText` | text | Text | — |
-| `fieldKeys` | select | fieldKeys | — |
-| `fieldBackgroundColor` | color | Background color | `background-color` on `.form-group input`, `background-color` on `.form-group textarea` |
-| `fieldBorder` | border | Border | `border` on `.form-group input`, `border` on `.form-group textarea` |
-| `fieldTypography` | typography | Typography | `font` on `.form-group input`, `font` on `.form-group textarea` |
-| `fieldResize` | select | Textarea | `resize` on `.form-group textarea` |
-| `submitButtonText` | text | Text | — |
-| `submitButtonSize` | select | Size | — |
-| `submitButtonStyle` | select | Style | — |
-| `submitButtonBackgroundColor` | color | Background | `background-color` on `.bricks-button` |
-| `submitButtonBorder` | border | Border | `border` on `.bricks-button` |
-| `submitButtonTypography` | typography | Typography | `font` on `.bricks-button` |
+| `avatarSize` | number | Avatar size | `height` on `.avatar`, `width` on `.avatar` |
+| `avatarPosition` | select | Avatar position | — |
+| `avatarBorder` | border | Avatar border | `border` on `.avatar` |
+| `avatarBoxShadow` | box-shadow | Avatar box shadow | `box-shadow` on `.avatar` |
+| `name` | checkbox | Show name | — |
+| `website` | checkbox | Link to website | — |
+| `nameTypography` | typography | Typography | `font` on `.author-name` |
+| `nameTag` | text | HTML tag | — |
+| `bio` | checkbox | Show bio | — |
+| `bioTypography` | typography | Typography | `font` on `.author-bio` |
+| `postsLink` | checkbox | Show link to author posts | — |
+| `postsPadding` | spacing | Padding | `padding` on `.bricks-button` |
+| `postsText` | text | Text | — |
+| `postsSize` | select | Size | — |
+| `postsStyle` | select | Style | — |
+| `postsBackgroundColor` | color | Background | `background-color` on `.bricks-button` |
+| `postsBorder` | border | Border | `border` on `.bricks-button` |
+| `postsTypography` | typography | Typography | `font` on `.bricks-button` |
 
 ## Inherited CSS controls
 
@@ -9006,34 +9006,38 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-post-taxonomy"></a>
+<a id="developer-schema-elements-post-title"></a>
 
-# Taxonomy Schema
+# Post Title Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/post-taxonomy/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/post-title/
 
-*Schema for Bricks Taxonomy element*
+*Schema for Bricks Post title element*
 
 | Property | Value |
 |---|---|
-| `name` | post-taxonomy |
+| `name` | post-title |
 | `category` | single |
-| `tag` | div |
+| `tag` | h3 |
 | `nestable` | false |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `taxonomy` | select | Taxonomy | — |
-| `linkDisable` | checkbox | Disable link | — |
-| `separator` | text | Separator | — |
-| `orderby` | select | Order by | — |
-| `order` | select | order | — |
-| `size` | select | Size | — |
+| `tag` | select | HTML tag | — |
+| `type` | select | Type | — |
 | `style` | select | Style | — |
-| `gap` | number | Spacing | `gap` |
-| `icon` | icon | Icon | — |
+| `linkToPost` | checkbox | Link to post | — |
+| `context` | checkbox | Add context | — |
+| `prefix` | text | Prefix | — |
+| `prefixSpacing` | number | Spacing | `margin-inline-end` on `.post-prefix` |
+| `prefixBlock` | checkbox | Block | `display` on `.post-prefix` |
+| `prefixTypography` | typography | Typography | `font` on `.post-prefix` |
+| `suffix` | text | Suffix | — |
+| `suffixSpacing` | number | Spacing | `margin-inline-start` on `.post-suffix` |
+| `suffixBlock` | checkbox | Block | `display` on `.post-suffix` |
+| `suffixTypography` | typography | Typography | `font` on `.post-suffix` |
 
 ## Inherited CSS controls
 
@@ -9123,38 +9127,34 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-post-title"></a>
+<a id="developer-schema-elements-post-taxonomy"></a>
 
-# Post Title Schema
+# Taxonomy Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/post-title/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/post-taxonomy/
 
-*Schema for Bricks Post title element*
+*Schema for Bricks Taxonomy element*
 
 | Property | Value |
 |---|---|
-| `name` | post-title |
+| `name` | post-taxonomy |
 | `category` | single |
-| `tag` | h3 |
+| `tag` | div |
 | `nestable` | false |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `tag` | select | HTML tag | — |
-| `type` | select | Type | — |
+| `taxonomy` | select | Taxonomy | — |
+| `linkDisable` | checkbox | Disable link | — |
+| `separator` | text | Separator | — |
+| `orderby` | select | Order by | — |
+| `order` | select | order | — |
+| `size` | select | Size | — |
 | `style` | select | Style | — |
-| `linkToPost` | checkbox | Link to post | — |
-| `context` | checkbox | Add context | — |
-| `prefix` | text | Prefix | — |
-| `prefixSpacing` | number | Spacing | `margin-inline-end` on `.post-prefix` |
-| `prefixBlock` | checkbox | Block | `display` on `.post-prefix` |
-| `prefixTypography` | typography | Typography | `font` on `.post-prefix` |
-| `suffix` | text | Suffix | — |
-| `suffixSpacing` | number | Spacing | `margin-inline-start` on `.post-suffix` |
-| `suffixBlock` | checkbox | Block | `display` on `.post-suffix` |
-| `suffixTypography` | typography | Typography | `font` on `.post-suffix` |
+| `gap` | number | Spacing | `gap` |
+| `icon` | icon | Icon | — |
 
 ## Inherited CSS controls
 
@@ -9365,18 +9365,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-pricing-tables"></a>
+<a id="developer-schema-elements-posts"></a>
 
-# Pricing Tables Schema
+# Posts Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/pricing-tables/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/posts/
 
-*Schema for Bricks Pricing Tables element*
+*Schema for Bricks Posts element*
 
 | Property | Value |
 |---|---|
-| `name` | pricing-tables |
-| `category` | general |
+| `name` | posts |
+| `category` | wordpress |
 | `tag` | div |
 | `nestable` | false |
 
@@ -9384,30 +9384,43 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/pricing-table
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `pricingTables` | repeater | Show under | `background` on `.pricing-table-bg` |
-| `columns` | number | Columns | `grid-template-columns` on `.pricing-tables`, `grid-auto-flow` on `.pricing-tables` |
-| `gutter` | number | Spacing | `gap` on `.pricing-tables` |
-| `horizontalAlign` | align-items | Align tables | `align-items` on `.pricing-tables` |
-| `tabs` | checkbox | Show tabs | — |
-| `tab1Label` | text | Tab 1 label | — |
-| `tab2Label` | text | Tab 2 label | — |
-| `defaultTab` | select | Default tab | — |
-| `tabsJustifyContent` | justify-content | Alignment | `justify-content` on `.tabs` |
-| `tabsMargin` | spacing | Margin | `margin` on `.tabs` |
-| `tabsBackgroundColor` | color | Background | `background-color` on `.tabs` |
-| `tabsBorder` | border | Border | `border` on `.tabs` |
-| `tabsBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.tabs` |
-| `tabWidth` | number | Width | `width` on `.tab` |
-| `tabMargin` | spacing | Margin | `margin` on `.tab` |
-| `tabPadding` | spacing | Padding | `padding` on `.tab` |
-| `tabBackgroundColor` | color | Background | `background-color` on `.tab` |
-| `tabBorder` | border | Border | `border` on `.tab` |
-| `tabBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.tab` |
-| `tabTitleTypography` | typography | Typography | `font` on `.tab` |
-| `tabActiveBackgroundColor` | color | Active background | `background-color` on `.tab.active` |
-| `tabActiveBorder` | border | Active border | `border` on `.tab.active` |
-| `tabActiveBoxShadow` | box-shadow | Active box shadow | `box-shadow` on `.tab.active` |
-| `tabActiveTitleTypography` | typography | Active typography | `font` on `.tab.active` |
+| `query` | query | Query | — |
+| `linkPost` | checkbox | Link entire post | — |
+| `layout` | select | Layout | — |
+| `direction` | direction | Direction | `flex-direction` on `.bricks-layout-wrapper[data-layout=list] .bricks-layout-inner` |
+| `columns` | number | Columns | `--columns` on `.bricks-layout-wrapper` |
+| `columnsMetro` | number | Columns | `grid-template-columns` on `.bricks-layout-wrapper`, `grid-column` on `.bricks-layout-item`, `grid-row` on `.bricks-layout-item` |
+| `gutter` | number | Spacing | `--gutter` on `.bricks-layout-wrapper` |
+| `firstPostFullWidth` | checkbox | First post full width | `grid-column` on `[data-layout="grid"] .bricks-layout-item:first-child`, `width` on `[data-layout="grid"] .bricks-layout-item:first-child` |
+| `imageDisable` | checkbox | Disable image | — |
+| `imageLink` | checkbox | Link image | — |
+| `imageLinkAlt` | text | Image link alt text | — |
+| `alternate` | checkbox | Alternate images | — |
+| `imagePosition` | select | Image position | — |
+| `width` | number | Image width | `max-width` on `.bricks-layout-wrapper[data-layout=list] .image-wrapper`, `max-width` on `.bricks-layout-wrapper[data-layout=grid] .image-wrapper`, `max-width` on `.bricks-layout-inner > a`, `max-width` on `.overlay-wrapper` |
+| `height` | number | Image height | `height` on `.bricks-layout-wrapper[data-layout=list] img`, `height` on `.bricks-layout-wrapper[data-layout=grid] img`, `height` on `.overlay-wrapper` |
+| `imageRatio` | text | Image ratio | `aspect-ratio` on `.image` |
+| `imageSize` | select | Image size | — |
+| `filter` | select | Taxonomy | — |
+| `filterTextAlign` | text-align | Text align | `text-align` on `.bricks-isotope-filters` |
+| `filterBackground` | color | Background | `background-color` on `.bricks-isotope-filters li` |
+| `filterBackgroundActive` | color | Background active | `background` on `.bricks-isotope-filters .active` |
+| `filterBorder` | border | Border | `border` on `.bricks-isotope-filters li` |
+| `filterTypography` | typography | Typography | `font` on `.bricks-isotope-filters li` |
+| `filterTypographyActive` | typography | Typography active | `font` on `.bricks-isotope-filters .active` |
+| `filterMargin` | spacing | Margin | `margin` on `.bricks-isotope-filters li` |
+| `filterPadding` | spacing | Padding | `padding` on `.bricks-isotope-filters li` |
+| `postsNavigation` | checkbox | Show | — |
+| `postsNavigationJustifyContent` | justify-content | Alignment | `justify-content` on `.bricks-pagination ul` |
+| `postsNavigationHeight` | number | Height | `height` on `.bricks-pagination ul .page-numbers` |
+| `postsNavigationWidth` | number | Width | `width` on `.bricks-pagination ul .page-numbers` |
+| `postsNavigationGap` | number | Spacing | `gap` on `.bricks-pagination ul` |
+| `postsNavigationBackground` | color | Background | `background` on `.bricks-pagination ul .page-numbers` |
+| `postsNavigationBorder` | border | Border | `border` on `.bricks-pagination ul .page-numbers` |
+| `postsNavigationTypography` | typography | Typography | `font` on `.bricks-pagination .page-numbers` |
+| `postsNavigationBackgroundActive` | color | Background | `background` on `.bricks-pagination ul .page-numbers.current` |
+| `postsNavigationBorderActive` | border | Border | `border` on `.bricks-pagination ul .page-numbers.current` |
+| `postsNavigationTypographyActive` | typography | Typography | `font` on `.bricks-pagination ul .page-numbers.current` |
 
 ## Inherited CSS controls
 
@@ -9497,18 +9510,18 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-posts"></a>
+<a id="developer-schema-elements-pricing-tables"></a>
 
-# Posts Schema
+# Pricing Tables Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/posts/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/pricing-tables/
 
-*Schema for Bricks Posts element*
+*Schema for Bricks Pricing Tables element*
 
 | Property | Value |
 |---|---|
-| `name` | posts |
-| `category` | wordpress |
+| `name` | pricing-tables |
+| `category` | general |
 | `tag` | div |
 | `nestable` | false |
 
@@ -9516,43 +9529,30 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/posts/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `query` | query | Query | — |
-| `linkPost` | checkbox | Link entire post | — |
-| `layout` | select | Layout | — |
-| `direction` | direction | Direction | `flex-direction` on `.bricks-layout-wrapper[data-layout=list] .bricks-layout-inner` |
-| `columns` | number | Columns | `--columns` on `.bricks-layout-wrapper` |
-| `columnsMetro` | number | Columns | `grid-template-columns` on `.bricks-layout-wrapper`, `grid-column` on `.bricks-layout-item`, `grid-row` on `.bricks-layout-item` |
-| `gutter` | number | Spacing | `--gutter` on `.bricks-layout-wrapper` |
-| `firstPostFullWidth` | checkbox | First post full width | `grid-column` on `[data-layout="grid"] .bricks-layout-item:first-child`, `width` on `[data-layout="grid"] .bricks-layout-item:first-child` |
-| `imageDisable` | checkbox | Disable image | — |
-| `imageLink` | checkbox | Link image | — |
-| `imageLinkAlt` | text | Image link alt text | — |
-| `alternate` | checkbox | Alternate images | — |
-| `imagePosition` | select | Image position | — |
-| `width` | number | Image width | `max-width` on `.bricks-layout-wrapper[data-layout=list] .image-wrapper`, `max-width` on `.bricks-layout-wrapper[data-layout=grid] .image-wrapper`, `max-width` on `.bricks-layout-inner > a`, `max-width` on `.overlay-wrapper` |
-| `height` | number | Image height | `height` on `.bricks-layout-wrapper[data-layout=list] img`, `height` on `.bricks-layout-wrapper[data-layout=grid] img`, `height` on `.overlay-wrapper` |
-| `imageRatio` | text | Image ratio | `aspect-ratio` on `.image` |
-| `imageSize` | select | Image size | — |
-| `filter` | select | Taxonomy | — |
-| `filterTextAlign` | text-align | Text align | `text-align` on `.bricks-isotope-filters` |
-| `filterBackground` | color | Background | `background-color` on `.bricks-isotope-filters li` |
-| `filterBackgroundActive` | color | Background active | `background` on `.bricks-isotope-filters .active` |
-| `filterBorder` | border | Border | `border` on `.bricks-isotope-filters li` |
-| `filterTypography` | typography | Typography | `font` on `.bricks-isotope-filters li` |
-| `filterTypographyActive` | typography | Typography active | `font` on `.bricks-isotope-filters .active` |
-| `filterMargin` | spacing | Margin | `margin` on `.bricks-isotope-filters li` |
-| `filterPadding` | spacing | Padding | `padding` on `.bricks-isotope-filters li` |
-| `postsNavigation` | checkbox | Show | — |
-| `postsNavigationJustifyContent` | justify-content | Alignment | `justify-content` on `.bricks-pagination ul` |
-| `postsNavigationHeight` | number | Height | `height` on `.bricks-pagination ul .page-numbers` |
-| `postsNavigationWidth` | number | Width | `width` on `.bricks-pagination ul .page-numbers` |
-| `postsNavigationGap` | number | Spacing | `gap` on `.bricks-pagination ul` |
-| `postsNavigationBackground` | color | Background | `background` on `.bricks-pagination ul .page-numbers` |
-| `postsNavigationBorder` | border | Border | `border` on `.bricks-pagination ul .page-numbers` |
-| `postsNavigationTypography` | typography | Typography | `font` on `.bricks-pagination .page-numbers` |
-| `postsNavigationBackgroundActive` | color | Background | `background` on `.bricks-pagination ul .page-numbers.current` |
-| `postsNavigationBorderActive` | border | Border | `border` on `.bricks-pagination ul .page-numbers.current` |
-| `postsNavigationTypographyActive` | typography | Typography | `font` on `.bricks-pagination ul .page-numbers.current` |
+| `pricingTables` | repeater | Show under | `background` on `.pricing-table-bg` |
+| `columns` | number | Columns | `grid-template-columns` on `.pricing-tables`, `grid-auto-flow` on `.pricing-tables` |
+| `gutter` | number | Spacing | `gap` on `.pricing-tables` |
+| `horizontalAlign` | align-items | Align tables | `align-items` on `.pricing-tables` |
+| `tabs` | checkbox | Show tabs | — |
+| `tab1Label` | text | Tab 1 label | — |
+| `tab2Label` | text | Tab 2 label | — |
+| `defaultTab` | select | Default tab | — |
+| `tabsJustifyContent` | justify-content | Alignment | `justify-content` on `.tabs` |
+| `tabsMargin` | spacing | Margin | `margin` on `.tabs` |
+| `tabsBackgroundColor` | color | Background | `background-color` on `.tabs` |
+| `tabsBorder` | border | Border | `border` on `.tabs` |
+| `tabsBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.tabs` |
+| `tabWidth` | number | Width | `width` on `.tab` |
+| `tabMargin` | spacing | Margin | `margin` on `.tab` |
+| `tabPadding` | spacing | Padding | `padding` on `.tab` |
+| `tabBackgroundColor` | color | Background | `background-color` on `.tab` |
+| `tabBorder` | border | Border | `border` on `.tab` |
+| `tabBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.tab` |
+| `tabTitleTypography` | typography | Typography | `font` on `.tab` |
+| `tabActiveBackgroundColor` | color | Active background | `background-color` on `.tab.active` |
+| `tabActiveBorder` | border | Active border | `border` on `.tab.active` |
+| `tabActiveBoxShadow` | box-shadow | Active box shadow | `box-shadow` on `.tab.active` |
+| `tabActiveTitleTypography` | typography | Active typography | `font` on `.tab.active` |
 
 ## Inherited CSS controls
 
@@ -10874,17 +10874,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-product-tabs"></a>
+<a id="developer-schema-elements-product-stock"></a>
 
-# Product Tabs Schema
+# Product Stock Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/product-tabs/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/product-stock/
 
-*Schema for Bricks Product tabs element*
+*Schema for Bricks Product stock element*
 
 | Property | Value |
 |---|---|
-| `name` | product-tabs |
+| `name` | product-stock |
 | `category` | woocommerce_product |
 | `tag` | div |
 | `nestable` | false |
@@ -10893,18 +10893,20 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/product-tabs/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `direction` | direction | Direction | `flex-direction` |
-| `tabsDirection` | direction | Direction | `flex-direction` on `.wc-tabs` |
-| `tabsJustifyContent` | justify-content | Alignment | `justify-content` on `.wc-tabs` |
-| `tabsPadding` | spacing | Padding | `padding` on `.wc-tabs li` |
-| `tabsTypography` | typography | Typography | `font` on `.wc-tabs a` |
-| `tabsBackgroundColor` | color | Background color | `background-color` on `.wc-tabs` |
-| `tabsBorder` | border | Border | `border` on `.wc-tabs` |
-| `tabActiveTypography` | typography | Typography | `font` on `.wc-tabs .active a` |
-| `tabActiveBackgroundColor` | color | Background color | `background-color` on `.wc-tabs .active` |
-| `panelPadding` | spacing | Padding | `padding` on `.panel` |
-| `panelTypography` | typography | Typography | `color` on `.panel` |
-| `panelBackgroundColor` | color | Background color | `background-color` on `.panel` |
+| `alwaysShowStockStatus` | checkbox | Always show stock status | — |
+| `inStockText` | text | inStockText | — |
+| `inStockTypography` | typography | Typography | `font` on `.in-stock` |
+| `inStockBackgroundColor` | color | Background color | `background-color` on `.in-stock` |
+| `lowStockText` | text | lowStockText | — |
+| `lowStockTypography` | typography | Typography | `font` on `.low-stock, .available-on-backorder` |
+| `lowStockBackgroundColor` | color | Background color | `background-color` on `.low-stock, .available-on-backorder` |
+| `outOfStockText` | text | outOfStockText | — |
+| `outOfStockTypography` | typography | Typography | `font` on `.out-of-stock` |
+| `outOfStockBackgroundColor` | color | Background color | `background-color` on `.out-of-stock` |
+
+## Bricks 2.4.3 stock status setting
+
+Set `alwaysShowStockStatus` to `true` to show stock status when stock quantity management is disabled for the product. When the setting is absent or `false`, Bricks does not force an “In stock” message where WooCommerce normally leaves it empty. This setting does not enable stock quantity management.
 
 ## Inherited CSS controls
 
@@ -10994,17 +10996,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-product-stock"></a>
+<a id="developer-schema-elements-product-tabs"></a>
 
-# Product Stock Schema
+# Product Tabs Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/product-stock/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/product-tabs/
 
-*Schema for Bricks Product stock element*
+*Schema for Bricks Product tabs element*
 
 | Property | Value |
 |---|---|
-| `name` | product-stock |
+| `name` | product-tabs |
 | `category` | woocommerce_product |
 | `tag` | div |
 | `nestable` | false |
@@ -11013,20 +11015,18 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/product-stock
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `alwaysShowStockStatus` | checkbox | Always show stock status | — |
-| `inStockText` | text | inStockText | — |
-| `inStockTypography` | typography | Typography | `font` on `.in-stock` |
-| `inStockBackgroundColor` | color | Background color | `background-color` on `.in-stock` |
-| `lowStockText` | text | lowStockText | — |
-| `lowStockTypography` | typography | Typography | `font` on `.low-stock, .available-on-backorder` |
-| `lowStockBackgroundColor` | color | Background color | `background-color` on `.low-stock, .available-on-backorder` |
-| `outOfStockText` | text | outOfStockText | — |
-| `outOfStockTypography` | typography | Typography | `font` on `.out-of-stock` |
-| `outOfStockBackgroundColor` | color | Background color | `background-color` on `.out-of-stock` |
-
-## Bricks 2.4.3 stock status setting
-
-Set `alwaysShowStockStatus` to `true` to show stock status when stock quantity management is disabled for the product. When the setting is absent or `false`, Bricks does not force an “In stock” message where WooCommerce normally leaves it empty. This setting does not enable stock quantity management.
+| `direction` | direction | Direction | `flex-direction` |
+| `tabsDirection` | direction | Direction | `flex-direction` on `.wc-tabs` |
+| `tabsJustifyContent` | justify-content | Alignment | `justify-content` on `.wc-tabs` |
+| `tabsPadding` | spacing | Padding | `padding` on `.wc-tabs li` |
+| `tabsTypography` | typography | Typography | `font` on `.wc-tabs a` |
+| `tabsBackgroundColor` | color | Background color | `background-color` on `.wc-tabs` |
+| `tabsBorder` | border | Border | `border` on `.wc-tabs` |
+| `tabActiveTypography` | typography | Typography | `font` on `.wc-tabs .active a` |
+| `tabActiveBackgroundColor` | color | Background color | `background-color` on `.wc-tabs .active` |
+| `panelPadding` | spacing | Padding | `padding` on `.panel` |
+| `panelTypography` | typography | Typography | `color` on `.panel` |
+| `panelBackgroundColor` | color | Background color | `background-color` on `.panel` |
 
 ## Inherited CSS controls
 
@@ -11834,133 +11834,6 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-section"></a>
-
-# Section Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/section/
-
-*Schema for Bricks Section element*
-
-| Property | Value |
-|---|---|
-| `name` | section |
-| `category` | layout |
-| `tag` | section |
-| `nestable` | true |
-
-## Controls
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `disableLazyLoad` | checkbox | Disable lazy load | — |
-| `link` | link | Link | — |
-| `tag` | select | HTML tag | — |
-| `customTag` | text | Custom tag | — |
-
-## Inherited CSS controls
-
-Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `_gridItemColumnSpan` | text | Grid column | `grid-column` |
-| `_gridItemRowSpan` | text | Grid row | `grid-row` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
-| `_display` | select | Display | `display`, `align-items` |
-| `_gridGap` | number | Gap | `gap` |
-| `_columnGap` | number | Column gap | `column-gap` |
-| `_rowGap` | number | Row gap | `row-gap` |
-| `_gridTemplateColumns` | text | Grid template columns | `grid-template-columns` |
-| `_gridTemplateRows` | text | Grid template rows | `grid-template-rows` |
-| `_gridAutoColumns` | text | Grid auto columns | `grid-auto-columns` |
-| `_gridAutoRows` | text | Grid auto rows | `grid-auto-rows` |
-| `_gridAutoFlow` | select | Grid auto flow | `grid-auto-flow` |
-| `_justifyItemsGrid` | justify-content | Justify items | `justify-items` |
-| `_alignItemsGrid` | align-items | Align items | `align-items` |
-| `_justifyContentGrid` | justify-content | Justify content | `justify-content` |
-| `_alignContentGrid` | align-items | Align content | `align-content` |
-| `_flexWrap` | select | Flex wrap | `flex-wrap` |
-| `_direction` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
-| `_order` | number | _order | `order` |
-| `_content` | text | Content | `content` |
-| `_margin` | spacing | Margin | `margin` |
-| `_padding` | spacing | Padding | `padding` |
-| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
-| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
-| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
-| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
-| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
-| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
-| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
-| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
-| `_width` | number | Width | `width` |
-| `_widthMin` | number | Min. width | `min-width` |
-| `_widthMax` | number | Max. width | `max-width` |
-| `_height` | number | Height | `height` |
-| `_heightMin` | number | Min. height | `min-height` |
-| `_heightMax` | number | Max. height | `max-height` |
-| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
-| `_position` | select | Position | `position` |
-| `_top` | number | _top | `top` |
-| `_right` | number | Right | `right` |
-| `_bottom` | number | Bottom | `bottom` |
-| `_left` | number | Left | `left` |
-| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
-| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
-| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
-| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
-| `_zIndex` | number | Z-index | `z-index` |
-| `_columns` | text | Columns | `columns` |
-| `_visibility` | select | Visibility | `visibility` |
-| `_overflow` | text | Overflow | `overflow` |
-| `_opacity` | number | Opacity | `opacity` |
-| `_cursor` | select | Cursor | `cursor` |
-| `_isolation` | select | Isolation | `isolation` |
-| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
-| `_pointerEvents` | text | Pointer events | `pointer-events` |
-| `_perspective` | number | Perspective | `perspective` |
-| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
-| `_flexDirection` | direction | Direction | `flex-direction` |
-| `_gap` | number | Gap | `gap` |
-| `_useMasonry` | checkbox | %s layout | — |
-| `_masonryColumn` | number | Columns | `--columns` |
-| `_masonryGutter` | number | Spacing | `--gutter` |
-| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
-| `_masonryTransitionDuration` | number | Transition | — |
-| `_masonryTransitionMode` | select | Reveal animation | — |
-| `_typography` | typography | _typography | `font` |
-| `_background` | background | _background | `background` |
-| `_shapeDividers` | repeater | Custom shape | — |
-| `_gradient` | gradient | _gradient | `background-image` |
-| `_border` | border | Border | `border` |
-| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
-| `_transform` | transform | Transform | `transform` |
-| `_transformOrigin` | text | Transform origin | `transform-origin` |
-| `_motionElementParallax` | checkbox | Element parallax | — |
-| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
-| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
-| `_motionBackgroundParallax` | checkbox | Background parallax | — |
-| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
-| `_motionStartVisiblePercent` | number | Parallax start point | — |
-| `_cssCustom` | code | Custom CSS | — |
-| `_cssClasses` | text | CSS classes | — |
-| `_cssId` | text | CSS ID | — |
-| `_cssFilters` | filters | CSS Filters | `filter` |
-| `_cssTransition` | text | Transition | `transition` |
-| `_attributes` | repeater | Name | — |
-| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
-
----
-
 <a id="developer-schema-elements-search"></a>
 
 # Search Schema
@@ -12133,29 +12006,29 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-shortcode"></a>
+<a id="developer-schema-elements-section"></a>
 
-# Shortcode Schema
+# Section Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/shortcode/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/section/
 
-*Schema for Bricks Shortcode element*
+*Schema for Bricks Section element*
 
 | Property | Value |
 |---|---|
-| `name` | shortcode |
-| `category` | wordpress |
-| `tag` | div |
-| `nestable` | false |
+| `name` | section |
+| `category` | layout |
+| `tag` | section |
+| `nestable` | true |
 
 ## Controls
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `shortcode` | textarea | Shortcode | — |
-| `showPlaceholder` | checkbox | Don\ | — |
-| `placeholderWidth` | number | Placeholder | — |
-| `placeholderHeight` | number | Placeholder | — |
+| `disableLazyLoad` | checkbox | Disable lazy load | — |
+| `link` | link | Link | — |
+| `tag` | select | HTML tag | — |
+| `customTag` | text | Custom tag | — |
 
 ## Inherited CSS controls
 
@@ -12163,6 +12036,31 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
+| `_gridItemColumnSpan` | text | Grid column | `grid-column` |
+| `_gridItemRowSpan` | text | Grid row | `grid-row` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
+| `_display` | select | Display | `display`, `align-items` |
+| `_gridGap` | number | Gap | `gap` |
+| `_columnGap` | number | Column gap | `column-gap` |
+| `_rowGap` | number | Row gap | `row-gap` |
+| `_gridTemplateColumns` | text | Grid template columns | `grid-template-columns` |
+| `_gridTemplateRows` | text | Grid template rows | `grid-template-rows` |
+| `_gridAutoColumns` | text | Grid auto columns | `grid-auto-columns` |
+| `_gridAutoRows` | text | Grid auto rows | `grid-auto-rows` |
+| `_gridAutoFlow` | select | Grid auto flow | `grid-auto-flow` |
+| `_justifyItemsGrid` | justify-content | Justify items | `justify-items` |
+| `_alignItemsGrid` | align-items | Align items | `align-items` |
+| `_justifyContentGrid` | justify-content | Justify content | `justify-content` |
+| `_alignContentGrid` | align-items | Align content | `align-content` |
+| `_flexWrap` | select | Flex wrap | `flex-wrap` |
+| `_direction` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
+| `_order` | number | _order | `order` |
 | `_content` | text | Content | `content` |
 | `_margin` | spacing | Margin | `margin` |
 | `_padding` | spacing | Padding | `padding` |
@@ -12191,10 +12089,7 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_insetBlockStart` | number | Inset block start | `inset-block-start` |
 | `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
 | `_zIndex` | number | Z-index | `z-index` |
-| `_order` | number | _order | `order` |
-| `_display` | select | Display | `display`, `align-items` |
 | `_columns` | text | Columns | `columns` |
-| `_columnGap` | number | Column gap | `column-gap` |
 | `_visibility` | select | Visibility | `visibility` |
 | `_overflow` | text | Overflow | `overflow` |
 | `_opacity` | number | Opacity | `opacity` |
@@ -12204,15 +12099,8 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_pointerEvents` | text | Pointer events | `pointer-events` |
 | `_perspective` | number | Perspective | `perspective` |
 | `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
 | `_flexDirection` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
 | `_gap` | number | Gap | `gap` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
 | `_useMasonry` | checkbox | %s layout | — |
 | `_masonryColumn` | number | Columns | `--columns` |
 | `_masonryGutter` | number | Spacing | `--gutter` |
@@ -12245,17 +12133,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-sidebar"></a>
+<a id="developer-schema-elements-shortcode"></a>
 
-# Sidebar Schema
+# Shortcode Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/sidebar/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/shortcode/
 
-*Schema for Bricks Sidebar element*
+*Schema for Bricks Shortcode element*
 
 | Property | Value |
 |---|---|
-| `name` | sidebar |
+| `name` | shortcode |
 | `category` | wordpress |
 | `tag` | div |
 | `nestable` | false |
@@ -12264,12 +12152,10 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/sidebar/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `sidebar` | select | Sidebar | — |
-| `margin` | spacing | Widget margin | `margin` on `.bricks-widget-wrapper` |
-| `titleTypography` | typography | Title typography | `font` on `.bricks-widget-title`, `font` on `h1`, `font` on `h2`, `font` on `h3`, `font` on `h4`, `font` on `h5`, `font` on `h6` |
-| `contentTypography` | typography | Content typography | `font` |
-| `searchBackground` | color | Search background color | `background-color` on `input[type=search]` |
-| `searchBorder` | border | Search border | `border` on `input[type=search]` |
+| `shortcode` | textarea | Shortcode | — |
+| `showPlaceholder` | checkbox | Don\ | — |
+| `placeholderWidth` | number | Placeholder | — |
+| `placeholderHeight` | number | Placeholder | — |
 
 ## Inherited CSS controls
 
@@ -12457,6 +12343,120 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/slider-nested
 | `paginationRight` | number | Right | `right` on `> .splide__pagination`, `left` on `> .splide__pagination`, `transform` on `> .splide__pagination` |
 | `paginationBottom` | number | Bottom | `bottom` on `> .splide__pagination` |
 | `paginationLeft` | number | Left | `left` on `> .splide__pagination`, `right` on `> .splide__pagination`, `transform` on `> .splide__pagination` |
+
+## Inherited CSS controls
+
+Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `_content` | text | Content | `content` |
+| `_margin` | spacing | Margin | `margin` |
+| `_padding` | spacing | Padding | `padding` |
+| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
+| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
+| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
+| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
+| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
+| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
+| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
+| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
+| `_width` | number | Width | `width` |
+| `_widthMin` | number | Min. width | `min-width` |
+| `_widthMax` | number | Max. width | `max-width` |
+| `_height` | number | Height | `height` |
+| `_heightMin` | number | Min. height | `min-height` |
+| `_heightMax` | number | Max. height | `max-height` |
+| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
+| `_position` | select | Position | `position` |
+| `_top` | number | _top | `top` |
+| `_right` | number | Right | `right` |
+| `_bottom` | number | Bottom | `bottom` |
+| `_left` | number | Left | `left` |
+| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
+| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
+| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
+| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
+| `_zIndex` | number | Z-index | `z-index` |
+| `_order` | number | _order | `order` |
+| `_display` | select | Display | `display`, `align-items` |
+| `_columns` | text | Columns | `columns` |
+| `_columnGap` | number | Column gap | `column-gap` |
+| `_visibility` | select | Visibility | `visibility` |
+| `_overflow` | text | Overflow | `overflow` |
+| `_opacity` | number | Opacity | `opacity` |
+| `_cursor` | select | Cursor | `cursor` |
+| `_isolation` | select | Isolation | `isolation` |
+| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
+| `_pointerEvents` | text | Pointer events | `pointer-events` |
+| `_perspective` | number | Perspective | `perspective` |
+| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
+| `_flexDirection` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
+| `_gap` | number | Gap | `gap` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
+| `_useMasonry` | checkbox | %s layout | — |
+| `_masonryColumn` | number | Columns | `--columns` |
+| `_masonryGutter` | number | Spacing | `--gutter` |
+| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
+| `_masonryTransitionDuration` | number | Transition | — |
+| `_masonryTransitionMode` | select | Reveal animation | — |
+| `_typography` | typography | _typography | `font` |
+| `_background` | background | _background | `background` |
+| `_shapeDividers` | repeater | Custom shape | — |
+| `_gradient` | gradient | _gradient | `background-image` |
+| `_border` | border | Border | `border` |
+| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
+| `_transform` | transform | Transform | `transform` |
+| `_transformOrigin` | text | Transform origin | `transform-origin` |
+| `_motionElementParallax` | checkbox | Element parallax | — |
+| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
+| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
+| `_motionBackgroundParallax` | checkbox | Background parallax | — |
+| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
+| `_motionStartVisiblePercent` | number | Parallax start point | — |
+| `_cssCustom` | code | Custom CSS | — |
+| `_cssClasses` | text | CSS classes | — |
+| `_cssId` | text | CSS ID | — |
+| `_cssFilters` | filters | CSS Filters | `filter` |
+| `_cssTransition` | text | Transition | `transition` |
+| `_attributes` | repeater | Name | — |
+| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
+
+---
+
+<a id="developer-schema-elements-sidebar"></a>
+
+# Sidebar Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/sidebar/
+
+*Schema for Bricks Sidebar element*
+
+| Property | Value |
+|---|---|
+| `name` | sidebar |
+| `category` | wordpress |
+| `tag` | div |
+| `nestable` | false |
+
+## Controls
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `sidebar` | select | Sidebar | — |
+| `margin` | spacing | Widget margin | `margin` on `.bricks-widget-wrapper` |
+| `titleTypography` | typography | Title typography | `font` on `.bricks-widget-title`, `font` on `h1`, `font` on `h2`, `font` on `h3`, `font` on `h4`, `font` on `h5`, `font` on `h6` |
+| `contentTypography` | typography | Content typography | `font` |
+| `searchBackground` | color | Search background color | `background-color` on `input[type=search]` |
+| `searchBorder` | border | Search border | `border` on `input[type=search]` |
 
 ## Inherited CSS controls
 
@@ -13434,17 +13434,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-template"></a>
+<a id="developer-schema-elements-testimonials"></a>
 
-# Template Schema
+# Testimonials Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/template/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/testimonials/
 
-*Schema for Bricks Template element*
+*Schema for Bricks Testimonials element*
 
 | Property | Value |
 |---|---|
-| `name` | template |
+| `name` | testimonials |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -13453,8 +13453,59 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/template/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `template` | select | Template | — |
-| `noRoot` | checkbox | Render without wrapper | — |
+| `items` | repeater | Content | — |
+| `initialSlide` | number | Initial slide | — |
+| `slidesToShow` | number | Items to show | — |
+| `slidesToScroll` | number | Items to scroll | — |
+| `gutter` | number | Spacing (px) | — |
+| `alignItems` | justify-content | Align items | `justify-content` on `.repeater-item` |
+| `textAlign` | text-align | Text align | `text-align` |
+| `effect` | select | Effect | — |
+| `infinite` | checkbox | Loop | — |
+| `random` | checkbox | Random order | — |
+| `centerMode` | checkbox | Center mode | — |
+| `disableLazyLoad` | checkbox | Disable lazy load | — |
+| `autoplay` | checkbox | Autoplay | — |
+| `pauseOnHover` | checkbox | Pause on hover | — |
+| `autoplaySpeed` | number | Autoplay delay in ms | — |
+| `speed` | number | Animation speed in ms | — |
+| `imageAlign` | align-items | Image align | `align-items` on `.repeater-item` |
+| `imagePosition` | select | Image position | — |
+| `imageSize` | number | Image size | `width` on `.image`, `height` on `.image` |
+| `imageBorder` | border | Image border | `border` on `.image` |
+| `imageBoxShadow` | box-shadow | Image box shadow | `box-shadow` on `.image` |
+| `arrows` | checkbox | Show arrows | — |
+| `arrowHeight` | number | Height | `height` on `.swiper-button` |
+| `arrowWidth` | number | Width | `width` on `.swiper-button` |
+| `arrowBackground` | color | Background | `background-color` on `.swiper-button` |
+| `arrowBorder` | border | Border | `border` on `.swiper-button` |
+| `arrowTypography` | typography | Typography | `font` on `.swiper-button` |
+| `prevArrow` | icon | Prev arrow | `—` on `.bricks-swiper-button-prev > *` |
+| `prevArrowTop` | number | Top | `top` on `.bricks-swiper-button-prev` |
+| `prevArrowRight` | number | Right | `right` on `.bricks-swiper-button-prev` |
+| `prevArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-prev` |
+| `prevArrowLeft` | number | Left | `left` on `.bricks-swiper-button-prev` |
+| `nextArrow` | icon | Next arrow | `—` on `.bricks-swiper-button-next > *` |
+| `nextArrowTop` | number | Top | `top` on `.bricks-swiper-button-next` |
+| `nextArrowRight` | number | Right | `right` on `.bricks-swiper-button-next` |
+| `nextArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-next` |
+| `nextArrowLeft` | number | Left | `left` on `.bricks-swiper-button-next` |
+| `dots` | checkbox | Show dots | — |
+| `dotsDynamic` | checkbox | Dynamic dots | — |
+| `dotsVertical` | checkbox | Vertical | `flex-direction` on `.swiper-pagination-bullets` |
+| `dotsHeight` | number | Height | `height` on `.swiper-pagination-bullet` |
+| `dotsWidth` | number | Width | `width` on `.swiper-pagination-bullet` |
+| `dotsTop` | number | Top | `top` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsRight` | number | Right | `right` on `.bricks-swiper-container + .swiper-pagination-bullets`, `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsBottom` | number | Bottom | `bottom` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsLeft` | number | Left | `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
+| `dotsBorder` | border | Border | `border` on `.swiper-pagination-bullet` |
+| `dotsColor` | color | Color | `background-color` on `.swiper-pagination-bullet`, `color` on `.swiper-pagination-bullet` |
+| `dotsActiveColor` | color | Active color | `background-color` on `.swiper-pagination-bullet-active`, `color` on `.swiper-pagination-bullet-active` |
+| `dotsSpacing` | spacing | Margin | `margin` on `.swiper-pagination-bullet` |
+| `typographyContent` | typography | Testimonial | `font` on `.testimonial-content-wrapper` |
+| `typographyName` | typography | Name | `font` on `.testimonial-name` |
+| `typographyTitle` | typography | Title | `font` on `.testimonial-title` |
 
 ## Inherited CSS controls
 
@@ -13544,17 +13595,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-testimonials"></a>
+<a id="developer-schema-elements-template"></a>
 
-# Testimonials Schema
+# Template Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/testimonials/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/template/
 
-*Schema for Bricks Testimonials element*
+*Schema for Bricks Template element*
 
 | Property | Value |
 |---|---|
-| `name` | testimonials |
+| `name` | template |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -13563,59 +13614,8 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/testimonials/
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `items` | repeater | Content | — |
-| `initialSlide` | number | Initial slide | — |
-| `slidesToShow` | number | Items to show | — |
-| `slidesToScroll` | number | Items to scroll | — |
-| `gutter` | number | Spacing (px) | — |
-| `alignItems` | justify-content | Align items | `justify-content` on `.repeater-item` |
-| `textAlign` | text-align | Text align | `text-align` |
-| `effect` | select | Effect | — |
-| `infinite` | checkbox | Loop | — |
-| `random` | checkbox | Random order | — |
-| `centerMode` | checkbox | Center mode | — |
-| `disableLazyLoad` | checkbox | Disable lazy load | — |
-| `autoplay` | checkbox | Autoplay | — |
-| `pauseOnHover` | checkbox | Pause on hover | — |
-| `autoplaySpeed` | number | Autoplay delay in ms | — |
-| `speed` | number | Animation speed in ms | — |
-| `imageAlign` | align-items | Image align | `align-items` on `.repeater-item` |
-| `imagePosition` | select | Image position | — |
-| `imageSize` | number | Image size | `width` on `.image`, `height` on `.image` |
-| `imageBorder` | border | Image border | `border` on `.image` |
-| `imageBoxShadow` | box-shadow | Image box shadow | `box-shadow` on `.image` |
-| `arrows` | checkbox | Show arrows | — |
-| `arrowHeight` | number | Height | `height` on `.swiper-button` |
-| `arrowWidth` | number | Width | `width` on `.swiper-button` |
-| `arrowBackground` | color | Background | `background-color` on `.swiper-button` |
-| `arrowBorder` | border | Border | `border` on `.swiper-button` |
-| `arrowTypography` | typography | Typography | `font` on `.swiper-button` |
-| `prevArrow` | icon | Prev arrow | `—` on `.bricks-swiper-button-prev > *` |
-| `prevArrowTop` | number | Top | `top` on `.bricks-swiper-button-prev` |
-| `prevArrowRight` | number | Right | `right` on `.bricks-swiper-button-prev` |
-| `prevArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-prev` |
-| `prevArrowLeft` | number | Left | `left` on `.bricks-swiper-button-prev` |
-| `nextArrow` | icon | Next arrow | `—` on `.bricks-swiper-button-next > *` |
-| `nextArrowTop` | number | Top | `top` on `.bricks-swiper-button-next` |
-| `nextArrowRight` | number | Right | `right` on `.bricks-swiper-button-next` |
-| `nextArrowBottom` | number | Bottom | `bottom` on `.bricks-swiper-button-next` |
-| `nextArrowLeft` | number | Left | `left` on `.bricks-swiper-button-next` |
-| `dots` | checkbox | Show dots | — |
-| `dotsDynamic` | checkbox | Dynamic dots | — |
-| `dotsVertical` | checkbox | Vertical | `flex-direction` on `.swiper-pagination-bullets` |
-| `dotsHeight` | number | Height | `height` on `.swiper-pagination-bullet` |
-| `dotsWidth` | number | Width | `width` on `.swiper-pagination-bullet` |
-| `dotsTop` | number | Top | `top` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsRight` | number | Right | `right` on `.bricks-swiper-container + .swiper-pagination-bullets`, `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsBottom` | number | Bottom | `bottom` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsLeft` | number | Left | `left` on `.bricks-swiper-container + .swiper-pagination-bullets`, `transform` on `.bricks-swiper-container + .swiper-pagination-bullets` |
-| `dotsBorder` | border | Border | `border` on `.swiper-pagination-bullet` |
-| `dotsColor` | color | Color | `background-color` on `.swiper-pagination-bullet`, `color` on `.swiper-pagination-bullet` |
-| `dotsActiveColor` | color | Active color | `background-color` on `.swiper-pagination-bullet-active`, `color` on `.swiper-pagination-bullet-active` |
-| `dotsSpacing` | spacing | Margin | `margin` on `.swiper-pagination-bullet` |
-| `typographyContent` | typography | Testimonial | `font` on `.testimonial-content-wrapper` |
-| `typographyName` | typography | Name | `font` on `.testimonial-name` |
-| `typographyTitle` | typography | Title | `font` on `.testimonial-title` |
+| `template` | select | Template | — |
+| `noRoot` | checkbox | Render without wrapper | — |
 
 ## Inherited CSS controls
 
@@ -14055,17 +14055,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-toggle-mode"></a>
+<a id="developer-schema-elements-toggle"></a>
 
-# Toggle - Mode Schema
+# Toggle Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/toggle-mode/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/toggle/
 
-*Schema for Bricks Toggle - Mode element*
+*Schema for Bricks Toggle element*
 
 | Property | Value |
 |---|---|
-| `name` | toggle-mode |
+| `name` | toggle |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -14075,12 +14075,17 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/toggle-mode/
 | Key | Type | Label | CSS |
 |---|---|---|---|
 | `icon` | icon | Icon | — |
-| `iconColor` | color | Color | `color` on `.toggle.light > *`, `fill` on `.toggle.light > *` |
-| `iconSize` | number | Size | `font-size` on `.toggle.light > *` |
-| `iconDark` | icon | Icon | — |
-| `iconDarkColor` | color | Color | `color` on `.toggle.dark > *`, `fill` on `.toggle.dark > *` |
-| `iconDarkSize` | number | Size | `font-size` on `.toggle.dark > *` |
+| `iconColor` | color | Color | `color`, `fill` |
+| `iconSize` | number | Size | `font-size` |
+| `animation` | select | Animation | — |
 | `ariaLabel` | text | aria-label | — |
+| `toggleSelector` | text | CSS selector | — |
+| `toggleAttribute` | text | Attribute | — |
+| `toggleValue` | text | Value | — |
+| `barScale` | number | Scale | `--brxe-toggle-scale` |
+| `barHeight` | number | Height | `--brxe-toggle-bar-height` on `.brxa-inner` |
+| `barRadius` | number | Radius | `--brxe-toggle-bar-radius` on `.brxa-inner` |
+| `barColor` | color | Color | `color` on `.brxa-wrap` |
 
 ## Inherited CSS controls
 
@@ -14170,17 +14175,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-toggle"></a>
+<a id="developer-schema-elements-toggle-mode"></a>
 
-# Toggle Schema
+# Toggle - Mode Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/toggle/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/toggle-mode/
 
-*Schema for Bricks Toggle element*
+*Schema for Bricks Toggle - Mode element*
 
 | Property | Value |
 |---|---|
-| `name` | toggle |
+| `name` | toggle-mode |
 | `category` | general |
 | `tag` | div |
 | `nestable` | false |
@@ -14190,17 +14195,12 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/toggle/
 | Key | Type | Label | CSS |
 |---|---|---|---|
 | `icon` | icon | Icon | — |
-| `iconColor` | color | Color | `color`, `fill` |
-| `iconSize` | number | Size | `font-size` |
-| `animation` | select | Animation | — |
+| `iconColor` | color | Color | `color` on `.toggle.light > *`, `fill` on `.toggle.light > *` |
+| `iconSize` | number | Size | `font-size` on `.toggle.light > *` |
+| `iconDark` | icon | Icon | — |
+| `iconDarkColor` | color | Color | `color` on `.toggle.dark > *`, `fill` on `.toggle.dark > *` |
+| `iconDarkSize` | number | Size | `font-size` on `.toggle.dark > *` |
 | `ariaLabel` | text | aria-label | — |
-| `toggleSelector` | text | CSS selector | — |
-| `toggleAttribute` | text | Attribute | — |
-| `toggleValue` | text | Value | — |
-| `barScale` | number | Scale | `--brxe-toggle-scale` |
-| `barHeight` | number | Height | `--brxe-toggle-bar-height` on `.brxa-inner` |
-| `barRadius` | number | Radius | `--brxe-toggle-bar-radius` on `.brxa-inner` |
-| `barColor` | color | Color | `color` on `.brxa-wrap` |
 
 ## Inherited CSS controls
 
@@ -14863,17 +14863,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-woocommerce-account-edit-account-form"></a>
+<a id="developer-schema-elements-woocommerce-account-edit-address-form"></a>
 
-# Account Edit Account Form Schema
+# Account Edit Address Form Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-account-edit-account-form/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-account-edit-address-form/
 
-*Schema for Bricks Account edit account form element*
+*Schema for Bricks Account edit address form element*
 
 | Property | Value |
 |---|---|
-| `name` | woocommerce-account-edit-account-form |
+| `name` | woocommerce-account-edit-address-form |
 | `category` | woocommerce_account |
 | `tag` | form |
 | `nestable` | true |
@@ -14966,17 +14966,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-woocommerce-account-edit-address-form"></a>
+<a id="developer-schema-elements-woocommerce-account-edit-account-form"></a>
 
-# Account Edit Address Form Schema
+# Account Edit Account Form Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-account-edit-address-form/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-account-edit-account-form/
 
-*Schema for Bricks Account edit address form element*
+*Schema for Bricks Account edit account form element*
 
 | Property | Value |
 |---|---|
-| `name` | woocommerce-account-edit-address-form |
+| `name` | woocommerce-account-edit-account-form |
 | `category` | woocommerce_account |
 | `tag` | form |
 | `nestable` | true |
@@ -19260,143 +19260,6 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-woocommerce-cart-items"></a>
-
-# Cart Items Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-cart-items/
-
-*Schema for Bricks Cart items element*
-
-| Property | Value |
-|---|---|
-| `name` | woocommerce-cart-items |
-| `category` | woocommerce_cart |
-| `tag` | div |
-| `nestable` | false |
-
-## Controls
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `itemLinkDisable` | checkbox | Disable link | — |
-| `headHide` | checkbox | Hide | `display` on `thead` |
-| `headBackground` | color | Background | `background-color` on `thead` |
-| `headBorder` | border | Border | `border` on `thead` |
-| `headTypography` | typography | Typography | `font` on `thead th` |
-| `bodyBackground` | color | Background | `background-color` on `tbody` |
-| `bodyBorder` | border | Border | `border` on `tbody tr`, `border-color` on `:where(tbody tr:last-child)` |
-| `imageDisable` | checkbox | Disable | — |
-| `width` | number | Width | `width` on `.product-thumbnail img` |
-| `imageHeight` | number | Height | `height` on `.product-thumbnail img` |
-| `imageSize` | select | Size | — |
-| `removeColor` | color | Color | `color` on `.product-remove a` |
-| `removeSize` | number | Size | `font-size` on `.product-remove a` |
-| `removePosition` | dimensions | Position | `—` on `.product-remove`, `position` on `.product-remove` |
-| `buttonsTypography` | typography | Typography | `font` on `.button` |
-| `buttonsBackground` | color | Background color | `background-color` on `.button` |
-| `buttonsBorder` | border | Border | `border` on `.button` |
-| `hideCoupon` | checkbox | Hide | — |
-| `couponMargin` | spacing | Margin | `margin` on `.coupon` |
-| `removeHide` | checkbox | Hide Remove | `display` on `.product-remove` |
-| `thumbnailHide` | checkbox | Hide Thumbnail | `display` on `.product-thumbnail` |
-| `nameHide` | checkbox | Hide Name | `display` on `.product-name` |
-| `priceHide` | checkbox | Hide Price | `display` on `.product-price` |
-| `quantityHide` | checkbox | Hide Quantity | `display` on `.product-quantity` |
-| `subtotalHide` | checkbox | Hide Subtotal | `display` on `.product-subtotal` |
-| `nameTypography` | typography | Name typography | `font` on `tbody .product-name` |
-| `priceTypography` | typography | Price typography | `font` on `tbody .product-price` |
-| `quantityTypography` | typography | Quantity typography | `font` on `tbody .product-quantity` |
-| `subtotalTypography` | typography | Subtotal typography | `font` on `tbody .product-subtotal` |
-
-## Inherited CSS controls
-
-Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `_content` | text | Content | `content` |
-| `_margin` | spacing | Margin | `margin` |
-| `_padding` | spacing | Padding | `padding` |
-| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
-| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
-| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
-| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
-| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
-| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
-| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
-| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
-| `_width` | number | Width | `width` |
-| `_widthMin` | number | Min. width | `min-width` |
-| `_widthMax` | number | Max. width | `max-width` |
-| `_height` | number | Height | `height` |
-| `_heightMin` | number | Min. height | `min-height` |
-| `_heightMax` | number | Max. height | `max-height` |
-| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
-| `_position` | select | Position | `position` |
-| `_top` | number | _top | `top` |
-| `_right` | number | Right | `right` |
-| `_bottom` | number | Bottom | `bottom` |
-| `_left` | number | Left | `left` |
-| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
-| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
-| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
-| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
-| `_zIndex` | number | Z-index | `z-index` |
-| `_order` | number | _order | `order` |
-| `_display` | select | Display | `display`, `align-items` |
-| `_columns` | text | Columns | `columns` |
-| `_columnGap` | number | Column gap | `column-gap` |
-| `_visibility` | select | Visibility | `visibility` |
-| `_overflow` | text | Overflow | `overflow` |
-| `_opacity` | number | Opacity | `opacity` |
-| `_cursor` | select | Cursor | `cursor` |
-| `_isolation` | select | Isolation | `isolation` |
-| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
-| `_pointerEvents` | text | Pointer events | `pointer-events` |
-| `_perspective` | number | Perspective | `perspective` |
-| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
-| `_flexDirection` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
-| `_gap` | number | Gap | `gap` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
-| `_useMasonry` | checkbox | %s layout | — |
-| `_masonryColumn` | number | Columns | `--columns` |
-| `_masonryGutter` | number | Spacing | `--gutter` |
-| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
-| `_masonryTransitionDuration` | number | Transition | — |
-| `_masonryTransitionMode` | select | Reveal animation | — |
-| `_typography` | typography | _typography | `font` |
-| `_background` | background | _background | `background` |
-| `_shapeDividers` | repeater | Custom shape | — |
-| `_gradient` | gradient | _gradient | `background-image` |
-| `_border` | border | Border | `border` |
-| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
-| `_transform` | transform | Transform | `transform` |
-| `_transformOrigin` | text | Transform origin | `transform-origin` |
-| `_motionElementParallax` | checkbox | Element parallax | — |
-| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
-| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
-| `_motionBackgroundParallax` | checkbox | Background parallax | — |
-| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
-| `_motionStartVisiblePercent` | number | Parallax start point | — |
-| `_cssCustom` | code | Custom CSS | — |
-| `_cssClasses` | text | CSS classes | — |
-| `_cssId` | text | CSS ID | — |
-| `_cssFilters` | filters | CSS Filters | `filter` |
-| `_cssTransition` | text | Transition | `transition` |
-| `_attributes` | repeater | Name | — |
-| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
-
----
-
 <a id="developer-schema-elements-woocommerce-cart-item-data"></a>
 
 # Cart Item Data Schema
@@ -19500,17 +19363,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-woocommerce-cart-quantity"></a>
+<a id="developer-schema-elements-woocommerce-cart-items"></a>
 
-# Cart Quantity Schema
+# Cart Items Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-cart-quantity/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-cart-items/
 
-*Schema for Bricks Cart quantity element*
+*Schema for Bricks Cart items element*
 
 | Property | Value |
 |---|---|
-| `name` | woocommerce-cart-quantity |
+| `name` | woocommerce-cart-items |
 | `category` | woocommerce_cart |
 | `tag` | div |
 | `nestable` | false |
@@ -19519,28 +19382,35 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-c
 
 | Key | Type | Label | CSS |
 |---|---|---|---|
-| `stepperLayout` | select | Stepper layout | — |
-| `inputAriaLabel` | text | Aria label | — |
-| `wrapperDirection` | direction | Direction | `flex-direction` on `.brx-number-wrap` |
-| `wrapperAlignItems` | align-items | Align items | `align-items` on `.brx-number-wrap` |
-| `wrapperGap` | number | Gap | `gap` on `.brx-number-wrap` |
-| `inputWidth` | number | Width | `width` on `.brx-number-input` |
-| `inputHeight` | number | Height | `--brx-cart-quantity-input-height` on `.brx-number-wrap` |
-| `inputPadding` | spacing | Padding | `padding` on `.brx-number-input` |
-| `inputBackgroundColor` | color | Background color | `background-color` on `.brx-number-input` |
-| `inputBorder` | border | Border | `border` on `.brx-number-input` |
-| `inputTypography` | typography | Typography | `font` on `.brx-number-input` |
-| `inputBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.brx-number-input` |
-| `inputCustomStepperDecreaseIcon` | icon | Decrease icon | `—` on `.brx-stepper-button.step-down svg` |
-| `inputCustomStepperIncreaseIcon` | icon | Increase icon | `—` on `.brx-stepper-button.step-up svg` |
-| `inputCustomStepperButtonGap` | number | Gap | `--brx-cart-quantity-stepper-gap` on `.brx-stepper` |
-| `inputCustomStepperInputGap` | number | Gap | `gap` on `.brx-number-wrap` |
-| `inputCustomStepperButtonSize` | number | Button | `width` on `.brx-stepper-button` |
-| `inputCustomStepperButtonPadding` | spacing | Button | `padding` on `.brx-stepper-button` |
-| `inputCustomStepperButtonBackgroundColor` | color | Button | `background-color` on `.brx-stepper-button` |
-| `inputCustomStepperButtonBorder` | border | Button | `border` on `.brx-stepper-button` |
-| `inputCustomStepperButtonTypography` | typography | Button | `font` on `.brx-stepper-button` |
-| `inputCustomStepperButtonBoxShadow` | box-shadow | Button | `box-shadow` on `.brx-stepper-button` |
+| `itemLinkDisable` | checkbox | Disable link | — |
+| `headHide` | checkbox | Hide | `display` on `thead` |
+| `headBackground` | color | Background | `background-color` on `thead` |
+| `headBorder` | border | Border | `border` on `thead` |
+| `headTypography` | typography | Typography | `font` on `thead th` |
+| `bodyBackground` | color | Background | `background-color` on `tbody` |
+| `bodyBorder` | border | Border | `border` on `tbody tr`, `border-color` on `:where(tbody tr:last-child)` |
+| `imageDisable` | checkbox | Disable | — |
+| `width` | number | Width | `width` on `.product-thumbnail img` |
+| `imageHeight` | number | Height | `height` on `.product-thumbnail img` |
+| `imageSize` | select | Size | — |
+| `removeColor` | color | Color | `color` on `.product-remove a` |
+| `removeSize` | number | Size | `font-size` on `.product-remove a` |
+| `removePosition` | dimensions | Position | `—` on `.product-remove`, `position` on `.product-remove` |
+| `buttonsTypography` | typography | Typography | `font` on `.button` |
+| `buttonsBackground` | color | Background color | `background-color` on `.button` |
+| `buttonsBorder` | border | Border | `border` on `.button` |
+| `hideCoupon` | checkbox | Hide | — |
+| `couponMargin` | spacing | Margin | `margin` on `.coupon` |
+| `removeHide` | checkbox | Hide Remove | `display` on `.product-remove` |
+| `thumbnailHide` | checkbox | Hide Thumbnail | `display` on `.product-thumbnail` |
+| `nameHide` | checkbox | Hide Name | `display` on `.product-name` |
+| `priceHide` | checkbox | Hide Price | `display` on `.product-price` |
+| `quantityHide` | checkbox | Hide Quantity | `display` on `.product-quantity` |
+| `subtotalHide` | checkbox | Hide Subtotal | `display` on `.product-subtotal` |
+| `nameTypography` | typography | Name typography | `font` on `tbody .product-name` |
+| `priceTypography` | typography | Price typography | `font` on `tbody .product-price` |
+| `quantityTypography` | typography | Quantity typography | `font` on `tbody .product-quantity` |
+| `subtotalTypography` | typography | Subtotal typography | `font` on `tbody .product-subtotal` |
 
 ## Inherited CSS controls
 
@@ -19761,6 +19631,136 @@ Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-c
 |---|---|---|---|
 | `generatePredefinedElements` | select | generatePredefinedElements | — |
 | `generatePredefinedElementsApply` | button | Generate | — |
+
+## Inherited CSS controls
+
+Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `_content` | text | Content | `content` |
+| `_margin` | spacing | Margin | `margin` |
+| `_padding` | spacing | Padding | `padding` |
+| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
+| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
+| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
+| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
+| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
+| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
+| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
+| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
+| `_width` | number | Width | `width` |
+| `_widthMin` | number | Min. width | `min-width` |
+| `_widthMax` | number | Max. width | `max-width` |
+| `_height` | number | Height | `height` |
+| `_heightMin` | number | Min. height | `min-height` |
+| `_heightMax` | number | Max. height | `max-height` |
+| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
+| `_position` | select | Position | `position` |
+| `_top` | number | _top | `top` |
+| `_right` | number | Right | `right` |
+| `_bottom` | number | Bottom | `bottom` |
+| `_left` | number | Left | `left` |
+| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
+| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
+| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
+| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
+| `_zIndex` | number | Z-index | `z-index` |
+| `_order` | number | _order | `order` |
+| `_display` | select | Display | `display`, `align-items` |
+| `_columns` | text | Columns | `columns` |
+| `_columnGap` | number | Column gap | `column-gap` |
+| `_visibility` | select | Visibility | `visibility` |
+| `_overflow` | text | Overflow | `overflow` |
+| `_opacity` | number | Opacity | `opacity` |
+| `_cursor` | select | Cursor | `cursor` |
+| `_isolation` | select | Isolation | `isolation` |
+| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
+| `_pointerEvents` | text | Pointer events | `pointer-events` |
+| `_perspective` | number | Perspective | `perspective` |
+| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
+| `_flexDirection` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
+| `_gap` | number | Gap | `gap` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
+| `_useMasonry` | checkbox | %s layout | — |
+| `_masonryColumn` | number | Columns | `--columns` |
+| `_masonryGutter` | number | Spacing | `--gutter` |
+| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
+| `_masonryTransitionDuration` | number | Transition | — |
+| `_masonryTransitionMode` | select | Reveal animation | — |
+| `_typography` | typography | _typography | `font` |
+| `_background` | background | _background | `background` |
+| `_shapeDividers` | repeater | Custom shape | — |
+| `_gradient` | gradient | _gradient | `background-image` |
+| `_border` | border | Border | `border` |
+| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
+| `_transform` | transform | Transform | `transform` |
+| `_transformOrigin` | text | Transform origin | `transform-origin` |
+| `_motionElementParallax` | checkbox | Element parallax | — |
+| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
+| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
+| `_motionBackgroundParallax` | checkbox | Background parallax | — |
+| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
+| `_motionStartVisiblePercent` | number | Parallax start point | — |
+| `_cssCustom` | code | Custom CSS | — |
+| `_cssClasses` | text | CSS classes | — |
+| `_cssId` | text | CSS ID | — |
+| `_cssFilters` | filters | CSS Filters | `filter` |
+| `_cssTransition` | text | Transition | `transition` |
+| `_attributes` | repeater | Name | — |
+| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
+
+---
+
+<a id="developer-schema-elements-woocommerce-cart-quantity"></a>
+
+# Cart Quantity Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-cart-quantity/
+
+*Schema for Bricks Cart quantity element*
+
+| Property | Value |
+|---|---|
+| `name` | woocommerce-cart-quantity |
+| `category` | woocommerce_cart |
+| `tag` | div |
+| `nestable` | false |
+
+## Controls
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `stepperLayout` | select | Stepper layout | — |
+| `inputAriaLabel` | text | Aria label | — |
+| `wrapperDirection` | direction | Direction | `flex-direction` on `.brx-number-wrap` |
+| `wrapperAlignItems` | align-items | Align items | `align-items` on `.brx-number-wrap` |
+| `wrapperGap` | number | Gap | `gap` on `.brx-number-wrap` |
+| `inputWidth` | number | Width | `width` on `.brx-number-input` |
+| `inputHeight` | number | Height | `--brx-cart-quantity-input-height` on `.brx-number-wrap` |
+| `inputPadding` | spacing | Padding | `padding` on `.brx-number-input` |
+| `inputBackgroundColor` | color | Background color | `background-color` on `.brx-number-input` |
+| `inputBorder` | border | Border | `border` on `.brx-number-input` |
+| `inputTypography` | typography | Typography | `font` on `.brx-number-input` |
+| `inputBoxShadow` | box-shadow | Box shadow | `box-shadow` on `.brx-number-input` |
+| `inputCustomStepperDecreaseIcon` | icon | Decrease icon | `—` on `.brx-stepper-button.step-down svg` |
+| `inputCustomStepperIncreaseIcon` | icon | Increase icon | `—` on `.brx-stepper-button.step-up svg` |
+| `inputCustomStepperButtonGap` | number | Gap | `--brx-cart-quantity-stepper-gap` on `.brx-stepper` |
+| `inputCustomStepperInputGap` | number | Gap | `gap` on `.brx-number-wrap` |
+| `inputCustomStepperButtonSize` | number | Button | `width` on `.brx-stepper-button` |
+| `inputCustomStepperButtonPadding` | spacing | Button | `padding` on `.brx-stepper-button` |
+| `inputCustomStepperButtonBackgroundColor` | color | Button | `background-color` on `.brx-stepper-button` |
+| `inputCustomStepperButtonBorder` | border | Button | `border` on `.brx-stepper-button` |
+| `inputCustomStepperButtonTypography` | typography | Button | `font` on `.brx-stepper-button` |
+| `inputCustomStepperButtonBoxShadow` | box-shadow | Button | `box-shadow` on `.brx-stepper-button` |
 
 ## Inherited CSS controls
 
@@ -21422,119 +21422,6 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-woocommerce-checkout-step"></a>
-
-# Checkout Step Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-checkout-step/
-
-*Schema for Bricks Checkout step element*
-
-| Property | Value |
-|---|---|
-| `name` | woocommerce-checkout-step |
-| `category` | woocommerce_checkout |
-| `tag` | div |
-| `nestable` | true |
-
-## Controls
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `stepId` | text | Step ID | — |
-| `stepLabel` | text | Step label | — |
-| `allowDirectEntry` | checkbox | Allow direct entry | — |
-| `validateBeforeLeave` | checkbox | Validate before leave | — |
-| `autoFocusFirstField` | checkbox | Auto focus first field | — |
-
-## Inherited CSS controls
-
-Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
-
-| Key | Type | Label | CSS |
-|---|---|---|---|
-| `_content` | text | Content | `content` |
-| `_margin` | spacing | Margin | `margin` |
-| `_padding` | spacing | Padding | `padding` |
-| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
-| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
-| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
-| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
-| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
-| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
-| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
-| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
-| `_width` | number | Width | `width` |
-| `_widthMin` | number | Min. width | `min-width` |
-| `_widthMax` | number | Max. width | `max-width` |
-| `_height` | number | Height | `height` |
-| `_heightMin` | number | Min. height | `min-height` |
-| `_heightMax` | number | Max. height | `max-height` |
-| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
-| `_position` | select | Position | `position` |
-| `_top` | number | _top | `top` |
-| `_right` | number | Right | `right` |
-| `_bottom` | number | Bottom | `bottom` |
-| `_left` | number | Left | `left` |
-| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
-| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
-| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
-| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
-| `_zIndex` | number | Z-index | `z-index` |
-| `_order` | number | _order | `order` |
-| `_display` | select | Display | `display`, `align-items` |
-| `_columns` | text | Columns | `columns` |
-| `_columnGap` | number | Column gap | `column-gap` |
-| `_visibility` | select | Visibility | `visibility` |
-| `_overflow` | text | Overflow | `overflow` |
-| `_opacity` | number | Opacity | `opacity` |
-| `_cursor` | select | Cursor | `cursor` |
-| `_isolation` | select | Isolation | `isolation` |
-| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
-| `_pointerEvents` | text | Pointer events | `pointer-events` |
-| `_perspective` | number | Perspective | `perspective` |
-| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
-| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
-| `_flexDirection` | direction | Direction | `flex-direction` |
-| `_alignSelf` | align-items | Align self | `align-self` |
-| `_justifyContent` | justify-content | Align main axis | `justify-content` |
-| `_alignItems` | align-items | Align cross axis | `align-items` |
-| `_gap` | number | Gap | `gap` |
-| `_flexGrow` | number | Flex grow | `flex-grow` |
-| `_flexShrink` | number | Flex shrink | `flex-shrink` |
-| `_flexBasis` | text | Flex basis | `flex-basis` |
-| `_useMasonry` | checkbox | %s layout | — |
-| `_masonryColumn` | number | Columns | `--columns` |
-| `_masonryGutter` | number | Spacing | `--gutter` |
-| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
-| `_masonryTransitionDuration` | number | Transition | — |
-| `_masonryTransitionMode` | select | Reveal animation | — |
-| `_typography` | typography | _typography | `font` |
-| `_background` | background | _background | `background` |
-| `_shapeDividers` | repeater | Custom shape | — |
-| `_gradient` | gradient | _gradient | `background-image` |
-| `_border` | border | Border | `border` |
-| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
-| `_transform` | transform | Transform | `transform` |
-| `_transformOrigin` | text | Transform origin | `transform-origin` |
-| `_motionElementParallax` | checkbox | Element parallax | — |
-| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
-| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
-| `_motionBackgroundParallax` | checkbox | Background parallax | — |
-| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
-| `_motionStartVisiblePercent` | number | Parallax start point | — |
-| `_cssCustom` | code | Custom CSS | — |
-| `_cssClasses` | text | CSS classes | — |
-| `_cssId` | text | CSS ID | — |
-| `_cssFilters` | filters | CSS Filters | `filter` |
-| `_cssTransition` | text | Transition | `transition` |
-| `_attributes` | repeater | Name | — |
-| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
-| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
-
----
-
 <a id="developer-schema-elements-woocommerce-checkout-steps-nav"></a>
 
 # Checkout Steps Navigation Schema
@@ -21863,6 +21750,119 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
+<a id="developer-schema-elements-woocommerce-checkout-step"></a>
+
+# Checkout Step Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-checkout-step/
+
+*Schema for Bricks Checkout step element*
+
+| Property | Value |
+|---|---|
+| `name` | woocommerce-checkout-step |
+| `category` | woocommerce_checkout |
+| `tag` | div |
+| `nestable` | true |
+
+## Controls
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `stepId` | text | Step ID | — |
+| `stepLabel` | text | Step label | — |
+| `allowDirectEntry` | checkbox | Allow direct entry | — |
+| `validateBeforeLeave` | checkbox | Validate before leave | — |
+| `autoFocusFirstField` | checkbox | Auto focus first field | — |
+
+## Inherited CSS controls
+
+Shared CSS controls available on all elements. Keys are prefixed with `_` and support responsive/pseudo-class variants via colon syntax (e.g. `_typography:tablet_portrait:hover`).
+
+| Key | Type | Label | CSS |
+|---|---|---|---|
+| `_content` | text | Content | `content` |
+| `_margin` | spacing | Margin | `margin` |
+| `_padding` | spacing | Padding | `padding` |
+| `_marginInlineStart` | number | Margin inline start | `margin-inline-start` |
+| `_marginInlineEnd` | number | Margin inline end | `margin-inline-end` |
+| `_marginBlockStart` | number | Margin block start | `margin-block-start` |
+| `_marginBlockEnd` | number | Margin block end | `margin-block-end` |
+| `_paddingInlineStart` | number | Padding inline start | `padding-inline-start` |
+| `_paddingInlineEnd` | number | Padding inline end | `padding-inline-end` |
+| `_paddingBlockStart` | number | Padding block start | `padding-block-start` |
+| `_paddingBlockEnd` | number | Padding block end | `padding-block-end` |
+| `_width` | number | Width | `width` |
+| `_widthMin` | number | Min. width | `min-width` |
+| `_widthMax` | number | Max. width | `max-width` |
+| `_height` | number | Height | `height` |
+| `_heightMin` | number | Min. height | `min-height` |
+| `_heightMax` | number | Max. height | `max-height` |
+| `_aspectRatio` | text | Aspect ratio | `aspect-ratio` |
+| `_position` | select | Position | `position` |
+| `_top` | number | _top | `top` |
+| `_right` | number | Right | `right` |
+| `_bottom` | number | Bottom | `bottom` |
+| `_left` | number | Left | `left` |
+| `_insetInlineStart` | number | Inset inline start | `inset-inline-start` |
+| `_insetInlineEnd` | number | Inset inline end | `inset-inline-end` |
+| `_insetBlockStart` | number | Inset block start | `inset-block-start` |
+| `_insetBlockEnd` | number | Inset block end | `inset-block-end` |
+| `_zIndex` | number | Z-index | `z-index` |
+| `_order` | number | _order | `order` |
+| `_display` | select | Display | `display`, `align-items` |
+| `_columns` | text | Columns | `columns` |
+| `_columnGap` | number | Column gap | `column-gap` |
+| `_visibility` | select | Visibility | `visibility` |
+| `_overflow` | text | Overflow | `overflow` |
+| `_opacity` | number | Opacity | `opacity` |
+| `_cursor` | select | Cursor | `cursor` |
+| `_isolation` | select | Isolation | `isolation` |
+| `_mixBlendMode` | select | Mix blend mode | `mix-blend-mode` |
+| `_pointerEvents` | text | Pointer events | `pointer-events` |
+| `_perspective` | number | Perspective | `perspective` |
+| `_perspectiveOrigin` | text | Perspective origin | `perspective-origin` |
+| `_gridItemJustifySelf` | align-items | Justify self | `justify-self` |
+| `_flexDirection` | direction | Direction | `flex-direction` |
+| `_alignSelf` | align-items | Align self | `align-self` |
+| `_justifyContent` | justify-content | Align main axis | `justify-content` |
+| `_alignItems` | align-items | Align cross axis | `align-items` |
+| `_gap` | number | Gap | `gap` |
+| `_flexGrow` | number | Flex grow | `flex-grow` |
+| `_flexShrink` | number | Flex shrink | `flex-shrink` |
+| `_flexBasis` | text | Flex basis | `flex-basis` |
+| `_useMasonry` | checkbox | %s layout | — |
+| `_masonryColumn` | number | Columns | `--columns` |
+| `_masonryGutter` | number | Spacing | `--gutter` |
+| `_masonryHorizontalOrder` | checkbox | Horizontal order | — |
+| `_masonryTransitionDuration` | number | Transition | — |
+| `_masonryTransitionMode` | select | Reveal animation | — |
+| `_typography` | typography | _typography | `font` |
+| `_background` | background | _background | `background` |
+| `_shapeDividers` | repeater | Custom shape | — |
+| `_gradient` | gradient | _gradient | `background-image` |
+| `_border` | border | Border | `border` |
+| `_boxShadow` | box-shadow | Box shadow | `box-shadow` |
+| `_transform` | transform | Transform | `transform` |
+| `_transformOrigin` | text | Transform origin | `transform-origin` |
+| `_motionElementParallax` | checkbox | Element parallax | — |
+| `_motionElementParallaxSpeedX` | number | Horizontal speed | `--brx-motion-parallax-speed-x` |
+| `_motionElementParallaxSpeedY` | number | Vertical speed | `--brx-motion-parallax-speed-y` |
+| `_motionBackgroundParallax` | checkbox | Background parallax | — |
+| `_motionBackgroundParallaxSpeed` | number | Background speed | `--brx-motion-background-speed` |
+| `_motionStartVisiblePercent` | number | Parallax start point | — |
+| `_cssCustom` | code | Custom CSS | — |
+| `_cssClasses` | text | CSS classes | — |
+| `_cssId` | text | CSS ID | — |
+| `_cssFilters` | filters | CSS Filters | `filter` |
+| `_cssTransition` | text | Transition | `transition` |
+| `_attributes` | repeater | Name | — |
+| `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
+| `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
+
+---
+
 <a id="developer-schema-elements-woocommerce-checkout-v2-state-checkout"></a>
 
 # Checkout (StateWooCommerce Template Statebricks) Schema
@@ -22092,17 +22092,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-woocommerce-checkout-v2-state-pay"></a>
+<a id="developer-schema-elements-woocommerce-checkout-v2-state-receipt"></a>
 
-# Pay (StateWooCommerce Template Statebricks) Schema
+# Order Receipt (StateWooCommerce Template Statebricks) Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-checkout-v2-state-pay/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-checkout-v2-state-receipt/
 
-*Schema for Bricks Pay (StateWooCommerce template statebricks) element*
+*Schema for Bricks Order receipt (StateWooCommerce template statebricks) element*
 
 | Property | Value |
 |---|---|
-| `name` | woocommerce-checkout-v2-state-pay |
+| `name` | woocommerce-checkout-v2-state-receipt |
 | `category` | woocommerce_checkout |
 | `tag` | div |
 | `nestable` | true |
@@ -22203,17 +22203,17 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
-<a id="developer-schema-elements-woocommerce-checkout-v2-state-receipt"></a>
+<a id="developer-schema-elements-woocommerce-checkout-v2-state-pay"></a>
 
-# Order Receipt (StateWooCommerce Template Statebricks) Schema
+# Pay (StateWooCommerce Template Statebricks) Schema
 
-Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-checkout-v2-state-receipt/
+Source: https://academy.bricksbuilder.io/developer/schema/elements/woocommerce-checkout-v2-state-pay/
 
-*Schema for Bricks Order receipt (StateWooCommerce template statebricks) element*
+*Schema for Bricks Pay (StateWooCommerce template statebricks) element*
 
 | Property | Value |
 |---|---|
-| `name` | woocommerce-checkout-v2-state-receipt |
+| `name` | woocommerce-checkout-v2-state-pay |
 | `category` | woocommerce_checkout |
 | `tag` | div |
 | `nestable` | true |
@@ -24441,6 +24441,55 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 
 ---
 
+<a id="developer-schema-general-content-area"></a>
+
+# Content Area Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/general/content-area/
+
+*A Bricks content area is a flat array of elements stored in post meta. This page documents the array structure and storage.*
+
+A content area is a flat array of element objects. Bricks uses three independent content areas per page (header, content, and footer), each stored in its own post meta key. The array is flat (not nested): parent-child relationships are expressed via the `parent` and `children` fields on each element.
+
+For the structure of each element in the array, see the [Element schema](../elements/common/element/).
+
+## Content areas
+
+A Bricks page (or any post type using Bricks) stores its elements across three independent content areas:
+
+| Content area | WordPress post meta key | Description |
+|---|---|---|
+| Header | `_bricks_page_header_2` | Header template elements |
+| Content | `_bricks_page_content_2` | Main page/post content |
+| Footer | `_bricks_page_footer_2` | Footer template elements |
+
+All three use the exact same data structure: an array of elements as described in the [Element schema](../elements/common/element/).
+
+## Storage
+
+These are stored as serialized arrays in the `wp_postmeta` table.
+
+| Data | Meta key | PHP constant |
+|---|---|---|
+| Header elements | `_bricks_page_header_2` | `BRICKS_DB_PAGE_HEADER` |
+| Content elements | `_bricks_page_content_2` | `BRICKS_DB_PAGE_CONTENT` |
+| Footer elements | `_bricks_page_footer_2` | `BRICKS_DB_PAGE_FOOTER` |
+
+## Flat array structure
+
+Elements reference each other by ID rather than nesting physically. A root-level element has `"parent": 0`; all others reference their parent's `id`. The `children` array on each element lists its direct children in order. This makes it easy to reorder, move, or flatten elements without restructuring a tree.
+
+```json
+[
+  { "id": "aaa111", "name": "section", "parent": 0, "children": ["bbb222"], "settings": {} },
+  { "id": "bbb222", "name": "heading", "parent": "aaa111", "children": [], "settings": { "text": "Hello" } }
+]
+```
+
+The array may also contain component instances (identifiable by the presence of a `cid` field). See [Components](../global/components/) for details.
+
+---
+
 <a id="developer-schema-elements-wordpress"></a>
 
 # WordPress Schema
@@ -24568,55 +24617,6 @@ Shared CSS controls available on all elements. Keys are prefixed with `_` and su
 | `_scrollSnapType` | select | Type | `scroll-snap-type` on `html`, `scroll-snap-align` on `.brxe-section` |
 | `_scrollSnapAlign` | select | Align | `scroll-snap-align` on `.brxe-section` |
 | `_scrollSnapStop` | select | Stop | `scroll-snap-stop` on `.brxe-section` |
-
----
-
-<a id="developer-schema-general-content-area"></a>
-
-# Content Area Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/general/content-area/
-
-*A Bricks content area is a flat array of elements stored in post meta. This page documents the array structure and storage.*
-
-A content area is a flat array of element objects. Bricks uses three independent content areas per page (header, content, and footer), each stored in its own post meta key. The array is flat (not nested): parent-child relationships are expressed via the `parent` and `children` fields on each element.
-
-For the structure of each element in the array, see the [Element schema](../elements/common/element/).
-
-## Content areas
-
-A Bricks page (or any post type using Bricks) stores its elements across three independent content areas:
-
-| Content area | WordPress post meta key | Description |
-|---|---|---|
-| Header | `_bricks_page_header_2` | Header template elements |
-| Content | `_bricks_page_content_2` | Main page/post content |
-| Footer | `_bricks_page_footer_2` | Footer template elements |
-
-All three use the exact same data structure: an array of elements as described in the [Element schema](../elements/common/element/).
-
-## Storage
-
-These are stored as serialized arrays in the `wp_postmeta` table.
-
-| Data | Meta key | PHP constant |
-|---|---|---|
-| Header elements | `_bricks_page_header_2` | `BRICKS_DB_PAGE_HEADER` |
-| Content elements | `_bricks_page_content_2` | `BRICKS_DB_PAGE_CONTENT` |
-| Footer elements | `_bricks_page_footer_2` | `BRICKS_DB_PAGE_FOOTER` |
-
-## Flat array structure
-
-Elements reference each other by ID rather than nesting physically. A root-level element has `"parent": 0`; all others reference their parent's `id`. The `children` array on each element lists its direct children in order. This makes it easy to reorder, move, or flatten elements without restructuring a tree.
-
-```json
-[
-  { "id": "aaa111", "name": "section", "parent": 0, "children": ["bbb222"], "settings": {} },
-  { "id": "bbb222", "name": "heading", "parent": "aaa111", "children": [], "settings": { "text": "Hello" } }
-]
-```
-
-The array may also contain component instances (identifiable by the presence of a `cid` field). See [Components](../global/components/) for details.
 
 ---
 
@@ -24792,379 +24792,6 @@ Source: https://academy.bricksbuilder.io/developer/schema/settings/page/
 | `sharingDescription` | text | Description |
 | `sharingImage` | image | Image |
 | `sharingTitle` | text | Title |
-
----
-
-<a id="developer-schema-elements-common-element"></a>
-
-# Element Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/common/element/
-
-*Canonical reference for a Bricks element: the envelope structure, settings layers, meta-settings, and selectors.*
-
-Every element in Bricks uses the same envelope structure, regardless of type. Element-specific controls are documented in each [individual element schema](../../elements/accordion/); content areas (the flat arrays that hold elements) are documented in the [content area schema](../../general/content-area/).
-
-## Element envelope
-
-Every element object has these top-level fields:
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `id` | string | Yes | Unique 6-character alphanumeric identifier (e.g. `"dlceeu"`) |
-| `name` | string | Yes | Element type, matches the element schema filename (e.g. `"button"`, `"heading"`) |
-| `parent` | string \| 0 | Yes | Parent element ID, or `0` for root-level elements |
-| `children` | string[] | Yes | Ordered array of child element IDs |
-| `settings` | object | Yes | All control values for this element (element-specific + inherited + meta) |
-| `selectors` | array | No | Custom CSS selectors with scoped settings (since Bricks 2.0) |
-| `label` | string | No | Custom label assigned by the user in the builder |
-| `themeStyles` | array | No | Theme style overrides applied to this element |
-
-## Settings: three layers
-
-The `settings` object combines three layers of keys:
-
-1. **Element-specific controls:** unique to each element type (e.g. `text`, `tag`, `link` on a button). Documented in each element's schema.
-2. **Inherited CSS controls:** shared by all elements, prefixed with `_` (e.g. `_typography`, `_margin`, `_padding`, `_background`). These support responsive and pseudo-class variants via colon suffixes (e.g. `_typography:tablet_portrait:hover`). Documented in each element's schema under the `_`-prefixed keys.
-3. **Meta-settings:** shared by all elements but not listed in individual element schemas. These control visibility, behavior, and class assignment. Documented below.
-
-## Meta-settings
-
-These keys can appear in any element's `settings` object. They are not included in per-element schemas to avoid duplication across 184+ elements.
-
-### `_cssGlobalClasses`
-
-Array of global class IDs applied to this element. Each ID references a global class defined in the [global classes](../../global/global-classes/) data.
-
-```json
-"_cssGlobalClasses": ["mmdqed", "xkatss"]
-```
-
-### `_conditions`
-
-Element display conditions that control whether this element renders. Structured as an array of arrays: outer array is OR groups, inner arrays are AND items.
-
-```json
-"_conditions": [
-  [
-    { "id": "abc123", "key": "user_logged_in", "compare": "==", "value": true }
-  ]
-]
-```
-
-See the [Element Conditions](./conditions/) page for the full `conditionItem` schema, all 32 condition keys, and available comparison operators.
-
-### `_interactions`
-
-Array of interaction rules that trigger actions in response to events (click, scroll, hover, etc.). Each interaction specifies a trigger, action, and target.
-
-```json
-"_interactions": [
-  {
-    "id": "abc123",
-    "trigger": "click",
-    "action": "startAnimation",
-    "target": "self"
-  }
-]
-```
-
-See the [Element Interactions](./interactions/) page for the full `interactionItem` schema, all triggers, actions, and sub-conditions.
-
-### `_hideElementBuilder`
-
-Boolean (default `false`). When `true`, the element is hidden on the builder canvas but still renders on the frontend.
-
-### `_hideElementFrontend`
-
-Boolean (default `false`). When `true`, the element is hidden on the frontend but remains visible in the builder.
-
-### `_attributes`
-
-Array of custom HTML attributes added to the element's root DOM node.
-
-```json
-"_attributes": [
-  { "id": "abc123", "name": "data-aos", "value": "fade-up" }
-]
-```
-
-## Selectors
-
-The `selectors` array allows scoping control settings to arbitrary CSS selectors on an element (since Bricks 2.0). Each selector entry has its own `settings` object that follows the same structure as the element's main settings.
-
-```json
-"selectors": [
-  {
-    "id": "nopzhs",
-    "selector": "#brxe-opxcoa h3",
-    "settings": {
-      "_typography": { "color": { "raw": "blue" } }
-    },
-    "label": "Heading within container"
-  }
-]
-```
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `id` | string | Yes | Unique identifier for this selector entry |
-| `selector` | string | Yes | CSS selector string (e.g. `".my-class"`, `"&::before"`, `"& > span"`) |
-| `settings` | object | Yes | Control settings scoped to this selector |
-| `label` | string | No | Display label in the builder UI |
-
-### Selector item schema
-
-```json
-{
-  "type": "object",
-  "description": "Custom CSS selector on an element or global class (since Bricks 2.0). Allows scoping control settings to arbitrary CSS selectors.",
-  "properties": {
-    "id": {
-      "type": "string",
-      "description": "Unique identifier for this selector entry"
-    },
-    "selector": {
-      "type": "string",
-      "description": "CSS selector string (e.g. \".my-class\", \"&::before\", \"& > span\")"
-    },
-    "settings": {
-      "description": "Control settings scoped to this selector (same shape as element settings)",
-      "_note": "Dynamic map of all settings for this element or class. Keys are element-specific control names (e.g. `text`, `style`) or inherited CSS setting keys, optionally suffixed with a breakpoint and/or pseudo-class using colon syntax (e.g. `_typography:tablet_portrait:hover`). See the individual element schemas for available control keys."
-    },
-    "label": {
-      "type": "string",
-      "description": "Optional display label for this selector in the builder UI"
-    }
-  },
-  "required": [
-    "id",
-    "selector",
-    "settings"
-  ],
-  "additionalProperties": false
-}
-```
-
-## How this relates to individual element schemas
-
-Each element schema (e.g. [button](../../elements/button/), [heading](../../elements/heading/)) documents the element-specific and inherited CSS controls that go into the `settings` object. The envelope fields (`id`, `name`, `parent`, `children`, `selectors`, `label`, `themeStyles`) and meta-settings (`_cssGlobalClasses`, `_conditions`, `_interactions`, etc.) documented on this page apply identically to every element type.
-
-To construct a complete element, combine:
-1. The envelope fields from this page
-2. Element-specific controls from the individual element schema
-3. Inherited CSS controls (the `_`-prefixed keys in the element schema)
-4. Any applicable meta-settings from this page
-
----
-
-<a id="developer-schema-settings-template"></a>
-
-# Template Settings Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/settings/template/
-
-*Schema for Bricks template settings controls*
-
-## Controls
-
-| Key | Type | Label |
-|---|---|---|
-| `footerReveal` | checkbox | Reveal effect |
-| `headerPosition` | select | Header location |
-| `headerSticky` | checkbox | Sticky header |
-| `headerStickyOnScroll` | checkbox | Sticky on scroll |
-| `headerStickyScrollingBackground` | background | Scrolling background |
-| `headerStickyScrollingBoxShadow` | box-shadow | Scrolling box shadow |
-| `headerStickyScrollingColor` | color | Scrolling text color |
-| `headerStickyScrollingColorHover` | color | Scrolling text color |
-| `headerStickySlideUpAfter` | number | Slide up after |
-| `headerStickyTransition` | text | Transition |
-| `headerWidth` | number | Header width |
-| `passwordProtectionBypassLoggedIn` | checkbox | Disable for logged-in users |
-| `passwordProtectionEndDate` | datepicker | End date |
-| `passwordProtectionPassword` | text | Password |
-| `passwordProtectionSchedule` | checkbox | Schedule |
-| `passwordProtectionSource` | select | Password source |
-| `passwordProtectionStartDate` | datepicker | Start date |
-| `popupAjax` | checkbox | Fetch content via AJAX |
-| `popupAjaxLoaderAnimation` | select | Animation |
-| `popupAjaxLoaderColor` | color | Color |
-| `popupAjaxLoaderScale` | number | Scale |
-| `popupAjaxLoaderSelector` | text | CSS selector |
-| `popupAlignItems` | align-items | Align cross axis |
-| `popupBackdropTransition` | text | Transition |
-| `popupBackground` | background | Background |
-| `popupBodyScroll` | checkbox | Scroll |
-| `popupBreakpointMode` | select | popupBreakpointMode |
-| `popupCloseOn` | select | Close on |
-| `popupContentBackground` | background | Background |
-| `popupContentBorder` | border | Border |
-| `popupContentBoxShadow` | box-shadow | Box shadow |
-| `popupContentHeight` | number | Height |
-| `popupContentMaxHeight` | number | Max. height |
-| `popupContentMaxWidth` | number | Max. width |
-| `popupContentMinHeight` | number | Min. height |
-| `popupContentMinWidth` | number | Min. width |
-| `popupContentPadding` | spacing | Padding |
-| `popupContentWidth` | number | Width |
-| `popupDisableAutoFocus` | checkbox | Disable auto focus |
-| `popupDisableAutoFocusOnClose` | checkbox | Disable auto focus on close |
-| `popupDisableBackdrop` | checkbox | Disable backdrop |
-| `popupInfoBoxWidth` | number | Width |
-| `popupIsInfoBox` | checkbox | Info Box |
-| `popupIsWoo` | checkbox | WooCommerce  |
-| `popupJustifyConent` | justify-content | Align main axis |
-| `popupLimitLocalStorage` | number | Across sessions |
-| `popupLimitSessionStorage` | number | Per session |
-| `popupLimitTimeStorage` | number | Show again after .. hours |
-| `popupLimitWindow` | number | Per page load |
-| `popupPadding` | spacing | Padding |
-| `popupScrollToTop` | checkbox | Scroll to top |
-| `popupShowAt` | select | popupShowAt |
-| `popupShowOn` | select | popupShowOn |
-| `popupZindex` | number | Z-index |
-| `searchCriteriaCustom` | checkbox | Custom search criteria |
-| `searchPostFields` | checkbox | Search post fields |
-| `searchPostMatchAnyWord` | checkbox | Match any word |
-| `searchPostMeta` | checkbox | Search post meta fields |
-| `searchPostMetaKeys` | repeater | Post meta keys |
-| `searchPostQuery` | repeater | Post fields |
-| `searchPostTaxonomies` | repeater | Taxonomies |
-| `searchPostTerms` | checkbox | Search post terms |
-| `templateConditions` | repeater | Archive type |
-| `templatePreviewAuthor` | select | Author |
-| `templatePreviewPostId` | select | Single |
-| `templatePreviewPostType` | select | Post type |
-| `templatePreviewSearchTerm` | text | Search term |
-| `templatePreviewTerm` | select | Term |
-| `templatePreviewType` | select | Content type |
-| `template_interactions` | repeater | Interactions |
-| `useWeightScore` | checkbox | Use weight score |
-
----
-
-<a id="developer-schema-elements-common-conditions"></a>
-
-# Element Conditions Schema
-
-Source: https://academy.bricksbuilder.io/developer/schema/elements/common/conditions/
-
-*Full schema for element display conditions: condition keys, comparison operators, and the OR-of-AND data structure.*
-
-Element display conditions control whether an element renders on the frontend. They are stored in the `_conditions` key inside any element's `settings` object.
-
-## Data structure
-
-Conditions use an OR-of-AND structure: the outer array contains OR groups, and each inner array contains AND items. The element renders if **any** OR group evaluates to true, and an OR group is true when **all** its AND items are true.
-
-## `conditionItem` properties
-
-Each condition item has the following properties:
-
-| Property | Type | Required | Description |
-|---|---|---|---|
-| `id` | string \| integer | Yes | Unique identifier for this condition |
-| `key` | string | Yes | Condition type (see enum below) |
-| `compare` | string | Yes | Comparison operator (see table below) |
-| `value` | any | Conditional | The value to compare against. Not needed when compare is `empty` or `empty_not`. |
-| `dynamic_data` | string | No | Dynamic data tag to use as the value source |
-
-### Example
-
-```json
-{
-  "_conditions": [
-    [
-      { "id": "abc123", "key": "user_logged_in", "compare": "==", "value": true },
-      { "id": "def456", "key": "user_role", "compare": "==", "value": "administrator" }
-    ],
-    [
-      { "id": "ghi789", "key": "dynamic_data", "compare": "contains", "value": "sale", "dynamic_data": "{post_title}" }
-    ]
-  ]
-}
-```
-
-This reads as: show the element if (user is logged in AND is an administrator) OR (the post title contains "sale").
-
-## Condition keys
-
-**General**
-- `browser`
-- `cookie`
-- `current_url`
-- `date`
-- `datetime`
-- `dynamic_data`
-- `featured_image`
-- `inner_content`
-- `operating_system`
-- `referer`
-- `time`
-- `weekday`
-
-**Post**
-- `post_author`
-- `post_date`
-- `post_id`
-- `post_parent`
-- `post_status`
-- `post_title`
-
-**User**
-- `user_id`
-- `user_logged_in`
-- `user_registered`
-- `user_role`
-
-**WooCommerce**
-- `woo_checkout_login_step_needed`
-- `woo_checkout_needs_shipping`
-- `woo_checkout_needs_shipping_address`
-- `woo_order_has_downloads`
-- `woo_order_has_status`
-- `woo_order_needs_shipping_address`
-- `woo_order_withdrawal_screen`
-- `woo_product_category`
-- `woo_product_featured`
-- `woo_product_new`
-- `woo_product_purchased_by_user`
-- `woo_product_rating`
-- `woo_product_sale`
-- `woo_product_sold_individually`
-- `woo_product_stock_management`
-- `woo_product_stock_quantity`
-- `woo_product_stock_status`
-- `woo_product_tag`
-- `woo_product_type`
-
-Available compare operators vary by condition key. For example, `post_id` supports math operators (`==`, `!=`, `>=`, `<=`, `>`, `<`), while `user_logged_in` only supports `==` and `!=`.
-
-## Comparison operators
-
-| Operator | Description |
-|---|---|
-| `==` | Equal (loose comparison, supports arrays via intersection) |
-| `!=` | Not equal (loose comparison) |
-| `>=` | Greater than or equal |
-| `<=` | Less than or equal |
-| `>` | Greater than |
-| `<` | Less than |
-| `contains` | String contains substring |
-| `contains_not` | String does not contain substring |
-| `empty` | Value is empty (no value field needed) |
-| `empty_not` | Value is not empty (no value field needed) |
-
-## Extensibility
-
-Condition keys and comparison operators are filterable via PHP hooks:
-
-- `bricks/conditions/groups`: add custom condition groups
-- `bricks/conditions/options`: add custom condition keys with their own compare operators
-- `bricks/conditions/result`: modify the boolean result of any individual condition evaluation
-
-Third-party plugins can introduce additional condition keys beyond those listed above.
 
 ---
 
@@ -26269,6 +25896,379 @@ Each `contextualSpacingCustomTarget` entry contains a `selector` and the spacing
 | `marginEnd` | `margin-block-end` |
 | `paddingStart` | `padding-inline-start` |
 | `paddingEnd` | `padding-inline-end` |
+
+---
+
+<a id="developer-schema-settings-template"></a>
+
+# Template Settings Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/settings/template/
+
+*Schema for Bricks template settings controls*
+
+## Controls
+
+| Key | Type | Label |
+|---|---|---|
+| `footerReveal` | checkbox | Reveal effect |
+| `headerPosition` | select | Header location |
+| `headerSticky` | checkbox | Sticky header |
+| `headerStickyOnScroll` | checkbox | Sticky on scroll |
+| `headerStickyScrollingBackground` | background | Scrolling background |
+| `headerStickyScrollingBoxShadow` | box-shadow | Scrolling box shadow |
+| `headerStickyScrollingColor` | color | Scrolling text color |
+| `headerStickyScrollingColorHover` | color | Scrolling text color |
+| `headerStickySlideUpAfter` | number | Slide up after |
+| `headerStickyTransition` | text | Transition |
+| `headerWidth` | number | Header width |
+| `passwordProtectionBypassLoggedIn` | checkbox | Disable for logged-in users |
+| `passwordProtectionEndDate` | datepicker | End date |
+| `passwordProtectionPassword` | text | Password |
+| `passwordProtectionSchedule` | checkbox | Schedule |
+| `passwordProtectionSource` | select | Password source |
+| `passwordProtectionStartDate` | datepicker | Start date |
+| `popupAjax` | checkbox | Fetch content via AJAX |
+| `popupAjaxLoaderAnimation` | select | Animation |
+| `popupAjaxLoaderColor` | color | Color |
+| `popupAjaxLoaderScale` | number | Scale |
+| `popupAjaxLoaderSelector` | text | CSS selector |
+| `popupAlignItems` | align-items | Align cross axis |
+| `popupBackdropTransition` | text | Transition |
+| `popupBackground` | background | Background |
+| `popupBodyScroll` | checkbox | Scroll |
+| `popupBreakpointMode` | select | popupBreakpointMode |
+| `popupCloseOn` | select | Close on |
+| `popupContentBackground` | background | Background |
+| `popupContentBorder` | border | Border |
+| `popupContentBoxShadow` | box-shadow | Box shadow |
+| `popupContentHeight` | number | Height |
+| `popupContentMaxHeight` | number | Max. height |
+| `popupContentMaxWidth` | number | Max. width |
+| `popupContentMinHeight` | number | Min. height |
+| `popupContentMinWidth` | number | Min. width |
+| `popupContentPadding` | spacing | Padding |
+| `popupContentWidth` | number | Width |
+| `popupDisableAutoFocus` | checkbox | Disable auto focus |
+| `popupDisableAutoFocusOnClose` | checkbox | Disable auto focus on close |
+| `popupDisableBackdrop` | checkbox | Disable backdrop |
+| `popupInfoBoxWidth` | number | Width |
+| `popupIsInfoBox` | checkbox | Info Box |
+| `popupIsWoo` | checkbox | WooCommerce  |
+| `popupJustifyConent` | justify-content | Align main axis |
+| `popupLimitLocalStorage` | number | Across sessions |
+| `popupLimitSessionStorage` | number | Per session |
+| `popupLimitTimeStorage` | number | Show again after .. hours |
+| `popupLimitWindow` | number | Per page load |
+| `popupPadding` | spacing | Padding |
+| `popupScrollToTop` | checkbox | Scroll to top |
+| `popupShowAt` | select | popupShowAt |
+| `popupShowOn` | select | popupShowOn |
+| `popupZindex` | number | Z-index |
+| `searchCriteriaCustom` | checkbox | Custom search criteria |
+| `searchPostFields` | checkbox | Search post fields |
+| `searchPostMatchAnyWord` | checkbox | Match any word |
+| `searchPostMeta` | checkbox | Search post meta fields |
+| `searchPostMetaKeys` | repeater | Post meta keys |
+| `searchPostQuery` | repeater | Post fields |
+| `searchPostTaxonomies` | repeater | Taxonomies |
+| `searchPostTerms` | checkbox | Search post terms |
+| `templateConditions` | repeater | Archive type |
+| `templatePreviewAuthor` | select | Author |
+| `templatePreviewPostId` | select | Single |
+| `templatePreviewPostType` | select | Post type |
+| `templatePreviewSearchTerm` | text | Search term |
+| `templatePreviewTerm` | select | Term |
+| `templatePreviewType` | select | Content type |
+| `template_interactions` | repeater | Interactions |
+| `useWeightScore` | checkbox | Use weight score |
+
+---
+
+<a id="developer-schema-elements-common-conditions"></a>
+
+# Element Conditions Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/common/conditions/
+
+*Full schema for element display conditions: condition keys, comparison operators, and the OR-of-AND data structure.*
+
+Element display conditions control whether an element renders on the frontend. They are stored in the `_conditions` key inside any element's `settings` object.
+
+## Data structure
+
+Conditions use an OR-of-AND structure: the outer array contains OR groups, and each inner array contains AND items. The element renders if **any** OR group evaluates to true, and an OR group is true when **all** its AND items are true.
+
+## `conditionItem` properties
+
+Each condition item has the following properties:
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string \| integer | Yes | Unique identifier for this condition |
+| `key` | string | Yes | Condition type (see enum below) |
+| `compare` | string | Yes | Comparison operator (see table below) |
+| `value` | any | Conditional | The value to compare against. Not needed when compare is `empty` or `empty_not`. |
+| `dynamic_data` | string | No | Dynamic data tag to use as the value source |
+
+### Example
+
+```json
+{
+  "_conditions": [
+    [
+      { "id": "abc123", "key": "user_logged_in", "compare": "==", "value": true },
+      { "id": "def456", "key": "user_role", "compare": "==", "value": "administrator" }
+    ],
+    [
+      { "id": "ghi789", "key": "dynamic_data", "compare": "contains", "value": "sale", "dynamic_data": "{post_title}" }
+    ]
+  ]
+}
+```
+
+This reads as: show the element if (user is logged in AND is an administrator) OR (the post title contains "sale").
+
+## Condition keys
+
+**General**
+- `browser`
+- `cookie`
+- `current_url`
+- `date`
+- `datetime`
+- `dynamic_data`
+- `featured_image`
+- `inner_content`
+- `operating_system`
+- `referer`
+- `time`
+- `weekday`
+
+**Post**
+- `post_author`
+- `post_date`
+- `post_id`
+- `post_parent`
+- `post_status`
+- `post_title`
+
+**User**
+- `user_id`
+- `user_logged_in`
+- `user_registered`
+- `user_role`
+
+**WooCommerce**
+- `woo_checkout_login_step_needed`
+- `woo_checkout_needs_shipping`
+- `woo_checkout_needs_shipping_address`
+- `woo_order_has_downloads`
+- `woo_order_has_status`
+- `woo_order_needs_shipping_address`
+- `woo_order_withdrawal_screen`
+- `woo_product_category`
+- `woo_product_featured`
+- `woo_product_new`
+- `woo_product_purchased_by_user`
+- `woo_product_rating`
+- `woo_product_sale`
+- `woo_product_sold_individually`
+- `woo_product_stock_management`
+- `woo_product_stock_quantity`
+- `woo_product_stock_status`
+- `woo_product_tag`
+- `woo_product_type`
+
+Available compare operators vary by condition key. For example, `post_id` supports math operators (`==`, `!=`, `>=`, `<=`, `>`, `<`), while `user_logged_in` only supports `==` and `!=`.
+
+## Comparison operators
+
+| Operator | Description |
+|---|---|
+| `==` | Equal (loose comparison, supports arrays via intersection) |
+| `!=` | Not equal (loose comparison) |
+| `>=` | Greater than or equal |
+| `<=` | Less than or equal |
+| `>` | Greater than |
+| `<` | Less than |
+| `contains` | String contains substring |
+| `contains_not` | String does not contain substring |
+| `empty` | Value is empty (no value field needed) |
+| `empty_not` | Value is not empty (no value field needed) |
+
+## Extensibility
+
+Condition keys and comparison operators are filterable via PHP hooks:
+
+- `bricks/conditions/groups`: add custom condition groups
+- `bricks/conditions/options`: add custom condition keys with their own compare operators
+- `bricks/conditions/result`: modify the boolean result of any individual condition evaluation
+
+Third-party plugins can introduce additional condition keys beyond those listed above.
+
+---
+
+<a id="developer-schema-elements-common-element"></a>
+
+# Element Schema
+
+Source: https://academy.bricksbuilder.io/developer/schema/elements/common/element/
+
+*Canonical reference for a Bricks element: the envelope structure, settings layers, meta-settings, and selectors.*
+
+Every element in Bricks uses the same envelope structure, regardless of type. Element-specific controls are documented in each [individual element schema](../../elements/accordion/); content areas (the flat arrays that hold elements) are documented in the [content area schema](../../general/content-area/).
+
+## Element envelope
+
+Every element object has these top-level fields:
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | Yes | Unique 6-character alphanumeric identifier (e.g. `"dlceeu"`) |
+| `name` | string | Yes | Element type, matches the element schema filename (e.g. `"button"`, `"heading"`) |
+| `parent` | string \| 0 | Yes | Parent element ID, or `0` for root-level elements |
+| `children` | string[] | Yes | Ordered array of child element IDs |
+| `settings` | object | Yes | All control values for this element (element-specific + inherited + meta) |
+| `selectors` | array | No | Custom CSS selectors with scoped settings (since Bricks 2.0) |
+| `label` | string | No | Custom label assigned by the user in the builder |
+| `themeStyles` | array | No | Theme style overrides applied to this element |
+
+## Settings: three layers
+
+The `settings` object combines three layers of keys:
+
+1. **Element-specific controls:** unique to each element type (e.g. `text`, `tag`, `link` on a button). Documented in each element's schema.
+2. **Inherited CSS controls:** shared by all elements, prefixed with `_` (e.g. `_typography`, `_margin`, `_padding`, `_background`). These support responsive and pseudo-class variants via colon suffixes (e.g. `_typography:tablet_portrait:hover`). Documented in each element's schema under the `_`-prefixed keys.
+3. **Meta-settings:** shared by all elements but not listed in individual element schemas. These control visibility, behavior, and class assignment. Documented below.
+
+## Meta-settings
+
+These keys can appear in any element's `settings` object. They are not included in per-element schemas to avoid duplication across 184+ elements.
+
+### `_cssGlobalClasses`
+
+Array of global class IDs applied to this element. Each ID references a global class defined in the [global classes](../../global/global-classes/) data.
+
+```json
+"_cssGlobalClasses": ["mmdqed", "xkatss"]
+```
+
+### `_conditions`
+
+Element display conditions that control whether this element renders. Structured as an array of arrays: outer array is OR groups, inner arrays are AND items.
+
+```json
+"_conditions": [
+  [
+    { "id": "abc123", "key": "user_logged_in", "compare": "==", "value": true }
+  ]
+]
+```
+
+See the [Element Conditions](./conditions/) page for the full `conditionItem` schema, all 32 condition keys, and available comparison operators.
+
+### `_interactions`
+
+Array of interaction rules that trigger actions in response to events (click, scroll, hover, etc.). Each interaction specifies a trigger, action, and target.
+
+```json
+"_interactions": [
+  {
+    "id": "abc123",
+    "trigger": "click",
+    "action": "startAnimation",
+    "target": "self"
+  }
+]
+```
+
+See the [Element Interactions](./interactions/) page for the full `interactionItem` schema, all triggers, actions, and sub-conditions.
+
+### `_hideElementBuilder`
+
+Boolean (default `false`). When `true`, the element is hidden on the builder canvas but still renders on the frontend.
+
+### `_hideElementFrontend`
+
+Boolean (default `false`). When `true`, the element is hidden on the frontend but remains visible in the builder.
+
+### `_attributes`
+
+Array of custom HTML attributes added to the element's root DOM node.
+
+```json
+"_attributes": [
+  { "id": "abc123", "name": "data-aos", "value": "fade-up" }
+]
+```
+
+## Selectors
+
+The `selectors` array allows scoping control settings to arbitrary CSS selectors on an element (since Bricks 2.0). Each selector entry has its own `settings` object that follows the same structure as the element's main settings.
+
+```json
+"selectors": [
+  {
+    "id": "nopzhs",
+    "selector": "#brxe-opxcoa h3",
+    "settings": {
+      "_typography": { "color": { "raw": "blue" } }
+    },
+    "label": "Heading within container"
+  }
+]
+```
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | Yes | Unique identifier for this selector entry |
+| `selector` | string | Yes | CSS selector string (e.g. `".my-class"`, `"&::before"`, `"& > span"`) |
+| `settings` | object | Yes | Control settings scoped to this selector |
+| `label` | string | No | Display label in the builder UI |
+
+### Selector item schema
+
+```json
+{
+  "type": "object",
+  "description": "Custom CSS selector on an element or global class (since Bricks 2.0). Allows scoping control settings to arbitrary CSS selectors.",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for this selector entry"
+    },
+    "selector": {
+      "type": "string",
+      "description": "CSS selector string (e.g. \".my-class\", \"&::before\", \"& > span\")"
+    },
+    "settings": {
+      "description": "Control settings scoped to this selector (same shape as element settings)",
+      "_note": "Dynamic map of all settings for this element or class. Keys are element-specific control names (e.g. `text`, `style`) or inherited CSS setting keys, optionally suffixed with a breakpoint and/or pseudo-class using colon syntax (e.g. `_typography:tablet_portrait:hover`). See the individual element schemas for available control keys."
+    },
+    "label": {
+      "type": "string",
+      "description": "Optional display label for this selector in the builder UI"
+    }
+  },
+  "required": [
+    "id",
+    "selector",
+    "settings"
+  ],
+  "additionalProperties": false
+}
+```
+
+## How this relates to individual element schemas
+
+Each element schema (e.g. [button](../../elements/button/), [heading](../../elements/heading/)) documents the element-specific and inherited CSS controls that go into the `settings` object. The envelope fields (`id`, `name`, `parent`, `children`, `selectors`, `label`, `themeStyles`) and meta-settings (`_cssGlobalClasses`, `_conditions`, `_interactions`, etc.) documented on this page apply identically to every element type.
+
+To construct a complete element, combine:
+1. The envelope fields from this page
+2. Element-specific controls from the individual element schema
+3. Inherited CSS controls (the `_`-prefixed keys in the element schema)
+4. Any applicable meta-settings from this page
 
 ---
 

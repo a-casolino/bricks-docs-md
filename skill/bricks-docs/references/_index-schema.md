@@ -5,32 +5,32 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Bricks Data Model → `developer-schema-1.md`: How Bricks stores and structures data: elements, content areas, page/template settings, and global data structures.
 - Align Items Control Schema → `developer-schema-1.md`: Value schema for align-items control type
 - Audio Control Schema → `developer-schema-1.md`: Value schema for audio control type
-- Border Control Schema → `developer-schema-1.md`: Value schema for border control type
 - Background Control Schema → `developer-schema-1.md`: Value schema for background control type
-- Button Control Schema → `developer-schema-1.md`: UI-only control, no stored value
-- Code Control Schema → `developer-schema-1.md`: Value schema for code control type
-- Checkbox Control Schema → `developer-schema-1.md`: Value schema for checkbox control type
+- Border Control Schema → `developer-schema-1.md`: Value schema for border control type
 - Box Shadow Control Schema → `developer-schema-1.md`: Value schema for box-shadow control type
+- Button Control Schema → `developer-schema-1.md`: UI-only control, no stored value
+- Checkbox Control Schema → `developer-schema-1.md`: Value schema for checkbox control type
+- Code Control Schema → `developer-schema-1.md`: Value schema for code control type
 - Datepicker Control Schema → `developer-schema-1.md`: Date/time string
 - Color Control Schema → `developer-schema-1.md`: Value schema for color control type
 - Dimensions Control Schema → `developer-schema-1.md`: Value schema for dimensions control type
 - Direction Control Schema → `developer-schema-1.md`: Value schema for direction control type
-- Editor Control Schema → `developer-schema-1.md`: Rich text/HTML content
 - File Control Schema → `developer-schema-1.md`: Value schema for file control type
-- Filters Control Schema → `developer-schema-1.md`: Value schema for filters control type
+- Editor Control Schema → `developer-schema-1.md`: Rich text/HTML content
 - Filter Definition Manager Control Schema → `developer-schema-1.md`: Global filter ID, or an empty string for a local filter
-- Image Gallery Control Schema → `developer-schema-1.md`: Value schema for image-gallery control type
 - Icon Control Schema → `developer-schema-1.md`: Value schema for icon control type
+- Filters Control Schema → `developer-schema-1.md`: Value schema for filters control type
+- Image Gallery Control Schema → `developer-schema-1.md`: Value schema for image-gallery control type
 - Image Control Schema → `developer-schema-1.md`: Value schema for image control type
 - Justify Content Control Schema → `developer-schema-1.md`: Value schema for justify-content control type
 - Link Control Schema → `developer-schema-1.md`: Value schema for link control type
 - Number Control Schema → `developer-schema-1.md`: Value schema for number control type
+- Query List Control Schema → `developer-schema-1.md`: Element ID of the target query loop
 - Radio Control Schema → `developer-schema-1.md`: Selected option key
 - Query Control Schema → `developer-schema-1.md`: Value schema for query control type
-- Query List Control Schema → `developer-schema-1.md`: Element ID of the target query loop
+- Select Control Schema → `developer-schema-1.md`: Value schema for select control type
 - Repeater Control Schema → `developer-schema-1.md`: Repeatable fields array
 - Spacing Control Schema → `developer-schema-1.md`: Value schema for spacing control type
-- Select Control Schema → `developer-schema-1.md`: Value schema for select control type
 - Text Align Control Schema → `developer-schema-1.md`: Value schema for text-align control type
 - Svg Control Schema → `developer-schema-1.md`: Value schema for svg control type
 - Text Shadow Control Schema → `developer-schema-1.md`: Value schema for text-shadow control type
@@ -39,8 +39,8 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Transform Control Schema → `developer-schema-1.md`: Value schema for transform control type
 - Typography Control Schema → `developer-schema-1.md`: Value schema for typography control type
 - Video Control Schema → `developer-schema-1.md`: Value schema for video control type
-- Accordion Schema → `developer-schema-1.md`: Schema for Bricks Accordion element
 - Accordion (Nestable) Schema → `developer-schema-1.md`: Schema for Bricks Accordion (Nestable) element
+- Accordion Schema → `developer-schema-1.md`: Schema for Bricks Accordion element
 - Alert Schema → `developer-schema-1.md`: Schema for Bricks Alert element
 - Anim. Typing Schema → `developer-schema-1.md`: Schema for Bricks Anim. Typing element
 - Audio Schema → `developer-schema-1.md`: Schema for Bricks Audio element
@@ -48,47 +48,47 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Block Schema → `developer-schema-1.md`: Schema for Bricks Block element
 - Breadcrumbs Schema → `developer-schema-1.md`: Schema for Bricks Breadcrumbs element
 - Button Schema → `developer-schema-1.md`: Schema for Bricks Button element
-- Code Schema → `developer-schema-1.md`: Schema for Bricks Code element
+- Carousel Schema → `developer-schema-1.md`: Schema for Bricks Carousel element
 - Container Schema → `developer-schema-1.md`: Schema for Bricks Container element
 - Countdown Schema → `developer-schema-2.md`: Schema for Bricks Countdown element
-- Carousel Schema → `developer-schema-2.md`: Schema for Bricks Carousel element
+- Code Schema → `developer-schema-2.md`: Schema for Bricks Code element
 - Counter Schema → `developer-schema-2.md`: Schema for Bricks Counter element
 - Div Schema → `developer-schema-2.md`: Schema for Bricks Div element
 - Divider Schema → `developer-schema-2.md`: Schema for Bricks Divider element
 - Dropdown Schema → `developer-schema-2.md`: Schema for Bricks Dropdown element
 - Facebook Page Schema → `developer-schema-2.md`: Schema for Bricks Facebook Page element
-- File Schema → `developer-schema-2.md`: Schema for Bricks File element
 - Filter - Active Filters Schema → `developer-schema-2.md`: Schema for Bricks Filter - Active filters element
+- File Schema → `developer-schema-2.md`: Schema for Bricks File element
 - Filter - Checkbox Schema → `developer-schema-2.md`: Schema for Bricks Filter - Checkbox element
 - Filter - Datepicker Schema → `developer-schema-2.md`: Schema for Bricks Filter - Datepicker element
+- Filter - Geolocation Schema → `developer-schema-2.md`: Schema for Bricks Filter - Geolocation element
 - Filter - Radio Schema → `developer-schema-2.md`: Schema for Bricks Filter - Radio element
-- Filter - Geolocation Schema → `developer-schema-3.md`: Schema for Bricks Filter - Geolocation element
 - Filter - Range Schema → `developer-schema-3.md`: Schema for Bricks Filter - Range element
 - Filter - Search Schema → `developer-schema-3.md`: Schema for Bricks Filter - Search element
+- Filter - Select Schema → `developer-schema-3.md`: Schema for Bricks Filter - Select element
 - Filter - Submit / Reset Schema → `developer-schema-3.md`: Schema for Bricks Filter - Submit / Reset element
 - Form - Checkbox Schema → `developer-schema-3.md`: Schema for Bricks Form - Checkbox element
-- Filter - Select Schema → `developer-schema-3.md`: Schema for Bricks Filter - Select element
 - Form Schema → `developer-schema-3.md`: Schema for Bricks Form element
 - Heading Schema → `developer-schema-3.md`: Schema for Bricks Heading element
-- HTML Schema → `developer-schema-3.md`: Schema for Bricks HTML element
 - Icon Box Schema → `developer-schema-3.md`: Schema for Bricks Icon Box element
+- HTML Schema → `developer-schema-3.md`: Schema for Bricks HTML element
 - Icon Schema → `developer-schema-3.md`: Schema for Bricks Icon element
-- Image Gallery Schema → `developer-schema-4.md`: Schema for Bricks Image gallery element
-- Image Schema → `developer-schema-4.md`: Schema for Bricks Image element
+- Image Gallery Schema → `developer-schema-3.md`: Schema for Bricks Image gallery element
+- Image Schema → `developer-schema-3.md`: Schema for Bricks Image element
 - Instagram Feed Schema → `developer-schema-4.md`: Schema for Bricks Instagram feed element
 - List Schema → `developer-schema-4.md`: Schema for Bricks List element
-- Logo Schema → `developer-schema-4.md`: Schema for Bricks Logo element
 - Lottie Schema → `developer-schema-4.md`: Schema for Bricks Lottie element
+- Logo Schema → `developer-schema-4.md`: Schema for Bricks Logo element
 - Map Connector Schema → `developer-schema-4.md`: Schema for Bricks Map Connector element
 - Map (Leaflet) Schema → `developer-schema-4.md`: Schema for Bricks Map (Leaflet) element
 - Map (Google) Schema → `developer-schema-4.md`: Schema for Bricks Map (Google) element
 - Nav Menu Schema → `developer-schema-4.md`: Schema for Bricks Nav Menu element
 - Nav (Nestable) Schema → `developer-schema-4.md`: Schema for Bricks Nav (Nestable) element
-- Offcanvas Schema → `developer-schema-5.md`: Schema for Bricks Offcanvas element
-- Pagination Schema → `developer-schema-5.md`: Schema for Bricks Pagination element
-- Author Schema → `developer-schema-5.md`: Schema for Bricks Author element
-- Pie Chart Schema → `developer-schema-5.md`: Schema for Bricks Pie Chart element
+- Offcanvas Schema → `developer-schema-4.md`: Schema for Bricks Offcanvas element
+- Pagination Schema → `developer-schema-4.md`: Schema for Bricks Pagination element
 - Comments Schema → `developer-schema-5.md`: Schema for Bricks Comments element
+- Pie Chart Schema → `developer-schema-5.md`: Schema for Bricks Pie Chart element
+- Author Schema → `developer-schema-5.md`: Schema for Bricks Author element
 - Post Content Schema → `developer-schema-5.md`: Schema for Bricks Post content element
 - Excerpt Schema → `developer-schema-5.md`: Schema for Bricks Excerpt element
 - Meta Data Schema → `developer-schema-5.md`: Schema for Bricks Meta Data element
@@ -96,11 +96,11 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Reading Progress Bar Schema → `developer-schema-5.md`: Schema for Bricks Reading progress bar element
 - Reading Time Schema → `developer-schema-5.md`: Schema for Bricks Reading time element
 - Social Sharing Schema → `developer-schema-5.md`: Schema for Bricks Social Sharing element
-- Taxonomy Schema → `developer-schema-5.md`: Schema for Bricks Taxonomy element
 - Post Title Schema → `developer-schema-5.md`: Schema for Bricks Post title element
+- Taxonomy Schema → `developer-schema-5.md`: Schema for Bricks Taxonomy element
 - Table Of Contents Schema → `developer-schema-5.md`: Schema for Bricks Table of contents element
+- Posts Schema → `developer-schema-5.md`: Schema for Bricks Posts element
 - Pricing Tables Schema → `developer-schema-5.md`: Schema for Bricks Pricing Tables element
-- Posts Schema → `developer-schema-6.md`: Schema for Bricks Posts element
 - Add To Cart Schema → `developer-schema-6.md`: Schema for Bricks Add to cart element
 - Product Additional Information Schema → `developer-schema-6.md`: Schema for Bricks Product additional information element
 - Product Content Schema → `developer-schema-6.md`: Schema for Bricks Product content element
@@ -111,39 +111,39 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Related Products Schema → `developer-schema-6.md`: Schema for Bricks Related products element
 - Product Reviews Schema → `developer-schema-6.md`: Schema for Bricks Product reviews element
 - Product Short Description Schema → `developer-schema-6.md`: Schema for Bricks Product short description element
-- Product Tabs Schema → `developer-schema-6.md`: Schema for Bricks Product tabs element
 - Product Stock Schema → `developer-schema-6.md`: Schema for Bricks Product stock element
+- Product Tabs Schema → `developer-schema-6.md`: Schema for Bricks Product tabs element
 - Product Title Schema → `developer-schema-6.md`: Schema for Bricks Product title element
-- Product Up/Cross-Sells Schema → `developer-schema-7.md`: Schema for Bricks Product up/cross-sells element
+- Product Up/Cross-Sells Schema → `developer-schema-6.md`: Schema for Bricks Product up/cross-sells element
 - Progress Bar Schema → `developer-schema-7.md`: Schema for Bricks Progress Bar element
 - Query Results Summary Schema → `developer-schema-7.md`: Schema for Bricks Query Results Summary element
 - Rating Schema → `developer-schema-7.md`: Schema for Bricks Rating element
 - Related Posts Schema → `developer-schema-7.md`: Schema for Bricks Related posts element
-- Section Schema → `developer-schema-7.md`: Schema for Bricks Section element
 - Search Schema → `developer-schema-7.md`: Schema for Bricks Search element
+- Section Schema → `developer-schema-7.md`: Schema for Bricks Section element
 - Shortcode Schema → `developer-schema-7.md`: Schema for Bricks Shortcode element
-- Sidebar Schema → `developer-schema-7.md`: Schema for Bricks Sidebar element
 - Slider (Nestable) Schema → `developer-schema-7.md`: Schema for Bricks Slider (Nestable) element
+- Sidebar Schema → `developer-schema-7.md`: Schema for Bricks Sidebar element
 - Slidercarousel Elementbricks Schema → `developer-schema-7.md`: Schema for Bricks Slidercarousel elementbricks element
 - Slot Schema → `developer-schema-7.md`: Schema for Bricks Slot element
 - Icon List Schema → `developer-schema-7.md`: Schema for Bricks Icon List element
 - SVG Schema → `developer-schema-7.md`: Schema for Bricks SVG element
-- Tabs (Nestable) Schema → `developer-schema-8.md`: Schema for Bricks Tabs (Nestable) element
+- Tabs (Nestable) Schema → `developer-schema-7.md`: Schema for Bricks Tabs (Nestable) element
 - Tabs Schema → `developer-schema-8.md`: Schema for Bricks Tabs element
 - Team Members Schema → `developer-schema-8.md`: Schema for Bricks Team members element
-- Template Schema → `developer-schema-8.md`: Schema for Bricks Template element
 - Testimonials Schema → `developer-schema-8.md`: Schema for Bricks Testimonials element
+- Template Schema → `developer-schema-8.md`: Schema for Bricks Template element
 - Basic Text Schema → `developer-schema-8.md`: Schema for Bricks Basic Text element
 - Text Link Schema → `developer-schema-8.md`: Schema for Bricks Text link element
 - Rich Text Schema → `developer-schema-8.md`: Schema for Bricks Rich text element
-- Toggle - Mode Schema → `developer-schema-8.md`: Schema for Bricks Toggle - Mode element
 - Toggle Schema → `developer-schema-8.md`: Schema for Bricks Toggle element
+- Toggle - Mode Schema → `developer-schema-8.md`: Schema for Bricks Toggle - Mode element
 - Video Schema → `developer-schema-8.md`: Schema for Bricks Video element
 - Account - Add Payment Method Schema → `developer-schema-8.md`: Schema for Bricks Account - Add payment method element
 - Account - Addresses Schema → `developer-schema-8.md`: Schema for Bricks Account - Addresses element
 - Account - Downloads Schema → `developer-schema-8.md`: Schema for Bricks Account - Downloads element
+- Account Edit Address Form Schema → `developer-schema-8.md`: Schema for Bricks Account edit address form element
 - Account Edit Account Form Schema → `developer-schema-9.md`: Schema for Bricks Account edit account form element
-- Account Edit Address Form Schema → `developer-schema-9.md`: Schema for Bricks Account edit address form element
 - Account - Edit Account Schema → `developer-schema-9.md`: Schema for Bricks Account - Edit account element
 - Account - Edit Address Schema → `developer-schema-9.md`: Schema for Bricks Account - Edit address element
 - Account - Login Form Schema → `developer-schema-9.md`: Schema for Bricks Account - Login form element
@@ -156,7 +156,7 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Account - Orders Pagination Schema → `developer-schema-9.md`: Schema for Bricks Account - Orders pagination element
 - Account - Orders Schema → `developer-schema-9.md`: Schema for Bricks Account - Orders element
 - Account - Page V2 Schema → `developer-schema-9.md`: Schema for Bricks Account - Page v2 element
-- Account - Page Schema → `developer-schema-10.md`: Schema for Bricks Account - Page element
+- Account - Page Schema → `developer-schema-9.md`: Schema for Bricks Account - Page element
 - Account - Payment Methods Schema → `developer-schema-10.md`: Schema for Bricks Account - Payment methods element
 - Account Register Form Schema → `developer-schema-10.md`: Schema for Bricks Account register form element
 - Account Reset Password Form Schema → `developer-schema-10.md`: Schema for Bricks Account reset password form element
@@ -172,22 +172,22 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Order Withdrawal (StateWooCommerce Template Statebricks) Schema → `developer-schema-10.md`: Schema for Bricks Order withdrawal (StateWooCommerce template statebricks) element
 - Orders (StateWooCommerce Template Statebricks) Schema → `developer-schema-10.md`: Schema for Bricks Orders (StateWooCommerce template statebricks) element
 - Payment Methods (StateWooCommerce Template Statebricks) Schema → `developer-schema-10.md`: Schema for Bricks Payment methods (StateWooCommerce template statebricks) element
-- Reset Password (StateWooCommerce Template Statebricks) Schema → `developer-schema-11.md`: Schema for Bricks Reset password (StateWooCommerce template statebricks) element
-- View Order (StateWooCommerce Template Statebricks) Schema → `developer-schema-11.md`: Schema for Bricks View order (StateWooCommerce template statebricks) element
+- Reset Password (StateWooCommerce Template Statebricks) Schema → `developer-schema-10.md`: Schema for Bricks Reset password (StateWooCommerce template statebricks) element
+- View Order (StateWooCommerce Template Statebricks) Schema → `developer-schema-10.md`: Schema for Bricks View order (StateWooCommerce template statebricks) element
 - Account - View Order Schema → `developer-schema-11.md`: Schema for Bricks Account - View order element
 - Breadcrumbs (WooCommerce) Schema → `developer-schema-11.md`: Schema for Bricks Breadcrumbs (WooCommerce) element
 - Cart Totals Schema → `developer-schema-11.md`: Schema for Bricks Cart totals element
 - Cart Coupon Schema → `developer-schema-11.md`: Schema for Bricks Cart coupon element
 - Cart Form Schema → `developer-schema-11.md`: Schema for Bricks Cart form element
-- Cart Items Schema → `developer-schema-11.md`: Schema for Bricks Cart items element
 - Cart Item Data Schema → `developer-schema-11.md`: Schema for Bricks Cart item data element
-- Cart Quantity Schema → `developer-schema-11.md`: Schema for Bricks Cart quantity element
+- Cart Items Schema → `developer-schema-11.md`: Schema for Bricks Cart items element
 - Filled Cart (StateWooCommerce Template Statebricks) Schema → `developer-schema-11.md`: Schema for Bricks Filled cart (StateWooCommerce template statebricks) element
 - Empty Cart (StateWooCommerce Template Statebricks) Schema → `developer-schema-11.md`: Schema for Bricks Empty cart (StateWooCommerce template statebricks) element
+- Cart Quantity Schema → `developer-schema-11.md`: Schema for Bricks Cart quantity element
 - Cart (V2) Schema → `developer-schema-11.md`: Schema for Bricks Cart (v2) element
 - Checkout Account Fields Schema → `developer-schema-11.md`: Schema for Bricks Checkout account fields element
 - Checkout Billing Address Schema → `developer-schema-11.md`: Schema for Bricks Checkout billing address element
-- Checkout Coupon Schema → `developer-schema-12.md`: Schema for Bricks Checkout coupon element
+- Checkout Coupon Schema → `developer-schema-11.md`: Schema for Bricks Checkout coupon element
 - Checkout Customer Details Schema → `developer-schema-12.md`: Schema for Bricks Checkout customer details element
 - Checkout Login Schema → `developer-schema-12.md`: Schema for Bricks Checkout login element
 - Checkout Order Payment Schema → `developer-schema-12.md`: Schema for Bricks Checkout order payment element
@@ -197,13 +197,13 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Checkout Place Order Schema → `developer-schema-12.md`: Schema for Bricks Checkout place order element
 - Checkout Shipping Address Schema → `developer-schema-12.md`: Schema for Bricks Checkout shipping address element
 - Checkout Step Nav Item Schema → `developer-schema-12.md`: Schema for Bricks Checkout step nav item element
-- Checkout Step Schema → `developer-schema-12.md`: Schema for Bricks Checkout step element
 - Checkout Steps Navigation Schema → `developer-schema-12.md`: Schema for Bricks Checkout steps navigation element
 - Checkout Thank You Schema → `developer-schema-12.md`: Schema for Bricks Checkout thank you element
-- Checkout (StateWooCommerce Template Statebricks) Schema → `developer-schema-13.md`: Schema for Bricks Checkout (StateWooCommerce template statebricks) element
+- Checkout Step Schema → `developer-schema-12.md`: Schema for Bricks Checkout step element
+- Checkout (StateWooCommerce Template Statebricks) Schema → `developer-schema-12.md`: Schema for Bricks Checkout (StateWooCommerce template statebricks) element
 - Login Required (StateWooCommerce Template Statebricks) Schema → `developer-schema-13.md`: Schema for Bricks Login required (StateWooCommerce template statebricks) element
-- Pay (StateWooCommerce Template Statebricks) Schema → `developer-schema-13.md`: Schema for Bricks Pay (StateWooCommerce template statebricks) element
 - Order Receipt (StateWooCommerce Template Statebricks) Schema → `developer-schema-13.md`: Schema for Bricks Order receipt (StateWooCommerce template statebricks) element
+- Pay (StateWooCommerce Template Statebricks) Schema → `developer-schema-13.md`: Schema for Bricks Pay (StateWooCommerce template statebricks) element
 - Thank You (StateWooCommerce Template Statebricks) Schema → `developer-schema-13.md`: Schema for Bricks Thank you (StateWooCommerce template statebricks) element
 - Checkout (V2) Schema → `developer-schema-13.md`: Schema for Bricks Checkout (v2) element
 - Dynamic Fragment Schema → `developer-schema-13.md`: Schema for Bricks Dynamic fragment element
@@ -216,14 +216,14 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Payment Options Schema → `developer-schema-13.md`: Schema for Bricks Payment options element
 - Products Archive Description Schema → `developer-schema-13.md`: Schema for Bricks Products archive description element
 - Products Filter Schema → `developer-schema-13.md`: Schema for Bricks Products filter element
-- Products Orderby Schema → `developer-schema-14.md`: Schema for Bricks Products orderby element
+- Products Orderby Schema → `developer-schema-13.md`: Schema for Bricks Products orderby element
 - Products Pagination Schema → `developer-schema-14.md`: Schema for Bricks Products pagination element
 - Products Total Results Schema → `developer-schema-14.md`: Schema for Bricks Products total results element
 - Products Schema → `developer-schema-14.md`: Schema for Bricks Products element
 - Shipping Options Schema → `developer-schema-14.md`: Schema for Bricks Shipping options element
 - WooCommerce Template Hook Schema → `developer-schema-14.md`: Schema for Bricks WooCommerce Template Hook element
-- WordPress Schema → `developer-schema-14.md`: Schema for Bricks WordPress element
 - Content Area Schema → `developer-schema-14.md`: A Bricks content area is a flat array of elements stored in post meta. This page documents the array structure and storage.
+- WordPress Schema → `developer-schema-14.md`: Schema for Bricks WordPress element
 - Breakpoints Schema → `developer-schema-14.md`: Documentation for Breakpoints Schema in Bricks Academy.
 - Color Palettes Schema → `developer-schema-14.md`: Documentation for Color Palettes Schema in Bricks Academy.
 - Components Schema → `developer-schema-14.md`: Documentation for Components Schema in Bricks Academy.
@@ -231,8 +231,8 @@ Each line: page title, the file in this folder that contains it, and a summary. 
 - Global Variables Schema → `developer-schema-14.md`: Documentation for Global Variables Schema in Bricks Academy.
 - Pseudo-Classes Schema → `developer-schema-14.md`: CSS pseudo-classes available in the builder for responsive/state variants. Stored as a WordPress option, user-configurable via Bricks settings.
 - Page Settings Schema → `developer-schema-14.md`: Schema for Bricks page settings controls
-- Element Schema → `developer-schema-14.md`: Canonical reference for a Bricks element: the envelope structure, settings layers, meta-settings, and selectors.
-- Template Settings Schema → `developer-schema-14.md`: Schema for Bricks template settings controls
-- Element Conditions Schema → `developer-schema-14.md`: Full schema for element display conditions: condition keys, comparison operators, and the OR-of-AND data structure.
 - Theme Styles Schema → `developer-schema-15.md`: Full schema for Bricks theme styles: per-section controls, types, CSS properties, and selectors.
+- Template Settings Schema → `developer-schema-16.md`: Schema for Bricks template settings controls
+- Element Conditions Schema → `developer-schema-16.md`: Full schema for element display conditions: condition keys, comparison operators, and the OR-of-AND data structure.
+- Element Schema → `developer-schema-16.md`: Canonical reference for a Bricks element: the envelope structure, settings layers, meta-settings, and selectors.
 - Element Interactions Schema → `developer-schema-16.md`: Full schema for element interactions: triggers, actions, targets, animation settings, and sub-conditions.

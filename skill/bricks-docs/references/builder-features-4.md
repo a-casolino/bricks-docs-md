@@ -76,40 +76,6 @@ If a background image loads before you scroll to it, also check its **Preload** 
 
 ---
 
-# Icon Manager
-
-Source: https://academy.bricksbuilder.io/builder/features/icon-manager/
-
-*Manage icon sets in Bricks, add custom packs, and control which icons are available inside the builder.*
-
-Bricks 2.0 introduces the **Icon Manager**, a new feature for uploading and managing your own custom SVG icon sets directly inside the builder. The Icon Manager makes it easy to create and maintain a consistent icon system across your site.
-
-![](https://academy.bricksbuilder.io/assets/bricks-icon-manager.png)
-
-## Accessing the Icon Manager
-
-To open the Icon Manager, go to **Settings > Icon Manager** in the builder toolbar, or click the **gear icon** within any icon control.
-
-This opens a popup where you can manage both built-in and custom icon sets.
-
-Access to the Icon Manager depends on the `Access icon manager` builder permission. Uploading SVG icons also requires SVG upload capability, and uploaded SVG files are sanitized. If an SVG cannot be sanitized, WordPress will reject the upload.
-
-## Core functionalities
-
-### Upload and manage custom icon sets
-
-You can create your own icon sets by uploading a collection of SVG files. Each icon set is organized by name and can include as many icons as needed.
-
-- **Create a new icon set** by entering a new name in the "Create icon set" field and click save
-- **Upload SVG files** individually or in bulk from the WordPress media library
-- Each icon in the set becomes available in all icon controls
-
-#### Enable or disable icon sets
-
-To keep your icon selection streamlined, you can disable any icon set, including built-in ones (i.e. FontAwesome). Disabled sets won't appear in the icon picker, but any icons already used on the page will still display and render as expected.
-
----
-
 # Maintenance Mode
 
 Source: https://academy.bricksbuilder.io/builder/features/maintenance-mode/
@@ -1431,141 +1397,197 @@ You can then use interaction conditions elsewhere to check that key and adjust p
 
 ---
 
-# Remote Templates
+# Remote Components
 
-Source: https://academy.bricksbuilder.io/builder/features/remote-templates/
+Source: https://academy.bricksbuilder.io/builder/features/remote-components/
 
-*Connect Bricks sites, browse shared template libraries, and transfer templates with their component dependencies.*
+*Share Bricks components between sites, review their dependencies, and import updates from the Component Manager.*
 
-Remote Templates let you browse and insert templates from another Bricks installation without exporting and importing files manually.
+Remote Components let one Bricks site expose selected components and another Bricks site import them from the Component Manager. Use this for component libraries that you maintain across client sites, staging sites, or related projects.
 
-The workflow has two sides:
+Remote Components are available in Bricks 2.4. Both sites need Bricks 2.4 or later for remote component browsing and dependency-complete imports.
 
-- The **source site** exposes selected templates through its remote library.
-- The **destination site** adds that site under **Remote libraries** and accesses its templates from the Builder Browser.
+A remote import creates a local component. It does not keep a live connection to the source site, but Bricks records where the component came from so a later import can detect and apply source changes.
 
-## 1. Expose Templates on the Source Site
+## Before You Start
 
-On the site that contains the templates:
+You need:
+
+- A **source site** that contains the components you want to share.
+- A **destination site** where you want to import them.
+- A non-Plain WordPress permalink structure on the source site.
+- Permission to configure Bricks settings on both sites.
+- The required [builder permissions](#permissions) for the user importing the component.
+
+## 1. Expose Components on the Source Site
+
+On the source site:
 
 1. Go to **Bricks > Settings > Templates & components**.
-2. Under **My templates**, enable **My templates access**.
-3. Use **Exclude templates** to hide any templates that should not be shared.
+2. Under **My components**, enable **My components access**.
+3. If needed, choose components under **Exclude components**.
 4. Configure the shared **Remote access** controls.
 5. Save the settings.
 
-![Bricks Templates and components settings with My templates access enabled and Exclude templates visible](https://academy.bricksbuilder.io/assets/bricks-settings-remote-templates-access.webp)
+![Remote component access and shared remote access settings in Bricks](https://academy.bricksbuilder.io/assets/remote-components-source-access-settings.webp)
 
-The **Remote access** settings apply to remote templates and remote components:
+### Exclude Components
 
-- **Whitelist URLs** restricts access to the listed destination sites. Enter one URL per line.
-- **Password protection** requires destination sites to provide the same password.
+Components selected under **Exclude components** do not appear in the remote catalog.
 
-If both fields are empty, any Bricks site that knows the source URL can request the templates exposed by **My templates access**.
+Bricks also blocks the import of any component that depends on an excluded component. For example, if a Card component contains an excluded Button component, the Card may appear in the catalog, but the destination site cannot import it until the Button is allowed or removed from the Card.
 
-The source site's WordPress permalink structure must not be set to **Plain**.
+### Restrict Remote Access
 
-![](https://academy.bricksbuilder.io/assets/permalink-structure-not-plain-type-for-remote-templates-01.png)
+The **Remote access** settings apply to both remote templates and remote components:
 
-## 2. Add a Remote Site on the Destination Site
+- **Whitelist URLs** allows only the listed destination sites to connect. Enter one URL per line. Leave it empty to allow requests from any site that meets the other access requirements.
+- **Password protection** requires destination sites to send the same password. Use the password generator or enter your own value.
 
-On the site where you want to use the templates:
+Enabling **My components access** without a whitelist or password allows other Bricks sites that know the source URL to browse the exposed component catalog.
+
+## 2. Add the Source to the Destination Site
+
+On the destination site:
 
 1. Go to **Bricks > Settings > Templates & components**.
-2. Under **Remote libraries**, click **Add**.
+2. Find **Remote libraries** and click **Add**.
 3. Enter the source site's full **URL**.
-4. Optionally enter a **Name**. Bricks shows this instead of the URL in source dropdowns.
-5. Enter the source site's **Remote access** password, if it uses one.
+4. Enter a **Name** to control how the source appears in the builder. This is optional.
+5. If the source uses password protection, enter its **Remote access** password.
 6. Save the settings.
 
-You can add multiple remote sites. The same entry can provide templates, components, or both.
+The same remote-library entry can provide templates, components, or both, depending on what the source site exposes.
 
-![Remote libraries settings with Name, URL, and Password fields](https://academy.bricksbuilder.io/assets/bricks-settings-remote-libraries.webp)
+![A configured HappyFiles remote library on the destination Bricks site](https://academy.bricksbuilder.io/assets/remote-components-remote-library-settings.webp)
 
-## 3. Browse Remote Templates
+## 3. Browse the Remote Component Library
 
-Open the builder, click the folder icon, and select **Templates** in the [Builder Browser](https://academy.bricksbuilder.io/builder/features/builder-browser/).
+Open the builder, click the folder icon to open the [Builder Browser](https://academy.bricksbuilder.io/builder/features/builder-browser/), and select **Components**.
 
-Choose the remote site under **Source**. You can search the library, filter its templates, switch between grid and list view, and use **Reload** to request the source again.
+Use the **Source** dropdown to switch from **My components** to a configured remote site. Remote libraries appear only when the current user has **Access remote components** permission.
 
-The current user needs **Access remote templates** permission to see configured remote sites.
+For a remote source, you can:
 
-![Builder Browser Templates view with HappyFiles selected as the remote source](https://academy.bricksbuilder.io/assets/bricks-browser-remote-templates.webp)
+- Search by component name.
+- Filter by category.
+- Switch between grid and list view.
+- Click **Refresh** to request the catalog again.
+- Click **Load more** when the catalog has additional pages.
+- View source-provided component thumbnails.
 
-## Insert a Remote Template
+![A HappyFiles remote component library open in the Bricks Builder Browser](https://academy.bricksbuilder.io/assets/remote-components-builder-browser.webp)
 
-Click **Insert** to add the template to the current canvas. The **Replace content** control decides whether Bricks replaces the current canvas or adds the template to it.
+If the source cannot be reached or does not support Remote Components, the Component Manager shows the returned source error instead of a component list.
 
-Use **Import images** to download eligible template and component images to the destination Media Library. Leave it disabled to use placeholder images where the normal template import flow supports them.
+## 4. Review and Import a Component
 
-When the remote template includes related design-system data, Bricks may open additional reviews for theme styles, color palettes, variables, global classes, or Style Manager settings.
+Click the import icon on a remote component. Bricks first inspects the package and opens a review for the component and any related design-system data.
 
-Remote code signatures are not trusted. Bricks removes source signatures, and users without code-execution permission do not receive executable Code, SVG, or custom-query settings from the remote template.
+Save pending component, global class, global variable, and color changes before importing. Bricks blocks the import when these local changes are unsaved so it does not overwrite a newer in-memory design system with an older saved version.
 
-### Templates That Use Components
+The review can include:
 
-In Bricks 2.4 and later, inserting a remote template also requests the components used by that template. The dependency package includes nested components and their referenced global classes, variable categories and variables, and color palettes.
+- Nested components.
+- Global classes and their categories.
+- Global variables, their categories, and variables referenced by other variables.
+- Color palettes containing referenced colors.
 
-Bricks remaps the template to the imported local component and design-system IDs before inserting it. Save pending component, class, variable, and color changes before starting the insert.
+Matching local dependencies are skipped automatically. You can skip the Global classes, Global variables, or Color palettes step. The skipped group is not added. When you skip global classes, Bricks also removes those class assignments from the imported component. Review the component after using **Skip**.
 
-If a component from this source was imported before and changed remotely, Bricks asks whether to replace the local component before inserting the template. Replacing it updates the existing local component definition and its instances.
+Referenced images hosted on the configured source site are downloaded to the destination Media Library when the importing user can upload files. Images from other hosts are left unchanged.
 
-If the template depends on a component excluded from remote access on the source site, Bricks blocks the dependency package instead of inserting an incomplete component graph.
+![The Global classes step of the remote component import review](https://academy.bricksbuilder.io/assets/remote-components-import-review.webp)
 
-## Import to Templates
+### Name Conflicts
 
-Click **Import to templates** on a non-local template to save it into **My Templates** instead of inserting it directly onto the current canvas.
+If an unrelated local component already has the same name, Bricks asks for a name for the imported component and suggests one based on the remote-source name. The local component is left unchanged.
 
-For a configured Bricks remote site, Bricks first localizes supported component and design-system dependencies, then passes the template through the regular template import flow. The current user needs **Import/export templates** permission.
+Nested components with conflicting names are renamed during the import. Their references are remapped to the imported local copies.
 
-## Compatibility With Older Remote Sites
+### Previously Imported Components
 
-Bricks 2.4 introduces a versioned remote-library package for templates with component dependencies.
+Bricks tracks each imported component by its remote source and remote component ID.
 
-When a configured source does not support that package protocol, Bricks falls back to the legacy Remote Templates response. The template can still use the older insertion workflow, but the legacy response does not provide the dependency-complete component package. Update the source site before sharing templates that use components.
+- If the remote package is unchanged, Bricks reports that the component is already imported.
+- If the remote component or one of its nested components changed, the review marks the existing local copy for replacement.
+- Replacing a previously imported component keeps its local identity, so existing instances use the updated definition.
+
+Local components that merely share the same name are not treated as previous imports. Provenance, not the label, controls repeat-import behavior.
+
+After a successful import, Bricks returns to **My components**, refreshes the affected components and design-system data, and highlights the imported component.
+
+On a multisite installation configured to use main-site components, the import uses that shared component store instead of creating a separate child-site copy.
+
+Bricks validates the package before writing it and prevents concurrent remote imports. If an import fails after changes begin, Bricks restores the saved component and design-system data.
+
+## What Does Not Transfer Automatically
+
+The package includes the component graph and the referenced Bricks design-system data listed above. Some site-specific features need attention on the destination site.
+
+Bricks shows portability warnings when it detects items such as:
+
+- Query or Global Query settings.
+- Icons.
+- Executable code.
+- Dynamic data.
+- Custom fonts.
+- Element types that the destination site does not support.
+
+A warning does not always block the import. It tells you to verify the imported component against the destination site's plugins, content model, fonts, icon sets, queries, and code permissions.
+
+Code signatures from the source are not trusted. Bricks removes source signatures and runs imported code through the destination site's normal signing and code-permission flow. Users without code-execution permission receive redacted code-sensitive settings.
+
+### Missing Global Classes
+
+If a component references a global class ID that no longer exists on the source site, the review shows the missing ID and blocks the normal import.
+
+Fix the source component before trying again:
+
+1. Edit the component on the source site.
+2. Remove or replace the missing class reference.
+3. Save the component and design-system data.
+4. Refresh the remote library on the destination site.
+5. Import the component again.
+
+Skipping the Global classes step skips every class listed in that step, not only the missing class. Bricks removes those class assignments from the imported component.
 
 ## Permissions
 
-Remote template operations use separate builder permissions:
+Remote component operations combine separate [builder permissions](https://academy.bricksbuilder.io/builder/interface/builder-access/#components):
 
-| Task                                                                 | Required permissions                                                                                                     |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| See configured remote sites                                          | **Access remote templates**                                                                                              |
-| Insert a remote template without component dependencies              | **Access remote templates** and **Insert templates**                                                                     |
-| Save a remote template under My Templates                            | **Access remote templates** and **Import/export templates**                                                              |
-| Insert a remote template with component dependencies                 | The insert permissions above, plus **Access remote components**, **Import/export components**, and **Insert components** |
-| Import a remote template with component dependencies to My Templates | The template import permissions above, plus **Access remote components** and **Import/export components**                |
+| Task | Required permissions |
+| --- | --- |
+| See configured remote sources and browse their catalogs | **Access remote components** |
+| Import a component from a remote source | **Access remote components** and **Import/export components** |
+| Insert the imported local component onto a page | **Insert components** |
+| Insert a remote template that contains components | **Access remote templates**, **Insert templates**, **Access remote components**, **Import/export components**, and **Insert components** |
+| Save a remote template to My Templates when it contains components | **Access remote templates**, **Import/export templates**, **Access remote components**, and **Import/export components** |
 
-See [Builder Access & Capabilities](https://academy.bricksbuilder.io/builder/interface/builder-access/) for assigning these permissions.
-
-## Fetching and Caching
-
-Bricks keeps fetched template data outside the WordPress database. Remote template data can be cached in the builder browser for up to seven days per source. Use **Reload** when you need the source again before that cache expires.
-
-Remote-library capability checks and component catalogs use shorter server-side caches. In the Component Manager, **Refresh** bypasses those short caches and requests the source again.
+Administrators have full builder access. Other users need a custom builder capability with the permissions required for their workflow.
 
 ## Troubleshooting
 
-### A Remote Site Does Not Appear
+### A Remote Site Is Missing From the Source Dropdown
 
-- Confirm the remote library row is saved under **Templates & components**.
-- Confirm the current user has **Access remote templates** permission.
+- Confirm the remote library is saved under **Bricks > Settings > Templates & components**.
+- Confirm the current user has **Access remote components** permission.
+- Reload the builder after saving the settings.
 
-### A Remote Site Appears but Does Not Load
+### The Source Loads, but No Components Appear
 
-Check the source site:
+- Enable **My components access** on the source site.
+- Check whether the components are selected under **Exclude components**.
+- Confirm the destination URL matches the source whitelist exactly after URL normalization.
+- Confirm the destination has the current **Remote access** password.
+- Confirm both sites run Bricks 2.4 or later.
 
-- **My templates access** is enabled.
-- Permalinks are not set to **Plain**.
-- The destination site's URL is included under **Whitelist URLs**, when used.
-- The password saved on the destination matches **Remote access > Password protection**.
-- The expected templates are not selected under **Exclude templates**.
+### An Import Says the Component Depends on an Excluded Component
 
-### A Template With Components Cannot Be Inserted
+Allow the nested dependency under **Exclude components**, or remove that nested component from the component you are sharing. Bricks will not create an incomplete component graph.
 
-- Save pending component, class, variable, and color changes on the destination.
-- Confirm the user has the required component permissions.
-- Confirm every component dependency is available and not excluded on the source.
-- Update the source to Bricks 2.4 or later if it only supports the legacy template response.
+### Bricks Asks You to Save Changes First
 
-For the template library controls and local template actions, see [Template Library](https://academy.bricksbuilder.io/builder/features/template-library/).
+Save the current component, class, variable, and color changes, then start the import again. If another import changed the saved design system while the review was open, inspect the component again to create a current import plan.
+
+For local component creation, properties, variants, slots, and instance behavior, see [Components](https://academy.bricksbuilder.io/builder/features/components/). For sharing templates between sites, see [Remote Templates](https://academy.bricksbuilder.io/builder/features/remote-templates/).
